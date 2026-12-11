@@ -11,9 +11,11 @@ import { LINKS, NODES } from "./teaser-graph";
  * reduced motion the graph stays at rest (the lines are still drawn from the rests).
  */
 export function TeaserMotion({
+  id,
   className,
   children,
 }: {
+  id: string;
   className: string;
   children: ReactNode;
 }) {
@@ -85,6 +87,7 @@ export function TeaserMotion({
   return (
     <section
       ref={root}
+      id={id}
       className={className}
       aria-labelledby="home-teaser-title"
       data-header="light"

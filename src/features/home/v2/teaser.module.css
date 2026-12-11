@@ -2,6 +2,7 @@
    lime panel inset from the window, navy type, a graph of our map marks). */
 
 .teaser {
+  scroll-margin-top: var(--header-h);
   position: relative;
   z-index: 2;
   padding: clamp(8px, 0.7vw, 14px);
@@ -33,24 +34,6 @@
   letter-spacing: -0.015em;
   text-transform: uppercase;
   text-wrap: balance;
-}
-.cta {
-  position: relative;
-  z-index: 3;
-  justify-self: start;
-  align-self: start;
-  padding: 1em 1.6em;
-  border-radius: 999px;
-  background: var(--navy-500);
-  color: var(--seashell);
-  font-size: clamp(14px, 0.9vw, 18px);
-  font-weight: 600;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.cta:hover {
-  background: var(--brick-red);
 }
 
 /* The graph fills the panel behind the text, on the right. */
