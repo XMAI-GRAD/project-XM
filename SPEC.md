@@ -67,9 +67,10 @@ Each screen lists its sections in order. The layout source for each is in the pl
 3. **Five fields:** a list of the five fields with big rows. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link.
 4. **Featured projects:** the section title as a giant word that holds while a strip of the five fields' marks passes over it, then the **three featured projects** as stacked cards (01/03–03/03), each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên.
 5. **Network:** the manifesto "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.", the **six participant groups** as cards, and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
-6. **Network teaser:** a statement with an animated graph of linked nodes, and a CTA to the network map.
-7. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
-8. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
+6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A winding line with the designer's year badges, and a card for each year.
+7. **Network teaser:** a statement with an animated graph of linked nodes, and a CTA to the network map.
+8. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
+9. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 

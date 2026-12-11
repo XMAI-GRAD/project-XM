@@ -6,7 +6,7 @@ import { CollaborateMotion } from "./collaborate-motion";
 import s from "./collaborate.module.css";
 
 /**
- * Home section 8 (plan: Home 8): the closing call (the "The Dots" LET'S WORK TOGETHER)
+ * Home section 9 (plan: Home 9): the closing call (the "The Dots" LET'S WORK TOGETHER)
  * on a mauve panel, the title in Phudu 900 with each line rising from a clip, and the
  * three collaboration flows as links in place of the email field. Each link opens its
  * flow on Hợp tác & Liên hệ (`?luong=1|2|3`).

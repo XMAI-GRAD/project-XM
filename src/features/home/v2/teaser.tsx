@@ -7,7 +7,7 @@ import { TeaserMotion } from "./teaser-motion";
 import s from "./teaser.module.css";
 
 /**
- * Home section 6 (plan: Home 6): a lime statement with a graph of our map marks linked
+ * Home section 7 (plan: Home 7): a lime statement with a graph of our map marks linked
  * by thin lines, drifting slowly (the "The Dots" yellow statement). A node grows into
  * a circle on hover; the photo for it isn't supplied, so the circle is a temporary
  * stand-in. This is the `#mang-luoi` anchor: the nav links here, and the network
