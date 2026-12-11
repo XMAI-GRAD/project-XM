@@ -119,7 +119,7 @@ theme colors (`bg-navy-500`). Components use tokens, not raw hex.
 | ----------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `navy-500`              | `#0d1855`             | Ink, footer, dark bands, focus ring, `::selection`, button hover                                              |
 | `navy-400`              | `#273991`             | Network and Teaser bands, Talks card, Hero dot                                                                |
-| `navy-300` / `navy-200` | `#394fa0` / `#5c76ba` | Quiet lines and inactive states (SPEC). Navy-200 sets some small text in Lĩnh vực and Dự án, so keep it large |
+| `navy-300` / `navy-200` | `#394fa0` / `#5c76ba` | Quiet lines and inactive states (SPEC). Navy-200 reaches only about 4.1:1 on seashell, so use it for large type only |
 | `navy-100`              | `#cce0f4`             | Pale tab and card fill in Lĩnh vực and Dự án                                                                  |
 | `seashell`              | `#fff6f1`             | Page ground (`body`), text on navy and brick red, Hero card                                                   |
 | `frosted-blue`          | `#9ceaff`             | Accent bands and cards, Teaser node disc                                                                      |

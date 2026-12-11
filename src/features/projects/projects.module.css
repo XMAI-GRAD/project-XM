@@ -228,7 +228,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(16px, 1.2vw, 24px);
-  color: var(--navy-200);
+  color: var(--navy-300);
 }
 .rowTitle {
   font-family: var(--font-display);
