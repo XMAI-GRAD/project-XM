@@ -1,217 +1,313 @@
 ---
 name: project-xm
-description: Hanoi Creative City — a navy-and-seashell editorial frame with a side rail, big condensed type and small accent marks.
+description: Hanoi Creative City (v2): a seashell and navy editorial site with full-width bands, big uppercase Phudu type and motion from two references.
 colors:
   navy-500: "#0d1855"
   navy-400: "#273991"
   navy-300: "#394fa0"
   navy-200: "#5c76ba"
+  navy-100: "#cce0f4"
   seashell: "#fff6f1"
   frosted-blue: "#9ceaff"
+  frosted-blue-600: "#69dfff"
   dark-cyan: "#008b86"
   brick-red: "#b7262a"
   sunflower-gold: "#fec35a"
+  sunflower-gold-600: "#ffb126"
   lime: "#cbdb2b"
+  lime-600: "#c1d300"
   mauve: "#dbb8ff"
   mauve-100: "#e6cdff"
+  mauve-600: "#c68fff"
 typography:
   display:
     fontFamily: "Phudu, system-ui, sans-serif"
-    fontSize: "clamp(3rem, 10vw, 10rem)"
+    fontSize: "clamp(40px, 8vw, 170px)"
     fontWeight: 900
     lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
     textTransform: uppercase
   headline:
     fontFamily: "Phudu, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5.4vw, 5.75rem)"
+    fontSize: "clamp(22px, 2.2vw, 44px)"
     fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.02em"
+    lineHeight: 1.05
+    letterSpacing: "-0.01em"
     textTransform: uppercase
   subheading:
     fontFamily: "Phudu, system-ui, sans-serif"
-    fontSize: "1.35rem"
-    fontWeight: 600
+    fontSize: "clamp(18px, 1.5vw, 30px)"
+    fontWeight: 800
     lineHeight: 1.2
   body:
     fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontSize: "clamp(15px, 1.05vw, 20px)"
     fontWeight: 400
     lineHeight: 1.4
   meta:
     fontFamily: "Inter, system-ui, sans-serif"
     fontSize: "0.72rem"
-    fontWeight: 400
+    fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0.08em"
     textTransform: uppercase
 rounded:
   pill: "999px"
+  circle: "50%"
 spacing:
-  rail: "64px"
-  pad: "clamp(16px, 2.4vw, 32px)"
+  gutter: "clamp(16px, 2.2vw, 42px)"
+  header-h: "clamp(64px, 4.6vw, 88px)"
 components:
   button-primary:
     backgroundColor: "{colors.brick-red}"
     textColor: "{colors.seashell}"
     typography: "{typography.subheading}"
     rounded: "{rounded.pill}"
-    padding: "16px 24px"
-  nav-link:
-    textColor: "{colors.navy-500}"
-    hoverBackground: "{colors.navy-500}"
-    hoverText: "{colors.seashell}"
-    rounded: "{rounded.pill}"
-    padding: "8px 14px"
-  rail:
+  button-primary-hover:
+    backgroundColor: "{colors.navy-500}"
+  button-secondary-hover:
     backgroundColor: "{colors.navy-500}"
     textColor: "{colors.seashell}"
-    width: "{spacing.rail}"
+  menu-pill:
+    backgroundColor: "{colors.mauve}"
+    textColor: "{colors.navy-500}"
+    typography: "{typography.subheading}"
+    rounded: "{rounded.pill}"
+  footer:
+    backgroundColor: "{colors.navy-500}"
+    textColor: "{colors.seashell}"
 ---
 
-# Design System: project-xm
+# Design System: project-xm (v2)
 
-> **v2, 11 December 2026:**
->
-> - **What stays:** the colors, ratio, fonts, glyphs, marks, logo, cursor and the opening morph. Tokens and type below remain current.
-> - **What's retired:** the side rail and the v1 page layouts.
-> - **Where v2 comes from:** its layouts and motion follow [SPEC.md](SPEC.md) Part 3 (References) and [the v2 plan](docs/plans/2026-12-11-v2-content-and-layout.md).
-> - **Out of date until rewritten:** the Layout, Components and Motion sections below describe v1. They get rewritten as v2 components land (plan issue 14).
->
-> **Homepage update, 17 November 2026:** `/vi` and `/en` now use the team's extracted inline SVG components and homepage composition from `dev`, with our opening scroll/morph carried over. The canonical pipeline is `docs/lttem/svg/` → `scripts/home-art/` → `src/features/home/art/`. Read [the current implementation notes](research/design/2026-11-17-svg-homepage-migration.md) before changing artwork or animation. The earlier [source study](research/design/2026-11-16-homepage-source-study.md) remains useful design history; its image-based implementation and asset manifest are historical. Other routes retain their existing frame. SPEC reconciliation remains deferred under the owner's instruction; SPEC itself is unchanged.
-
-Colors, ratio and fonts are set in [SPEC.md](SPEC.md) Part 3. This file describes how they are used. When the two disagree, SPEC wins.
+> Describes the shipped v2 code in `src/`. Where SPEC.md Part 3 and this file disagree,
+> SPEC wins. The v1 side rail, Explore, map, places and favorites are gone and are not
+> described here.
 
 ## Overview
 
-**North Star: "The Coordinated City"**
+**Creative North Star: "The Coordinated City"** (the name kept from v1).
 
-The site is an editorial frame. A navy rail runs down the left edge, a thin top bar carries the nav, and the page below is a stack of full-width bands. Type is big, condensed and uppercase. Accent colors mark pins, hover states and swatches, and frosted blue or dark cyan can fill a whole band, but never a whole page.
+v2 is a full-width editorial site on a seashell ground. Each section is a band. Titles are
+big, uppercase Phudu 800 or 900, set against small Inter meta. Navy carries the ink, the
+footer and the dark bands. Accents mark the fields, cards and hover states. The one drawn
+graphic is our own mark, the hero centrepiece (plan D4). There is no 3D.
 
-The frame comes from the former prototype A, which is now the main wireframe. All new UI builds on it.
+The layout follows "The Dots" and the motion follows "Fyrtel Główna". We take layout and
+motion only, never their images, wordmarks or text (plan, References). We keep the palette,
+ratio, fonts, the designer's glyphs and marks, the logo, the cursor and the opening morph
+(plan decision 5, D3).
 
-There is one theme on a seashell background. `color-scheme` is fixed to `light`, with no dark mode.
+There is one theme. `color-scheme: light` is fixed in `src/app/globals.css`. There is no
+dark mode, and the OS setting is ignored (SPEC Part 3, Theme).
 
 **Key characteristics:**
 
-- Seashell ground, navy type, navy bands.
-- A 64px navy side rail holding the vertical logo and the explore CTA.
-- Hairline navy borders between rows and around frames.
-- Corner-cross marks on framed figures.
-- Pills for nav links and the primary action.
+- Seashell ground, navy ink, full-width bands in navy-500, navy-400, mauve, lime or frosted blue.
+- A fixed header whose ink switches with the section beneath it.
+- Hairline navy rules. Framed edges are 1px inset rings, not drop shadows.
+- Motion is GSAP, ScrollTrigger and Lenis. Every tween has a reduced-motion state.
 
 ## Colors
 
-The tokens are CSS custom properties in `globals.css` (`var(--navy-500)`) and Tailwind colors (`bg-navy-500`, `text-seashell`).
+Tokens are CSS custom properties in `src/app/globals.css` (`var(--navy-500)`) and Tailwind
+theme colors (`bg-navy-500`). Components use tokens, not raw hex.
 
-**Ratio: 20% navy ramp · 40% seashell · 40% accents.**
+**Ratio: 20% navy ramp · 40% seashell · 40% accents** (SPEC Part 3, Color).
 
-- **Navy ramp (20%).** `navy-500` is the primary color and the default text color. It covers the rail, the footer and dark bands. `navy-400` is for a second dark band. `navy-300` and `navy-200` are for quieter lines and inactive states.
-- **Seashell (40%).** The page background and the background of cards and panels.
-- **Accents (40% together).**
-  - Frosted blue and dark cyan carry the most (about 10% each). They can fill whole bands.
-  - Brick red, sunflower gold, lime and mauve carry about 5% each.
-  - Brick red is the primary button.
+| Token                   | Hex                   | Role in v2                                                                                                    |
+| ----------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `navy-500`              | `#0d1855`             | Ink, footer, dark bands, focus ring, `::selection`, button hover                                              |
+| `navy-400`              | `#273991`             | Network and Teaser bands, Talks card, Hero dot                                                                |
+| `navy-300` / `navy-200` | `#394fa0` / `#5c76ba` | Quiet lines and inactive states (SPEC). Navy-200 sets some small text in Lĩnh vực and Dự án, so keep it large |
+| `navy-100`              | `#cce0f4`             | Pale tab and card fill in Lĩnh vực and Dự án                                                                  |
+| `seashell`              | `#fff6f1`             | Page ground (`body`), text on navy and brick red, Hero card                                                   |
+| `frosted-blue`          | `#9ceaff`             | Accent bands and cards, Teaser node disc                                                                      |
+| `dark-cyan`             | `#008b86`             | Accent only; large or bold text only                                                                          |
+| `brick-red`             | `#b7262a`             | Primary button, a featured card, a Hero dot                                                                   |
+| `sunflower-gold`        | `#fec35a`             | Featured card, field row fill, Hero dot                                                                       |
+| `lime`                  | `#cbdb2b`             | Teaser panel, Network circle, Talks wipe, field row fill                                                      |
+| `mauve`                 | `#dbb8ff`             | Fields and Collaborate panels, Menu pill                                                                      |
+| `mauve-100`             | `#e6cdff`             | Light mauve surfaces on inner pages                                                                           |
 
-**Text on color.** Use seashell text on navy and on brick red. Use navy text on seashell and on every other accent. Dark cyan with any text, and seashell on `navy-200`, reach only about 4:1: large or bold text only.
+The `-600` tints (`frosted-blue-600`, `sunflower-gold-600`, `lime-600`, `mauve-600`) are for
+words and numbers on seashell, large or bold only (per the `globals.css` comment).
 
-**Layers.** Set `data-layer="place|taste|craft"` on an element and read `--layer-bg` and `--layer-pin`.
-
-| Layer | `--layer-bg`   | `--layer-pin`  |
-| ----- | -------------- | -------------- |
-| PLACE | sunflower gold | navy-500       |
-| TASTE | brick red      | sunflower gold |
-| CRAFT | dark cyan      | brick red      |
+**Text on color** (SPEC Part 3): seashell on navy and brick red; navy-500 on seashell and
+every other accent. Dark cyan with any text, and seashell on navy-200, reach only about 4:1,
+so use them for large or bold text only.
 
 ## Typography
 
-- **Phudu** (`--font-display`) is for headings, display type and subheadings.
-- **Inter** (`--font-body`, Tailwind `font-sans`) is for body text, labels and meta.
-- Both load through `next/font/google` with the `vietnamese` subset.
+- **Phudu** (`--font-display`): display, headlines, subheadings, nav and the Menu pill.
+- **Inter** (`--font-body`, Tailwind `font-sans`): body, labels and meta.
+- Both load in `src/app/[lang]/layout.tsx` via `next/font/google` with the `vietnamese`
+  subset. Phudu has no width axis, so do not use `font-stretch`.
 
-| Role       | Font  | Weight | Notes                                                                 |
-| ---------- | ----- | ------ | --------------------------------------------------------------------- |
-| Display    | Phudu | 900    | Uppercase, `clamp(3rem, 10vw, 10rem)`, 0.95 leading, -0.03em          |
-| Headline   | Phudu | 800    | Uppercase list names, section statements, -0.02em                     |
-| Subheading | Phudu | 600    | Taglines, 1.2 leading                                                 |
-| Body       | Inter | 400    | 1rem, 1.4 leading                                                     |
-| Meta       | Inter | 400    | The global `.meta` class: 0.72rem, uppercase, 0.08em, tabular numbers |
+Shipped sizes are clamp values, so each section's title differs slightly by viewport:
 
-Phudu has no width axis, so don't use `font-stretch`.
+| Role          | Font  | Weight | Shipped size                                                                                                                                              |
+| ------------- | ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display       | Phudu | 900    | `clamp(40px, 8vw, 170px)` (Milestones); `clamp(36px, 6vw, 128px)` (Talks); `clamp(56px, 8vw, 168px)` (inner page titles); hero `clamp(40px, 4.3vw, 92px)` |
+| Card title    | Phudu | 900    | `clamp(32px, 4.6vw, 96px)` (field rows); `clamp(36px, 4.6vw, 96px)` (project cards)                                                                       |
+| Headline      | Phudu | 800    | `clamp(28px, 3.6vw, 76px)` (Network manifesto); `clamp(22px, 2.2vw, 44px)` (Talks names)                                                                  |
+| Subheading    | Phudu | 800    | `clamp(18px, 1.5vw, 30px)` (hero switcher); Menu pill `clamp(13px, 0.86vw, 17px)`                                                                         |
+| Lead and body | Inter | 400    | `clamp(16px, 1.1vw, 21px)` (hero lead); `clamp(15px, 1.05vw, 20px)` (card info)                                                                           |
+| Meta          | Inter | 600    | `.meta` = 0.72rem, uppercase, 0.08em, tabular numbers; kickers `clamp(11px, 0.72vw, 14px)`                                                                |
+
+Line height: 0.95 to 1.05 for Phudu, 1.4 for body (`globals.css`). Negative tracking is
+for display sizes only.
 
 ## Layout
 
-- **Shell** (`layout.module.css`): a grid of `64px` rail plus content. The rail is sticky at full height.
-- **Top bar:** brand and designation as meta on the left, and pill nav links, the account link and the VI/EN switch on the right. A 1px navy bottom border.
-- **Bands:** full width, with `--pad` gutters (`clamp(16px, 2.4vw, 32px)`). Dark bands use generous vertical padding (`clamp(64px, 12vw, 160px)`).
-- **Lists:** rows split by 1px navy hairlines, each row a code, a big name and a meta line.
-- **Footer:** a navy band with a 4px mauve top border, holding the nav, the contact block and the credits.
-- **Desktop first.** Below 48rem the rail becomes a top strip. A dedicated mobile design comes after 2026-11-23.
+**Frame.** No side rail. The header is `position: fixed` at `--header-h`,
+`clamp(64px, 4.6vw, 88px)` (`globals.css`). Pages clear it with padding. Gutters are
+`--gutter`, `clamp(16px, 2.2vw, 42px)`.
+
+**Header** (`src/components/site-header/`). Logo left, then the email, the search pill, the
+numbered page links and the Menu pill. Below 1599px, 1279px and 767px the email, the links,
+then search fold into the Menu panel (`site-header.module.css`).
+
+**Header ink.** `HeaderShell` (`header-shell.tsx`) reads the `data-header` of the section under
+the header's middle at window centre, on scroll and resize, and sets `data-theme`:
+
+| `data-header`   | Header ink | Menu pill                |
+| --------------- | ---------- | ------------------------ |
+| `dark`          | seashell   | seashell (navy on hover) |
+| `mauve`         | navy-500   | navy with seashell text  |
+| `light` or none | navy-500   | mauve                    |
+
+**Home** (`src/app/[lang]/page.tsx`): the opening, then nine sections in a
+`data-home-design="web-02"` board, then the footer.
+
+| #   | Component (`src/features/home/v2/`) | Layout                                    | Band / panel                       | `data-header`          |
+| --- | ----------------------------------- | ----------------------------------------- | ---------------------------------- | ---------------------- |
+| Op. | `opening.tsx`                       | Full screen, wordmark morph               | Seashell                           | `dark`                 |
+| 1   | `hero.tsx`                          | Headline left, petal and switcher right   | Seashell                           | `light`                |
+| 2   | `media-reel.tsx`                    | Framed card that grows to full screen     | Navy-500                           | `dark` (card `light`)  |
+| 3   | `fields-list.tsx`                   | Big rows with round preview               | Navy-500, mauve panel              | `dark` (panel `mauve`) |
+| 4   | `featured-projects.tsx`             | Giant title over strip, stacked cards     | Navy-500; cards red, gold, frosted | `dark` (strip `light`) |
+| 5   | `network.tsx`                       | Manifesto, six group cards, three figures | Navy-400                           | `dark`                 |
+| 6   | `milestones.tsx`                    | Winding spine, six year rows              | Seashell                           | `light`                |
+| 7   | `teaser.tsx`                        | Node graph                                | Navy-400, lime panel               | `light`                |
+| 8   | `talks.tsx`                         | Horizontal card row                       | Navy-500                           | `dark`                 |
+| 9   | `collaborate.tsx`                   | Closing title, three flow links           | Navy-500, mauve panel              | `mauve`                |
+
+**Inner pages** (`src/features/*`): Giới thiệu has `mauve` and `dark` sections. Lĩnh vực &
+Dịch vụ is a sticky index with content on the right. Dự án & Sự kiện has filter pills and
+cards, and a detail page of header, schedule, body and gallery. Hợp tác & Liên hệ has
+flow cards and a four-step process. The footer (`src/components/site-footer/`) is a
+navy-500 band with four columns, the unit lockup and a full-width wordmark.
 
 ## Components
 
-- **Primary button:** a brick-red pill with seashell text and a trailing arrow. Hover turns it navy.
-- **Nav link:** an uppercase Phudu pill. Hover inverts it to navy with seashell text. The language switch is always inverted.
-- **Framed figure:** a 1px navy border, a corner cross at each corner, and a layer-colored fill behind the photo or placeholder label.
-- **Hover panel (home list):** on hover-capable desktops, a framed figure appears at the right of the row. Without hover, it shows inline.
-- **Opening row (explore):** a list row without a code or hover panel. A plus turns into a minus when it opens to a short description and the primary button. A hovered row inverts to navy. An open row's header and its button are sunflower gold with navy text, the button with a navy hairline: an explore-only change from the brick-red primary. The page uses navy, seashell and frosted blue, with gold only on the open row. The meta line sits under the name; it and the description grow with the viewport (up to 1.25rem and 1.5rem), so both read on a projector.
-- **Folder tabs (explore):** under a frosted blue title band. The active tab is navy; inactive tabs are seashell.
-- **Point detail:** a full-width photo hero with a navy scrim, the name and the gold directions pill at the bottom, and seashell pills for back and favorite at the top. Below it a hairline info bar whose first cell leads in display type, then the story, under a name line that appears once the hero has scrolled away and stays pinned, with the comment thread in a sticky side column. Frosted blue marks only the little-known fact.
-- **Account:** a slim identity strip (avatar circle, the display name as a headline-size h1 edited in place, an outline pill to edit, sign out at the right), then the saved points as a wall of framed figures: the home hover panel kept open, with code and layer caps, a 16/10 layer-filled figure, the name, and the address beside an outline remove pill. Cards invert to navy on hover and focus. A removed card stays until reload with its figure faded and a brick-red "save again" pill. With nothing saved, a frosted blue frame teaches the heart and links to explore.
-- **Login:** two columns, the sign-in panel first in the DOM. Left, about 60%: a carousel of the 12 points. A wheel of Phudu pills (code and name, about seven visible, the active one filled navy, the others fading with distance) sits beside a stack of framed figures: the active one in the center: a frame in the layer color (navy cap text on gold, seashell on brick red and dark cyan) with code · layer and an "01 / 12" count, around a 4/5 seashell photo slot (the cover, or the named placeholder chip), the previous and next ones peeking at the sides, smaller, tilted ±3°, faded and grey. Under the stack, behind a hairline, the current name and hook. Pills fill navy when current and turn frosted blue on hover; the farthest pills are inert. The pills are buttons that jump to a point; the stack is decorative. Right, the sign-in panel: a headline-size h1, the lead, the brick-red primary pill with the Google mark in a seashell circle, the privacy note and an outline back-home pill. A failed sign-in shows a square line above the button: seashell, with a brick-red border and brick-red text. Below 48rem the panel comes first, then the stack, and the wheel is hidden.
-- **Focus:** a 3px navy outline with a 3px offset. Inside navy areas it is seashell. Explore tabs and rows sit inside a frame that clips, so their outline is inset by 6px, and a focused row fills navy with a frosted blue outline.
+- **Primary button** (`hero.module.css` `.primary`): brick-red pill, seashell text; hover navy-500.
+- **Secondary button** (`.secondary`): seashell with an inset 1.5px navy ring; hover navy-500 fill.
+- **Menu pill** (`.menuButton`): mauve, Phudu 800 uppercase; hover navy with seashell text.
+- **Nav link**: navy fill with seashell text on hover and for the current page.
+- **Hero switcher** (`function-switcher.tsx`): three numbered tabs, a `01 — 03` progress
+  line, a masked text slide (0.7s, `power3.out`) and a 32px round pause control.
+- **Field row**: fills with its accent on hover or focus, shows an arrow and a round
+  preview of its mark.
+- **Network card**: a translucent card with its number. On hover or focus a lime circle
+  opens from its corner and shows the group name. The card is focusable.
+- **Milestones and Talks cards**: a fill (mauve, gold, lime or frosted blue) wipes up from
+  the foot on hover or focus. Talks cards with no recording are not links.
+- **Wipe-up card** (`src/components/wipe-up.ts`, `wipe-group.tsx`): the fill sits at
+  `translateY(101%)` and rises on hover or focus, set in a `HOVER` `gsap.matchMedia()` branch.
+- **Flow card** (`collaborate/flows.tsx`): a multi-step form opened in place. Its last step
+  ends at a confirmation and sends nothing (plan D8).
+- **Footer lockup** (`unit-lockup.tsx`): after the slash the unit names take turns, sliding up from a mask.
+- **Focus**: `:focus-visible` is a 3px navy-500 outline with 3px offset (`globals.css`).
 
 ## Motion
 
-The new homepage opening uses a reversible SVG letter morph into the measured
-header logo, scrubbed 1:1 by the user's scroll (`scrub: true`) with no auto-snap
-so Lenis smooth scroll (`wheelMultiplier: 1.0`, `lerp: 0.1`) is the only
-smoothing and the page stops wherever the user stops. See [current implementation and extraction notes](research/design/2026-11-17-svg-homepage-migration.md)
-for path pairing, coordinate spaces, native scroll behavior, endpoint handoff,
-reduced motion and lifecycle cleanup. Keep the original SVGs at both endpoints.
-The [current opening transition](docs/plans/2026-11-17-opening-header-reveal.md)
-keeps the header and content hidden until the lettering settles in the brand logo.
-The page then reveals, with header controls entering from above; the final extracted
-layout stays intact.
+**Stack.** GSAP, ScrollTrigger and `DrawSVGPlugin`, through `useGSAP`, with Lenis for smooth
+scroll. Registration is in `src/features/home/motion/gsap.ts`. No other animation library
+(SPEC Part 3; AGENTS.md, Project rules).
 
-After that opening, the brand logo [collapses and travels into the floating rail mark](research/design/2026-11-17-floating-rail-brand.md)
-scrubbed directly by scroll (`power2.inOut` across ~0.48 vh total from opening
-end to header exit) using transform-only scaling: the header holds briefly and
-then exits during the second half of the dock while the logo stays steady at its
-header Y and finishes landing on the rail as the header clears. Secondary Home
-reveals stay capped at ~1.4–1.6 s with a single shared `back.out(1.2)` overshoot
-and `0.5 s` edge/footer smoothing so the brand dock remains the most deliberate
-move. Keep the symbol colored over the paper background; reveal its pale version
-where the original lime rail passes behind it, without adding a separate lime
-panel. The mark stays at its original header height while browsing; clicking it
-returns to the header without replaying the opening. Reduced motion switches
-states and returns instantly. Morph a temporary SVG copy and keep original
-extracted paths pristine for the opening.
+**Shared constants** (`src/features/home/motion/`): `MOTION` is `(prefers-reduced-motion:
+no-preference)` and gates every tween. `HOVER` adds `(hover: hover)`. `OVERSHOOT_EASE` is
+`back.out(1.2)`. `SCRUB_SMOOTH` is 0.5. `REVEAL_CAP` is 1.4 s, the cap on secondary reveals.
 
-The [dev motion integration](docs/plans/2026-11-17-dev-motion-merge.md) retains the
-incoming section choreography. `homeEnter` measures entrance thresholds without
-the current board/main transforms and accounts for the full logo hold. The hero
-starts at opening completion; later drawings and text play when visible. Explicit
-cross-page header links finish their entry after motion initialization, while
-Back/Forward preserves its saved scroll position.
+**Smooth scroll** (`src/components/smooth-scroll.tsx`): one Lenis instance, `lerp: 0.1`,
+`wheelMultiplier: 1.0`, driven by `gsap.ticker`. It is not created under `prefers-reduced-motion: reduce`.
 
-Use GSAP + ScrollTrigger + Lenis through `useGSAP`, with `gsap.matchMedia` for reduced motion. GSAP drives explore, the point page and the login slideshow. On a point page the photo settles and the name slides in, the info bar unrolls after it, and the content below reveals once on scroll with ScrollTrigger. Rows slide out from under their top hairline with a matching `clip-path`, staggered, on arrival and on a tab change; the old rows leave faster, and the panel height moves in the same timeline. Opening a row tweens its height, collapses the open row and keeps the clicked header in place. On login every 2.5s the name wheel turns one step and the figure stack shifts, the next figure moving to the center as the old one tilts away (0.9s, `power2.inOut`), then the name and hook slide out from under their hairline with a `clip-path`; a click on a name jumps there; hovering the carousel or focusing a pill pauses it; under reduced motion nothing plays or tweens, and a click still changes the point. Everything else is short CSS color and opacity transitions, wrapped in `prefers-reduced-motion: no-preference`.
+**Opening** (`opening-motion.tsx`, `opening-snap.ts`, `opening-morph.ts`). The wordmark
+morphs into the header logo, scrubbed 1:1 by scroll with no auto-snap. The morph is gated
+by `MOTION`. `OPENING_REVEAL_TIMING` sets the stages: wordmark to 0.72, board fade 0.62 to
+0.86, header enters 0.72 to 0.94 and slides `-18px`. The opening ends at 0.7 × viewport
+height, or 1.0 × under reduced motion. The v1 rail and logo docking are removed (D3).
+
+**Per section** (`src/features/home/v2/`):
+
+| Section       | Motion                                                                                                                                                                                                           |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 Hero        | Dots pop, words rise, lead and actions follow, petal grows and turns; the petal keeps turning (60s, linear, repeat). Switcher advances every 4 s (`STEP = 4`), pausing on hover, focus, off screen or its button |
+| 2 Reel        | Card scales to full screen, scrubbed 1:1; section stays pinned one more screen                                                                                                                                   |
+| 3 Fields      | Rows slide up from their rule (0.8s, stagger 0.08s, `power3.out`); preview grows with `OVERSHOOT_EASE`                                                                                                           |
+| 4 Projects    | Title holds while the strip scrolls under it (outline copy kept over it); cards stack                                                                                                                            |
+| 5 Network     | Figures count up once (`count-up.tsx`); hover circle is CSS `clip-path` (0.6s)                                                                                                                                   |
+| 6 Milestones  | Spine draws, scrubbed; each badge pops, year rises from a clip, text fades up                                                                                                                                    |
+| 7 Teaser      | Nodes drift on loops of 3.5 to 6 s (`sine.inOut`); lines follow; drift pauses in focus or hover                                                                                                                  |
+| 8 Talks       | Card row; CSS wipe (0.55s)                                                                                                                                                                                       |
+| 9 Collaborate | Title lines rise from their clip (1s, stagger 0.12s), then links fade up                                                                                                                                         |
+| Footer        | Rows rise and fade in with scroll, reversed on scroll up; opacity only, so links stay reachable                                                                                                                  |
+
+**Inner pages.** Giới thiệu: heading words rise, petal grows, text blocks reveal from a mask.
+Lĩnh vực & Dịch vụ: roof module wipes up as its field activates (`sectors-motion.tsx`).
+Process icons draw with `power2.inOut` (`collaborate/process.tsx`).
+
+**Header and menu.** Header colors transition 0.3s; nav and menu buttons 0.15s, all under
+`MOTION`. The Menu panel opens in 0.55s (`power3.inOut`) and its links rise with a 0.05s stagger.
+
+**Reference mapping (layout and motion only).** From "The Dots": header, hero switcher, reel,
+big-row list, giant word over a strip, stacked cards, manifesto band, node graph, card row,
+CTA, four-column footer. From "Fyrtel Główna": line drawing, wipe-up hover, sliding lockup,
+year cards, event layout.
+
+## Reduced motion
+
+`globals.css` has no global reduced-motion rule. Each animation is gated by `MOTION`, `HOVER`,
+or a `prefers-reduced-motion` CSS block. Under `reduce`, the state is set instantly:
+
+| Area                    | Under `prefers-reduced-motion: reduce`            | File                                              |
+| ----------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| Scroll                  | Lenis not created; native scroll                  | `smooth-scroll.tsx`                               |
+| Opening                 | No morph; opening ends at 1.0 × vh                | `opening-motion.tsx`, `opening-snap.ts`           |
+| Hero                    | Nothing moves; switcher never advances on its own | `hero-motion.tsx`, `function-switcher.tsx`        |
+| Reel                    | Card is full size                                 | `reel-motion.tsx`                                 |
+| Fields                  | Preview appears at the row's centre               | `fields-list-motion.tsx`                          |
+| Network                 | Circle reveal is instant                          | `network.module.css`                              |
+| Milestones, Collaborate | Everything in place, nothing tweened              | `milestones-motion.tsx`, `collaborate-motion.tsx` |
+| Teaser                  | Graph at rest                                     | `teaser-motion.tsx`                               |
+| Footer                  | Lockup shows only its first unit                  | `site-footer.module.css`, `unit-lockup.tsx`       |
+| Header                  | Colors switch with no transition                  | `site-header.module.css`                          |
+
+## Images, cursor, language
+
+- Export JPG or PNG at 2400 px on the long edge, under about 1 MB. `next/image` serves AVIF and WebP (SPEC Part 3).
+- Folders: `public/fields/`, `public/spaces/`, `public/projects/<slug>/`, `public/media/`, `public/downloads/`.
+- Video: MP4 (H.264), under about 15 MB, with a poster. The reel shows its poster captioned "Sắp có" until the video exists.
+- The cursor is `public/cursor.svg`, hotspot `7 2`, set on `html` (`globals.css`). Text inputs keep the text cursor.
+- Vietnamese only (`src/i18n/config.ts`, locale `vi`, routes under `/vi/…`). Every UI string lives in `src/i18n/dictionaries/vi.json` (AGENTS.md, Project rules).
 
 ## Do's and Don'ts
 
 ### Do
 
-- **Do** keep the 20 / 40 / 40 ratio when no design is given.
-- **Do** use the color tokens, never raw hex, in components.
-- **Do** use hairline navy borders for structure.
-- **Do** use frosted blue or dark cyan for bands that would otherwise be navy.
-- **Do** turn off every transition under `prefers-reduced-motion`.
+- **Do** use tokens (`var(--navy-500)`, `text-seashell`), never raw hex, in components.
+- **Do** keep the 20 / 40 / 40 ratio when a page has no design (SPEC Part 3).
+- **Do** set `data-header` on every section so the header ink follows it.
+- **Do** gate every tween with `MOTION` or `HOVER`, and give the reduced state.
+- **Do** make hover effects work on keyboard focus too.
+- **Do** keep looping or scrubbed motion pausable.
 
 ### Don't
 
-- **Don't** fill a whole page with an accent color.
-- **Don't** add a dark theme or respond to `prefers-color-scheme`.
-- **Don't** use drop shadows for elevation.
-- **Don't** add animation libraries other than GSAP + ScrollTrigger + Lenis.
-- **Don't** hardcode content text. It comes from `data/*.yaml` or the dictionaries.
+- **Don't** fill a whole page with one accent. Give accents one band or panel at a time.
+- **Don't** add a dark theme or read `prefers-color-scheme`.
+- **Don't** use drop shadows for elevation. The one soft shadow is the open header search panel.
+- **Don't** add an animation library beyond GSAP, ScrollTrigger and Lenis, and no 3D or WebGL (plan D4).
+- **Don't** hardcode UI or content text. It comes from `vi.json` or `data/*.yaml`.
+- **Don't** bring back the side rail, the map, Explore or logo docking.
