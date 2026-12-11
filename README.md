@@ -1,6 +1,6 @@
 # project-xm
 
-An online gallery of cultural heritage, made as a graduation project. It brings together heritage showcases, articles, and an interactive illustrated map, and ships as a website and an installable PWA in Vietnamese and English.
+The public website of the Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội (Hanoi Creative City), made as a graduation project. It presents the centre, its five fields and services, projects and events, and the collaboration flows, in Vietnamese, and ships as a website and an installable PWA. [SPEC.md](SPEC.md) is the source of truth; [DESIGN.md](DESIGN.md) describes the design system.
 
 ## Stack
 
@@ -29,6 +29,7 @@ Open http://localhost:3000. It redirects to `/vi`.
 | ------------------- | -------------------------------- |
 | `pnpm dev`          | Start the dev server             |
 | `pnpm build`        | Production build                 |
+| `pnpm test`         | Unit tests (Node test runner)    |
 | `pnpm lint`         | ESLint                           |
 | `pnpm typecheck`    | TypeScript check                 |
 | `pnpm format`       | Format all files with Prettier   |
@@ -38,19 +39,22 @@ Open http://localhost:3000. It redirects to `/vi`.
 
 ```
 src/
-  app/[lang]/     # routes, one tree per locale (vi, en)
-  i18n/           # locale config and dictionaries
-  content/        # hardcoded heritage, article and place data and images
-  features/       # feature modules: auth, interactions, gallery, articles, map
+  app/[lang]/     # routes (Vietnamese slugs under /vi)
+  i18n/           # locale config and UI strings (vi.json)
+  content/        # typed, validated reader of data/*.yaml
+  features/       # home, about, sectors, projects, collaborate, auth
   lib/supabase/   # Supabase clients
-  components/ui/  # shared UI primitives
+  components/     # shell (header, footer) and shared pieces
+data/             # all page content as YAML (SPEC Part 2)
+public/           # icons, cursor, content images
 supabase/
   migrations/     # SQL migrations; the only way to change the DB schema
 ```
 
 ## Workflow
 
-- Branches: `main` ← `dev` ← feature branches named `<issue>-<short-description>`.
-- Every merge into `dev` or `main` goes through a pull request.
-- Commit messages look like `[#<issue>] type(scope): short summary`.
+- Branches: `main` ← `dev` ← feature branches off `dev`; `v1` is the frozen v1 snapshot.
+- Every change goes spec → issue → branch → PR into `dev`; a human reviews and merges.
+- Commit messages look like `type(scope): one-line summary`.
+- Before pushing: `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build`.
 - Work is tracked on the [project board](https://github.com/orgs/XMAI-GRAD/projects/1).
