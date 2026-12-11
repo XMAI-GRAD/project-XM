@@ -377,19 +377,24 @@ export function HomeOpeningMotion({
               },
               OPENING_REVEAL_TIMING.boardFadeStart,
             );
-            timeline.fromTo(
-              [...header.children].filter((child) => !child.contains(target)),
-              { y: OPENING_REVEAL_TIMING.headerSlideY, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration:
-                  OPENING_REVEAL_TIMING.headerEnterEnd -
-                  OPENING_REVEAL_TIMING.headerEnterStart,
-                ease: "power2.out",
-              },
-              OPENING_REVEAL_TIMING.headerEnterStart,
+            // The header's other controls enter from above once the wordmark settles.
+            const headerParts = [...header.children].filter(
+              (child) => !child.contains(target),
             );
+            if (headerParts.length)
+              timeline.fromTo(
+                headerParts,
+                { y: OPENING_REVEAL_TIMING.headerSlideY, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration:
+                    OPENING_REVEAL_TIMING.headerEnterEnd -
+                    OPENING_REVEAL_TIMING.headerEnterStart,
+                  ease: "power2.out",
+                },
+                OPENING_REVEAL_TIMING.headerEnterStart,
+              );
             // Keep the overlay letters stationary in viewport coordinates; only
             // the document-flow entry link tracks them across the opening scroll.
             gsap.set(movingLetters, { y: 0 });
