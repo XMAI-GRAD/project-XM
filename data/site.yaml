@@ -1,38 +1,49 @@
-brand:
-  vi: Hanoi Creative City
-  en: ""
-designation:
-  vi: UNESCO City of Design
-  en: ""
-fullName:
-  vi: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
-  en: ""
-tagline:
-  vi: Thủ đô Hà Nội — nơi những mạch nối gặp nhau
-  en: Hanoi — where the capital connects
-motto:
-  vi: Một thành phố sáng tạo không bắt đầu từ cái mới, mà từ cái cũ được nối tiếp.
-  en: ""
-mottoShort:
-  vi: Sáng tạo bắt đầu từ cái cũ được nối tiếp.
-  en: ""
-contact:
+# Site-wide copy (SPEC Part 2): brand, the header's quick contact and the footer.
+# Source: "NỘI DUNG WEB HANOI CREATIVE CITY · bản 10/12/2026", pages 1 and 7. Address,
+# hours and hotline keep v1's wording, which the brief repeats.
+brand: Hanoi Creative City
+designation: UNESCO City of Design
+fullName: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
+# The header's quick-contact email.
+email: lienhe@hanoicreativecity.com
+# The full-width wordmark at the foot of every page.
+wordmark: HANOI CREATIVE CITY
+
+headquarters:
+  title: Trụ sở vận hành
   address:
-    vi:
-      - Trong khuôn viên Bảo tàng Hà Nội
-      - Đường Phạm Hùng, phường Từ Liêm, Hà Nội
-    en: []
+    - Trong khuôn viên Bảo tàng Hà Nội
+    - Đường Phạm Hùng, phường Từ Liêm, Hà Nội
   hours:
-    vi:
-      - Thứ Ba – Chủ Nhật, 9h00 – 17h00
-      - Nghỉ Thứ Hai
-    en: []
-  phone: 0984 997 579
-  email: ttdieuphoihoatdongsangtao@gmail.com
-credits:
-  vi: © 2026 Copyright by Sở Văn hóa và Thể thao Hà Nội. All rights reserved
-  en: ""
-# The footer's signature line, beside the credits.
-madeBy:
-  vi: Made with sacrifice by Minh, Son, Tu
-  en: ""
+    - Thứ Ba – Chủ Nhật, 9h00 – 17h00
+    - Nghỉ Thứ Hai
+  hotline: 0984 997 579
+
+contacts:
+  title: Đầu mối chuyên môn
+  items:
+    - name: Ban Điều phối Mạng lưới
+      email: mangluoi@hanoicreativecity.com
+    - name: Ban Dịch vụ Không gian
+      email: khonggian@hanoicreativecity.com
+    - name: Hợp tác Quốc tế
+      email: hoptac@hanoicreativecity.com
+
+# A channel shows as a link once it has a url.
+channels:
+  title: Kênh chính thức
+  items:
+    - name: Facebook
+    - name: Instagram
+    - name: YouTube
+    - name: LinkedIn
+
+legal:
+  title: Pháp lý & Bảo trợ
+  items:
+    - "Đơn vị chủ quản: Sở Văn hóa và Thể thao TP. Hà Nội"
+    - Thành viên Mạng lưới Thành phố Sáng tạo UNESCO – Lĩnh vực Thiết kế (từ 2019)
+
+credits: © 2026 Hanoi Creative City.
+# The team's signature beside the credits, kept from v1.
+madeBy: Made with sacrifice by Minh, Son, Tu

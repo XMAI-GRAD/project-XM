@@ -1,0 +1,76 @@
+# The five fields (SPEC Part 2). Used by Home, Lĩnh vực & Dịch vụ, the project filters
+# and search. Source: the brief, pages 1 and 4 (Phần A).
+#   name      the short name on Home and in filters
+#   longName  the name on the field's detail section
+#   roof      the roof it pairs with (data/about.yaml → roofs)
+#   examples  programmes and projects the brief names for the field
+
+title: Lĩnh vực & Dịch vụ
+subtitle: Sectors & Services
+partA: Chi tiết 05 Lĩnh vực Trọng tâm
+
+items:
+  - slug: thiet-ke-ung-dung
+    code: "01"
+    name: Thiết kế Ứng dụng
+    longName: Thiết kế Ứng dụng & Truyền thông Sáng tạo
+    roof: bao-tang-ha-noi
+    body:
+      - Điều phối thiết kế giải quyết bài toán đô thị; chủ trì Lễ hội Thiết kế Sáng tạo, Cuộc thi thiết kế mẫu (90 sản phẩm năm 2026), Workshop 3D “Cổ vật chuyển động”; kết nối nhà thiết kế, trường đại học với doanh nghiệp và làng nghề.
+    examples:
+      - Lễ hội Thiết kế Sáng tạo
+      - Cuộc thi thiết kế mẫu (90 sản phẩm năm 2026)
+      - Workshop 3D “Cổ vật chuyển động”
+
+  - slug: kien-truc-do-thi
+    code: "02"
+    name: Kiến trúc & Đô thị
+    longName: Kiến trúc & Không gian Đô thị
+    roof: bao-tang-lich-su
+    body:
+      - Điều phối tái sử dụng thích ứng công trình công cộng (ĐH Tổng hợp cũ, Nhà máy xe lửa Gia Lâm, Bắc Bộ Phủ, Cung Thiếu nhi); vận hành Mạng lưới 128 Không gian Văn hóa Sáng tạo; tổ chức diễn đàn quy hoạch vị nhân sinh.
+    examples:
+      - ĐH Tổng hợp cũ
+      - Nhà máy xe lửa Gia Lâm
+      - Bắc Bộ Phủ
+      - Cung Thiếu nhi
+      - Mạng lưới 128 Không gian Văn hóa Sáng tạo
+
+  - slug: thu-cong-my-nghe
+    code: "03"
+    name: Thủ công Mỹ nghệ
+    longName: Thủ công Mỹ nghệ Đương đại
+    roof: dinh-mong-phu
+    body:
+      - Khởi xướng đồng sáng tạo giữa nghệ nhân (Bát Tràng, Hạ Thái, Phú Vinh, Vạn Phúc, Phú Xuyên) với nhà thiết kế trẻ; triển lãm “Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên”, chuỗi tọa đàm “Giúp nhau làm nghề” và xúc tiến xuất khẩu.
+    examples:
+      - Triển lãm “Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên”
+      - Chuỗi tọa đàm “Giúp nhau làm nghề”
+
+  - slug: nghe-thuat-bieu-dien
+    code: "04"
+    name: Nghệ thuật Biểu diễn
+    longName: Nghệ thuật Biểu diễn
+    roof: chua-mot-cot
+    body:
+      - Đưa nghệ thuật trình diễn chất lượng cao hòa nhập vào nhịp sống đô thị thông qua hệ thống sân khấu mở và cơ chế điều phối thủ tục tổ chức công cộng.
+      - Hỗ trợ địa điểm, kết nối các đoàn nghệ thuật, đại sứ quán và viện văn hóa quốc tế đồng sáng tạo cùng nghệ sĩ độc lập Hà Nội (tiêu biểu: múa đương đại Việt – Nhật “Sắc Mưa”, trình diễn thời trang “Cội nguồn tinh hoa hội tụ”, chuỗi nghệ thuật công cộng).
+      - Đồng hành cùng các dự án làm mới diễn xướng kinh kỳ như Ca trù, Múa rối nước, Tuồng – Chèo và nhạc cụ dân tộc bằng ngôn ngữ dàn dựng, âm thanh và ánh sáng đương đại.
+    examples:
+      - Múa đương đại Việt – Nhật “Sắc Mưa”
+      - Trình diễn thời trang “Cội nguồn tinh hoa hội tụ”
+      - Chuỗi nghệ thuật công cộng
+
+  - slug: my-thuat-thi-giac
+    code: "05"
+    name: Mỹ thuật & Thị giác
+    longName: Mỹ thuật & Nghệ thuật Thị giác
+    roof: khue-van-cac
+    body:
+      - Xây dựng hạ tầng trưng bày chuẩn mực và cầu nối giám tuyển giúp tác phẩm nghệ thuật thị giác đương đại tiếp cận rộng rãi với công chúng Thủ đô và giới chuyên môn quốc tế.
+      - Vận hành hệ thống phòng trưng bày chuyên đề trong nhà và không gian sắp đặt ngoài trời tại Bảo tàng Hà Nội; đồng tổ chức các triển lãm mỹ thuật ứng dụng, điêu khắc, gốm nghệ thuật, nhiếp ảnh và sắp đặt công cộng (tiêu biểu: Triển lãm Mỹ thuật Ứng dụng toàn quốc lần 6, triển lãm tranh màu nước Hà Nội – Sapa, triển lãm gốm nghệ thuật “Hiện linh”, dự án sắp đặt “Art Hanoi 2026”).
+    examples:
+      - Triển lãm Mỹ thuật Ứng dụng toàn quốc lần 6
+      - Triển lãm tranh màu nước Hà Nội – Sapa
+      - Triển lãm gốm nghệ thuật “Hiện linh”
+      - Dự án sắp đặt “Art Hanoi 2026”

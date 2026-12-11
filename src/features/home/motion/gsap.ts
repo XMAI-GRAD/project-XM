@@ -13,6 +13,23 @@ export const MOTION = "(prefers-reduced-motion: no-preference)";
 export const HOVER =
   "(prefers-reduced-motion: no-preference) and (hover: hover)";
 
+/**
+ * A Home element's document top at rest. The opening translates the board (by up to
+ * 0.7 × the viewport at the top of the page) and the logo hold translates main; a
+ * ScrollTrigger refresh can catch either mid-move, so a Home trigger computes its
+ * start and end from this, never from a plain "top …" string.
+ */
+export function restingTop(target: Element) {
+  let top = target.getBoundingClientRect().top + window.scrollY;
+  const board = target.closest<HTMLElement>('[data-home-design="web-02"]');
+  if (board) {
+    top -= Number(gsap.getProperty(board, "y")) || 0;
+    const main = board.querySelector("main");
+    if (main) top -= Number(gsap.getProperty(main, "y")) || 0;
+  }
+  return top;
+}
+
 /** Keep dev's entrance thresholds in the visible scene, after the opening/hold. */
 export function homeEnter(
   target: Element | null,
@@ -24,12 +41,8 @@ export function homeEnter(
     const board = target.closest<HTMLElement>('[data-home-design="web-02"]');
     const main = board?.querySelector("main");
     const opening = board?.parentElement?.querySelector("[data-opening]");
-    let top = target.getBoundingClientRect().top + window.scrollY;
+    let top = restingTop(target);
     if (board && main && opening) {
-      // The opening translates the board; the logo hold translates main. Their
-      // current values must not move the trigger each time ScrollTrigger refreshes.
-      top -= Number(gsap.getProperty(board, "y")) || 0;
-      top -= Number(gsap.getProperty(main, "y")) || 0;
       if (!hero)
         top +=
           parseFloat(

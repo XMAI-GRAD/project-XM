@@ -1,0 +1,79 @@
+# The member spaces of the network (SPEC Part 2). The brief doesn't include the roster of
+# 128 spaces yet, so these are placeholders marked `sample: true`: they show "Dữ liệu mẫu"
+# and are replaced, not edited, when the real list arrives.
+#   fields       field slugs (data/fields.yaml)
+#   mapPosition  x, y on the map artwork (public/maps/v2/map-base.svg, 1094 × 680)
+
+items:
+  - slug: khong-gian-mau-01
+    name: Không gian mẫu 01
+    fields: [thiet-ke-ung-dung]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 748, y: 139 }
+    sample: true
+  - slug: khong-gian-mau-02
+    name: Không gian mẫu 02
+    fields: [kien-truc-do-thi]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 693, y: 187 }
+    sample: true
+  - slug: khong-gian-mau-03
+    name: Không gian mẫu 03
+    fields: [thu-cong-my-nghe]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 823, y: 195 }
+    sample: true
+  - slug: khong-gian-mau-04
+    name: Không gian mẫu 04
+    fields: [nghe-thuat-bieu-dien]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 835, y: 149 }
+    sample: true
+  - slug: khong-gian-mau-05
+    name: Không gian mẫu 05
+    fields: [my-thuat-thi-giac]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 828, y: 85 }
+    sample: true
+  - slug: khong-gian-mau-06
+    name: Không gian mẫu 06
+    fields: [thiet-ke-ung-dung, my-thuat-thi-giac]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 822, y: 162 }
+    sample: true
+  - slug: khong-gian-mau-07
+    name: Không gian mẫu 07
+    fields: [kien-truc-do-thi]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 821, y: 293 }
+    sample: true
+  - slug: khong-gian-mau-08
+    name: Không gian mẫu 08
+    fields: [thu-cong-my-nghe]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 308, y: 126 }
+    sample: true
+  - slug: khong-gian-mau-09
+    name: Không gian mẫu 09
+    fields: [nghe-thuat-bieu-dien]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 795, y: 140 }
+    sample: true
+  - slug: khong-gian-mau-10
+    name: Không gian mẫu 10
+    fields: [my-thuat-thi-giac]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 734, y: 46 }
+    sample: true
+  - slug: khong-gian-mau-11
+    name: Không gian mẫu 11
+    fields: [thiet-ke-ung-dung]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 797, y: 160 }
+    sample: true
+  - slug: khong-gian-mau-12
+    name: Không gian mẫu 12
+    fields: [thu-cong-my-nghe]
+    address: Địa chỉ mẫu
+    mapPosition: { x: 38, y: 631 }
+    sample: true

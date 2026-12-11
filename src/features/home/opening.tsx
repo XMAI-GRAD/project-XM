@@ -14,9 +14,10 @@ export function Opening({ lang }: { lang: Locale }) {
   return (
     <section
       className={s.opening}
-      aria-label={getPage("site").brand[lang]}
+      aria-label={getPage("site").brand}
       data-opening
       data-home-design="web-01"
+      data-header="dark"
     >
       <div className={s.wordmark} data-opening-origin>
         <HomeSectionLink

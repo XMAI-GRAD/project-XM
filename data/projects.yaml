@@ -1,0 +1,147 @@
+# Dự án & Sự kiện (SPEC Part 2). Source: the brief, pages 1, 4 and 5.
+#
+# Each item is a detail page at /vi/du-an-su-kien/<slug>.
+#   kind      event | project
+#   status    dang-dien-ra | sap-toi | da-thuc-hien (labels below)
+#   fields    field slugs (data/fields.yaml)
+#   featured  1–3: its place among Home's three featured projects
+#   proposed  true while the brief lists it as "dự kiến" (shown as such)
+#   date, endDate  YYYY-MM-DD, once known
+# The brief names these items without dates, venues or descriptions. Their fields and
+# statuses below are read from its field descriptions; confirm them with the Centre.
+
+title: Dự án & Sự kiện
+subtitle: Projects & Events
+statuses:
+  dang-dien-ra: Đang diễn ra
+  sap-toi: Sắp tới 2027
+  da-thuc-hien: Đã thực hiện 2024–2026
+groups:
+  events: Chuỗi 04 Sự kiện Trọng điểm Dự kiến 2027
+  archive: Hồ sơ Dự án Tiêu biểu (2024–2026)
+  media: Thư viện Media & Đối thoại
+
+items:
+  # The four proposed key events of 2027.
+  - slug: le-hoi-thiet-ke-sang-tao-2027
+    kind: event
+    title: Lễ hội Thiết kế Sáng tạo 2027
+    subtitle: Nhịp Đô Thị Mới
+    fields: [thiet-ke-ung-dung]
+    status: sap-toi
+    proposed: true
+    images: []
+
+  - slug: nhac-hoi-am-vang-kinh-ky
+    kind: event
+    title: Nhạc hội Âm Vang Kinh Kỳ
+    fields: [nghe-thuat-bieu-dien]
+    status: sap-toi
+    proposed: true
+    images: []
+
+  - slug: tet-sang-tao-ha-noi
+    kind: event
+    title: Tết Sáng Tạo Hà Nội
+    fields: []
+    status: sap-toi
+    proposed: true
+    images: []
+
+  - slug: tuan-le-san-khau-mo-ha-noi
+    kind: event
+    title: Tuần lễ Sân Khấu Mở Hà Nội
+    fields: [nghe-thuat-bieu-dien]
+    status: sap-toi
+    proposed: true
+    images: []
+
+  # Home's three featured projects.
+  - slug: le-hoi-thiet-ke-sang-tao-ha-noi
+    kind: project
+    title: Lễ hội Thiết kế Sáng tạo Hà Nội
+    fields: [thiet-ke-ung-dung]
+    status: da-thuc-hien
+    featured: 1
+    images: []
+
+  - slug: ban-do-128-khong-gian-sang-tao
+    kind: project
+    title: Công bố Bản đồ 128 Không gian Sáng tạo
+    fields: [kien-truc-do-thi]
+    status: dang-dien-ra
+    featured: 2
+    images: []
+
+  - slug: sang-tao-tre-lang-nghe-phu-xuyen
+    kind: project
+    title: Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên
+    fields: [thu-cong-my-nghe]
+    status: da-thuc-hien
+    featured: 3
+    images: []
+
+  # The archive: projects the brief names under the five fields.
+  - slug: cuoc-thi-thiet-ke-mau
+    kind: project
+    title: Cuộc thi thiết kế mẫu
+    subtitle: 90 sản phẩm năm 2026
+    fields: [thiet-ke-ung-dung]
+    status: da-thuc-hien
+    images: []
+
+  - slug: co-vat-chuyen-dong
+    kind: project
+    title: Workshop 3D “Cổ vật chuyển động”
+    fields: [thiet-ke-ung-dung]
+    status: da-thuc-hien
+    images: []
+
+  - slug: giup-nhau-lam-nghe
+    kind: project
+    title: Chuỗi tọa đàm “Giúp nhau làm nghề”
+    fields: [thu-cong-my-nghe]
+    status: da-thuc-hien
+    images: []
+
+  - slug: sac-mua
+    kind: project
+    title: Múa đương đại Việt – Nhật “Sắc Mưa”
+    fields: [nghe-thuat-bieu-dien]
+    status: da-thuc-hien
+    images: []
+
+  - slug: coi-nguon-tinh-hoa-hoi-tu
+    kind: project
+    title: Trình diễn thời trang “Cội nguồn tinh hoa hội tụ”
+    fields: [nghe-thuat-bieu-dien]
+    status: da-thuc-hien
+    images: []
+
+  - slug: trien-lam-my-thuat-ung-dung-lan-6
+    kind: project
+    title: Triển lãm Mỹ thuật Ứng dụng toàn quốc lần 6
+    fields: [my-thuat-thi-giac]
+    status: da-thuc-hien
+    images: []
+
+  - slug: mau-nuoc-ha-noi-sapa
+    kind: project
+    title: Triển lãm tranh màu nước Hà Nội – Sapa
+    fields: [my-thuat-thi-giac]
+    status: da-thuc-hien
+    images: []
+
+  - slug: hien-linh
+    kind: project
+    title: Triển lãm gốm nghệ thuật “Hiện linh”
+    fields: [my-thuat-thi-giac]
+    status: da-thuc-hien
+    images: []
+
+  - slug: art-hanoi-2026
+    kind: project
+    title: Dự án sắp đặt “Art Hanoi 2026”
+    fields: [my-thuat-thi-giac]
+    status: da-thuc-hien
+    images: []

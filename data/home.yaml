@@ -1,141 +1,73 @@
-# Home: a graphic showcase read as you scroll (the designer's comps in docs/svg/01.HOME).
+# Home (SPEC Part 1, Screens → Home). Source: the brief, page 1.
 #
 # Text marks, read by src/features/home/rich-text.tsx:
-#   {gold:nối tiếp}   a word in an accent color: red, gold, lime, frosted, mauve, cyan, navy
-#   {glyph-hero-a:À}  a letter drawn by the designer; the letter after the colon is what
+#   {gold:word}       a word in an accent color: red, gold, lime, frosted, mauve, cyan, navy
+#   {glyph-hero-a:À}  a letter the designer drew; the letter after the colon is what
 #                     screen readers hear and what shows if the drawing is missing
-#   a line break      a line break on the page (use a "|" block for several lines)
-# Phudu has capitals only, so headings can be written in sentence case.
-
-# Fixed until there is a weather source; the date beside it is today's.
-weather: 30°C
+#   {b:word}          bold
+# Phudu has capitals only, so headings can be written in any case.
 
 hero:
-  title:
-    vi: "Thủ Đô H{glyph-hero-a:à} Nội"
-    en: ""
-  tagline:
-    vi: "— Nơi những mạch nối gặp nhau"
-    en: ""
+  label: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
+  designation: UNESCO City of Design
+  title: "Điều phối nguồn lực. Kết nối sáng tạo H{glyph-hero-a:à} Nội."
+  lead: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội — điểm hẹn kết nối công – tư, cung cấp hạ tầng không gian và đồng hành cùng cộng đồng sáng tạo Thủ đô.
+  # [Khám phá 128 Không gian →] opens the network map; [Đề xuất Hợp tác] the collaboration page.
+  ctas:
+    network: Khám phá 128 Không gian
+    collaborate: Đề xuất Hợp tác
 
-# "Mạch nối ——— ngàn năm", the woven pattern and who runs the city's program.
-thread:
-  title:
-    vi:
-      - "Mạch nối"
-      - "Ngàn n{glyph-thread-a:ă}m"
-    en: []
-  # Line breaks as in the comp.
-  body:
-    vi:
-      - |-
-        Trung tâm Điều phối
-        các Hoạt động Sáng tạo
-        Hà Nội.
-      - |-
-        Nơi Nhà nước, nghệ sĩ và
-        công chúng cùng làm nên
-        thành phố.
-    en: []
+# The three core functions, shown as the hero's 01/03–03/03 switcher.
+functions:
+  title: 03 Tính chất Cốt lõi
+  items:
+    - name: Điều phối
+      subtitle: Coordinate
+      body: Quy hoạch lịch sự kiện, hỗ trợ thủ tục công cộng và vận hành Mạng lưới 128 Không gian Văn hóa Sáng tạo.
+    - name: Kết nối
+      subtitle: Connect
+      body: Cầu nối đa chiều gắn kết 06 nhóm chủ thể (Nhà nước, Nghệ sĩ, Nghệ nhân, Doanh nghiệp, Viện trường, Đối tác quốc tế).
+    - name: Cung cấp Dịch vụ
+      subtitle: Serve
+      body: Nơi ý tưởng thành hình với hạ tầng trưng bày chuẩn mực tại Bảo tàng Hà Nội, tư vấn chuyên môn và truyền thông đồng bộ.
 
-# The band of four counts. `art` names the icon drawn above the number.
-stats:
-  - value: "83"
-    tone: navy
-    art: stat-library
-    label:
-      vi: Thư viện
-      en: ""
-  - value: "48"
-    tone: gold
-    art: stat-university
-    label:
-      vi: Trường đại học
-      en: ""
-  - value: "18"
-    tone: lime
-    art: stat-theatre
-    label:
-      vi: Nhà hát
-      en: ""
-  - value: "43"
-    tone: red
-    art: stat-cinema
-    label:
-      vi: Rạp chiếu phim
-      en: ""
+# The five fields themselves are in data/fields.yaml.
+fields:
+  title: 05 Lĩnh vực Trọng tâm
 
-# The three actors, drawn as buildings linked by one line.
-roles:
-  title:
-    vi: |-
-      Một thành phố {frosted:sáng tạo}
-      không bắt đầu từ cái mới,
-      mà từ cái cũ được {gold:nối tiếp}
-    en: ""
-  # In the order of the drawing, right to left: the state, the artists, the public.
-  state:
-    vi: Nhà nước
-    en: ""
-  artists:
-    vi: Nghệ sĩ
-    en: ""
-  public:
-    vi: Công chúng
-    en: ""
+# Home's three featured projects are the projects with `featured` in data/projects.yaml.
+# `featuredLabel` tabs their stacked cards ("03 Thẻ Dự án nổi bật" in the brief).
+projects:
+  title: Dự án & Chuỗi Đối thoại
+  featuredLabel: Dự án nổi bật
 
-heritage:
-  since:
-    vi: Từ 2019
-    en: ""
-  title:
-    vi: |-
-      Hà Nội đã có đủ {red:di sản}
-      {gold:—làng nghề}
-      và hàng nghìn người
-      làm {frosted:sáng tạo} mỗi ngày
-    en: ""
-  body:
-    vi:
-      - Cái thiếu không phải một Hà Nội mới. Cái thiếu là chỗ để những sáng tạo đang có gặp được nhau.
-      - Trung tâm Điều phối là chỗ đó — nơi người làm nghề gặp nguồn lực, và di sản gặp thiết kế.
-    en: []
-  numbers:
-    - value: "1350"
-      tone: cyan
-      label:
-        vi: Làng nghề thủ công
-        en: ""
-    - value: "5922"
-      tone: gold
-      label:
-        vi: Di tích
-        en: ""
-    - value: "1793"
-      tone: red
-      label:
-        vi: Di sản văn hóa phi vật thể
-        en: ""
-    - value: "60+"
-      tone: lime
-      label:
-        vi: Không gian sáng tạo đang hoạt động
-        en: ""
+network:
+  title: Mạng lưới 6 Chủ thể & Chỉ số
+  manifesto: Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.
+  groups:
+    - Cơ quan Nhà nước
+    - Nghệ sĩ & Nhà thiết kế
+    - Nghệ nhân Làng nghề
+    - Doanh nghiệp
+    - Đại học & Viện NC
+    - Đối tác Quốc tế
+  figures:
+    - value: "128"
+      label: Không gian Thành viên
+    - value: "500+"
+      label: Đơn vị Đồng hành
+    - value: "1.000+"
+      label: Nhà Sáng tạo
 
-# ĐỊA · VỊ · NGHỀ; the layer names come from the dictionaries.
-layers:
-  kicker:
-    vi: Ba mạch của
-    en: ""
-  title:
-    vi: "Th{glyph-layers-a:à}nh phố"
-    en: ""
-  place:
-    vi: Năm nơi giữ ký ức của thành phố
-    en: ""
-  taste:
-    vi: Thức quà Hà Nội đổi theo bốn mùa
-    en: ""
-  craft:
-    vi: Làng nghề vẫn sống trong lòng
-    en: ""
+# The teaser before the talks: the network's name, leading to the map.
+teaser:
+  title: Mạng lưới 128 Không gian Văn hóa Sáng tạo
+
+# The talks and the video are in data/media.yaml.
+media:
+  title: Tọa đàm & Media
+
+# The closing call to collaborate (data/collaborate.yaml has the three flows).
+collaborate:
+  title: Đề xuất Hợp tác
+  lead: Tham gia mạng lưới

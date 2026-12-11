@@ -1,0 +1,218 @@
+/* Home section 4: the featured projects, on navy (plan D5). The title pinned under the
+   header, the strip of field marks passing over it, then three stacking cards. */
+
+.projects {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  --tab-h: clamp(44px, 3.6vw, 68px);
+  position: relative;
+  z-index: 2;
+  padding-bottom: clamp(24px, 3vw, 64px);
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+
+/* ---------- The title and the strip ---------- */
+
+.intro {
+  position: relative;
+  padding-top: clamp(48px, 6vw, 120px);
+}
+.giant {
+  position: sticky;
+  top: calc(var(--header-h) + clamp(8px, 1vw, 20px));
+  z-index: 0;
+  padding-inline: var(--gutter);
+}
+.giant svg,
+.outline {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.giant text,
+.outline text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 164px;
+}
+.giant text {
+  fill: var(--seashell);
+}
+
+.strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: clamp(320px, 60svh, 720px);
+  margin-top: clamp(24px, 3vw, 64px);
+  overflow: clip;
+}
+.panel {
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+}
+.panelArt {
+  width: 70%;
+  height: auto;
+}
+.frosted {
+  --panel: var(--frosted-blue);
+}
+.gold {
+  --panel: var(--sunflower-gold);
+}
+.mauve {
+  --panel: var(--mauve);
+}
+.lime {
+  --panel: var(--lime);
+}
+.red {
+  --panel: var(--brick-red);
+}
+
+/* The outline copy: over the strip, aligned to the pinned title by projects-motion. */
+.outline {
+  position: absolute;
+  top: 0;
+  left: var(--gutter);
+  width: calc(100% - 2 * var(--gutter));
+  pointer-events: none;
+  visibility: hidden;
+}
+.outline text {
+  fill: none;
+  stroke: var(--navy-500);
+  stroke-width: 2.5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outline {
+    visibility: visible;
+  }
+}
+
+/* ---------- The stacking cards ---------- */
+
+.stack {
+  margin: 0;
+  padding: clamp(24px, 3vw, 64px) 0 0;
+  list-style: none;
+}
+.card {
+  position: sticky;
+  top: calc(var(--header-h) + var(--i) * var(--tab-h));
+  display: grid;
+  grid-template-rows: var(--tab-h) 1fr;
+  min-height: calc(100svh - var(--header-h) - 2 * var(--tab-h));
+  background: var(--panel);
+  color: var(--navy-500);
+}
+.card.red {
+  color: var(--seashell);
+}
+.tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--gutter);
+  border-top: 1px solid currentColor;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cardBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  border-top: 1px solid currentColor;
+}
+.cardTitle {
+  margin: 0;
+  padding: clamp(24px, 3vw, 56px) var(--gutter);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 4.6vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.cardInfo {
+  display: grid;
+  align-content: start;
+  gap: clamp(12px, 1.2vw, 24px);
+  padding: clamp(24px, 3vw, 56px) var(--gutter);
+  border-left: 1px solid currentColor;
+  font-size: clamp(15px, 1.05vw, 20px);
+}
+.status {
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.subtitle {
+  margin: 0;
+}
+.cardFields {
+  display: grid;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cta {
+  justify-self: start;
+  margin-top: 8px;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  background: var(--navy-500);
+  color: var(--seashell);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.card.red .cta {
+  background: var(--seashell);
+  color: var(--brick-red);
+}
+.cta:hover {
+  background: var(--seashell);
+  color: var(--navy-500);
+}
+.card.red .cta:hover {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+
+@media (max-width: 899px) {
+  /* Two columns of square panels, the fifth spanning both: still one tall strip
+     passing over the title, so the outline copy stays aligned. */
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+  }
+  .panel {
+    aspect-ratio: 1;
+  }
+  .panel:last-of-type {
+    grid-column: span 2;
+    aspect-ratio: 2;
+  }
+  .panelArt {
+    width: 62%;
+  }
+  .panel:last-of-type .panelArt {
+    width: 31%;
+  }
+  .cardBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cardInfo {
+    border-left: 0;
+    border-top: 1px solid currentColor;
+  }
+}
