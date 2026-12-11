@@ -49,7 +49,8 @@
   max-width: 60ch;
   padding: 0.6em 0.9em;
   background: var(--mauve-100);
-  border-left: 4px solid var(--mauve-600);
+  border: 1px solid var(--mauve-600);
+  border-radius: 8px;
   font-size: clamp(14px, 1vw, 17px);
 }
 
@@ -261,17 +262,10 @@
   max-height: calc(100% - 24px);
   overflow: auto;
   padding: 18px 18px 16px;
-  border: 1px solid var(--navy-500);
+  border: 2px solid var(--tone);
   border-radius: 12px;
   background: var(--seashell);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--navy-500) 20%, transparent);
-}
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 6px;
-  background: var(--tone, var(--sunflower-gold));
 }
 .cardClose {
   position: absolute;
