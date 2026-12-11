@@ -46,7 +46,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực, sự kiện...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
 - **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and a full-width **HANOI CREATIVE CITY** wordmark (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
