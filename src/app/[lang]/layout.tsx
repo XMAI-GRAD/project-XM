@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Phudu } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { locales } from "@/i18n/config";
@@ -23,8 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: { default: meta.siteName, template: `%s | ${meta.siteName}` },
     description: meta.description,
+    icons: { apple: "/icons/icon-192.png" },
   };
 }
+
+// The browser chrome takes the navy of the header (SPEC Part 3), and the PWA matches it.
+export const viewport: Viewport = { themeColor: "#0d1855" };
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -32,7 +36,7 @@ export function generateStaticParams() {
 
 /**
  * The document only. Home draws its own frame (src/features/home); every other page
- * sits in the rail-and-top-bar frame of (site)/layout.tsx.
+ * sits in the header-and-footer frame of (site)/layout.tsx.
  */
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLocale();
