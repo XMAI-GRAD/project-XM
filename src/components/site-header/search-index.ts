@@ -5,12 +5,11 @@ import { fold, type SearchEntry } from "../search";
 /**
  * What the header search looks through (SPEC Part 1, Flows → Search), built from the
  * content when the page renders:
- * - spaces by name and address, opening the space on the network map;
+ * - spaces by name and address, opening the network section on Home;
  * - fields by short and long name, opening their section on Lĩnh vực & Dịch vụ;
  * - projects and events by title (and subtitle), opening their page.
  *
- * A space opens `/mang-luoi-khong-gian?khong-gian=<slug>`: the map (#107) selects the
- * space named there.
+ * A space opens the network section on Home (`#mang-luoi`, #107).
  */
 export function searchIndex(lang: Locale): SearchEntry[] {
   const fields = getFields();
@@ -26,7 +25,7 @@ export function searchIndex(lang: Locale): SearchEntry[] {
       kind: "space",
       title: space.name,
       detail: space.address,
-      href: `/${lang}/mang-luoi-khong-gian?khong-gian=${space.slug}`,
+      href: `/${lang}#mang-luoi`,
       terms: fold(`${space.name} ${space.address} ${space.district ?? ""}`),
       sample: space.sample,
     })),

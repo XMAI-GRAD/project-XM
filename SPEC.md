@@ -41,14 +41,13 @@ v2 is the Centre's public front door. A visitor should be able to:
 /vi                         Trang chủ (Home)
 ├── gioi-thieu              01 Giới thiệu
 ├── linh-vuc-dich-vu        02 Lĩnh vực & Dịch vụ (five fields, three services)
-├── mang-luoi-khong-gian    03 Mạng lưới Không gian (map of the 128 spaces)
-├── du-an-su-kien           04 Dự án & Sự kiện
+├── du-an-su-kien           03 Dự án & Sự kiện
 │   └── [slug]              Project or event detail
-└── hop-tac-lien-he         05 Hợp tác & Liên hệ (three forms)
+└── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực, sự kiện...") · the five numbered links 01–05 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
-- **Menu:** the Menu pill opens a full-screen menu with the five numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực, sự kiện...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
+- **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and a full-width **HANOI CREATIVE CITY** wordmark (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
 - **Removed from v1:** `/[lang]/explore/*`, `/maps`, `/events`, `/join` and `/about`, with no redirects. `/en/*` no longer exists. Accounts and login are not yet specified for v2 (Open below).
@@ -61,7 +60,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 
 1. **Hero:**
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI · UNESCO City of Design";
-   - the headline "ĐIỀU PHỐI NGUỒN LỰC. KẾT NỐI SÁNG TẠO HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to `/vi/mang-luoi-khong-gian`, **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
+   - the headline "ĐIỀU PHỐI NGUỒN LỰC. KẾT NỐI SÁNG TẠO HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
    - the **three core functions** as a switcher, "01 / 03 Điều phối · 02 / 03 Kết nối · 03 / 03 Cung cấp Dịch vụ". It advances automatically with a progress line and shows the selected function's text.
 2. **Media reel:** the 20-second motion-identity video in a card that grows to full width on scroll. It shows a placeholder until the video exists.
 3. **Five fields:** a list of the five fields with big rows. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link.
@@ -87,11 +86,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian (`/vi/mang-luoi-khong-gian`)**
-
-- An interactive mini map of the member spaces, on our own map artwork (Part 3, Map).
-- A list beside the map, filterable by field and searchable by name or address. Selecting a space in either place highlights it in both and opens its card.
-- A space marked `sample` (a placeholder until the real roster arrives) shows "Dữ liệu mẫu" on its card. While any exist, the page says it contains sample data.
+**Mạng lưới Không gian** has no page or nav tab of its own. The map of the member spaces lives on Home, in the network section (`#mang-luoi`); its design is tracked in #107. Spaces found by the header search link to that section. A space marked `sample` (a placeholder until the real roster arrives) shows "Dữ liệu mẫu", and the map says it contains sample data while any exist.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -128,7 +123,7 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 ### Flows
 
 - **Browse:** every page is readable without logging in.
-- **Search (header):** matches spaces (name, address), fields (short and long names) and projects/events (title), ignoring case and diacritics. Results are grouped by type and link to the space on the map, the field's anchor, or the detail page.
+- **Search (header):** matches spaces (name, address), fields (short and long names) and projects/events (title), ignoring case and diacritics. Results are grouped by type and link to the network section on Home, the field's anchor, or the detail page.
 - **Forms:**
   - native validation (`required`, `type="email"`, `maxlength`);
   - moving between steps keeps the answers;

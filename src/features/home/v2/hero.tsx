@@ -38,7 +38,7 @@ export function Hero({ lang }: { lang: Locale }) {
           {hero.lead}
         </p>
         <div className={s.actions} data-hero-reveal>
-          <Link href={`/${lang}/mang-luoi-khong-gian`} className={s.primary}>
+          <Link href={`/${lang}#mang-luoi`} className={s.primary}>
             {hero.ctas.network}
             <span aria-hidden="true">→</span>
           </Link>
