@@ -5,7 +5,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 /**
  * The fixed header element. It reads the section under its middle and switches its
  * colors: a section marked `data-header="dark"` (navy, a photo…) turns the header's
- * ink seashell; anything else keeps it navy (SPEC Part 3, Motion → Header).
+ * ink seashell; `data-header="mauve"` keeps the ink navy but turns the mauve Menu pill
+ * navy, so it doesn't vanish into a mauve panel; anything else keeps it navy (SPEC
+ * Part 3, Motion → Header).
  */
 export function HeaderShell({
   id,
@@ -30,10 +32,9 @@ export function HeaderShell({
         .find(
           (el) => !header.contains(el) && !(el instanceof HTMLDialogElement),
         );
-      const theme =
-        under?.closest<HTMLElement>("[data-header]")?.dataset.header === "dark"
-          ? "dark"
-          : "light";
+      const marked =
+        under?.closest<HTMLElement>("[data-header]")?.dataset.header;
+      const theme = marked === "dark" || marked === "mauve" ? marked : "light";
       if (header.dataset.theme !== theme) header.dataset.theme = theme;
     };
     const schedule = () => {

@@ -157,7 +157,7 @@ export interface Content {
       items: { name: string; subtitle: string; body: string }[];
     };
     fields: { title: string };
-    projects: { title: string };
+    projects: { title: string; featuredLabel: string };
     network: {
       title: string;
       manifesto: string;
