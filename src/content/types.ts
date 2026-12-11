@@ -55,7 +55,6 @@ export interface Space {
   fields: string[]; // field slugs
   address: string;
   district?: string;
-  mapPosition?: { x: number; y: number }; // on the map artwork
   sample?: boolean; // a placeholder until the roster arrives
   image?: Photo;
 }
@@ -200,7 +199,6 @@ export interface Content {
     flows: Flow[];
     process: { title: string; steps: string[] };
   };
-  network: { title: string; subtitle: string; sampleNote: string };
 }
 
 export const contentFiles = [
@@ -213,5 +211,4 @@ export const contentFiles = [
   "projects",
   "media",
   "collaborate",
-  "network",
 ] as const satisfies readonly (keyof Content)[];
