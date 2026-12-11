@@ -1,4 +1,6 @@
-export const locales = ["vi", "en"] as const;
+// v2 is Vietnamese-only (SPEC Part 3, Language). Routes keep the /vi prefix, so adding
+// a language later is a matter of listing it here and adding its dictionary.
+export const locales = ["vi"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -8,9 +10,4 @@ export const localeCookie = "NEXT_LOCALE";
 
 export function hasLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
-}
-
-/** The same page in another language: `/vi/map` → `/en/map`. */
-export function localizePath(pathname: string, lang: Locale) {
-  return pathname.replace(/^\/[^/]*/, `/${lang}`);
 }

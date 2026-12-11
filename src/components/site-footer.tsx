@@ -8,20 +8,16 @@ import s from "./site-footer.module.css";
 
 /**
  * The navy footer (docs/svg/01.HOME/03-Footer.svg), a full screen: the logo and the
- * bilingual tagline, then three columns — the site nav, where to visit, how to get in
- * touch — and the credits at the foot. Its rows rise in with the scroll (FooterMotion).
+ * tagline, then three columns — the site nav, where to visit, how to get in touch —
+ * and the credits at the foot. Its rows rise in with the scroll (FooterMotion).
  * Shared by every page.
  */
 export function SiteFooter({ lang }: { lang: Locale }) {
   const { nav, footer } = getDictionary(lang);
   const site = getPage("site");
   const { contact } = site;
-  const links = (["about", "explore", "maps", "events", "join"] as const).map(
-    (key) => ({
-      href: `/${lang}/${key === "explore" ? "explore/place" : key}`,
-      label: nav[key],
-    }),
-  );
+  // Interim (issue #99): v2's pages and four-column footer arrive with issue #101.
+  const links = [{ href: `/${lang}`, label: nav.home }];
   // "Thủ đô Hà Nội — nơi những…" sets as two lines: the name, then "— nơi những…".
   const [name, ...rest] = site.tagline.vi.split(" — ");
 
@@ -55,8 +51,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
               </>
             )}
           </span>
-          <br />
-          <span lang="en">{site.tagline.en}</span>
         </p>
 
         <nav className={s.nav} aria-label={footer.label} data-footer-row="2">
