@@ -75,7 +75,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
           {page.timeline.items.map((item) => {
             const Shape = yearArt[item.year];
             return (
-              <li key={item.year} className={s.yearCard} data-card>
+              <li key={item.year} className={s.yearCard} data-card data-wipe>
                 <span className={s.cardFill} aria-hidden="true" data-fill />
                 <p className={s.year}>{item.year}</p>
                 {Shape && <Shape className={s.yearShape} />}

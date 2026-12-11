@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { wipeUp } from "@/components/wipe-up";
 import {
   gsap,
   HOVER,
@@ -25,9 +26,6 @@ const REVEAL_AT = "top 85%";
 const FRAME_DRAW = 0.7;
 const MARK_WIPE = 0.6;
 const ROOF_STEP = 0.25;
-/** A year card's fill rising on hover (the Fyrtel wipe-up), and sinking after. */
-const FILL_UP = 0.45;
-const FILL_DOWN = 0.35;
 
 /**
  * Giới thiệu's motion. On arrival the heading's words rise out of their lines and the
@@ -151,37 +149,8 @@ export function AboutMotion({
         ScrollTrigger.refresh();
       });
 
-      // A year card's fill rises from its foot on hover.
-      media.add(HOVER, () => {
-        const off = [...page.querySelectorAll<HTMLElement>("[data-card]")].map(
-          (card) => {
-            const fill = card.querySelector<HTMLElement>("[data-fill]")!;
-            // The CSS rest state reads back as pixels: keep it all in yPercent.
-            gsap.set(fill, { y: 0, yPercent: 101 });
-            const rise = () =>
-              gsap.to(fill, {
-                yPercent: 0,
-                duration: FILL_UP,
-                ease: "power3.out",
-                overwrite: true,
-              });
-            const sink = () =>
-              gsap.to(fill, {
-                yPercent: 101,
-                duration: FILL_DOWN,
-                ease: "power2.in",
-                overwrite: true,
-              });
-            card.addEventListener("pointerenter", rise);
-            card.addEventListener("pointerleave", sink);
-            return () => {
-              card.removeEventListener("pointerenter", rise);
-              card.removeEventListener("pointerleave", sink);
-            };
-          },
-        );
-        return () => off.forEach((o) => o());
-      });
+      // A year card's fill rises from its foot on hover or focus.
+      media.add(HOVER, () => wipeUp(page));
     },
     { scope: root },
   );

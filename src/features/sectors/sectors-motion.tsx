@@ -2,6 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { getLenis } from "@/components/smooth-scroll";
+import { wipeUp } from "@/components/wipe-up";
 import {
   gsap,
   HOVER,
@@ -165,14 +166,9 @@ export function SectorsMotion({
   );
 }
 
-/** A service card's fill rising on hover (the Fyrtel wipe-up), and sinking after. */
-const FILL_UP = 0.45;
-const FILL_DOWN = 0.35;
-
 /**
- * Part B's service cards: on hover a fill rises from each card's foot, and sinks back
- * when the pointer leaves. Without hover motion, the card's CSS hover state shows the
- * fill at once.
+ * Part B's service cards: the wipe-up on hover and keyboard focus (src/components/
+ * wipe-up.ts). Without hover motion, the card's CSS hover state shows the fill at once.
  */
 export function ServicesMotion({
   className,
@@ -187,38 +183,7 @@ export function ServicesMotion({
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(HOVER, () => {
-        const cards = [
-          ...root.current!.querySelectorAll<HTMLElement>("[data-service]"),
-        ];
-        const off = cards.map((card) => {
-          const fill = card.querySelector<HTMLElement>("[data-fill]")!;
-          // The CSS rest state (translateY(101%)) reads back as pixels: move it all
-          // into yPercent, so the fill tracks the card's height.
-          gsap.set(fill, { y: 0, yPercent: 101 });
-          const rise = () =>
-            gsap.to(fill, {
-              yPercent: 0,
-              duration: FILL_UP,
-              ease: "power3.out",
-              overwrite: true,
-            });
-          const sink = () =>
-            gsap.to(fill, {
-              yPercent: 101,
-              duration: FILL_DOWN,
-              ease: "power2.in",
-              overwrite: true,
-            });
-          card.addEventListener("pointerenter", rise);
-          card.addEventListener("pointerleave", sink);
-          return () => {
-            card.removeEventListener("pointerenter", rise);
-            card.removeEventListener("pointerleave", sink);
-          };
-        });
-        return () => off.forEach((o) => o());
-      });
+      gsap.matchMedia().add(HOVER, () => wipeUp(root.current!));
     },
     { scope: root },
   );
