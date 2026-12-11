@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import s from "./talks.module.css";
 
 /**
- * Home section 7 (plan: Home 7): the video and the talks as a horizontal row of cards
+ * Home section 8 (plan: Home 8): the video and the talks as a horizontal row of cards
  * (the "The Dots" podcast row) on navy-500; the cards are navy-400, mauve and frosted
  * blue. On hover or keyboard focus a lime layer wipes up over the card (the Fyrtel
  * hover), in CSS so it works the same for pointer and keyboard and is instant under

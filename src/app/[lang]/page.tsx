@@ -10,6 +10,7 @@ import { FieldsList } from "@/features/home/v2/fields-list";
 import { Collaborate } from "@/features/home/v2/collaborate";
 import { Hero } from "@/features/home/v2/hero";
 import { MediaReel } from "@/features/home/v2/media-reel";
+import { Milestones } from "@/features/home/v2/milestones";
 import { Network } from "@/features/home/v2/network";
 import { Talks } from "@/features/home/v2/talks";
 import { Teaser } from "@/features/home/v2/teaser";
@@ -23,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Home: the opening slide morphs its wordmark into the fixed header's logo, then the
  * v2 sections (SPEC Part 1, Screens → Home): hero, media reel, fields, featured
- * projects, network, teaser, talks, collaborate CTA.
+ * projects, network, milestones, teaser, talks, collaborate CTA.
  *
  * The header stays outside `.home`: the opening moves the board with a transform, and
  * `.home` is a size container (its comp units), which Chrome paints as its own stacking
@@ -52,6 +53,7 @@ export default async function HomePage() {
               <FieldsList lang={lang} />
               <FeaturedProjects lang={lang} />
               <Network lang={lang} />
+              <Milestones lang={lang} />
               <Teaser lang={lang} />
               <Talks lang={lang} />
               <Collaborate lang={lang} />

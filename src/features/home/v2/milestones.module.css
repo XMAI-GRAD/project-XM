@@ -1,0 +1,215 @@
+/* Home milestones (after the network): seashell ground, navy type; a winding mauve
+   line with the designer's year badges on it and a card for each year on the side the
+   badge leaves. Below 760px the line straightens to a spine at the left. */
+
+.milestones {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  --row: clamp(210px, 16vw, 330px);
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + clamp(24px, 3vw, 60px)) var(--gutter)
+    clamp(40px, 6vw, 120px);
+  background: var(--seashell);
+  color: var(--navy-500);
+}
+.title {
+  margin: 0 0 clamp(24px, 4vw, 80px);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 8vw, 170px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--row);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--mauve-600);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.line path {
+  vector-effect: non-scaling-stroke;
+}
+.spine {
+  display: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.badge {
+  position: absolute;
+  top: 50%;
+  left: var(--x);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(72px, 7.2vw, 140px);
+  translate: -50% -50%;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* A year without the designer's badge: a plain arch in its tone. */
+.arch {
+  display: block;
+  width: 70%;
+  aspect-ratio: 5 / 3;
+  border-radius: 999px 999px 0 0;
+}
+
+.card {
+  position: relative;
+  padding: clamp(14px, 1.6vw, 32px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  outline-offset: 4px;
+}
+.item[data-side="right"] .card {
+  grid-column: 2;
+  margin-left: clamp(40px, 6vw, 120px);
+}
+.item[data-side="left"] .card {
+  grid-column: 1;
+  margin-right: clamp(40px, 6vw, 120px);
+  text-align: right;
+}
+
+/* Tones: the badge arch and the hover fill share an accent. */
+.mauve {
+  --tone: var(--mauve);
+}
+.sunflower {
+  --tone: var(--sunflower-gold);
+}
+.lime {
+  --tone: var(--lime);
+}
+.frosted {
+  --tone: var(--frosted-blue);
+}
+.mauve100 {
+  --tone: var(--mauve-100);
+}
+.arch.mauve,
+.arch.sunflower,
+.arch.lime,
+.arch.frosted,
+.arch.mauve100 {
+  background: var(--tone);
+}
+
+/* The Fyrtel wipe-up: an accent layer rises behind the card on hover or focus. */
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tone);
+  clip-path: inset(100% 0 0 0);
+}
+.card {
+  isolation: isolate;
+}
+.card:focus-visible .fill,
+.card:focus-within .fill {
+  clip-path: inset(0);
+}
+@media (hover: hover) {
+  .card:hover .fill {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* The year rises from a clip. */
+.clip {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.1em;
+}
+.year {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 6.4vw, 130px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.body {
+  max-width: 34ch;
+  margin: clamp(6px, 0.8vw, 16px) 0 0;
+  font-size: clamp(15px, 1.15vw, 24px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.item[data-side="left"] .body {
+  margin-left: auto;
+}
+
+@media (max-width: 760px) {
+  .milestones {
+    --row: auto;
+  }
+  .line {
+    display: none;
+  }
+  .spine {
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    left: 28px;
+    display: block;
+    width: 4px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--mauve-600);
+    transform-origin: top;
+  }
+  .item {
+    grid-template-columns: 56px 1fr;
+    align-items: start;
+    padding-bottom: 24px;
+  }
+  .badge {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1;
+    width: 48px;
+    margin-top: 12px;
+    translate: none;
+    justify-self: center;
+    background: var(--seashell);
+  }
+  .item[data-side] .card {
+    grid-column: 2;
+    margin: 0;
+    text-align: left;
+  }
+  .item[data-side="left"] .body {
+    margin-left: 0;
+  }
+}
