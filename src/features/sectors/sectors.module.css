@@ -93,7 +93,7 @@
   text-transform: uppercase;
 }
 .indexCode {
-  color: var(--navy-200);
+  color: var(--navy-400);
 }
 .indexLink:hover,
 .indexLink:focus-visible {

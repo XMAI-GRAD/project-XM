@@ -46,7 +46,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực, sự kiện...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
 - **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and a full-width **HANOI CREATIVE CITY** wordmark (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
@@ -67,7 +67,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 4. **Featured projects:** the section title as a giant word that holds while a strip of the five fields' marks passes over it, then the **three featured projects** as stacked cards (01/03–03/03), each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên.
 5. **Network:** the manifesto "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.", the **six participant groups** as cards, and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
 6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A winding line with the designer's year badges, and a card for each year.
-7. **Network graph (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" over an animated graph of our `map-mark` nodes linked by thin lines, drifting slowly. A node grows into a circle on hover (a temporary stand-in until the photos exist). The graph is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA, the nav links and the header search results for spaces all land on this anchor.
+7. **Network graph (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" over an animated graph of our `map-mark` nodes linked by thin lines, drifting slowly. A node grows into a circle on hover (a temporary stand-in until the photos exist). The graph is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces all land on this anchor.
 8. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
 9. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
 
@@ -169,7 +169,6 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 | `data/projects.yaml`    | Projects and events (detail pages, filters, Home's featured three)                                                |
 | `data/media.yaml`       | The motion-identity video, the talks and press photos                                                             |
 | `data/collaborate.yaml` | Hợp tác & Liên hệ: intro, the three flows (labels, audiences, fields), the four steps                             |
-| `data/network.yaml`     | Mạng lưới Không gian: title, subtitle, sample-data note (not shown on Home; see Out of scope)                     |
 
 - **List files** (`fields`, `services`, `projects`, `spaces`) keep their items under `items:`, next to that page's own copy (title, subtitle, status labels…).
 - **Content vs UI strings:** copy from the brief goes in YAML. Interface text goes in `src/i18n/dictionaries/vi.json`: nav labels, buttons, form labels, filter labels, empty states, aria labels.
@@ -178,11 +177,11 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 **Getting data:** read content only through `src/content/`, which imports the YAML as text through the bundler (so `next dev` reloads an edit) and parses it with the `yaml` package.
 
 ```ts
-getPage(name)                          // typed per page: site, home, about, sectors, projects, network, collaborate
+getPage(name)                          // typed per page: site, home, about, sectors, projects, collaborate
 getFields(): Field[]                   // in file order (01–05)
 getField(slug: string): Field | undefined
 getServices(): Service[]
-getSpaces(filter?: { field?: string }): Space[]
+getSpaces(): Space[]
 getProjects(filter?: { field?: string; status?: Status }): Project[]   // newest start date first; undated ones after, in file order
 getProject(slug: string): Project | undefined
 getFeaturedProjects(): Project[]       // Home's three, in `featured` order
@@ -231,7 +230,6 @@ interface Space {
   fields: string[]; // field slugs
   address: string;
   district?: string;
-  mapPosition?: { x: number; y: number }; // unused: no map exists; removal is tracked in #111
   sample?: boolean; // true for placeholder entries
   image?: Photo;
 }
@@ -394,6 +392,6 @@ Phudu has capitals only. The reference's condensed display type maps to Phudu 80
 **Before the defense:**
 
 - [ ] Install the PWA on Android Chrome and iOS Safari.
-- [ ] Run Lighthouse on Home and Dự án & Sự kiện.
-- [ ] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances.
-- [ ] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px.
+- [x] Run Lighthouse on Home, Dự án & Sự kiện and Hợp tác & Liên hệ (all four categories 100, mobile and desktop; 2026-12-12, issue #111).
+- [x] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances (CDP emulation on every page; 2026-12-12, issue #111).
+- [x] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px (2026-12-12, issue #111).
