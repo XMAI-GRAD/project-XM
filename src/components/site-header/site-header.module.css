@@ -188,6 +188,15 @@
   background: var(--seashell);
   color: var(--navy-500);
 }
+/* Over a mauve panel the pill turns navy (the "The Dots" header over lavender). */
+.header[data-theme="mauve"] .menuButton {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.header[data-theme="mauve"] .menuButton:hover {
+  background: var(--seashell);
+  color: var(--navy-500);
+}
 
 /* Fold, widest first: the email, then the links, then search, go into the menu. */
 @media (max-width: 1599px) {

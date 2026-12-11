@@ -5,7 +5,10 @@ import s from "@/features/home/home.module.css";
 import { Opening } from "@/features/home/opening";
 import { HomeOpeningMotion } from "@/features/home/opening-motion";
 import { HomeSectionLink } from "@/features/home/section-link";
+import { FeaturedProjects } from "@/features/home/v2/featured-projects";
+import { FieldsList } from "@/features/home/v2/fields-list";
 import { Hero } from "@/features/home/v2/hero";
+import { MediaReel } from "@/features/home/v2/media-reel";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, pageMetadata } from "@/i18n/server";
 
@@ -15,7 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Home: the opening slide morphs its wordmark into the fixed header's logo, then the
- * v2 sections (SPEC Part 1, Screens → Home): the hero now; sections 2–8 in #103–#104.
+ * v2 sections (SPEC Part 1, Screens → Home): hero, media reel, fields, featured
+ * projects; sections 5–8 land in #104.
  *
  * The header stays outside `.home`: the opening moves the board with a transform, and
  * `.home` is a size container (its comp units), which Chrome paints as its own stacking
@@ -40,6 +44,9 @@ export default async function HomePage() {
           <div className={s.board} data-home-design="web-02">
             <main id={`home-content-${lang}`} tabIndex={-1} className={s.main}>
               <Hero lang={lang} />
+              <MediaReel lang={lang} />
+              <FieldsList lang={lang} />
+              <FeaturedProjects lang={lang} />
             </main>
           </div>
         </div>

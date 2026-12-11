@@ -28,7 +28,11 @@
     "enterHomepage": "Vào trang chủ Hanoi Creative City",
     "backToHeader": "Về đầu trang chủ",
     "pauseFunctions": "Tạm dừng tự chuyển",
-    "playFunctions": "Tiếp tục tự chuyển"
+    "playFunctions": "Tiếp tục tự chuyển",
+    "comingSoon": "Sắp có",
+    "seeAllFields": "Xem tất cả lĩnh vực",
+    "viewProject": "Xem dự án",
+    "proposed": "Dự kiến"
   },
   "footer": {
     "label": "Chân trang",

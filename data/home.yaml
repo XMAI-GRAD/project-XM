@@ -36,8 +36,10 @@ fields:
   title: 05 Lĩnh vực Trọng tâm
 
 # Home's three featured projects are the projects with `featured` in data/projects.yaml.
+# `featuredLabel` tabs their stacked cards ("03 Thẻ Dự án nổi bật" in the brief).
 projects:
   title: Dự án & Chuỗi Đối thoại
+  featuredLabel: Dự án nổi bật
 
 network:
   title: Mạng lưới 6 Chủ thể & Chỉ số
