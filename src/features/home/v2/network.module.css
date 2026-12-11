@@ -1,0 +1,157 @@
+/* Home section 5: the network (layout from "The Dots": a blue manifesto band, then the
+   "Our Network" card grid; navy-400 ground, seashell type). */
+
+.network {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + clamp(16px, 2vw, 40px)) var(--gutter)
+    clamp(32px, 4vw, 80px);
+  background: var(--navy-400);
+  color: var(--seashell);
+}
+.manifesto {
+  max-width: 22ch;
+  margin: 0 0 clamp(32px, 4vw, 80px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The photo the cards sit on: a navy tint until the real photo arrives. */
+.photo {
+  position: relative;
+  padding: clamp(12px, 1.6vw, 32px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: linear-gradient(
+    135deg,
+    var(--navy-500),
+    color-mix(in srgb, var(--navy-500) 55%, var(--frosted-blue))
+  );
+}
+.temporary {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 760px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 16 / 10;
+  border-radius: clamp(10px, 1vw, 20px);
+  background: color-mix(in srgb, var(--seashell) 14%, transparent);
+  backdrop-filter: blur(6px);
+  cursor: default;
+}
+.card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.code {
+  position: absolute;
+  left: clamp(12px, 1.2vw, 24px);
+  top: clamp(10px, 1vw, 20px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3.2vw, 64px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* The circle grows from the card's bottom-right corner past the opposite corner. */
+.circle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: var(--lime);
+  color: var(--navy-500);
+  clip-path: circle(0 at 100% 100%);
+  text-align: center;
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(16px, 1.7vw, 34px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.card:focus-visible .circle,
+.card:focus-within .circle {
+  clip-path: circle(150% at 100% 100%);
+}
+@media (hover: hover) {
+  .card:hover .circle {
+    clip-path: circle(150% at 100% 100%);
+  }
+}
+/* Touch has no hover: the names stay readable without it. */
+@media (hover: none) {
+  .circle {
+    clip-path: none;
+    background: transparent;
+    color: var(--seashell);
+    place-items: end start;
+    padding: clamp(12px, 1.2vw, 24px);
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .circle {
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 40px);
+  margin: clamp(32px, 4vw, 80px) 0 0;
+}
+@media (max-width: 760px) {
+  .figures {
+    grid-template-columns: 1fr;
+  }
+}
+.figure {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--seashell) 40%, transparent);
+}
+.value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 7vw, 150px);
+  line-height: 1;
+}
+.label {
+  font-size: clamp(13px, 0.9vw, 18px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

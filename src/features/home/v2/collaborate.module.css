@@ -1,0 +1,81 @@
+/* Home section 8: the collaborate call (layout from the "The Dots" closing call; a
+   mauve panel, Phudu 900, three flow links instead of the email field). */
+
+.collaborate {
+  position: relative;
+  z-index: 2;
+  padding: clamp(8px, 0.7vw, 14px);
+  background: var(--navy-500);
+}
+.panel {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  display: grid;
+  gap: clamp(20px, 2.4vw, 48px);
+  padding: calc(var(--header-h) + clamp(24px, 3vw, 60px)) var(--gutter)
+    clamp(32px, 4vw, 80px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--mauve);
+  color: var(--navy-500);
+}
+.lead {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 10vw, 220px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+/* Each word sits in a clip; its line rises from under the bottom edge. */
+.clip {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin: 0 0.25em -0.12em 0;
+}
+.line {
+  display: inline-block;
+}
+.flows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--navy-500);
+}
+.flow {
+  display: grid;
+  grid-template-columns: clamp(32px, 4vw, 80px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(14px, 1.4vw, 28px) clamp(8px, 1vw, 20px);
+  border-bottom: 1px solid var(--navy-500);
+  text-decoration: none;
+}
+.flow:hover,
+.flow:focus-visible {
+  background: var(--navy-500);
+  color: var(--mauve);
+  outline: none;
+}
+.code {
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-variant-numeric: tabular-nums;
+}
+.flowTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 40px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.arrow {
+  font-size: clamp(20px, 2vw, 40px);
+}

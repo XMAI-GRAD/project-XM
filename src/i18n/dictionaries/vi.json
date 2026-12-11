@@ -39,7 +39,14 @@
     "comingSoon": "Sắp có",
     "seeAllFields": "Xem tất cả lĩnh vực",
     "viewProject": "Xem dự án",
-    "proposed": "Dự kiến"
+    "proposed": "Dự kiến",
+    "temporaryPhoto": "Ảnh tạm",
+    "networkGroups": "Sáu nhóm chủ thể",
+    "networkFigures": "Chỉ số của Mạng lưới",
+    "talksRow": "Tọa đàm và media, cuộn ngang",
+    "talkVideo": "Video",
+    "watchRecording": "Xem bản ghi",
+    "collaborateFlows": "Ba luồng hợp tác"
   },
   "footer": {
     "label": "Chân trang",

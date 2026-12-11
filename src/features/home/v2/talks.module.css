@@ -1,0 +1,116 @@
+/* Home section 7: talks & media (layout from the "The Dots" podcast card row; navy-500
+   band, a horizontal scroller of tall cards). */
+
+.talks {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--header-h) + clamp(16px, 2vw, 40px)) 0
+    clamp(48px, 6vw, 120px);
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.title {
+  margin: 0 var(--gutter) clamp(24px, 3vw, 60px);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 6vw, 128px);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.row {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 24px);
+  margin: 0;
+  padding: 0 var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+}
+.item {
+  flex: 0 0 clamp(260px, 30vw, 560px);
+  scroll-snap-align: start;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: clamp(340px, 34vw, 640px);
+  padding: clamp(14px, 1.4vw, 28px);
+  overflow: clip;
+  border-radius: clamp(12px, 1.2vw, 24px);
+  color: var(--seashell);
+  text-decoration: none;
+}
+.card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.navy {
+  background: var(--navy-400);
+}
+.mauve {
+  background: var(--mauve);
+  color: var(--navy-500);
+}
+.frosted {
+  background: var(--frosted-blue);
+  color: var(--navy-500);
+}
+/* The photo is not supplied yet: a tinted block marked "temporary". */
+.photo {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  border-radius: clamp(8px, 0.8vw, 16px);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.kind {
+  font-size: clamp(12px, 0.8vw, 15px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 44px);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.meta {
+  font-size: clamp(13px, 0.9vw, 17px);
+}
+/* The wipe-up: a lime layer rises from the card's foot. */
+.wipe {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--lime);
+  color: var(--navy-500);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 44px);
+  text-transform: uppercase;
+  clip-path: inset(100% 0 0 0);
+}
+.card:focus-within .wipe {
+  clip-path: inset(0);
+}
+@media (hover: hover) {
+  .card:hover .wipe {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

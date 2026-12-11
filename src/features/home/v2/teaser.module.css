@@ -1,0 +1,110 @@
+/* Home section 6: the network teaser (layout from the "The Dots" yellow statement; a
+   lime panel inset from the window, navy type, a graph of our map marks). */
+
+.teaser {
+  scroll-margin-top: var(--header-h);
+  position: relative;
+  z-index: 2;
+  padding: clamp(8px, 0.7vw, 14px);
+  background: var(--navy-400);
+}
+.panel {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: clamp(20px, 2.4vw, 48px);
+  min-height: min(100svh, 56vw);
+  padding: calc(var(--header-h) + clamp(16px, 2vw, 40px)) var(--gutter)
+    clamp(32px, 4vw, 80px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--lime);
+  color: var(--navy-500);
+  overflow: clip;
+}
+.title {
+  position: relative;
+  z-index: 1;
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 5.4vw, 112px);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The graph fills the panel behind the text, on the right. */
+.graph {
+  position: absolute;
+  inset: 8% 4% 8% 36%;
+  z-index: 2;
+}
+@media (max-width: 760px) {
+  .panel {
+    min-height: 120svh;
+  }
+  .graph {
+    inset: 38% 4% 4%;
+  }
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--navy-500);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.lines line {
+  vector-effect: non-scaling-stroke;
+}
+.node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 4.6vw, 88px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.mark {
+  position: relative;
+  width: 70%;
+  height: auto;
+}
+/* On hover a node grows into a circle: the photo's place, "temporary" until it exists. */
+.disc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--frosted-blue);
+  color: var(--navy-500);
+  font-size: 0;
+  scale: 0.4;
+  opacity: 0;
+}
+@media (hover: hover) {
+  .graph {
+    pointer-events: auto;
+  }
+  .node:hover {
+    z-index: 2;
+  }
+  .node:hover .disc {
+    scale: 2.2;
+    opacity: 1;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disc {
+    transition:
+      scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s;
+  }
+}
