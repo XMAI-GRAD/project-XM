@@ -27,8 +27,8 @@
     "skipToContent": "Đến nội dung chính",
     "enterHomepage": "Vào trang chủ Hanoi Creative City",
     "backToHeader": "Về đầu trang chủ",
-    "building": "Phiên bản mới đang được xây dựng",
-    "buildingNote": "Trang chủ mới sẽ xuất hiện tại đây."
+    "pauseFunctions": "Tạm dừng tự chuyển",
+    "playFunctions": "Tiếp tục tự chuyển"
   },
   "footer": {
     "label": "Chân trang",

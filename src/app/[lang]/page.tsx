@@ -5,6 +5,7 @@ import s from "@/features/home/home.module.css";
 import { Opening } from "@/features/home/opening";
 import { HomeOpeningMotion } from "@/features/home/opening-motion";
 import { HomeSectionLink } from "@/features/home/section-link";
+import { Hero } from "@/features/home/v2/hero";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getLocale, pageMetadata } from "@/i18n/server";
 
@@ -14,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Home: the opening slide morphs its wordmark into the fixed header's logo, then the
- * v2 sections (SPEC Part 1, Screens → Home; they land from issue #102 on).
+ * v2 sections (SPEC Part 1, Screens → Home): the hero now; sections 2–8 in #103–#104.
  *
  * The header stays outside `.home`: the opening moves the board with a transform, and
  * `.home` is a size container (its comp units), which Chrome paints as its own stacking
@@ -36,17 +37,9 @@ export default async function HomePage() {
         <SiteHeader lang={lang} id={`home-entry-${lang}`} />
         <div className={s.home}>
           <Opening lang={lang} />
-          <div
-            className={`${s.board} ${s.interimBoard}`}
-            data-home-design="web-02"
-          >
-            <main
-              id={`home-content-${lang}`}
-              tabIndex={-1}
-              className={s.interim}
-            >
-              <h1 className={s.interimTitle}>{home.building}</h1>
-              <p>{home.buildingNote}</p>
+          <div className={s.board} data-home-design="web-02">
+            <main id={`home-content-${lang}`} tabIndex={-1} className={s.main}>
+              <Hero lang={lang} />
             </main>
           </div>
         </div>
