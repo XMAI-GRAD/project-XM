@@ -1,0 +1,348 @@
+/* The fixed v2 header and its menu (SPEC Part 1, Sitemap; layout from the "The Dots"
+   reference, colors and type from our system). --header-h is set in globals.css so
+   pages can clear the header. */
+
+.header {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  --logo-h: clamp(38px, 2.9vw, 56px);
+  --logo-w: calc(var(--logo-h) * 201 / 85.9);
+  --ink: var(--navy-500);
+  --ink-hover-ground: var(--navy-500);
+  --ink-hover: var(--seashell);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: var(--header-h);
+  color: var(--ink);
+  pointer-events: none;
+}
+.header:focus {
+  outline: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+.header[data-theme="dark"] {
+  --ink: var(--seashell);
+  --ink-hover-ground: var(--seashell);
+  --ink-hover: var(--navy-500);
+}
+
+/* The logo: absolutely placed (the opening reads its left and top). Its letters follow
+   the header's ink over dark sections. */
+.logo {
+  position: absolute;
+  z-index: 2;
+  top: calc((var(--header-h) - var(--logo-h)) / 2);
+  left: var(--gutter);
+  display: block;
+}
+.logo > svg {
+  display: block;
+  width: var(--logo-w);
+  height: var(--logo-h);
+}
+.header[data-theme="dark"] .logo [data-brand-letter],
+.header[data-theme="dark"] .logo [data-brand-part="copy"] path {
+  fill: var(--seashell);
+}
+.logo:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 6px;
+}
+
+/* The bar: email, search, links and Menu, centred on the header's height. */
+.bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 28px);
+  padding-inline: calc(var(--gutter) + var(--logo-w) + clamp(16px, 2vw, 40px))
+    var(--gutter);
+  pointer-events: none;
+}
+.bar > * {
+  pointer-events: auto;
+}
+
+.email {
+  flex: none;
+  font-size: clamp(12px, 0.78vw, 15px);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.email:hover {
+  text-decoration: underline;
+}
+
+/* Search: the designer's tag outline around a field. */
+.search {
+  position: relative;
+  display: block;
+  height: clamp(36px, 2.4vw, 46px);
+  aspect-ratio: 339 / 46.2;
+}
+.headerSearch {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.searchFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.searchFrame path {
+  stroke: currentColor;
+  vector-effect: non-scaling-stroke;
+}
+.search:has(input:focus-visible) .searchFrame path {
+  stroke-width: 2;
+}
+.searchField {
+  position: absolute;
+  inset: 0 12%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(12px, 0.78vw, 15px);
+  outline: none;
+}
+.searchField input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+.searchField svg {
+  flex: none;
+}
+
+/* The five numbered links: Phudu pills, inverted on hover and for the current page. */
+.nav {
+  margin-left: auto;
+}
+.nav ol {
+  display: flex;
+  gap: clamp(2px, 0.3vw, 6px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  padding: 0.6em 0.9em;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(12px, 0.82vw, 16px);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navNumber {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.navLink:hover,
+.navLink[aria-current="page"] {
+  background: var(--ink-hover-ground);
+  color: var(--ink-hover);
+}
+
+/* Menu: the mauve pill. */
+.menuButton {
+  flex: none;
+  padding: 0.7em 1.6em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--navy-500);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(13px, 0.86vw, 17px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.menuButton:hover {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.header[data-theme="dark"] .menuButton:hover {
+  background: var(--seashell);
+  color: var(--navy-500);
+}
+
+/* Fold, widest first: the email, then the links, then search, go into the menu. */
+@media (max-width: 1599px) {
+  .email {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
+  .nav {
+    display: none;
+  }
+  /* With the links folded away, Menu takes the right edge. */
+  .menuButton {
+    margin-left: auto;
+  }
+}
+@media (max-width: 767px) {
+  .headerSearch {
+    display: none;
+  }
+}
+
+/* ---------- The menu ---------- */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gutter, clamp(16px, 2.2vw, 42px));
+  border: 0;
+  background: var(--seashell);
+  color: var(--navy-500);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu::backdrop {
+  background: transparent;
+}
+.menuTop {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: var(--header-h);
+}
+.menuClose {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--navy-500);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+}
+.menuClose:hover {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.menuBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  gap: clamp(32px, 5vw, 96px);
+  align-items: start;
+  padding-block: clamp(16px, 3vw, 48px) clamp(48px, 6vw, 96px);
+}
+.menuList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.menuRow {
+  overflow: clip;
+  border-top: 1px solid var(--navy-500);
+}
+.menuRow:last-child {
+  border-bottom: 1px solid var(--navy-500);
+}
+.menuLink {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding-block: 0.18em 0.1em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 6.4vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.menuNumber {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.2em;
+  letter-spacing: 0;
+  translate: 0 -2.4em;
+}
+.menuLink:hover,
+.menuLink[aria-current="page"] {
+  color: var(--brick-red);
+}
+.menuAside {
+  display: grid;
+  gap: 32px;
+  font-size: 15px;
+}
+.menuSearch {
+  width: 100%;
+  height: auto;
+}
+.menuContacts {
+  display: grid;
+  gap: 12px;
+  font-style: normal;
+}
+.menuContacts p {
+  display: grid;
+  margin: 0;
+}
+.menuContacts span {
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+.menuChannels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+@media (max-width: 767px) {
+  .menuBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    transition: color 0.3s;
+  }
+  .navLink,
+  .menuButton,
+  .menuClose,
+  .menuLink {
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+}

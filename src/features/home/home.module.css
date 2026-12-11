@@ -12,6 +12,11 @@
    Fonts. Sizes come from the comp's cap heights: Phudu's capitals are 0.703 em,
    Inter's 0.727 em. */
 
+/* The motion host: holds the skip link, the fixed header and .home. */
+.host {
+  background: var(--seashell);
+}
+
 .home {
   container-type: inline-size;
   --u: calc(100cqw / 1920);
@@ -131,50 +136,8 @@ svg.at,
   height: auto;
 }
 
-/* ---------- Header: the logo the opening wordmark lands in ---------- */
-
-.header {
-  --sy: 0;
-  --sh: 258;
-  z-index: 20;
-}
-.logo {
-  display: block;
-  z-index: 4;
-  transform-origin: 0 0;
-}
-.logo > svg:first-child,
-.logo > [data-brand-flight] {
-  /* The link scales during travel; source SVG coordinates stay stable. */
-  width: calc(var(--w) * var(--u));
-}
-.logo > [data-brand-flight] {
-  transform-origin: 0 0;
-}
-.logo > [data-brand-flight],
-.logo > [data-brand-docked] {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-.logo > [data-brand-docked] {
-  width: 100%;
-  height: 100%;
-}
-.logo[data-brand-state="travel"] > svg:first-child,
-.logo[data-brand-state="rail"] > svg:first-child {
-  visibility: hidden;
-}
-.logo[data-brand-state="travel"] > [data-brand-flight],
-.logo[data-brand-state="rail"] > [data-brand-flight],
-.logo[data-brand-state="rail"] > [data-brand-docked] {
-  display: block;
-}
-.logo:focus-visible {
-  outline-offset: calc(8 * var(--u));
-}
+/* The header the wordmark lands in is the shared fixed header
+   (src/components/site-header). */
 
 /* ---------- Interim board (issue #99): a placeholder under the header ---------- */
 
