@@ -83,9 +83,9 @@ For each section: where its layout comes from, its colors under D5, and its moti
 
 The Dots creator page: a sticky left column (index 01–05, the active field's roof module and image) and long content on the right. The index highlights the field in view and scrolls to a field on click. The roof module redraws (Fyrtel line draw) when the active field changes. Part B shows the three service cards with the wipe-up hover and the CTA to `?luong=2`.
 
-### Mạng lưới Không gian
+### Mạng lưới Không gian (on Home)
 
-A map and a list side by side. The map reuses our map artwork and the v1 Leaflet and calibration code. If the artwork gets district outlines, districts fill on hover (Fyrtel district map). The list filters by field. Selecting a space in the list or on the map highlights it in both and opens its card. Sample spaces carry a "Dữ liệu mẫu" badge (D6).
+No page or nav tab of its own (owner decision, 2026-12-12): the map lives in the Home network section (`#mang-luoi`), tracked in #107. A map and a list side by side. The map reuses our map artwork and the v1 Leaflet and calibration code. If the artwork gets district outlines, districts fill on hover (Fyrtel district map). The list filters by field. Selecting a space in the list or on the map highlights it in both and opens its card. Sample spaces carry a "Dữ liệu mẫu" badge (D6).
 
 ### Dự án & Sự kiện and detail
 
@@ -162,7 +162,7 @@ Each issue below is open on GitHub (#98–#112) and on the board. Its body follo
 
 - **Goal:** the frame of every page.
 - **Done when:**
-  - [ ] the header has the email, search pill (UI only), links 01–05 and the Menu pill;
+  - [ ] the header has the email, search pill (UI only), links 01–04 and the Menu pill;
   - [ ] the header colors switch per section;
   - [ ] the menu overlay works with focus trap and Escape;
   - [ ] the footer has four columns, the lockup slide, the giant wordmark, the credits and the signature;
@@ -205,13 +205,13 @@ Each issue below is open on GitHub (#98–#112) and on the board. Its body follo
   - [ ] Home field rows link to the anchors.
 - **Depends on:** 4.
 
-**10. feat(network): Mạng lưới Không gian** · #107
+**10. feat(network): Mạng lưới Không gian, on Home** · #107
 
 - **Done when:**
   - [ ] the map and list are in sync;
   - [ ] the field filter and the search work;
   - [ ] the sample badge and note show;
-  - [ ] the page works at 1920, 1490×714 and 390 px.
+  - [ ] the map section works at 1920, 1490×714 and 390 px.
 - **Depends on:** 3, 4.
 
 **11. feat(projects): Dự án & Sự kiện and detail** · #108
