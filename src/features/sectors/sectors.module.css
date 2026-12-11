@@ -1,0 +1,342 @@
+/* Lĩnh vực & Dịch vụ (src/features/sectors/sectors-page.tsx). Layout from the "The
+   Dots" creator page: a sticky left column beside long content. Colors and type from
+   our system (SPEC Part 3): seashell with navy type, each field in the accent its row
+   carries on Home (src/features/home/v2/field-art.ts), Part B on a navy band. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each field's accent, as on Home's field rows. */
+.frosted {
+  --tone: var(--frosted-blue);
+}
+.gold {
+  --tone: var(--sunflower-gold);
+}
+.mauve {
+  --tone: var(--mauve);
+}
+.lime {
+  --tone: var(--lime);
+}
+.red {
+  --tone: color-mix(in srgb, var(--brick-red) 22%, var(--seashell));
+}
+
+/* ---------- The page's title ---------- */
+
+.intro {
+  padding-bottom: clamp(24px, 2.4vw, 48px);
+  border-bottom: 1px solid var(--navy-500);
+}
+.kicker,
+.partTitle,
+.examplesTitle,
+.location {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0.2em 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(56px, 8vw, 168px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* ---------- Part A: the index beside the five fields ---------- */
+
+.partA {
+  margin-top: clamp(40px, 5vw, 96px);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.38fr) 1fr;
+  gap: clamp(32px, 4.4vw, 104px);
+  margin-top: clamp(16px, 1.6vw, 32px);
+}
+.aside {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 32px);
+}
+
+.index {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indexLink {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  align-items: baseline;
+  padding: 0.55em 0.9em;
+  border-radius: 999px;
+  color: var(--navy-500);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(18px, 1.45vw, 28px);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.indexCode {
+  color: var(--navy-200);
+}
+.indexLink:hover,
+.indexLink:focus-visible {
+  background: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+.indexLink[aria-current="true"] {
+  background: var(--tone);
+}
+.indexLink[aria-current="true"] .indexCode {
+  color: var(--navy-500);
+}
+
+/* The active field's roof module. One per field; the active one shows. */
+.roofs {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(12px, 1.2vw, 24px);
+  overflow: hidden;
+  background: var(--navy-100);
+}
+.roof {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--tone);
+}
+.roof[data-active] {
+  display: flex;
+}
+.roofMark {
+  width: 56%;
+  height: auto;
+}
+.roofCaption {
+  position: absolute;
+  left: clamp(14px, 1.2vw, 24px);
+  right: clamp(14px, 1.2vw, 24px);
+  bottom: clamp(12px, 1vw, 20px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(12px, 0.75vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.roofPending {
+  opacity: 0.7;
+}
+
+/* The five fields: each an anchor under the fixed header. */
+.fields {
+  display: flex;
+  flex-direction: column;
+}
+.field {
+  padding-block: clamp(32px, 4vw, 88px);
+  border-top: 1px solid var(--navy-500);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.field:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+/* Focus is moved here by the index, not by Tab. */
+.field:focus {
+  outline: none;
+}
+.fieldCode {
+  display: inline-block;
+  margin: 0;
+  padding: 0.12em 0.4em;
+  border-radius: 0.2em;
+  background: var(--tone);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(24px, 2vw, 40px);
+  line-height: 1;
+}
+.fieldName {
+  max-width: 16ch;
+  margin: 0.45em 0 0.6em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 4vw, 80px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.fieldBody p {
+  max-width: 62ch;
+  margin: 0 0 1em;
+  font-size: clamp(17px, 1.15vw, 22px);
+  line-height: 1.55;
+}
+.examplesTitle {
+  margin-top: clamp(20px, 2vw, 36px);
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.examples li {
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--navy-500);
+  font-size: clamp(14px, 0.9vw, 17px);
+  font-weight: 500;
+}
+
+/* ---------- Part B: the three service groups ---------- */
+
+.partB {
+  margin-top: clamp(56px, 7vw, 144px);
+  padding: clamp(24px, 3vw, 64px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.partBHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-bottom: clamp(16px, 1.6vw, 32px);
+  border-bottom: 1px solid var(--seashell);
+}
+.partBTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 80px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.location {
+  opacity: 0.8;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.2vw, 24px);
+  margin: clamp(24px, 2.4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: clamp(20px, 2vw, 40px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--seashell);
+  color: var(--navy-500);
+}
+/* The fill a hover raises from the card's foot (sectors-motion.tsx). Without hover
+   motion it simply shows on hover. */
+.serviceFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--frosted-blue);
+  transform: translateY(101%);
+}
+@media (hover: hover) {
+  .service:hover .serviceFill {
+    transform: none;
+  }
+}
+.serviceCode {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(40px, 3.6vw, 72px);
+  line-height: 1;
+}
+.serviceName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 1.7vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.serviceSubtitle {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-300);
+}
+.serviceBody {
+  margin: 0.4em 0 0;
+  font-size: clamp(15px, 0.95vw, 18px);
+  line-height: 1.55;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-top: clamp(24px, 2.4vw, 48px);
+  padding: 1em 1.8em;
+  border-radius: 999px;
+  background: var(--brick-red);
+  color: var(--seashell);
+  font-weight: 600;
+  font-size: clamp(15px, 1vw, 19px);
+  text-decoration: none;
+}
+.cta:hover,
+.cta:focus-visible {
+  background: var(--seashell);
+  color: var(--navy-500);
+}
+
+/* ---------- Narrow windows: one column ---------- */
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .aside {
+    position: static;
+  }
+  /* The roof modules follow the scroll beside the fields; stacked, they'd only sit
+     above the first one. */
+  .roofs {
+    display: none;
+  }
+  .services {
+    grid-template-columns: 1fr;
+  }
+}

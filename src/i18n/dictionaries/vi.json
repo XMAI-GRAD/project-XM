@@ -50,5 +50,12 @@
     "title": "Không tìm thấy trang",
     "body": "Trang bạn tìm không tồn tại.",
     "backHome": "Về trang chủ"
+  },
+  "sectors": {
+    "index": "Mục lục năm lĩnh vực",
+    "examples": "Tiêu biểu",
+    "roof": "Nếp mái",
+    "roofPending": "Hình vẽ sắp có",
+    "services": "Ba nhóm dịch vụ"
   }
 }
