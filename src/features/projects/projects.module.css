@@ -32,7 +32,7 @@
   margin: 0;
   font-size: clamp(14px, 0.9vw, 17px);
   font-weight: 500;
-  opacity: 0.65;
+  opacity: 0.8;
 }
 .arrow {
   font-size: 1.4em;
@@ -228,7 +228,7 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(16px, 1.2vw, 24px);
-  color: var(--navy-300);
+  color: var(--navy-400);
 }
 .rowTitle {
   font-family: var(--font-display);
