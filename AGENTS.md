@@ -13,10 +13,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Read `SPEC.md` first. It is the source of truth. If your change alters behavior it describes, update it in the same PR.
 
 - **Content:**
-  - All content lives in YAML files in `data/` (SPEC Part 2), with images in `public/points/<slug>/` and `public/events/`.
+  - All content lives in YAML files in `data/` (SPEC Part 2), with images and files in `public/fields/`, `public/spaces/`, `public/projects/<slug>/`, `public/media/` and `public/downloads/`.
   - Read it only through `src/content/`, which is typed and validated at build.
   - Never hardcode content text in components.
-- **DB.** The DB holds user data only, keyed by slug.
+- **DB.** The DB holds user data only, keyed by slug. The existing tables still serve the `v1` branch and production, so don't drop or alter them (SPEC Part 2).
 - **Validate input on the server:**
   - every user-supplied slug, against the content slug sets;
   - every `lang`, with `hasLocale`.
@@ -30,7 +30,7 @@ Read `SPEC.md` first. It is the source of truth. If your change alters behavior 
   - check the user with `getUser()` and validate the input;
   - return `{ ok: true, data } | { ok: false, error: <code> }`;
   - never send raw DB errors or display strings to the client.
-- **UI strings.** Every UI string goes in both `src/i18n/dictionaries/vi.json` and `en.json`.
+- **UI strings.** Every UI string goes in `src/i18n/dictionaries/vi.json`. v2 is Vietnamese-only.
 - **Motion:**
   - Use GSAP + ScrollTrigger + Lenis only, via `useGSAP`.
   - Every animation respects `prefers-reduced-motion`.
@@ -42,6 +42,6 @@ Read `SPEC.md` first. It is the source of truth. If your change alters behavior 
   - A trivial fix (typo, dependency bump, formatting) skips the spec: open an issue, then a PR.
   - A human reviews and merges. The author agent never merges its own PR.
 - **Commits:** `type(scope): one-line summary`, e.g. `feat(map): draw route segments`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`. Branch names are free. This overrides any personal or global ticket-prefix commit rule.
-- **Branches:** branch off `dev` and open PRs into `dev`. Never target `main`; it only gets release PRs from `dev`.
+- **Branches:** branch off `dev` and open PRs into `dev`. Never target `main`; it only gets release PRs from `dev`. `v1` is the frozen v1 snapshot: never commit to it.
 - **PRs:** put `Closes #<n>` in the description so the issue closes on merge.
 - **Before pushing:** run `pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build` (`pnpm format` fixes formatting).
