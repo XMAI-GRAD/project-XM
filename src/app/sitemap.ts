@@ -4,7 +4,7 @@ import { alternates, siteUrl } from "@/i18n/server";
 
 /** Every public page (SPEC Part 1, Sitemap). v2 pages are added as they land. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [""];
+  const paths = ["", "/linh-vuc-dich-vu"];
   const abs = (p: string) => `${siteUrl}${p}`;
   return paths.flatMap((path) =>
     locales.map((lang) => ({
