@@ -11,8 +11,16 @@ const HOLD = 2.4;
  * The footer lockup (motion from the Fyrtel reference): after the slash, the Centre's
  * units take turns, each sliding up out of a mask. Decorative: the same units are listed,
  * with their emails, in the column below. Under reduced motion the first one stays.
+ * `className` sets the names' type where the lockup is used elsewhere (Giới thiệu's
+ * operators).
  */
-export function UnitLockup({ units }: { units: string[] }) {
+export function UnitLockup({
+  units,
+  className,
+}: {
+  units: string[];
+  className?: string;
+}) {
   const root = useRef<HTMLSpanElement>(null);
 
   useGSAP(
@@ -44,7 +52,11 @@ export function UnitLockup({ units }: { units: string[] }) {
   );
 
   return (
-    <span ref={root} className={s.lockupUnits} aria-hidden="true">
+    <span
+      ref={root}
+      className={`${s.lockupUnits} ${className ?? ""}`}
+      aria-hidden="true"
+    >
       {units.map((unit) => (
         <span key={unit} className={s.lockupUnit} data-unit>
           {unit}
