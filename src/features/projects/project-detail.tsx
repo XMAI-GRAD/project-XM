@@ -1,0 +1,142 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getField, getPage, type Project } from "@/content";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
+import { projectArt } from "./projects-view";
+import { Registration } from "./registration";
+import s from "./projects.module.css";
+
+/**
+ * A project or event (SPEC Part 1, Screens → detail). Its header is the Fyrtel
+ * announcement layout: the field's mark on its accent, the kind and status, the
+ * title and subtitle, then the facts (dates, venue, fields, partners). Events add
+ * their schedule and the registration. Then the body and the gallery. What the brief
+ * doesn't give yet shows as "sắp có", never invented.
+ */
+export function ProjectDetail({
+  lang,
+  project,
+}: {
+  lang: Locale;
+  project: Project;
+}) {
+  const page = getPage("projects");
+  const { projects: t, home } = getDictionary(lang);
+  const { Art, tone } = projectArt(project);
+  const fields = project.fields.map((slug) => getField(slug)?.name ?? slug);
+  const dates =
+    project.date && project.endDate
+      ? `${project.date} – ${project.endDate}`
+      : (project.date ?? t.dateTbd);
+  const body = [
+    ...(project.summary ? [project.summary] : []),
+    ...(project.body ?? []),
+  ];
+
+  return (
+    <article className={s.detail}>
+      <Link href={`/${lang}/du-an-su-kien`} className={s.back}>
+        <span aria-hidden="true">←</span> {t.back}
+      </Link>
+
+      <header className={`${s.announce} ${s[tone]}`}>
+        <div className={s.announceMark} aria-hidden="true">
+          <Art />
+        </div>
+        <div className={s.announceText}>
+          <p className={s.kicker}>
+            {project.kind === "event" ? t.event : t.project} ·{" "}
+            {project.proposed ? `${home.proposed} · ` : ""}
+            {page.statuses[project.status]}
+          </p>
+          <h1 className={s.announceTitle}>{project.title}</h1>
+          {project.subtitle && (
+            <p className={s.announceSubtitle}>{project.subtitle}</p>
+          )}
+        </div>
+        <dl className={s.facts}>
+          <div>
+            <dt>{t.date}</dt>
+            <dd>{dates}</dd>
+          </div>
+          <div>
+            <dt>{t.venue}</dt>
+            <dd>{project.venue ?? t.venueTbd}</dd>
+          </div>
+          {fields.length > 0 && (
+            <div>
+              <dt>{t.fields}</dt>
+              <dd>{fields.join(" · ")}</dd>
+            </div>
+          )}
+          {project.partners?.length ? (
+            <div>
+              <dt>{t.partners}</dt>
+              <dd>{project.partners.join(" · ")}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </header>
+
+      {project.kind === "event" && (
+        <section className={s.detailBlock} aria-labelledby="detail-schedule">
+          <h2 id="detail-schedule" className={s.blockTitle}>
+            {t.schedule}
+          </h2>
+          {project.schedule?.length ? (
+            <ol className={s.schedule}>
+              {project.schedule.map((slot) => (
+                <li key={`${slot.time}${slot.title}`}>
+                  <span className={s.slotTime}>{slot.time}</span>
+                  <span>{slot.title}</span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className={s.pending}>{t.scheduleTbd}</p>
+          )}
+          <Registration t={t} />
+        </section>
+      )}
+
+      <section className={s.detailBlock} aria-labelledby="detail-about">
+        <h2 id="detail-about" className={s.blockTitle}>
+          {t.about}
+        </h2>
+        {body.length ? (
+          <div className={s.body}>
+            {body.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        ) : (
+          <p className={s.pending}>{t.bodyTbd}</p>
+        )}
+      </section>
+
+      <section className={s.detailBlock} aria-labelledby="detail-gallery">
+        <h2 id="detail-gallery" className={s.blockTitle}>
+          {t.gallery}
+        </h2>
+        {project.images.length ? (
+          <ul className={s.gallery}>
+            {project.images.map((photo) => (
+              <li key={photo.src}>
+                <Image
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  sizes="(max-width: 900px) 100vw, 33vw"
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={s.pending}>{t.galleryTbd}</p>
+        )}
+      </section>
+    </article>
+  );
+}

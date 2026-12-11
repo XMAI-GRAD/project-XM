@@ -65,5 +65,43 @@
     "pages": "trang · PDF",
     "comingSoon": "Sắp có",
     "downloads": "Ấn phẩm"
+  },
+  "projects": {
+    "filters": "Bộ lọc",
+    "byField": "Lĩnh vực",
+    "byStatus": "Trạng thái",
+    "all": "Tất cả",
+    "empty": "Chưa có mục nào khớp bộ lọc này.",
+    "event": "Sự kiện",
+    "project": "Dự án",
+    "date": "Thời gian",
+    "venue": "Địa điểm",
+    "fields": "Lĩnh vực",
+    "partners": "Đối tác",
+    "dateTbd": "Thời gian sắp có",
+    "venueTbd": "Địa điểm sắp có",
+    "schedule": "Lịch trình",
+    "scheduleTbd": "Lịch trình sắp có",
+    "about": "Giới thiệu",
+    "bodyTbd": "Nội dung chi tiết sắp có.",
+    "gallery": "Hình ảnh",
+    "galleryTbd": "Hình ảnh sắp có",
+    "back": "Về Dự án & Sự kiện",
+    "recordingTbd": "Bản ghi sắp có",
+    "videoTbd": "Video sắp có",
+    "pressPhotos": "Ảnh báo chí",
+    "register": "Đăng ký tham gia",
+    "closeForm": "Đóng biểu mẫu",
+    "form": {
+      "title": "Đăng ký tham gia",
+      "name": "Họ và tên",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "organisation": "Đơn vị (không bắt buộc)",
+      "note": "Ghi chú (không bắt buộc)",
+      "submit": "Gửi đăng ký",
+      "done": "Đã ghi nhận đăng ký",
+      "doneBody": "Cảm ơn bạn đã quan tâm. Trung tâm sẽ liên hệ qua email khi chương trình chốt lịch và địa điểm."
+    }
   }
 }
