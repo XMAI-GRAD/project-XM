@@ -124,6 +124,71 @@
   color: inherit;
   opacity: 0.6;
 }
+
+/* The search's results, under it (search-pill.tsx). Its own seashell and navy, so it
+   reads the same over any section the header is on. */
+.searchPanel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 2;
+  width: max(100%, min(440px, calc(100vw - 32px)));
+  max-height: min(70svh, 560px);
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--seashell);
+  color: var(--navy-500);
+  box-shadow:
+    inset 0 0 0 1px var(--navy-500),
+    0 16px 40px rgb(13 24 85 / 0.18);
+}
+.searchPanel[hidden] {
+  display: none;
+}
+.searchList,
+.searchList ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.searchGroup {
+  margin: 10px 10px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-300);
+}
+.searchList > li:first-child .searchGroup {
+  margin-top: 4px;
+}
+.searchOption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.searchOption[aria-selected="true"] {
+  background: var(--mauve-100);
+}
+.searchTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.searchDetail {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--navy-300);
+}
+.searchNone {
+  margin: 0;
+  padding: 10px;
+  font-size: 14px;
+}
 .searchField svg {
   flex: none;
 }

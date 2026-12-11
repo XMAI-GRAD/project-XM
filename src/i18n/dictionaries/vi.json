@@ -21,7 +21,14 @@
   "search": {
     "label": "Tìm kiếm",
     "placeholder": "Tìm không gian, lĩnh vực, sự kiện...",
-    "submit": "Tìm"
+    "submit": "Tìm",
+    "results": "Kết quả tìm kiếm",
+    "space": "Không gian",
+    "field": "Lĩnh vực",
+    "project": "Dự án & Sự kiện",
+    "sample": "Dữ liệu mẫu",
+    "none": "Không tìm thấy kết quả",
+    "count": "kết quả"
   },
   "home": {
     "skipToContent": "Đến nội dung chính",

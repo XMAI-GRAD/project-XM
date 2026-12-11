@@ -6,7 +6,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { BrandLink } from "./brand-link";
 import { HeaderShell } from "./header-shell";
 import { navItems, type NavKey } from "./nav";
-import { SearchPill } from "./search-pill";
+import { searchIndex } from "./search-index";
+import { SearchPill, type SearchLabels } from "./search-pill";
 import { SiteMenu } from "./site-menu";
 import s from "./site-header.module.css";
 
@@ -29,6 +30,20 @@ export function SiteHeader({
   const { nav, search, home } = getDictionary(lang);
   const site = getPage("site");
   const items = navItems(lang, nav);
+  const entries = searchIndex(lang);
+  const searchLabels: SearchLabels = {
+    label: search.label,
+    placeholder: search.placeholder,
+    results: search.results,
+    none: search.none,
+    count: search.count,
+    sample: search.sample,
+    groups: {
+      space: search.space,
+      field: search.field,
+      project: search.project,
+    },
+  };
 
   return (
     <HeaderShell id={id} className={s.header}>
@@ -49,8 +64,8 @@ export function SiteHeader({
           {site.email}
         </a>
         <SearchPill
-          label={search.label}
-          placeholder={search.placeholder}
+          labels={searchLabels}
+          entries={entries}
           className={s.headerSearch}
         />
         <nav aria-label={nav.label} className={s.nav}>
@@ -80,8 +95,8 @@ export function SiteHeader({
           aside={
             <>
               <SearchPill
-                label={search.label}
-                placeholder={search.placeholder}
+                labels={searchLabels}
+                entries={entries}
                 className={s.menuSearch}
               />
               <address className={s.menuContacts}>
