@@ -118,5 +118,25 @@
       "done": "Đã ghi nhận đăng ký",
       "doneBody": "Cảm ơn bạn đã quan tâm. Trung tâm sẽ liên hệ qua email khi chương trình chốt lịch và địa điểm."
     }
+  },
+  "collaborate": {
+    "flows": "Ba luồng hợp tác",
+    "open": "Mở biểu mẫu",
+    "close": "Đóng biểu mẫu",
+    "progress": "Các bước của biểu mẫu",
+    "stepOf": "Bước {step}/{total}",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "submit": "Gửi đề xuất",
+    "choose": "Chọn một mục",
+    "optional": "không bắt buộc",
+    "done": "Đã ghi nhận đề xuất",
+    "doneBody": "Cảm ơn bạn. Đề xuất sẽ đi qua bốn bước xử lý dưới đây.",
+    "processLabel": "Bốn bước xử lý",
+    "errors": {
+      "required": "Vui lòng điền hoặc chọn mục này.",
+      "email": "Vui lòng nhập địa chỉ email hợp lệ, ví dụ ten@tenmien.vn.",
+      "tooLong": "Nội dung quá dài, vui lòng rút gọn."
+    }
   }
 }
