@@ -25,11 +25,13 @@
   overflow-x: clip;
 }
 
+/* The board the opening reveals: v2's sections, in normal flow. */
 .board {
   position: relative;
   isolation: isolate;
-  /* The board's height in comp units; a page sets --board to its own. */
-  height: calc(var(--board, 1080) * var(--u) + var(--brand-hold, 0px));
+}
+.main:focus {
+  outline: none;
 }
 
 .section {
@@ -138,30 +140,3 @@ svg.at,
 
 /* The header the wordmark lands in is the shared fixed header
    (src/components/site-header). */
-
-/* ---------- Interim board (issue #99): a placeholder under the header ---------- */
-
-.interimBoard {
-  --board: 1080;
-}
-.interim {
-  position: absolute;
-  top: calc(258 * var(--u));
-  inset-inline: 0;
-  padding-inline: calc(180 * var(--u));
-}
-.interim:focus {
-  outline: none;
-}
-.interimTitle {
-  margin: 0 0 calc(24 * var(--u));
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: calc(72 / 0.703 * var(--u));
-  line-height: 1;
-  text-transform: uppercase;
-}
-.interim p {
-  margin: 0;
-  font-size: calc(24 * var(--u));
-}
