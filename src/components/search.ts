@@ -16,3 +16,40 @@ export const search = <T extends { name: string }>(
   const q = fold(query);
   return q ? items.filter((i) => fold(i.name).includes(q)) : [];
 };
+
+/** What the header search finds, in the order its groups show (SPEC Part 1, Flows). */
+export const resultKinds = ["space", "field", "project"] as const;
+export type ResultKind = (typeof resultKinds)[number];
+
+export interface SearchEntry {
+  kind: ResultKind;
+  title: string;
+  /** A second line: a space's address, a field's long name, a project's status. */
+  detail?: string;
+  href: string;
+  /** Everything it can be found by, already folded (see `fold`). */
+  terms: string;
+  /** A placeholder space: its result says so. */
+  sample?: boolean;
+}
+
+/**
+ * The header search: the entries whose terms hold every word of the query (ignoring
+ * case and diacritics), grouped by kind in `resultKinds` order, at most `limit` per
+ * group. Groups with no match are left out.
+ */
+export function findEntries(
+  entries: SearchEntry[],
+  query: string,
+  limit = 5,
+): { kind: ResultKind; items: SearchEntry[] }[] {
+  const words = fold(query).split(" ").filter(Boolean);
+  if (!words.length) return [];
+  const hits = entries.filter((e) => words.every((w) => e.terms.includes(w)));
+  return resultKinds
+    .map((kind) => ({
+      kind,
+      items: hits.filter((e) => e.kind === kind).slice(0, limit),
+    }))
+    .filter((group) => group.items.length);
+}

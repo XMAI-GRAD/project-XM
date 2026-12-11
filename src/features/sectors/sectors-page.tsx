@@ -123,7 +123,7 @@ export function SectorsPage({ lang }: { lang: Locale }) {
         </div>
         <ServicesMotion className={s.services} label={t.services}>
           {services.map((service) => (
-            <li key={service.code} className={s.service} data-service>
+            <li key={service.code} className={s.service} data-wipe>
               <span className={s.serviceFill} aria-hidden="true" data-fill />
               <p className={s.serviceCode}>{service.code}</p>
               <h3 className={s.serviceName}>{service.name}</h3>
