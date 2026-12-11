@@ -1,0 +1,439 @@
+/* Mạng lưới Không gian (network-page.tsx). Our palette on seashell; each space carries
+   its first field's accent, as on Home's field rows. Sample data is marked in mauve. */
+
+.frosted {
+  --tone: var(--frosted-blue);
+}
+.gold {
+  --tone: var(--sunflower-gold);
+}
+.mauve {
+  --tone: var(--mauve);
+}
+.lime {
+  --tone: var(--lime);
+}
+.red {
+  --tone: var(--brick-red);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.4vw, 40px);
+}
+
+.intro {
+  display: grid;
+  gap: 0.4em;
+  padding-bottom: clamp(16px, 2vw, 32px);
+  border-bottom: 1px solid var(--navy-500);
+}
+.kicker {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(36px, 5.2vw, 110px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.sampleNote {
+  margin: 0.6em 0 0;
+  max-width: 60ch;
+  padding: 0.6em 0.9em;
+  background: var(--mauve-100);
+  border-left: 4px solid var(--mauve-600);
+  font-size: clamp(14px, 1vw, 17px);
+}
+
+.explorer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  --tone: var(--navy-100);
+  border: 1px solid var(--navy-500);
+  border-radius: 999px;
+  padding: 0.4em 1em;
+  background: transparent;
+  color: var(--navy-500);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.chip:hover,
+.chip:focus-visible,
+.chip[aria-pressed="true"] {
+  background: var(--tone);
+}
+.chip[aria-pressed="true"] {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.chip:focus-visible,
+.row:focus-visible,
+.pin:focus-visible,
+.zoomTools button:focus-visible,
+.cardClose:focus-visible,
+.search input:focus-visible {
+  outline: 3px solid var(--navy-400);
+  outline-offset: 2px;
+}
+.search input {
+  width: min(100%, 340px);
+  border: 1px solid var(--navy-500);
+  border-radius: 999px;
+  padding: 0.55em 1.1em;
+  background: var(--seashell);
+  color: var(--navy-500);
+  font: inherit;
+  font-size: 15px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  align-items: start;
+}
+.mapColumn {
+  position: relative;
+}
+.mapWrap {
+  position: relative;
+}
+.mapSurface {
+  width: 100%;
+  aspect-ratio: 1094 / 680;
+  background: var(--seashell);
+  border: 1px solid var(--navy-500);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mapSurface:global(.leaflet-container) {
+  font: inherit;
+  background: var(--seashell);
+}
+.mapSurface:global(.leaflet-container) {
+  touch-action: pan-y;
+}
+
+.zoomTools {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zoomTools button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--navy-500);
+  border-radius: 50%;
+  background: var(--seashell);
+  color: var(--navy-500);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoomTools button:hover:not(:disabled) {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.zoomTools button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Pins */
+.pinHost {
+  background: none;
+  border: 0;
+}
+.pin {
+  --tone: var(--sunflower-gold);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pin[data-tone="frosted"] {
+  --tone: var(--frosted-blue);
+}
+.pin[data-tone="gold"] {
+  --tone: var(--sunflower-gold);
+}
+.pin[data-tone="mauve"] {
+  --tone: var(--mauve);
+}
+.pin[data-tone="lime"] {
+  --tone: var(--lime);
+}
+.pin[data-tone="red"] {
+  --tone: var(--brick-red);
+}
+.pinDot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 2px solid var(--navy-500);
+  box-shadow: 0 0 0 0 var(--navy-500);
+}
+.pinName {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.25em 0.6em;
+  border-radius: 6px;
+  background: var(--navy-500);
+  color: var(--seashell);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.pin[data-highlighted="true"] .pinName,
+.pin[aria-pressed="true"] .pinName {
+  opacity: 1;
+}
+.pin[data-highlighted="true"] .pinDot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--navy-500) 25%, transparent);
+}
+.pin[aria-pressed="true"] .pinDot {
+  box-shadow: 0 0 0 4px var(--navy-500);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pinDot {
+    transition:
+      scale 0.18s,
+      box-shadow 0.18s;
+  }
+  .pinName {
+    transition: opacity 0.15s;
+  }
+  .pin[data-highlighted="true"] .pinDot {
+    scale: 1.25;
+  }
+  .pin[aria-pressed="true"] .pinDot {
+    scale: 1.4;
+  }
+}
+
+/* Card */
+.card {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 600;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--navy-500);
+  border-radius: 12px;
+  background: var(--seashell);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--navy-500) 20%, transparent);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--tone, var(--sunflower-gold));
+}
+.cardClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--navy-500);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy-500);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cardClose:hover {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.cardImage {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 0.2em 0.7em;
+  border-radius: 999px;
+  background: var(--mauve);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cardTitle {
+  margin: 0 36px 10px 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.1;
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.facts dt {
+  font-weight: 700;
+}
+.facts dd {
+  margin: 0;
+}
+.note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* List */
+.listColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: clamp(320px, 62vh, 640px);
+  overflow-y: auto;
+  border-top: 1px solid var(--navy-500);
+  overscroll-behavior: contain;
+}
+.empty {
+  margin: 0;
+  padding: 16px 0;
+}
+.row {
+  --tone: var(--sunflower-gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--navy-100);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.row[data-highlighted="true"] {
+  background: color-mix(in srgb, var(--tone) 30%, var(--seashell));
+}
+.row[aria-pressed="true"] {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.rowDot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tone);
+  border: 2px solid var(--navy-500);
+}
+.row[aria-pressed="true"] .rowDot {
+  border-color: var(--seashell);
+}
+.rowText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.rowName {
+  font-weight: 700;
+}
+.rowAddress {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.rowTag {
+  flex: none;
+  padding: 0.15em 0.6em;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--navy-500);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Narrow: the list drops under the map, and the card sits under it too. */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapSurface {
+    aspect-ratio: 4 / 3;
+  }
+  .card {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-top: 12px;
+  }
+  .list {
+    max-height: 420px;
+  }
+}

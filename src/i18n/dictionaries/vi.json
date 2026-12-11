@@ -57,5 +57,25 @@
     "roof": "Nếp mái",
     "roofPending": "Hình vẽ sắp có",
     "services": "Ba nhóm dịch vụ"
+  },
+  "network": {
+    "filters": "Lọc theo lĩnh vực",
+    "all": "Tất cả",
+    "search": "Tìm theo tên hoặc địa chỉ",
+    "results": "{n} không gian",
+    "empty": "Không có không gian nào khớp.",
+    "sampleBadge": "Dữ liệu mẫu",
+    "notOnMap": "Chưa có trên bản đồ",
+    "list": "Danh sách không gian",
+    "map": "Bản đồ mạng lưới không gian",
+    "mapHelp": "Chọn một điểm để xem thẻ. Kéo để di chuyển khi đã phóng to.",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "reset": "Xem toàn bản đồ",
+    "closeCard": "Đóng thẻ",
+    "address": "Địa chỉ",
+    "fields": "Lĩnh vực",
+    "district": "Quận / huyện",
+    "artwork": "Bản đồ minh hoạ khu vực nội đô Hà Nội"
   }
 }
