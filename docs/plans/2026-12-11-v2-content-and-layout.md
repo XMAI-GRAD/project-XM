@@ -25,16 +25,16 @@ Rebuild the site around the brief "NỘI DUNG WEB HANOI CREATIVE CITY · bản 1
 
 **Defaults chosen in this plan.** These are open to change; say so before the issue that uses them starts:
 
-| #   | Default                                                                                    | Why                                                                               |
-| --- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| D1  | Vietnamese route slugs (`/vi/gioi-thieu`, `/vi/linh-vuc-dich-vu`, …)                       | The site is Vietnamese-only, and its URLs match the menu labels                   |
-| D2  | Keep the `/vi` prefix, with one locale in `src/i18n/config.ts`                             | One-line switch, no route moves, reversible                                       |
-| D3  | Keep the opening wordmark morph into the header logo; retire the rail and its logo docking | The morph is our brand moment and fits a fixed header; the new layout has no rail |
-| D4  | No 3D. The hero's centrepiece is our own drawn mark, animated with GSAP                    | AGENTS.md allows only GSAP + ScrollTrigger + Lenis, and we have no 3D asset       |
-| D5  | The color mapping below                                                                    | Keeps the 20 / 40 / 40 ratio; the designer can override it                        |
-| D6  | The network map runs on clearly marked sample spaces until the roster arrives              | UI first, as with the forms                                                       |
-| D7  | v1 art components stay in `src/features/*/art` until the final cleanup issue               | Nothing the designer drew is lost while v2 is being built                         |
-| D8  | In the UI phase, every form ends at its confirmation without sending anything              | UI first (decision 3); submission is specified later                              |
+| #   | Default                                                                                     | Why                                                                               |
+| --- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| D1  | Vietnamese route slugs (`/vi/gioi-thieu`, `/vi/linh-vuc-dich-vu`, …)                        | The site is Vietnamese-only, and its URLs match the menu labels                   |
+| D2  | Keep the `/vi` prefix, with one locale in `src/i18n/config.ts`                              | One-line switch, no route moves, reversible                                       |
+| D3  | Keep the opening wordmark morph into the header logo; retire the rail and its logo docking  | The morph is our brand moment and fits a fixed header; the new layout has no rail |
+| D4  | No 3D. The hero's centrepiece is our own drawn mark, animated with GSAP                     | AGENTS.md allows only GSAP + ScrollTrigger + Lenis, and we have no 3D asset       |
+| D5  | The color mapping below                                                                     | Keeps the 20 / 40 / 40 ratio; the designer can override it                        |
+| D6  | The Home network section keeps the node graph; no map of the 128 spaces (owner, 2026-12-12) | Shows the network without the roster or map artwork; #107 is a docs alignment     |
+| D7  | v1 art components stay in `src/features/*/art` until the final cleanup issue                | Nothing the designer drew is lost while v2 is being built                         |
+| D8  | In the UI phase, every form ends at its confirmation without sending anything               | UI first (decision 3); submission is specified later                              |
 
 ## References
 
@@ -65,7 +65,7 @@ For each section: where its layout comes from, its colors under D5, and its moti
 | 4   | Featured projects                                          | The Dots giant word over an image strip, then stacked sticky cards 01/03–03/03                     | Giant word on navy-500; cards brick red (seashell text), sunflower gold, frosted blue (navy text)                                                                                                               | The word holds while the strip scrolls under it; cards stack with their tabs visible                                                                                                                                                     |
 | 5   | Network: manifesto, six groups, figures                    | The Dots blue manifesto band + "Our Network" card grid                                             | Navy-400 band, seashell text; translucent seashell cards over a navy-tinted photo                                                                                                                               | Cards: a circle reveals the group's text on hover/focus; figures count up once                                                                                                                                                           |
 | 6   | Milestones: the six years 2019–2025                        | The Dots editorial rows, with a Fyrtel year-card wipe-up; the v1 winding line and roof badges kept | Seashell ground, navy type; mauve line; the designer's year badges (`about-year-*`, brick red / lime / navy-400), a plain accent arch for 2021 and 2024; card wipe in mauve, sunflower gold, lime, frosted blue | The line draws as the list scrolls (scrubbed); each year's badge pops in, the year rises from a clip, the text fades up; hover/focus fills the card with an accent. Narrow screens: straight spine                                       |
-| 7   | Network teaser                                             | The Dots yellow statement with a node graph                                                        | Lime panel, navy text                                                                                                                                                                                           | Nodes (our `map-mark`) drift along thin lines; a node grows into a photo circle on hover; CTA to the map                                                                                                                                 |
+| 7   | Network graph                                              | The Dots yellow statement with a node graph                                                        | Lime panel, navy text                                                                                                                                                                                           | Nodes (our `map-mark`) drift along thin lines; a node grows into a photo circle on hover; no CTA                                                                                                                                         |
 | 8   | Talks & media                                              | The Dots podcast card row                                                                          | Navy-500 band; cards navy-400, mauve, frosted blue                                                                                                                                                              | Horizontal scroller; cards use the Fyrtel wipe-up hover                                                                                                                                                                                  |
 | 9   | Collaborate CTA                                            | The Dots "LET'S WORK TOGETHER"                                                                     | Mauve panel, Phudu 900                                                                                                                                                                                          | Line rises from a clip; three flow links instead of the email field                                                                                                                                                                      |
 
@@ -85,7 +85,7 @@ The Dots creator page: a sticky left column (index 01–05, the active field's r
 
 ### Mạng lưới Không gian (on Home)
 
-No page or nav tab of its own (owner decision, 2026-12-12): the map lives in the Home network section (`#mang-luoi`), tracked in #107. A map and a list side by side. The map reuses our map artwork and the v1 Leaflet and calibration code. If the artwork gets district outlines, districts fill on hover (Fyrtel district map). The list filters by field. Selecting a space in the list or on the map highlights it in both and opens its card. Sample spaces carry a "Dữ liệu mẫu" badge (D6).
+No page, nav tab or map of its own (owner decision, 2026-12-12): the network is the node graph in Home section 7 (`#mang-luoi`), built in #104 and kept as it is (#107 aligns the docs). There is no map artwork, no list of spaces and no sample badge or note. Header search results for spaces link to this anchor.
 
 ### Dự án & Sự kiện and detail
 
@@ -108,14 +108,14 @@ No page or nav tab of its own (owner decision, 2026-12-12): the map lives in the
   - the opening wordmark morph and its art;
   - logo, footer-logo, `search-frame`, `map-mark`, the `field-*` icons, the `about-*` art and the glyphs;
   - GSAP/Lenis setup and the motion utilities;
-  - the map artwork and the Leaflet/calibration code (for the network map);
   - the Supabase migrations (untouched).
 - **Reuse as data** (the brief repeats it): the founding paragraph, the timeline 2019–2025, the four operators, and the headquarters address, hours and hotline.
 - **Remove:**
   - routes: `/explore/*`, `/maps`, `/events`, `/join`, `/about`;
   - the v1 YAML (points, explore, maps, events, join, old home and about copy) and the point, route and map-context data;
   - the favorites and comments code: it is built on point slugs, and `v1` has it if accounts come back;
-  - `en.json` and every `en` field.
+  - `en.json` and every `en` field;
+  - the map artwork, the Leaflet/calibration code, and the unused space map data (SPEC Part 2, `mapPosition`), now that the network section keeps the node graph.
 - **Turn off for the UI phase:** the `/login` and `/account` pages and the header login link. The Google sign-in plumbing stays in place, unrouted, so login can return once it's specified: the Supabase client, the sign-in/out actions and `/auth/callback`.
 - The v1 art components stay until the cleanup issue (D7).
 
@@ -205,13 +205,11 @@ Each issue below is open on GitHub (#98–#112) and on the board. Its body follo
   - [ ] Home field rows link to the anchors.
 - **Depends on:** 4.
 
-**10. feat(network): Mạng lưới Không gian, on Home** · #107
+**10. docs(spec): keep the node graph as the Home network section** · #107
 
 - **Done when:**
-  - [ ] the map and list are in sync;
-  - [ ] the field filter and the search work;
-  - [ ] the sample badge and note show;
-  - [ ] the map section works at 1920, 1490×714 and 390 px.
+  - [ ] SPEC and this plan describe the node graph (Home section 7) as the network section;
+  - [ ] no map, list or sample-badge text is left in either.
 - **Depends on:** 3, 4.
 
 **11. feat(projects): Dự án & Sự kiện and detail** · #108
@@ -262,7 +260,7 @@ Each issue below is open on GitHub (#98–#112) and on the board. Its body follo
 
 | Item                                                                                                                 | Needed by | Owner           |
 | -------------------------------------------------------------------------------------------------------------------- | --------- | --------------- |
-| Roster of the 128 spaces (name, field, address, district, position on the map) and whether the artwork covers them   | 10, 13    | Centre / team   |
+| Roster of the 128 spaces (name, field, address, district), for the header search                                     | 13        | Centre / team   |
 | Five roof drawings (Chùa Một Cột, Đình Mông Phụ, Khuê Văn Các, Bảo tàng Lịch sử, Bảo tàng Hà Nội), in our line style | 8, 9      | Designer        |
 | Images for the five fields, the six groups and the three featured projects                                           | 6, 7, 9   | Designer / team |
 | The 20 s motion-identity video and poster; the talk recordings and thumbnails; press photos                          | 6, 7, 11  | Centre / team   |
@@ -278,6 +276,6 @@ Until an item arrives, its UI shows a placeholder: a "temporary" photo or a "S�
 
 - **Shared database:** `v1` previews and production still use Supabase; v2 must not change it (SPEC Part 2).
 - **Releasing v2 to `main` before issue 15** would take login off production; the users' data stays in the DB.
-- **Sample data:** sample spaces must never read as real. That's why there's a badge, a page note and a build log.
+- **Sample data:** sample spaces must never read as real. That's why the search result carries a badge and the build logs a count.
 - **Reference copying:** layout and motion only (Part 3, References).
 - **Scope:** 15 issues and the deadline isn't set; issues 6/7, 8/9 and 10/11/12 can run in parallel once 4 lands.

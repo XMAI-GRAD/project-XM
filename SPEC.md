@@ -67,7 +67,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 4. **Featured projects:** the section title as a giant word that holds while a strip of the five fields' marks passes over it, then the **three featured projects** as stacked cards (01/03–03/03), each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên.
 5. **Network:** the manifesto "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.", the **six participant groups** as cards, and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
 6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A winding line with the designer's year badges, and a card for each year.
-7. **Network teaser:** a statement with an animated graph of linked nodes, and a CTA to the network map.
+7. **Network graph (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" over an animated graph of our `map-mark` nodes linked by thin lines, drifting slowly. A node grows into a circle on hover (a temporary stand-in until the photos exist). The graph is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA, the nav links and the header search results for spaces all land on this anchor.
 8. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
 9. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
 
@@ -87,7 +87,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian** has no page or nav tab of its own. The map of the member spaces lives on Home, in the network section (`#mang-luoi`); its design is tracked in #107. Spaces found by the header search link to that section. A space marked `sample` (a placeholder until the real roster arrives) shows "Dữ liệu mẫu", and the map says it contains sample data while any exist.
+**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the node graph in section 7 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -142,7 +142,7 @@ These are decided after the new UI is reviewed, and this spec gets updated then.
 ### Out of scope
 
 - English or any other language; runtime machine translation
-- Map APIs, tile services, API keys, routing or directions
+- A map of the member spaces, map APIs, tile services, API keys, routing or directions
 - 3D/WebGL rendering
 - CMS or admin dashboard
 - Offline mode, push notifications
@@ -169,7 +169,7 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 | `data/projects.yaml`    | Projects and events (detail pages, filters, Home's featured three)                                                |
 | `data/media.yaml`       | The motion-identity video, the talks and press photos                                                             |
 | `data/collaborate.yaml` | Hợp tác & Liên hệ: intro, the three flows (labels, audiences, fields), the four steps                             |
-| `data/network.yaml`     | Mạng lưới Không gian: title, subtitle, sample-data note                                                           |
+| `data/network.yaml`     | Mạng lưới Không gian: title, subtitle, sample-data note (not shown on Home; see Out of scope)                     |
 
 - **List files** (`fields`, `services`, `projects`, `spaces`) keep their items under `items:`, next to that page's own copy (title, subtitle, status labels…).
 - **Content vs UI strings:** copy from the brief goes in YAML. Interface text goes in `src/i18n/dictionaries/vi.json`: nav labels, buttons, form labels, filter labels, empty states, aria labels.
@@ -231,7 +231,7 @@ interface Space {
   fields: string[]; // field slugs
   address: string;
   district?: string;
-  mapPosition?: { x: number; y: number }; // on the map artwork; see Part 3, Map
+  mapPosition?: { x: number; y: number }; // unused: no map exists; removal is tracked in #111
   sample?: boolean; // true for placeholder entries
   image?: Photo;
 }
@@ -334,7 +334,7 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 - **Header:** fixed. Each section declares the header colors it needs; the header switches as the section passes under it.
 - **Reference motions** (the plan says where each is used):
   - **The Dots:** the switcher with a progress line, about 4 s per step, pausing on hover and focus; the media card growing to full width, scrubbed; the row hover fill with a round preview; the giant word holding while images scroll under it; stacked sticky cards; the node graph drifting.
-  - **Fyrtel:** line icons drawing themselves stroke by stroke; the wipe-up hover fill on cards; the sliding sub-unit lockup; map areas filling on hover.
+  - **Fyrtel:** line icons drawing themselves stroke by stroke; the wipe-up hover fill on cards; the sliding sub-unit lockup.
 - Hover-only effects also play on keyboard focus. Auto-advancing motion pauses while hovered or focused, and has a visible pause control.
 
 ### Images and video
@@ -344,14 +344,6 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 - Video: MP4 (H.264), under ~15 MB, with a poster image. It plays muted, inline and looped in the reel, and has controls on the media page.
 - Total: under 200 images, under 300 MB.
 - Figma files and raw exports never go in the repo (it's public).
-
-### Map
-
-- The network map uses our own artwork, the designer's map. The Leaflet setup and calibration code from v1 can be reused.
-- Spaces come from `src/content/`. Never keep a second copy of space data for the map.
-- No map API, tile service or API key.
-- A space without `mapPosition` appears in the list but not on the map.
-- If the 128 spaces fall outside the artwork's coverage, the artwork needs extending. That is a design task, not a code workaround.
 
 ### Fonts
 
@@ -402,6 +394,6 @@ Phudu has capitals only. The reference's condensed display type maps to Phudu 80
 **Before the defense:**
 
 - [ ] Install the PWA on Android Chrome and iOS Safari.
-- [ ] Run Lighthouse on Home, Mạng lưới Không gian and Dự án & Sự kiện.
+- [ ] Run Lighthouse on Home and Dự án & Sự kiện.
 - [ ] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances.
 - [ ] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px.
