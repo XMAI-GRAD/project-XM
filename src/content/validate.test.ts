@@ -44,6 +44,15 @@ test("empty text fails", () => {
   );
 });
 
+test("a paragraph that parsed as a mapping fails", () => {
+  caught(
+    errorsAfter(
+      (c) => ((c.fields.items[0].body as unknown[])[0] = { "(tiêu biểu": "x" }),
+    ),
+    /fields thiet-ke-ung-dung body\[0\]: must be text/,
+  );
+});
+
 test("duplicate or malformed slugs fail", () => {
   caught(
     errorsAfter((c) => (c.projects.items[1].slug = c.projects.items[0].slug)),

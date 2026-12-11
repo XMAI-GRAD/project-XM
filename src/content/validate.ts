@@ -42,6 +42,18 @@ export function validateContent(
   };
   for (const [name, file] of Object.entries(c)) walk(name, file);
 
+  // Lists of text (paragraphs, examples…) hold only text. An unquoted line with ": " in
+  // it, such as "(tiêu biểu: …)", parses as a mapping instead and can't be rendered.
+  const texts = (where: string, list: unknown) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list)) return fail(`${where}: must be a list`);
+    list.forEach((v, i) => {
+      if (typeof v !== "string")
+        fail(
+          `${where}[${i}]: must be text (put a line containing ": " in quotes)`,
+        );
+    });
+  };
   const file = (where: string, src: string | undefined) => {
     if (src && fileExists && !fileExists(src))
       fail(`${where}: missing file public${src}`);
@@ -90,7 +102,10 @@ export function validateContent(
     else if (!aboutRoofs.has(f.roof))
       fail(`fields ${f.slug}: roof "${f.roof}" isn't in about.roofs`);
     photo(`fields ${f.slug} image`, f.image);
+    texts(`fields ${f.slug} body`, f.body);
+    texts(`fields ${f.slug} examples`, f.examples);
   }
+  texts("about.intro", c.about.intro);
   for (const r of c.about.roofs.items)
     if (!includes(roofs, r.slug))
       fail(`about.roofs: "${r.slug}" must be one of ${roofs.join(", ")}`);
@@ -143,6 +158,8 @@ export function validateContent(
     )
       fail(`${where}: endDate must be YYYY-MM-DD, after a date`);
     p.images.forEach((img, i) => photo(`${where} images[${i}]`, img));
+    texts(`${where} body`, p.body);
+    texts(`${where} partners`, p.partners);
   }
   const featured = projects
     .filter((p) => p.featured !== undefined)
