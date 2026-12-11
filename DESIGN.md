@@ -115,20 +115,20 @@ theme colors (`bg-navy-500`). Components use tokens, not raw hex.
 
 **Ratio: 20% navy ramp · 40% seashell · 40% accents** (SPEC Part 3, Color).
 
-| Token                   | Hex                   | Role in v2                                                                                                    |
-| ----------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `navy-500`              | `#0d1855`             | Ink, footer, dark bands, focus ring, `::selection`, button hover                                              |
-| `navy-400`              | `#273991`             | Network and Teaser bands, Talks card, Hero dot                                                                |
+| Token                   | Hex                   | Role in v2                                                                                                           |
+| ----------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `navy-500`              | `#0d1855`             | Ink, footer, dark bands, focus ring, `::selection`, button hover                                                     |
+| `navy-400`              | `#273991`             | Network and Teaser bands, Talks card, Hero dot                                                                       |
 | `navy-300` / `navy-200` | `#394fa0` / `#5c76ba` | Quiet lines and inactive states (SPEC). Navy-200 reaches only about 4.1:1 on seashell, so use it for large type only |
-| `navy-100`              | `#cce0f4`             | Pale tab and card fill in Lĩnh vực and Dự án                                                                  |
-| `seashell`              | `#fff6f1`             | Page ground (`body`), text on navy and brick red, Hero card                                                   |
-| `frosted-blue`          | `#9ceaff`             | Accent bands and cards, Teaser node disc                                                                      |
-| `dark-cyan`             | `#008b86`             | Accent only; large or bold text only                                                                          |
-| `brick-red`             | `#b7262a`             | Primary button, a featured card, a Hero dot                                                                   |
-| `sunflower-gold`        | `#fec35a`             | Featured card, field row fill, Hero dot                                                                       |
-| `lime`                  | `#cbdb2b`             | Teaser panel, Network circle, Talks wipe, field row fill                                                      |
-| `mauve`                 | `#dbb8ff`             | Fields and Collaborate panels, Menu pill                                                                      |
-| `mauve-100`             | `#e6cdff`             | Light mauve surfaces on inner pages                                                                           |
+| `navy-100`              | `#cce0f4`             | Pale tab and card fill in Lĩnh vực and Dự án                                                                         |
+| `seashell`              | `#fff6f1`             | Page ground (`body`), text on navy and brick red, Hero card                                                          |
+| `frosted-blue`          | `#9ceaff`             | Accent bands and cards, Teaser node disc                                                                             |
+| `dark-cyan`             | `#008b86`             | Accent only; large or bold text only                                                                                 |
+| `brick-red`             | `#b7262a`             | Primary button, a featured card, a Hero dot                                                                          |
+| `sunflower-gold`        | `#fec35a`             | Featured card, field row fill, Hero dot                                                                              |
+| `lime`                  | `#cbdb2b`             | Teaser panel, Network circle, Talks wipe, field row fill                                                             |
+| `mauve`                 | `#dbb8ff`             | Fields and Collaborate panels, Menu pill                                                                             |
+| `mauve-100`             | `#e6cdff`             | Light mauve surfaces on inner pages                                                                                  |
 
 The `-600` tints (`frosted-blue-600`, `sunflower-gold-600`, `lime-600`, `mauve-600`) are for
 words and numbers on seashell, large or bold only (per the `globals.css` comment).
