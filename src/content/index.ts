@@ -1,40 +1,18 @@
 import "server-only";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { parse } from "yaml";
+import {
+  contentFiles,
+  type Content,
+  type Field,
+  type Project,
+  type Space,
+  type Status,
+} from "./types.ts";
+import { validateContent } from "./validate.ts";
 
-// Interim (issue #99): only the footer's site.yaml remains while v2's content model
-// (SPEC Part 2, issue #100) replaces the v1 files.
-export type Localized<T = string> = { vi: T; en: T };
-
-/** Accent colors a text mark can set on a word: `{gold:word}` (src/features/home/rich-text.tsx). */
-export const tones = [
-  "navy",
-  "red",
-  "gold",
-  "lime",
-  "frosted",
-  "mauve",
-  "cyan",
-] as const;
-export type Tone = (typeof tones)[number];
-
-export interface Pages {
-  site: {
-    brand: Localized;
-    designation: Localized;
-    fullName: Localized;
-    tagline: Localized;
-    motto: Localized;
-    mottoShort: Localized;
-    contact: {
-      address: Localized<string[]>;
-      hours: Localized<string[]>;
-      phone: string;
-      email: string;
-    };
-    credits: Localized;
-    madeBy: Localized;
-  };
-}
+export * from "./types.ts";
 
 // Bundled as text (next.config.ts rule), so `next dev` reloads content when a YAML file
 // changes; files read with fs at runtime are not watched. Read `.default` per module:
@@ -49,34 +27,109 @@ const read = (file: string): unknown => {
   return parse(text);
 };
 
-const pages = { site: read("site.yaml") } as unknown as Pages;
+const content = Object.fromEntries(
+  contentFiles.map((name) => [name, read(`${name}.yaml`)]),
+) as unknown as Content;
 
-const isEmpty = (v: unknown) => {
-  const parts = Array.isArray(v) ? v : [v];
-  return (
-    parts.length === 0 || parts.some((p) => typeof p !== "string" || !p.trim())
-  );
-};
+// public/ isn't shipped with the deployed functions (next.config.ts), so file checks
+// and warnings run in dev and `next build` only.
+const buildOrDev =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PHASE === "phase-production-build";
 
 // Runs when the module loads, so a bad YAML edit fails `next build`.
-function validate(): string[] {
-  const errors: string[] = [];
-  const walk = (where: string, value: unknown): void => {
-    if (!value || typeof value !== "object") return;
-    if ("vi" in value) {
-      const text = value as Localized<unknown>;
-      if (isEmpty(text.vi)) errors.push(`${where}: empty "vi"`);
-      return;
-    }
-    for (const [k, v] of Object.entries(value)) walk(`${where}.${k}`, v);
-  };
-  for (const [name, page] of Object.entries(pages)) walk(name, page);
-  return errors;
-}
-
-const errors = validate();
+const errors = validateContent(
+  content,
+  buildOrDev
+    ? (src) => existsSync(join(process.cwd(), "public", src))
+    : undefined,
+);
 if (errors.length)
   throw new Error(`data/ content is invalid:\n- ${errors.join("\n- ")}`);
 
+const sampleCount = content.spaces.items.filter((s) => s.sample).length;
+if (sampleCount && buildOrDev)
+  console.warn(
+    `data/spaces.yaml: ${sampleCount} sample spaces (placeholders until the roster arrives).`,
+  );
+
+/** Page copy, typed per page. */
+export interface Pages {
+  site: Content["site"];
+  home: Content["home"];
+  about: Content["about"];
+  sectors: Pick<Content["fields"], "title" | "subtitle" | "partA"> & {
+    services: Omit<Content["services"], "items">;
+  };
+  projects: Omit<Content["projects"], "items">;
+  network: Content["network"];
+  collaborate: Content["collaborate"];
+}
+
+const { items: fieldItems, ...fieldsPage } = content.fields;
+const { items: serviceItems, ...servicesPage } = content.services;
+const { items: projectItems, ...projectsPage } = content.projects;
+const pages: Pages = {
+  site: content.site,
+  home: content.home,
+  about: content.about,
+  sectors: { ...fieldsPage, services: servicesPage },
+  projects: projectsPage,
+  network: content.network,
+  collaborate: content.collaborate,
+};
+
 export const getPage = <K extends keyof Pages>(name: K): Pages[K] =>
   pages[name];
+
+/** The five fields, in file order (01–05). */
+export const getFields = (): Field[] => fieldItems;
+export const getField = (slug: string) =>
+  fieldItems.find((f) => f.slug === slug);
+
+export const getServices = () => serviceItems;
+
+export const getSpaces = (filter?: { field?: string }): Space[] =>
+  filter?.field
+    ? content.spaces.items.filter((s) => s.fields.includes(filter.field!))
+    : content.spaces.items;
+
+/** Newest first by start date; undated items follow, in file order. */
+const byDate = [...projectItems].sort((a, b) =>
+  a.date && b.date
+    ? b.date.localeCompare(a.date)
+    : a.date
+      ? -1
+      : b.date
+        ? 1
+        : 0,
+);
+export const getProjects = (filter?: {
+  field?: string;
+  status?: Status;
+}): Project[] =>
+  byDate.filter(
+    (p) =>
+      (!filter?.field || p.fields.includes(filter.field)) &&
+      (!filter?.status || p.status === filter.status),
+  );
+export const getProject = (slug: string) =>
+  projectItems.find((p) => p.slug === slug);
+/** Home's three featured projects, in their `featured` order. */
+export const getFeaturedProjects = (): Project[] =>
+  projectItems
+    .filter((p) => p.featured !== undefined)
+    .sort((a, b) => a.featured! - b.featured!);
+
+export const getMedia = () => content.media;
+
+/** Valid slugs: check every user-supplied slug against these. */
+export const fieldSlugs: ReadonlySet<string> = new Set(
+  fieldItems.map((f) => f.slug),
+);
+export const spaceSlugs: ReadonlySet<string> = new Set(
+  content.spaces.items.map((s) => s.slug),
+);
+export const projectSlugs: ReadonlySet<string> = new Set(
+  projectItems.map((p) => p.slug),
+);

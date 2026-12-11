@@ -1,0 +1,139 @@
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { parse } from "yaml";
+import { contentFiles, type Content } from "./types.ts";
+import { isDate, validateContent } from "./validate.ts";
+
+// The real data/ files: they must pass, and each mutation below must be caught.
+const load = (): Content =>
+  Object.fromEntries(
+    contentFiles.map((name) => [
+      name,
+      parse(readFileSync(join(process.cwd(), "data", `${name}.yaml`), "utf8")),
+    ]),
+  ) as unknown as Content;
+
+const errorsAfter = (mutate: (c: Content) => void) => {
+  const c = load();
+  mutate(c);
+  return validateContent(c);
+};
+const caught = (errors: string[], pattern: RegExp) =>
+  assert.ok(
+    errors.some((e) => pattern.test(e)),
+    `expected an error matching ${pattern}, got:\n${errors.join("\n")}`,
+  );
+
+test("the content in data/ is valid", () => {
+  assert.deepEqual(validateContent(load()), []);
+});
+
+test("isDate accepts real days only", () => {
+  assert.ok(isDate("2027-01-31"));
+  assert.ok(!isDate("2027-02-31"));
+  assert.ok(!isDate("2027-1-3"));
+  assert.ok(!isDate(20270131));
+});
+
+test("empty text fails", () => {
+  caught(
+    errorsAfter((c) => (c.home.hero.title = "  ")),
+    /home\.hero\.title: empty text/,
+  );
+});
+
+test("duplicate or malformed slugs fail", () => {
+  caught(
+    errorsAfter((c) => (c.projects.items[1].slug = c.projects.items[0].slug)),
+    /projects: duplicate slug/,
+  );
+  caught(
+    errorsAfter((c) => (c.spaces.items[0].slug = "Không gian")),
+    /kebab-case/,
+  );
+});
+
+test("a reference to an unknown field fails", () => {
+  caught(
+    errorsAfter((c) => c.projects.items[0].fields.push("am-nhac")),
+    /"am-nhac" is not a field/,
+  );
+  caught(
+    errorsAfter((c) => (c.spaces.items[0].fields = ["am-nhac"])),
+    /spaces .*"am-nhac" is not a field/,
+  );
+});
+
+test("featured projects must be exactly 1, 2 and 3", () => {
+  caught(
+    errorsAfter((c) => {
+      const second = c.projects.items.find((p) => p.featured === 2)!;
+      second.featured = 1;
+    }),
+    /featured must be 1, 2 and 3/,
+  );
+});
+
+test("bad dates fail", () => {
+  caught(
+    errorsAfter((c) => (c.projects.items[0].date = "2027-13-01")),
+    /date must be YYYY-MM-DD/,
+  );
+  caught(
+    errorsAfter((c) => {
+      c.projects.items[0].date = "2027-05-10";
+      c.projects.items[0].endDate = "2027-05-01";
+    }),
+    /endDate must be YYYY-MM-DD, after a date/,
+  );
+});
+
+test("unknown status, kind and roof fail", () => {
+  caught(
+    errorsAfter(
+      (c) => ((c.projects.items[0] as { status: string }).status = "done"),
+    ),
+    /status must be one of/,
+  );
+  caught(
+    errorsAfter(
+      (c) => ((c.projects.items[0] as { kind: string }).kind = "talk"),
+    ),
+    /kind must be/,
+  );
+  caught(
+    errorsAfter(
+      (c) => ((c.fields.items[0] as { roof: string }).roof = "chua-tran-quoc"),
+    ),
+    /roof must be one of/,
+  );
+});
+
+test("missing files fail when files are checked", () => {
+  const c = load();
+  c.about.downloads[0].file = "/downloads/brand-catalogue.pdf";
+  c.projects.items[0].images.push({
+    src: "/projects/x/cover.jpg",
+    width: 2400,
+    height: 1600,
+    alt: "Ảnh",
+  });
+  const errors = validateContent(c, () => false);
+  caught(errors, /missing file public\/downloads\/brand-catalogue\.pdf/);
+  caught(errors, /missing file public\/projects\/x\/cover\.jpg/);
+  // Without a file checker (production runtime), files aren't checked.
+  assert.deepEqual(validateContent(c), []);
+});
+
+test("a select without options fails", () => {
+  caught(
+    errorsAfter((c) => {
+      const field = c.collaborate.flows[1].steps[0].fields[0];
+      field.type = "select";
+      delete field.options;
+    }),
+    /a select needs options/,
+  );
+});

@@ -1,0 +1,23 @@
+# The three service groups at Hanoi Museum (Lĩnh vực & Dịch vụ, Phần B). Source: the
+# brief, page 4. `subtitle` is the brief's own label. The CTA opens flow 02 on
+# /vi/hop-tac-lien-he (data/collaborate.yaml).
+
+title: Chi tiết 03 Nhóm Dịch vụ Cốt lõi
+location: tại Trụ sở Bảo tàng Hà Nội
+cta: Đăng ký Sử dụng Dịch vụ
+
+items:
+  - code: "01"
+    name: Dịch vụ Hạ tầng Không gian
+    subtitle: Spatial Infrastructure
+    body: Cung cấp mặt bằng chuẩn mực cho các sáng kiến văn hóa – thiết kế đã qua thẩm định, bao gồm hệ thống phòng trưng bày chuyên đề trong nhà (đáp ứng tiêu chuẩn ánh sáng và treo lắp mỹ thuật); quảng trường và khu vườn âm thanh đa phương tiện ngoài trời cho biểu diễn, sắp đặt quy mô lớn; hệ thống phòng tọa đàm workshop và khu vực làm việc chung kết nối nghệ sĩ, giám tuyển.
+
+  - code: "02"
+    name: Dịch vụ Điều phối, Đồng tổ chức & Tư vấn Chuyên môn
+    subtitle: Coordination & Advisory
+    body: Tiếp nhận đề xuất và tổ chức thẩm định chuyên môn thông qua Hội đồng Tư vấn gồm các chuyên gia đầu ngành trên 5 lĩnh vực; đồng hành tháo gỡ thủ tục cấp phép tổ chức sự kiện công cộng; điều phối lịch trình, kết nối đối tác chuyên môn (nhà thiết kế, nghệ nhân, viện trường, doanh nghiệp) và bàn giao bộ quy chuẩn nhận diện đồng hành.
+
+  - code: "03"
+    name: Dịch vụ Truyền thông & Lan tỏa Hệ sinh thái
+    subtitle: Ecosystem Communication
+    body: Tích hợp quảng bá dự án, lịch sự kiện và câu chuyện con người trên cổng thông tin chính thức hanoicreativecity.com, mạng xã hội của Trung tâm và bản tin định kỳ gửi tới toàn bộ Mạng lưới 128 Không gian Văn hóa Sáng tạo; hỗ trợ kết nối báo chí văn hóa và truyền thông đối ngoại với các đối tác quốc tế trong Mạng lưới UCCN.

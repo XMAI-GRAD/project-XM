@@ -1,0 +1,17 @@
+# Media & dialogues (SPEC Part 2). Source: the brief, pages 1 and 5. Files go in
+# public/media/; until one exists, leave its `src` out and the page shows a placeholder.
+
+video:
+  title: Video Motion Identity
+  duration: 20 giây
+  # src: /media/motion-identity.mp4
+  # poster: { src: /media/motion-identity.jpg, width: …, height: …, alt: … }
+
+talks:
+  - title: Giúp nhau làm nghề
+    kind: Tọa đàm
+  - title: Di sản tự sinh
+    kind: Tọa đàm
+
+# High-resolution press photos (Photo entries), when supplied.
+pressPhotos: []

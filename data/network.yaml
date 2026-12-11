@@ -1,0 +1,7 @@
+# Mạng lưới Không gian (SPEC Part 1, Screens). Source: the brief, page 5. The spaces
+# themselves are in data/spaces.yaml.
+
+title: Mạng lưới 128 Không gian Sáng tạo
+subtitle: Creative Spaces Network
+# Shown while any space in data/spaces.yaml is `sample`.
+sampleNote: Danh sách 128 không gian thành viên đang được cập nhật. Các điểm hiện có trên bản đồ là dữ liệu mẫu.
