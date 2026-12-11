@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { AboutPetal, FieldRoof } from "../art";
+import { AboutPetal } from "../art";
 import { RichText } from "../rich-text";
 import { FunctionSwitcher } from "./function-switcher";
 import { HeroMotion } from "./hero-motion";
@@ -14,7 +14,7 @@ const dots = ["mauve", "lime", "navy", "gold", "red"] as const;
 /**
  * Home section 1 (SPEC Part 1, Screens → Home; plan: Home 1). Layout from the "The
  * Dots" hero: the headline at the left, a turning centrepiece, the three core functions
- * at the right. The centrepiece is ours (plan D4): the frosted petal with the roof mark.
+ * at the right. The centrepiece is ours (plan D4): the frosted petal.
  */
 export function Hero({ lang }: { lang: Locale }) {
   const { hero, functions } = getPage("home");
@@ -50,7 +50,6 @@ export function Hero({ lang }: { lang: Locale }) {
 
       <div className={s.centre} aria-hidden="true" data-hero-centre>
         <AboutPetal className={s.petal} data-hero-petal />
-        <FieldRoof className={s.roof} />
       </div>
 
       <FunctionSwitcher
