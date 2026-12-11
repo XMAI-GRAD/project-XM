@@ -392,6 +392,6 @@ Phudu has capitals only. The reference's condensed display type maps to Phudu 80
 **Before the defense:**
 
 - [ ] Install the PWA on Android Chrome and iOS Safari.
-- [ ] Run Lighthouse on Home and Dự án & Sự kiện.
-- [ ] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances.
-- [ ] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px.
+- [x] Run Lighthouse on Home, Dự án & Sự kiện and Hợp tác & Liên hệ (all four categories 100, mobile and desktop; 2026-12-12, issue #111).
+- [x] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances (CDP emulation on every page; 2026-12-12, issue #111).
+- [x] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px (2026-12-12, issue #111).
