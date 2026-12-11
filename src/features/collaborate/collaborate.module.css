@@ -1,0 +1,414 @@
+/* Hợp tác & Liên hệ (src/features/collaborate/collaborate-page.tsx). Layout from "The
+   Dots" (a big call to action, long rows) and Fyrtel (cards with the wipe-up, numbered
+   line icons); colors and type from our system (SPEC Part 3): seashell with navy
+   type, each flow in a field accent, the process on a navy band. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 112px);
+}
+
+/* ---------- The call to action ---------- */
+
+.intro {
+  padding-bottom: clamp(24px, 2.4vw, 48px);
+  border-bottom: 1px solid var(--navy-500);
+}
+.kicker {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title {
+  margin: 0.2em 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(48px, 8vw, 168px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.lead {
+  display: inline-block;
+  margin: clamp(16px, 1.6vw, 32px) 0 0;
+  padding: 0.25em 0.7em;
+  border-radius: 999px;
+  background: var(--mauve);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(20px, 2vw, 40px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* ---------- The three flow cards ---------- */
+
+.flows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.frosted {
+  --tone: var(--frosted-blue);
+}
+.gold {
+  --tone: var(--sunflower-gold);
+}
+.mauve {
+  --tone: var(--mauve);
+}
+.flow {
+  border-radius: clamp(12px, 1.2vw, 24px);
+  box-shadow: inset 0 0 0 1px var(--navy-500);
+  overflow: hidden;
+}
+.flow[data-open] {
+  background: color-mix(in srgb, var(--tone) 28%, var(--seashell));
+}
+.flowHead {
+  margin: 0;
+}
+.flowButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: clamp(64px, 7vw, 140px) 1fr auto;
+  grid-template-areas:
+    "code title action"
+    "code audience action";
+  align-items: center;
+  column-gap: clamp(12px, 2vw, 40px);
+  row-gap: 0.4em;
+  width: 100%;
+  padding: clamp(20px, 2vw, 40px);
+  border: 0;
+  background: transparent;
+  color: var(--navy-500);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* The fill a hover or focus raises from the card's foot (src/components/wipe-up.ts).
+   Without hover motion it simply shows on hover. */
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tone);
+  transform: translateY(101%);
+}
+@media (hover: hover) {
+  .flowButton:hover .fill,
+  .flowButton:focus-visible .fill {
+    transform: none;
+  }
+}
+.flowButton:focus-visible {
+  outline: 2px solid var(--navy-500);
+  outline-offset: -4px;
+}
+.flowCode {
+  grid-area: code;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(44px, 5.4vw, 112px);
+  line-height: 1;
+}
+.flowTitle {
+  grid-area: title;
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.flowAudience {
+  grid-area: audience;
+  max-width: 60ch;
+  font-size: clamp(15px, 1vw, 19px);
+  line-height: 1.5;
+}
+.flowAction {
+  grid-area: action;
+  padding: 0.8em 1.4em;
+  border-radius: 999px;
+  background: var(--navy-500);
+  color: var(--seashell);
+  font-size: clamp(14px, 0.95vw, 18px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- A flow's form ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 32px);
+  padding: 0 clamp(20px, 2vw, 40px) clamp(20px, 2vw, 40px);
+}
+.indicator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.indicator li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.35em 1em 0.35em 0.4em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--navy-500);
+  font-size: clamp(13px, 0.9vw, 16px);
+  font-weight: 600;
+}
+.indicatorNumber {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--navy-500);
+}
+.indicator li[data-state="now"] {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.indicator li[data-state="now"] .indicatorNumber {
+  background: var(--tone);
+  color: var(--navy-500);
+  box-shadow: none;
+}
+.indicator li[data-state="done"] .indicatorNumber {
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.stepCount {
+  margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px clamp(16px, 2vw, 40px);
+  max-width: 960px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: clamp(14px, 0.95vw, 17px);
+  font-weight: 600;
+}
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.field input,
+.field select,
+.field textarea {
+  padding: 0.8em 0.95em;
+  border: 1px solid var(--navy-500);
+  border-radius: 10px;
+  background: var(--seashell);
+  color: var(--navy-500);
+  font: inherit;
+  font-weight: 400;
+}
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--navy-500);
+  outline-offset: 2px;
+}
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--brick-red);
+  box-shadow: 0 0 0 1px var(--brick-red);
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.back,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.95em 1.7em;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  font-size: clamp(15px, 1vw, 19px);
+  cursor: pointer;
+}
+.next {
+  background: var(--brick-red);
+  color: var(--seashell);
+}
+.next:hover,
+.next:focus-visible {
+  background: var(--navy-500);
+}
+.back {
+  background: transparent;
+  color: var(--navy-500);
+  box-shadow: inset 0 0 0 1px var(--navy-500);
+}
+.back:hover,
+.back:focus-visible {
+  background: var(--seashell);
+}
+
+/* ---------- The confirmation ---------- */
+
+.confirmation {
+  margin: 0 clamp(20px, 2vw, 40px) clamp(20px, 2vw, 40px);
+  padding: clamp(20px, 2vw, 36px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--lime);
+  font-size: clamp(16px, 1.05vw, 20px);
+}
+.confirmation:focus {
+  outline: none;
+}
+.confirmation p {
+  margin: 0;
+}
+.confirmationTitle {
+  margin-bottom: 0.4em !important;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 1.8vw, 34px);
+  text-transform: uppercase;
+}
+.confirmationSteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: clamp(16px, 1.6vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.confirmationSteps li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--navy-500);
+  font-size: clamp(14px, 0.95vw, 18px);
+  line-height: 1.4;
+}
+.confirmationNumber {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 1.8vw, 34px);
+}
+
+/* ---------- The four-step process ---------- */
+
+.processBand {
+  padding: clamp(24px, 3vw, 64px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.processTitle {
+  margin: 0;
+  padding-bottom: clamp(16px, 1.6vw, 32px);
+  border-bottom: 1px solid var(--seashell);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 4vw, 80px);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2vw, 40px);
+  margin: clamp(24px, 2.4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.processStep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.processIcon {
+  width: clamp(88px, 9vw, 180px);
+  height: auto;
+  fill: none;
+  stroke: var(--seashell);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.processNumber {
+  margin: 0.2em 0 0;
+  color: var(--sunflower-gold);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(32px, 3.4vw, 68px);
+  line-height: 1;
+}
+.processText {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(16px, 1.15vw, 22px);
+  line-height: 1.4;
+}
+
+/* ---------- Narrow windows ---------- */
+
+@media (max-width: 900px) {
+  .flowButton {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "code title"
+      "audience audience"
+      "action action";
+    justify-items: start;
+  }
+  .flowCode {
+    font-size: 44px;
+  }
+  .confirmationSteps,
+  .process {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .fields,
+  .confirmationSteps,
+  .process {
+    grid-template-columns: 1fr;
+  }
+  .indicatorTitle {
+    display: none;
+  }
+  .indicator li[data-state="now"] .indicatorTitle {
+    display: inline;
+  }
+}

@@ -7,7 +7,8 @@
 #   options   for select
 #   required  default true
 # Flows 01 and 02 use the fields the brief lists; flow 03 and the contact step are the
-# minimum needed to reply.
+# minimum needed to reply. Flow 03's partnership type (SPEC Part 1) lists the four audiences
+# of its card, since the brief names no fields for it.
 
 title: Hợp tác & Liên hệ
 subtitle: Collaborate & Contact
@@ -60,6 +61,11 @@ flows:
       - title: Đơn vị
         fields:
           - { name: ten-don-vi, label: Tên đơn vị, type: text }
+          - name: loai-hop-tac
+            label: Loại hình hợp tác
+            type: select
+            options:
+              [Nhà tài trợ, Đối tác UCCN, Viện văn hóa, Cơ quan truyền thông]
           - { name: noi-dung, label: Nội dung hợp tác, type: textarea }
       - title: Liên hệ
         fields:
