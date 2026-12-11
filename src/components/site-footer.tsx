@@ -8,18 +8,15 @@ import s from "./site-footer.module.css";
 
 /**
  * The navy footer (docs/svg/01.HOME/03-Footer.svg), a full screen: the logo and the
- * tagline, then three columns — the site nav, where to visit, how to get in touch —
- * and the credits at the foot. Its rows rise in with the scroll (FooterMotion).
- * Shared by every page.
+ * Centre's name, then three columns — the site nav, where to visit, how to get in
+ * touch — and the credits at the foot. Its rows rise in with the scroll (FooterMotion).
+ * Shared by every page. Interim: the v2 four-column footer replaces it in issue #101.
  */
 export function SiteFooter({ lang }: { lang: Locale }) {
   const { nav, footer } = getDictionary(lang);
   const site = getPage("site");
-  const { contact } = site;
-  // Interim (issue #99): v2's pages and four-column footer arrive with issue #101.
+  const { headquarters } = site;
   const links = [{ href: `/${lang}`, label: nav.home }];
-  // "Thủ đô Hà Nội — nơi những…" sets as two lines: the name, then "— nơi những…".
-  const [name, ...rest] = site.tagline.vi.split(" — ");
 
   return (
     <FooterMotion className={s.footer}>
@@ -28,7 +25,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           href={`/${lang}`}
           className={s.logo}
           data-footer-row="1"
-          aria-label={site.brand[lang]}
+          aria-label={site.brand}
         >
           <FooterLogo />
         </Link>
@@ -43,14 +40,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         </h2>
 
         <p className={s.tagline} data-footer-row="2">
-          <span lang="vi">
-            {name}
-            {rest.length > 0 && (
-              <>
-                <br />— {rest.join(" — ")}
-              </>
-            )}
-          </span>
+          {site.fullName}
         </p>
 
         <nav className={s.nav} aria-label={footer.label} data-footer-row="2">
@@ -64,13 +54,12 @@ export function SiteFooter({ lang }: { lang: Locale }) {
         </nav>
 
         <address className={s.visit} data-footer-row="2">
-          <p>{site.fullName[lang]}</p>
-          {contact.address[lang].map((line) => (
+          {headquarters.address.map((line) => (
             <p key={line}>{line}</p>
           ))}
           {/* "Thứ Ba – Chủ Nhật, 9h00 – 17h00": days, then times, as in the comp. */}
           <p>
-            {contact.hours[lang]
+            {headquarters.hours
               .flatMap((line) => line.split(", "))
               .map((line, i) => (
                 <span key={line}>
@@ -83,19 +72,19 @@ export function SiteFooter({ lang }: { lang: Locale }) {
 
         <address className={s.contact} data-footer-row="2">
           <p>
-            <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>
-              {contact.phone}
+            <a href={`tel:${headquarters.hotline.replace(/\s/g, "")}`}>
+              {headquarters.hotline}
             </a>
             <br />
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
           </p>
         </address>
 
         <p className={s.credits} data-footer-row="3">
-          {site.credits[lang]}
+          {site.credits}
         </p>
         <p className={s.madeBy} data-footer-row="3">
-          {site.madeBy[lang]}
+          {site.madeBy}
         </p>
       </div>
     </FooterMotion>

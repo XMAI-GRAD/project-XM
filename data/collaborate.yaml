@@ -1,0 +1,75 @@
+# Hợp tác & Liên hệ (SPEC Part 1, Screens). Source: the brief, page 6.
+#
+# Each flow is a multi-step form; `steps` groups its fields. A field:
+#   name      the form field name (kebab-case)
+#   label     what the visitor reads
+#   type      text | email | tel | textarea | select | date
+#   options   for select
+#   required  default true
+# Flows 01 and 02 use the fields the brief lists; flow 03 and the contact step are the
+# minimum needed to reply.
+
+title: Hợp tác & Liên hệ
+subtitle: Collaborate & Contact
+lead: Tham gia mạng lưới
+
+flows:
+  - code: "01"
+    slug: gia-nhap-mang-luoi
+    title: Gia nhập Mạng lưới 128 Không gian
+    audience: Dành cho tổ hợp sáng tạo, phòng tranh, xưởng làng nghề, không gian đại học.
+    steps:
+      - title: Đơn vị
+        fields:
+          - { name: ten-don-vi, label: Tên đơn vị, type: text }
+          - { name: linh-vuc, label: Lĩnh vực, type: select, options: fields }
+          - { name: dia-chi, label: Địa chỉ, type: text }
+      - title: Hồ sơ hoạt động
+        fields:
+          - { name: ho-so-hoat-dong, label: Hồ sơ hoạt động, type: textarea }
+      - title: Liên hệ
+        fields:
+          - { name: nguoi-lien-he, label: Người liên hệ, type: text }
+          - { name: email, label: Email, type: email }
+
+  - code: "02"
+    slug: dat-khong-gian
+    title: Đặt Không gian & Đồng tổ chức tại Bảo tàng Hà Nội
+    audience: Dành cho nghệ sĩ, giám tuyển, tổ chức văn hóa.
+    steps:
+      - title: Không gian
+        fields:
+          - name: phan-khu
+            label: Phân khu
+            type: select
+            options: [Trong nhà, Ngoài trời]
+          - { name: thoi-gian-du-kien, label: Thời gian dự kiến, type: date }
+      - title: Đề xuất
+        fields:
+          - { name: tom-tat-de-xuat, label: Tóm tắt đề xuất, type: textarea }
+      - title: Liên hệ
+        fields:
+          - { name: nguoi-lien-he, label: Người liên hệ, type: text }
+          - { name: email, label: Email, type: email }
+
+  - code: "03"
+    slug: hop-tac
+    title: Hợp tác Doanh nghiệp, Quốc tế & Báo chí
+    audience: Dành cho nhà tài trợ, đối tác UCCN, viện văn hóa và cơ quan truyền thông.
+    steps:
+      - title: Đơn vị
+        fields:
+          - { name: ten-don-vi, label: Tên đơn vị, type: text }
+          - { name: noi-dung, label: Nội dung hợp tác, type: textarea }
+      - title: Liên hệ
+        fields:
+          - { name: nguoi-lien-he, label: Người liên hệ, type: text }
+          - { name: email, label: Email, type: email }
+
+process:
+  title: Quy trình Xử lý 04 Bước
+  steps:
+    - Tiếp nhận đề xuất trực tuyến
+    - Tham vấn chuyên môn qua Hội đồng Tư vấn
+    - Điều phối không gian, thủ tục & đối tác
+    - Triển khai & truyền thông đồng bộ

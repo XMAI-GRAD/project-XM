@@ -1,0 +1,71 @@
+# Home (SPEC Part 1, Screens → Home). Source: the brief, page 1.
+#
+# Text marks, read by src/features/home/rich-text.tsx:
+#   {gold:word}       a word in an accent color: red, gold, lime, frosted, mauve, cyan, navy
+#   {glyph-hero-a:À}  a letter the designer drew; the letter after the colon is what
+#                     screen readers hear and what shows if the drawing is missing
+#   {b:word}          bold
+# Phudu has capitals only, so headings can be written in any case.
+
+hero:
+  label: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
+  designation: UNESCO City of Design
+  title: "Điều phối nguồn lực. Kết nối sáng tạo H{glyph-hero-a:à} Nội."
+  lead: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội — điểm hẹn kết nối công – tư, cung cấp hạ tầng không gian và đồng hành cùng cộng đồng sáng tạo Thủ đô.
+  # [Khám phá 128 Không gian →] opens the network map; [Đề xuất Hợp tác] the collaboration page.
+  ctas:
+    network: Khám phá 128 Không gian
+    collaborate: Đề xuất Hợp tác
+
+# The three core functions, shown as the hero's 01/03–03/03 switcher.
+functions:
+  title: 03 Tính chất Cốt lõi
+  items:
+    - name: Điều phối
+      subtitle: Coordinate
+      body: Quy hoạch lịch sự kiện, hỗ trợ thủ tục công cộng và vận hành Mạng lưới 128 Không gian Văn hóa Sáng tạo.
+    - name: Kết nối
+      subtitle: Connect
+      body: Cầu nối đa chiều gắn kết 06 nhóm chủ thể (Nhà nước, Nghệ sĩ, Nghệ nhân, Doanh nghiệp, Viện trường, Đối tác quốc tế).
+    - name: Cung cấp Dịch vụ
+      subtitle: Serve
+      body: Nơi ý tưởng thành hình với hạ tầng trưng bày chuẩn mực tại Bảo tàng Hà Nội, tư vấn chuyên môn và truyền thông đồng bộ.
+
+# The five fields themselves are in data/fields.yaml.
+fields:
+  title: 05 Lĩnh vực Trọng tâm
+
+# Home's three featured projects are the projects with `featured` in data/projects.yaml.
+projects:
+  title: Dự án & Chuỗi Đối thoại
+
+network:
+  title: Mạng lưới 6 Chủ thể & Chỉ số
+  manifesto: Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.
+  groups:
+    - Cơ quan Nhà nước
+    - Nghệ sĩ & Nhà thiết kế
+    - Nghệ nhân Làng nghề
+    - Doanh nghiệp
+    - Đại học & Viện NC
+    - Đối tác Quốc tế
+  figures:
+    - value: "128"
+      label: Không gian Thành viên
+    - value: "500+"
+      label: Đơn vị Đồng hành
+    - value: "1.000+"
+      label: Nhà Sáng tạo
+
+# The teaser before the talks: the network's name, leading to the map.
+teaser:
+  title: Mạng lưới 128 Không gian Văn hóa Sáng tạo
+
+# The talks and the video are in data/media.yaml.
+media:
+  title: Tọa đàm & Media
+
+# The closing call to collaborate (data/collaborate.yaml has the three flows).
+collaborate:
+  title: Đề xuất Hợp tác
+  lead: Tham gia mạng lưới

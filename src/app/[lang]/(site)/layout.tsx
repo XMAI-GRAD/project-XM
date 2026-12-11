@@ -19,7 +19,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
       <header className={s.topbar}>
         <nav aria-label={nav.label}>
           <Link href={`/${lang}`} className={s.brand}>
-            {site.brand[lang]}
+            {site.brand}
           </Link>
         </nav>
       </header>

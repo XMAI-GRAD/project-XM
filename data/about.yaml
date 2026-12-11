@@ -1,0 +1,68 @@
+# Giới thiệu (SPEC Part 1, Screens → Giới thiệu). Source: the brief, page 3.
+
+heading: Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO
+
+# The brief asks for the article at hanoicreativecity.com/gioi-thieu-2. Until its final
+# text is supplied, these are v1's paragraphs condensed from that same article.
+intro:
+  - Từ Thăng Long hơn nghìn năm trước, Hà Nội lớn lên giữa 20 con sông, trên 3.329 km², và nay là nhà của 7,9 triệu người. Thành phố giữ hàng nghìn di sản, 1.350 làng nghề và một cộng đồng nhà thiết kế, nghệ sĩ, nhà đổi mới đang lớn dần.
+  - Năm 1999, UNESCO vinh danh Hà Nội là Thành phố vì Hòa bình. Hai mươi năm sau, thành phố chọn đặt thiết kế sáng tạo vào trung tâm của phát triển bền vững, với mục tiêu trở thành một trung tâm sáng tạo hàng đầu Đông Nam Á.
+  - Là thành viên Mạng lưới Thành phố Sáng tạo UNESCO, Hà Nội hợp tác với Berlin, Seoul, Kobe, Singapore và nhiều thành phố khác, dùng thiết kế để gìn giữ di sản, giải các bài toán đô thị và khuyến khích người trẻ theo đuổi thiết kế, đổi mới.
+
+founding: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội thành lập theo Quyết định số 5067/QĐ-UBND ngày 27/9/2024 của Ủy ban nhân dân Thành phố Hà Nội, chính thức hoạt động từ tháng 12/2024, đặt trong khuôn viên Bảo tàng Hà Nội.
+
+timeline:
+  title: Mốc thời gian
+  items:
+    - year: "2019"
+      body: Hà Nội gia nhập Mạng lưới Thành phố Sáng tạo UNESCO, lĩnh vực Thiết kế
+    - year: "2021"
+      body: Tuần lễ Khơi nguồn Sáng tạo lần đầu
+    - year: "2022"
+      body: Lễ hội Thiết kế Sáng tạo thành thường niên; Nghị quyết 09-NQ/TU
+    - year: "2023"
+      body: Lễ hội mở rộng ra bảy điểm di sản ven sông
+    - year: "2024"
+      body: Thành lập Trung tâm Điều phối và Mạng lưới Không gian Sáng tạo
+    - year: "2025"
+      body: Ra mắt Quỹ Hỗ trợ và Giải thưởng Sáng tạo
+
+# Five roof shapes from 1049 to 2010, in the brief's order. Each pairs with a field
+# (data/fields.yaml, `roof`).
+roofs:
+  title: Triết lý 5 Nếp Mái Hà Nội
+  lead: Trình bày trực quan 5 dáng mái từ 1049 đến 2010, giải mã mối liên kết giữa lịch sử kiến trúc và 5 lĩnh vực đương đại.
+  items:
+    - slug: chua-mot-cot
+      name: Chùa Một Cột
+    - slug: dinh-mong-phu
+      name: Đình Mông Phụ
+    - slug: khue-van-cac
+      name: Khuê Văn Các
+    - slug: bao-tang-lich-su
+      name: Bảo tàng Lịch sử
+    - slug: bao-tang-ha-noi
+      name: Bảo tàng Hà Nội
+
+governance:
+  title: Cơ cấu Vận hành & Cổng Tải Ấn phẩm
+  lead: Giới thiệu Ban Điều phối và Hội đồng Tư vấn chuyên môn.
+  # Members are pending; each body shows its name until they arrive.
+  bodies:
+    - Ban Điều phối
+    - Hội đồng Tư vấn chuyên môn
+
+# A download without `file` shows as "Sắp có" until its PDF is in public/downloads/.
+downloads:
+  - label: Tải Brand Catalogue
+    pages: 36
+  - label: Tải Brand Profile
+    pages: 28
+
+operators:
+  title: Đơn vị vận hành
+  items:
+    - UBND Thành phố Hà Nội
+    - Sở Văn hóa và Thể thao
+    - Bảo tàng Hà Nội
+    - Tạp chí Kiến trúc

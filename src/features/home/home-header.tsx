@@ -23,7 +23,7 @@ export function HomeHeader({ lang }: { lang: Locale }) {
         href={`/${lang}#home-entry-${lang}`}
         className={`${s.at} ${s.logo}`}
         style={at(logoBox)}
-        aria-label={site.brand[lang]}
+        aria-label={site.brand}
         data-header-logo
         data-brand-return-label={home.backToHeader}
       >

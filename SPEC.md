@@ -173,21 +173,24 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 | `data/projects.yaml`    | Projects and events (detail pages, filters, Home's featured three)                                                |
 | `data/media.yaml`       | The motion-identity video, the talks and press photos                                                             |
 | `data/collaborate.yaml` | Hợp tác & Liên hệ: intro, the three flows (labels, audiences, fields), the four steps                             |
-| `data/network.yaml`     | Mạng lưới Không gian: title, lead, sample-data note                                                               |
+| `data/network.yaml`     | Mạng lưới Không gian: title, subtitle, sample-data note                                                           |
 
+- **List files** (`fields`, `services`, `projects`, `spaces`) keep their items under `items:`, next to that page's own copy (title, subtitle, status labels…).
 - **Content vs UI strings:** copy from the brief goes in YAML. Interface text goes in `src/i18n/dictionaries/vi.json`: nav labels, buttons, form labels, filter labels, empty states, aria labels.
 - When the designer changes text or images, they edit YAML and push assets. Logic code doesn't change.
 
 **Getting data:** read content only through `src/content/`, which imports the YAML as text through the bundler (so `next dev` reloads an edit) and parses it with the `yaml` package.
 
 ```ts
-getPage(name)                          // typed per page: site, home, about, collaborate, network
+getPage(name)                          // typed per page: site, home, about, sectors, projects, network, collaborate
 getFields(): Field[]                   // in file order (01–05)
+getField(slug: string): Field | undefined
 getServices(): Service[]
 getSpaces(filter?: { field?: string }): Space[]
-getProjects(filter?: { field?: string; status?: Status }): Project[]   // sorted by start date, newest first
+getProjects(filter?: { field?: string; status?: Status }): Project[]   // newest start date first; undated ones after, in file order
 getProject(slug: string): Project | undefined
-getMedia(): Media
+getFeaturedProjects(): Project[]       // Home's three, in `featured` order
+getMedia(): Media                      // the video, the talks, press photos
 fieldSlugs, spaceSlugs, projectSlugs: ReadonlySet<string>   // validate every user-supplied slug
 ```
 
@@ -250,7 +253,7 @@ interface Project {
   venue?: string;
   partners?: string[];
   schedule?: { time: string; title: string }[]; // events
-  summary: string;
+  summary?: string;
   body?: string[];
   featured?: number; // 1–3: position among Home's featured projects
   proposed?: boolean; // shown with "Dự kiến"
@@ -266,8 +269,9 @@ Text marks (`RichText`): `{glyph-…:x}` swaps `x` for a designer-drawn glyph (`
 - a `fields` entry isn't a field slug;
 - `featured` positions aren't exactly 1, 2 and 3;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
-- a required text is empty;
-- an image or download file is missing.
+- any text is empty (an optional field is left out, not left blank);
+- a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
+- an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
 
 The build logs how many spaces are `sample`.
 
