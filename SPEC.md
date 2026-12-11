@@ -1,4 +1,4 @@
-# project-xm — Spec
+# project-xm — Spec (v2)
 
 Short context, written to paste into AI prompts. It has three parts:
 
@@ -6,12 +6,13 @@ Short context, written to paste into AI prompts. It has three parts:
 2. Data & API contract
 3. Assets, color & motion
 
-If a change alters behavior described here, update this file in the same PR. Coding rules for AI live in [`AGENTS.md`](AGENTS.md).
+If a change alters behavior described here, update this file in the same PR. Coding rules for AI live in [`AGENTS.md`](AGENTS.md). The v2 build plan is [`docs/plans/2026-12-11-v2-content-and-layout.md`](docs/plans/2026-12-11-v2-content-and-layout.md).
 
 - **Repo:** https://github.com/XMAI-GRAD/project-XM (public)
-- **Board:** https://github.com/orgs/XMAI-GRAD/projects/1
-- **Feature freeze:** 2026-11-20
-- **Content source:** the content document "NỘI DUNG WEB HANOI CREATIVE CITY · bản 07/11/2026" (kept outside the repo). Its text is copied into the YAML files in `data/`.
+- **Board:** https://github.com/orgs/XMAI-GRAD/projects/2
+- **v2 deadline:** to be confirmed.
+- **Content source:** the brief "NỘI DUNG WEB HANOI CREATIVE CITY · bản 10/12/2026" (kept outside the repo). Its text is copied into the YAML files in `data/`.
+- **v1:** the first version (the "Mạch nối ngàn năm" explorer: 12 points, map, accounts, comments) is frozen on the branch `v1` at `c7169bb`. Nothing from v1's content carries into v2 unless the new brief repeats it (Part 2).
 
 ---
 
@@ -19,112 +20,139 @@ If a change alters behavior described here, update this file in the same PR. Cod
 
 ### What it is
 
-The website of **Hanoi Creative City — UNESCO City of Design**, run by the Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội. It is a graduation project by a graphic-design student. It ships as a website and an installable PWA, in Vietnamese (default) and English.
+The website of **Hanoi Creative City — UNESCO City of Design**, run by the Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội. It is a graduation project by a graphic-design student. It ships as a website and an installable PWA, **in Vietnamese only**.
 
-Its core is the content program **"Mạch nối ngàn năm"**: 12 points in three layers, matching the 12 entries of the printed guidebook one to one.
+v2 is the Centre's public front door. A visitor should be able to:
 
-| Layer     | VI   | Points | What                                          |
-| --------- | ---- | ------ | --------------------------------------------- |
-| **PLACE** | ĐỊA  | 5      | Landmarks (`d01`–`d05`)                       |
-| **TASTE** | VỊ   | 4      | Seasonal dishes, one per season (`v01`–`v04`) |
-| **CRAFT** | NGHỀ | 3      | Craft villages (`n01`–`n03`)                  |
+- understand what the Centre does (three functions, five fields, six participant groups);
+- find a member space in the **Mạng lưới 128 Không gian Văn hóa Sáng tạo**;
+- discover projects and events;
+- start a collaboration (join the network, book space at Hanoi Museum, or partner).
 
 **Motion and design are the focus; code is secondary.**
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
-- **Desktop only until 2026-11-23.** Mobile gets its own design after that date.
-- **Feel references:** das.info.vn, collectivedesign.agency/capabilities, wildyriftian.com, analogueagency.com/cases-overview.
-- **Function references:** hanoicreativecity.com (events), disannoi.vn (map).
+- **Design:** our existing design system stays: palette, ratio, Phudu + Inter, the designer's drawn glyphs, marks, logo and cursor (Part 3). v2 adopts new **layouts** and **animations** from two references (Part 3, References). There are no new comps from the designer; where a screen has no comp, it follows the references with our tokens.
+- **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
 
 ```
-/[lang]                    Home
-├── about                  About us
-├── explore                Explore: PLACE · TASTE · CRAFT
-│   └── [slug]             Point detail (12 pages)
-├── maps                   Maps: one map, three layers
-├── events                 Events: placeholder gallery
-├── join                   Join the network: two mock forms
-├── account                Profile (login required, not in the nav)
-└── login                  Login (not in the nav)
+/vi                         Trang chủ (Home)
+├── gioi-thieu              01 Giới thiệu
+├── linh-vuc-dich-vu        02 Lĩnh vực & Dịch vụ (five fields, three services)
+├── mang-luoi-khong-gian    03 Mạng lưới Không gian (map of the 128 spaces)
+├── du-an-su-kien           04 Dự án & Sự kiện
+│   └── [slug]              Project or event detail
+└── hop-tac-lien-he         05 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Layout:** every page uses the wireframe of the former prototype A: a navy side rail (logo, explore CTA), a top bar with the nav, then full-width bands. New UI builds on this frame.
-- **Header (desktop):** logo · HOME · ABOUT US · EXPLORE · MAPS · EVENTS · JOIN · search · login link or avatar.
-- **Footer:** menu, contact block, credits.
-- **`sitemap.xml`:** every public page in both languages: home, about, explore, the 12 point pages, maps, events, join. It leaves out account, login and `/auth/*`.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực, sự kiện...") · the five numbered links 01–05 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
+- **Menu:** the Menu pill opens a full-screen menu with the five numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
+- **Footer:** four columns, the credits, and a full-width **HANOI CREATIVE CITY** wordmark (Part 1, Screens).
+- **`sitemap.xml`:** every public page, including each project/event detail page.
+- **Removed from v1:** `/[lang]/explore/*`, `/maps`, `/events`, `/join` and `/about`, with no redirects. `/en/*` no longer exists. Accounts and login are not yet specified for v2 (Open below).
 
 ### Screens
 
-| Screen       | Route                    | Content                                                                                                                                                                                                                               |
-| ------------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home         | `/[lang]`                | Hero (tagline, intro, [Explore the map] · Join). Block 1: intro + three overlapping circles (State · Artists · Public). Block 2: map teaser with the three layers. Block 3: next 3 events. Block 4: join (Individual · Organization). |
-| About        | `/[lang]/about`          | UNESCO intro, three roles, five fields, timeline, operators                                                                                                                                                                           |
-| Explore      | `/[lang]/explore`        | Tabs PLACE · TASTE · CRAFT, [List view], empty state                                                                                                                                                                                  |
-| Point detail | `/[lang]/explore/[slug]` | Info row · headline · hook · price, address and directions link · photo · story · audio · fact · nearby · the layer's other points · comments (two-column memory prompt and thread)                                                   |
-| Maps         | `/[lang]/maps`           | One map, three layers, tap to switch layer. Free-form (Part 3, Map)                                                                                                                                                                   |
-| Events       | `/[lang]/events`         | Placeholder gallery (below)                                                                                                                                                                                                           |
-| Join         | `/[lang]/join`           | Individual and Organization mock forms (below)                                                                                                                                                                                        |
-| Profile      | `/[lang]/account`        | Login required: display name, favorites list, sign out                                                                                                                                                                                |
+Each screen lists its sections in order. The layout source for each is in the plan.
 
-Supporting routes:
+**Home (`/vi`)**
 
-| Route            | Purpose                 |
-| ---------------- | ----------------------- |
-| `/[lang]/login`  | "Continue with Google"  |
-| `/auth/callback` | OAuth return            |
-| localized 404    | Unknown paths and slugs |
+1. **Hero:**
+   - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI · UNESCO City of Design";
+   - the headline "ĐIỀU PHỐI NGUỒN LỰC. KẾT NỐI SÁNG TẠO HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to `/vi/mang-luoi-khong-gian`, **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
+   - the **three core functions** as a switcher, "01 / 03 Điều phối · 02 / 03 Kết nối · 03 / 03 Cung cấp Dịch vụ". It advances automatically with a progress line and shows the selected function's text.
+2. **Media reel:** the 20-second motion-identity video in a card that grows to full width on scroll. It shows a placeholder until the video exists.
+3. **Five fields:** a list of the five fields with big rows. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link.
+4. **Featured projects:** a giant word over an image strip, then the **three featured projects** as stacked cards (01/03–03/03): Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên.
+5. **Network:** the manifesto "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.", the **six participant groups** as cards, and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
+6. **Network teaser:** a statement with an animated graph of linked nodes, and a CTA to the network map.
+7. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
+8. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
 
-The old routes `/[lang]/heritage/[slug]`, `/[lang]/map`, `/[lang]/articles/[slug]` and `/[lang]/proto/*` are removed, with no redirects: the site never launched.
+**Giới thiệu (`/vi/gioi-thieu`)**
 
-**Explore behavior:**
+- **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
+- **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
+- **"Triết lý 5 Nếp Mái Hà Nội":** five roof shapes from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội), each tied to one of the five fields.
+- **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Catalogue, 36 pages, PDF; Brand Profile, 28 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
+- **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
 
-- **[Directions]** links internally to `/<lang>/maps?to=<slug>` (opens the in-app map in walking-routes mode with the point preselected as destination). No API key.
-- **Search (header)** matches point names in the current language, ignoring case and diacritics. Results link to the point detail.
+**Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
 
-**Events (placeholder):**
+- An editorial two-column page.
+  - **Left column (sticky):** an index 01–05 and the active field's roof module and image.
+  - **Right column:** the long content.
+- **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
+- **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-- A gallery of event cards in the spirit of hanoicreativecity.com/su-kien, designed better.
-- Cards show image · date · title · place. Data comes from `data/events.yaml` and is placeholder only.
-- Until an event has a photo, its frame shows an accent fill with an "Image" chip, like the point panels.
-- Cards are not links. There are no filters, no detail pages, no registration and no calendar export.
-- Home block 3 shows the first 3 events by date. With no events, both show the empty text.
+**Mạng lưới Không gian (`/vi/mang-luoi-khong-gian`)**
 
-**Join (mock):**
+- An interactive mini map of the member spaces, on our own map artwork (Part 3, Map).
+- A list beside the map, filterable by field and searchable by name or address. Selecting a space in either place highlights it in both and opens its card.
+- A space marked `sample` (a placeholder until the real roster arrives) shows "Dữ liệu mẫu" on its card. While any exist, the page says it contains sample data.
 
-- Two forms. **Individual:** full name · email · field · portfolio link · project description (≤ 300 chars). **Organization:** organization name · contact person · email · field · size · collaboration needs.
-- "Field" is a select of the five fields: Design, Architecture, Fine arts, Performing arts, Crafts.
-- Native validation only (`required`, `type="email"`, `maxlength`).
-- **Submit sends nothing:** no Server Action, no DB write, no email, no login. It swaps the form for a "sent" message.
+**Dự án & Sự kiện (`/vi/du-an-su-kien`)**
+
+- **Two filter rows:** the five fields, and the status (**Đang diễn ra · Sắp tới 2027 · Đã thực hiện 2024–2026**). Filters live in the URL query (`?linh-vuc=<field slug>&trang-thai=<status>`).
+- **Group 1, the four proposed key events of 2027:** Lễ hội Thiết kế Sáng tạo 2027 – Nhịp Đô Thị Mới · Nhạc hội Âm Vang Kinh Kỳ · Tết Sáng Tạo Hà Nội · Tuần lễ Sân Khấu Mở Hà Nội.
+- **Group 2, the project archive 2024–2026:** projects across the five fields.
+- **Group 3, the media & dialogue library:** the motion-identity video, recordings of the talks, and press photos.
+
+**Project or event detail (`/vi/du-an-su-kien/[slug]`)**
+
+- A header with the title, subtitle, field mark, dates, venue and partners.
+- For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form.
+- The body and an image gallery.
+
+**Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
+
+- **Three flow cards**, each opening a **multi-step form**. `?luong=1|2|3` opens one directly.
+  - **Luồng 01, join the 128-space network** (creative hubs, galleries, craft workshops, university spaces): unit name · field · address · activity profile.
+  - **Luồng 02, book space and co-organise at Hanoi Museum** (artists, curators, cultural organisations): indoor or outdoor zone · expected dates · proposal summary.
+  - **Luồng 03, business, international and press partnerships** (sponsors, UCCN partners, cultural institutes, media): organisation · contact · partnership type · message.
+- **The four-step process:** (01) online receipt → (02) expert consultation through the Advisory Council → (03) coordination of space, procedures and partners → (04) delivery and communications.
+
+**Footer (every page)**
+
+- **Column 1, headquarters:** the Hanoi Museum grounds, Phạm Hùng, Hà Nội · 09:00–17:00 (Tuesday–Sunday) · hotline 0984 997 579.
+- **Column 2, specialist contacts:** Ban Điều phối Mạng lưới (`mangluoi@`), Ban Dịch vụ Không gian (`khonggian@`), Hợp tác Quốc tế (`hoptac@`), all at `hanoicreativecity.com`.
+- **Column 3, official channels:** Facebook · Instagram · YouTube · LinkedIn. A channel without a URL yet shows as plain text.
+- **Column 4, legal:** the supervisory body, Sở Văn hóa và Thể thao TP. Hà Nội · Member of the UNESCO Creative Cities Network, Design (since 2019).
+- **Credits:** "© 2026 Hanoi Creative City." and the team's signature line, kept from v1.
+- The full-width **HANOI CREATIVE CITY** wordmark.
+
+Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 
 ### Flows
 
-- **Browse:** everything is readable without logging in.
-- **Header:** signed in, it shows the Google avatar and display name, linking to `/[lang]/account`. Signed out, it shows a login link.
-- **Profile while signed out:** `/[lang]/account` redirects to `/[lang]/login?next=/[lang]/account`.
-- **Comment on a point while signed out:**
-  1. The user is sent to log in with Google.
-  2. They land back on the same page.
-- **Language:** Vietnamese (`/vi/…`, default) and English (`/en/…`) routes (Part 3); no VI/EN toggle in the header.
+- **Browse:** every page is readable without logging in.
+- **Search (header):** matches spaces (name, address), fields (short and long names) and projects/events (title), ignoring case and diacritics. Results are grouped by type and link to the space on the map, the field's anchor, or the detail page.
+- **Forms:**
+  - native validation (`required`, `type="email"`, `maxlength`);
+  - moving between steps keeps the answers;
+  - after submitting, a confirmation explains the four steps;
+  - where submissions go is open (below).
+- **Downloads:** a plain link to the PDF in `public/downloads/`.
+
+### Open (not yet specified)
+
+These are decided after the new UI is reviewed, and this spec gets updated then. Until that review, the plan's UI phase builds without them.
+
+- Accounts and login for v2, and what (if anything) people can save or comment on.
+- Where the collaboration forms and event registration submit, and who receives them.
 
 ### Out of scope
 
-- Mobile layouts (until 2026-11-23)
-- CMS or admin dashboard (an admin only deletes comments, on the site)
-- Articles
-- Event detail pages, filters, registration, calendar export
-- Real form submission (Join), contact form
-- Map APIs, tile services or API keys
-- [Near me] and point coordinates (`geo`)
+- English or any other language; runtime machine translation
+- Map APIs, tile services, API keys, routing or directions
+- 3D/WebGL rendering
+- CMS or admin dashboard
 - Offline mode, push notifications
 - Dark/light mode (one designed theme only)
 - E2E tests
-- Runtime machine translation
-- Email/password login (needs a domain)
-- Comment edit, nested replies (more than one level) or reporting
-- Visits/journey tracking
-- Account deletion, analytics
+- Analytics
 
 ---
 
@@ -132,206 +160,135 @@ The old routes `/[lang]/heritage/[slug]`, `/[lang]/map`, `/[lang]/articles/[slug
 
 ### Content: YAML in `data/`
 
-One YAML file per page, plus one file per layer for the points.
+All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief repeats something v1 already had, the v1 text is reused as is: the founding paragraph, the timeline, the operators, the headquarters address, the hours and the hotline.
 
-| File                     | Holds                                                                          |
-| ------------------------ | ------------------------------------------------------------------------------ |
-| `data/site.yaml`         | Brand name, full name, tagline, motto (long and short), contact block, credits |
-| `data/home.yaml`         | Home hero and blocks 1 and 4                                                   |
-| `data/about.yaml`        | About page                                                                     |
-| `data/explore.yaml`      | Explore title and lead                                                         |
-| `data/maps.yaml`         | Maps title, lead, and the one-line intro per layer (also used by home block 2) |
-| `data/points/place.yaml` | The 5 PLACE points                                                             |
-| `data/points/taste.yaml` | The 4 TASTE points                                                             |
-| `data/points/craft.yaml` | The 3 CRAFT points                                                             |
-| `data/events.yaml`       | Placeholder events (home block 3 and the events page)                          |
-| `data/join.yaml`         | Join intro, audiences, benefits, steps                                         |
+| File                    | Holds                                                                                                             |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `data/site.yaml`        | Brand, full name, designation, quick-contact email, footer columns, social channels, credits, signature           |
+| `data/home.yaml`        | Home: hero, the three functions, section titles, manifesto, figures, the six groups, CTAs                         |
+| `data/about.yaml`       | Giới thiệu: heading, introduction, founding paragraph, timeline, the five roofs, governance, downloads, operators |
+| `data/fields.yaml`      | The five fields (shared by Home, Lĩnh vực & Dịch vụ, filters and search)                                          |
+| `data/services.yaml`    | The three service groups and the service CTA                                                                      |
+| `data/spaces.yaml`      | The member spaces of the network (sample entries until the roster arrives)                                        |
+| `data/projects.yaml`    | Projects and events (detail pages, filters, Home's featured three)                                                |
+| `data/media.yaml`       | The motion-identity video, the talks and press photos                                                             |
+| `data/collaborate.yaml` | Hợp tác & Liên hệ: intro, the three flows (labels, audiences, fields), the four steps                             |
+| `data/network.yaml`     | Mạng lưới Không gian: title, lead, sample-data note                                                               |
 
-- **Content vs UI strings:** copy from the content document goes in YAML. Interface text goes in the dictionaries (Part 3, Languages): nav labels, buttons, form labels, info-bar labels ("What to order", "Price range"…), empty states, aria labels.
-- When the designer changes text or images, they edit YAML and push assets. Logic code doesn't change. Editing on the GitHub web UI → PR → Vercel preview → merge works without installing anything.
+- **Content vs UI strings:** copy from the brief goes in YAML. Interface text goes in `src/i18n/dictionaries/vi.json`: nav labels, buttons, form labels, filter labels, empty states, aria labels.
+- When the designer changes text or images, they edit YAML and push assets. Logic code doesn't change.
 
 **Getting data:** read content only through `src/content/`, which imports the YAML as text through the bundler (so `next dev` reloads an edit) and parses it with the `yaml` package.
 
 ```ts
-getPoints(layer: Layer): Point[]      // in file order
-getPoint(slug: string): Point | undefined
-pointSlugs: ReadonlySet<string>      // validates every user-supplied slug
-getEvents(): EventCard[]              // sorted by date; added with data/events.yaml
-getPage(name)                         // typed per page in `Pages`; add a page's type when its file lands
+getPage(name)                          // typed per page: site, home, about, collaborate, network
+getFields(): Field[]                   // in file order (01–05)
+getServices(): Service[]
+getSpaces(filter?: { field?: string }): Space[]
+getProjects(filter?: { field?: string; status?: Status }): Project[]   // sorted by start date, newest first
+getProject(slug: string): Project | undefined
+getMedia(): Media
+fieldSlugs, spaceSlugs, projectSlugs: ReadonlySet<string>   // validate every user-supplied slug
 ```
 
-**Points:**
+**Shapes:**
 
 ```ts
-type Localized<T = string> = { vi: T; en: T };
-type Layer = "place" | "taste" | "craft"; // from the file name; not written in YAML
-type Season = "spring" | "summer" | "autumn" | "winter";
-
 interface Photo {
-  src: string; // "/points/<slug>/<file>.jpg"
+  src: string; // "/fields/…", "/spaces/…", "/projects/<slug>/…", "/media/…"
   temporary?: boolean; // a stand-in until the real photo arrives
   width: number;
   height: number;
-  alt: Localized;
+  alt: string;
 }
 
-/** One shape for all three layers; the layer decides how `kind` is labelled. */
-interface Point {
-  slug: string; // kebab-case, no diacritics, e.g. "hoang-thanh-thang-long"
-  code: string; // d01…, v01…, n01…; the prefix matches the layer
-  layer: Layer;
-  name: Localized;
-  headline?: Localized; // the display headline: marks for drawn letters, "\n" between lines; falls back to `name`
-  headlineIndent?: number; // comp units; indents every headline line after the first
-  shortName?: Localized; // the name in "Nearby" lines ("Hoàng thành"); falls back to `name`
-  kind: Localized; // PLACE: type of site · TASTE: dish to order · CRAFT: the craft
-  since?: Localized;
-  season?: Season; // TASTE only
-  hours: Localized;
-  price?: Localized; // PLACE and TASTE
-  address: string; // also the [Directions] query
-  hook: Localized; // the opening verse or line
-  story: Localized<string[]>; // paragraphs; also the audio transcript
-  fact: Localized; // "Little-known fact"
-  mapLocation?: {
-    latitude: number;
-    longitude: number;
-    kind: "entrance" | "venue" | "representative";
-    source: string;
-    label: Localized;
-  };
-  mapPosition?: { x: number; y: number }; // derived from mapLocation and calibration
-  nearby: { slug: string; km: number }[];
-  images: Photo[]; // the first is the cover; the second (if present) is the detail hero
-  audio?: string; // "/points/<slug>/audio-vi.mp3"; Vietnamese only
+interface Field {
+  slug: string; // "thiet-ke-ung-dung", "kien-truc-do-thi", "thu-cong-my-nghe", "nghe-thuat-bieu-dien", "my-thuat-thi-giac"
+  code: string; // "01"…"05"
+  name: string; // Home and filters: "Thiết kế ứng dụng"
+  longName: string; // detail: "Thiết kế Ứng dụng & Truyền thông Sáng tạo"
+  roof: Roof; // which of the five roofs this field pairs with
+  body: string[]; // paragraphs
+  examples: string[]; // named projects and programmes
+  image?: Photo;
 }
-```
+type Roof =
+  | "bao-tang-ha-noi"
+  | "bao-tang-lich-su"
+  | "dinh-mong-phu"
+  | "chua-mot-cot"
+  | "khue-van-cac";
 
-Text marks (`RichText`): `{glyph-…:x}` swaps `x` for a designer-drawn glyph (where `x` is what screen readers hear), and `{b:…}` renders `<strong>`.
+interface Service {
+  code: string;
+  name: string;
+  subtitle?: string;
+  body: string;
+} // subtitle: the brief's own label, e.g. "Spatial Infrastructure"
 
-**Events:**
+interface Space {
+  slug: string;
+  name: string;
+  fields: string[]; // field slugs
+  address: string;
+  district?: string;
+  mapPosition?: { x: number; y: number }; // on the map artwork; see Part 3, Map
+  sample?: boolean; // true for placeholder entries
+  image?: Photo;
+}
 
-```ts
-interface EventCard {
-  title: Localized;
-  date: string; // YYYY-MM-DD
+type Status = "dang-dien-ra" | "sap-toi" | "da-thuc-hien";
+interface Project {
+  slug: string;
+  kind: "event" | "project";
+  title: string;
+  subtitle?: string;
+  fields: string[]; // field slugs
+  status: Status;
+  date?: string; // YYYY-MM-DD; absent while "dự kiến" with no date
   endDate?: string; // YYYY-MM-DD
-  place: Localized;
-  image?: Photo; // "/events/<file>.jpg"; absent until there is a photo
+  venue?: string;
+  partners?: string[];
+  schedule?: { time: string; title: string }[]; // events
+  summary: string;
+  body?: string[];
+  featured?: number; // 1–3: position among Home's featured projects
+  proposed?: boolean; // shown with "Dự kiến"
+  images: Photo[];
 }
 ```
 
-**Pages** (`site`, `home`, `about`, `explore`, `maps`, `join`): each file's shape is typed in `src/content/`, next to its loader. Every text leaf is `Localized`.
+Text marks (`RichText`): `{glyph-…:x}` swaps `x` for a designer-drawn glyph (`x` is what screen readers hear), and `{b:…}` renders `<strong>`.
 
 **Build check.** `src/content/` validates all YAML when it loads, so **a bad edit fails the build on the Vercel preview, not on prod.** The build fails when any of these happens:
 
-- a slug or code is duplicated, or a code prefix doesn't match its layer;
-- a `nearby` slug isn't a point;
-- a `vi` field is empty;
-- an event `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
-- an image or audio file is missing.
+- a slug is duplicated within its file, or a field `code` isn't unique;
+- a `fields` entry isn't a field slug;
+- `featured` positions aren't exactly 1, 2 and 3;
+- a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
+- a required text is empty;
+- an image or download file is missing.
 
-### Database (Supabase Postgres)
+The build logs how many spaces are `sample`.
 
-RLS is on for every table. Each migration revokes Supabase's default grants from `anon` and `authenticated`, then grants back only what the policies allow.
+### Database
 
-User data is keyed by point slug. Column names from applied migrations stay as they are: `favorites.heritage_slug` holds a point slug.
-
-**`profiles` (exists)**
-
-- **Columns:** `id` (→ `auth.users`), `display_name` (≤ 100 chars), `avatar_url`, `role` (`user` | `admin`, default `user`), `created_at`.
-- **Created by:** a trigger, from Google metadata (`full_name`, else `name`, cut to 100 chars).
-- **Read:** your own row, or anyone who has commented.
-- **Update:** your own `display_name` only. The avatar comes from Google. Nobody can change `role` through the API.
-- **Admins:** grant with SQL in the dashboard: `update public.profiles set role = 'admin' where id = '<uuid>';`. `public.is_admin()` (security definer, `authenticated` only) is what policies check.
-
-**`favorites` (exists)**
-
-- **Columns:** `user_id`, `heritage_slug` (a point slug), `created_at`. PK `(user_id, heritage_slug)`.
-- **Access:** select, insert and delete on your own rows.
-
-**`comments` (exists)**
-
-- **Columns:**
-  - `id`;
-  - `user_id` → **`profiles`**, so the author can be embedded;
-  - `target_slug`: a point slug;
-  - `parent_id` → `comments`, null for a top-level comment. Replies are one level deep: a reply's parent is a top-level comment on the same slug. Deleting a comment deletes its replies (`on delete cascade`);
-  - `body`: 1–1000 chars after trim;
-  - `created_at`.
-- **Indexes:** `(target_slug, created_at desc)` for the list; `(user_id, created_at desc)` for the rate limit and the profiles check; `(parent_id)` for replies and the cascade.
-- **Access:**
-  - Read: everyone.
-  - Insert: your own comment or reply, at most 1 per 10 s, enforced by an RLS check. The same check enforces the reply rule. Clients insert only `target_slug`, `body` and `parent_id`; `user_id` defaults to `auth.uid()`, and `created_at` can't be set, so a backdated row can't get around the limit.
-  - Delete: your own, or any comment if you're an admin.
-  - No update.
-
-**`contact_submissions` (exists, unused)**
-
-It stays unused: the Join forms are mock and contact is a `mailto:` link.
-
-Moderation: an admin deletes comments on the site; each comment shows them a delete button.
-
-**`get_stats()` (RPC)**
-
-Favorite and comment counts per slug: `(slug, favorites, comments)`. Comment counts include replies. It is security definer, because `favorites` RLS only shows your own rows; it returns counts only. Callable by `anon` and `authenticated`.
+The Supabase projects and every applied migration stay as they are: `profiles`, `favorites`, `comments`, `contact_submissions` and `get_stats()` still serve the `v1` branch and production until v2 is released. **Don't drop or alter them.** v2's use of the database is open (Part 1, Open). A schema change follows `AGENTS.md`.
 
 ### API contract
 
-There are no REST endpoints. The FE calls typed Server Actions and server query functions directly. To mock, stub these functions.
-
-```ts
-type ActionError = 'unauthenticated' | 'invalid_input' | 'not_found' | 'rate_limited' | 'unknown';
-type Result<T = void> = { ok: true; data: T } | { ok: false; error: ActionError };
-
-interface CurrentUser { id: string; displayName: string; avatarUrl: string | null; isAdmin: boolean }  // isAdmin is a UI hint; RLS is the check
-interface Comment {
-  id: number;
-  body: string;
-  createdAt: string;           // ISO
-  author: { id: string; displayName: string; avatarUrl: string | null };
-  replies: Comment[];          // oldest first; always [] on a reply
-}
-interface Stats { favorites: number; comments: number }
-
-// Queries: server-only, render inside <Suspense>, throw on DB error
-getCurrentUser(): Promise<CurrentUser | null>
-getMyFavoriteSlugs(): Promise<string[]>              // [] when signed out
-getComments(slug: string): Promise<Comment[]>       // latest 50 top-level, newest first, each with all its replies
-getStats(): Promise<Record<string, Stats>>          // keyed by point slug; a missing slug means 0
-
-// Server Actions
-signInWithGoogle(formData: FormData): Promise<never>  // fields: lang, next → redirect to Google
-signOut(formData: FormData): Promise<never>           // field: lang → redirect to /[lang]
-updateProfile(prev: Result<{ displayName: string }> | null, formData: FormData): Promise<Result<{ displayName: string }>>  // field: displayName, 1–50 chars after trim
-toggleFavorite(pointSlug: string): Promise<Result<{ favorited: boolean }>>
-addComment(prev: Result | null, formData: FormData): Promise<Result>  // fields: slug, body (1–1000 chars after trim), parentId? (a top-level comment's id on the same slug, else not_found); 2nd within 10 s → rate_limited
-deleteComment(id: number): Promise<Result>            // own comments, or any if admin; else not_found
-```
-
-Every `slug` argument is checked against `pointSlugs`. The UI maps each `ActionError` to a dictionary string. Raw DB errors never reach the client.
-
-### Auth
-
-- Google OAuth through Supabase.
-- The Email provider is off in prod. While it is on, anyone with the publishable key can sign up through `/auth/v1/signup`.
-- The Email provider is on in dev, for test accounts only.
-  - Create them in the dashboard (Users → Add user, with Auto Confirm).
-  - The app has no email login UI. Test accounts sign in from scripts with `signInWithPassword`.
-- `redirectTo = <request Origin>/auth/callback?next=<path>`.
-  - Using the request's own origin keeps login working on preview URLs.
-  - The Supabase redirect allowlist must include `http://localhost:3000/**`, the production URL, and `https://*-<vercel-team>.vercel.app/**`.
-- `/auth/callback` exchanges the code and redirects to `next`.
-  - `next` must be a same-origin path (`safeNextPath`): it starts with `/` and keeps the site's origin when resolved as a URL, so `//host`, `/\host` and `/<tab>/host` fail. Otherwise the redirect goes to `/<lang>` (`/vi` in the callback).
-  - When the exchange fails, it redirects to `/vi/login?error=auth`.
-  - When `signInWithOAuth` itself fails, `signInWithGoogle` redirects to `/[lang]/login?error=auth`.
-- Avatars load through `next/image` from `lh3.googleusercontent.com` (`images.remotePatterns` in `next.config.ts`).
-- Server code authorizes with `getUser()` or `getClaims()`, never `getSession()`. Both Supabase projects use asymmetric JWT keys.
-- The Google consent screen is published "In production", with basic scopes only.
+Content comes from `src/content/` at build time. Server Actions and queries for v2 are specified with the open items in Part 1. They follow the rules in `AGENTS.md`: check the user, validate input, and return `{ ok: true, data } | { ok: false, error }`.
 
 ---
 
 ## Part 3 — Assets, color & motion
+
+### References
+
+v2 takes layout and motion from two references. It does **not** take their colors, fonts, images or text. Notes and frames are kept outside the repo, in `D:\XMAI GRAD\research\`.
+
+- **"The Dots" video** (`the-dots-video/README.md`): the page skeleton. That covers the fixed header with email, search and Menu; the hero with a three-step switcher; the media reel that grows to full width; the big-row list with hover preview; the giant word over an image strip; the stacked cards; the manifesto band with the card grid; the statement with a node graph; the horizontal card row; the big CTA; the four-column footer with a giant wordmark; and the sticky-index detail page.
+- **"Fyrtel Główna" Behance case study** (`fyrtel-glowna-reference/README.md`): the components and motion. That covers line icons that draw themselves; the icon-morph loader; the district map with hover fill; year and news cards with a wipe-up hover; the logo lockup with a sliding sub-unit name; and the event announcement layout.
 
 ### Color (source of truth)
 
@@ -350,23 +307,19 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 | `sunflower-gold` | `#fec35a` | ~5%   | Accent                                   |
 | `lime`           | `#cbdb2b` | ~5%   | Accent                                   |
 | `mauve`          | `#dbb8ff` | ~5%   | Accent                                   |
-| `mauve-100`      | `#e6cdff` | —     | Explore and point detail frame           |
+| `mauve-100`      | `#e6cdff` | —     | Light mauve surface                      |
 
-**Ratio: 20% navy ramp · 40% seashell · 40% accents** (palette confirmed by the designer, 2026-11-07). Keep it in mind when building UI without a design from the designer. Navy is for the rail, the footer and type; whole bands can use frosted blue or dark cyan.
+**Ratio: 20% navy ramp · 40% seashell · 40% accents** (palette confirmed by the designer, 2026-11-07). Keep it in mind when building from a reference.
+
+- The reference's black areas become **seashell with navy type** or **navy bands**, staying within the ratio.
+- Its lavender, yellow and blue panels become **mauve**, **lime or sunflower gold**, and **navy-400 or frosted blue**.
+- The plan holds the per-section mapping. The designer can override it.
 
 **Text on color:**
 
 - Seashell text on navy (any step) and on brick red.
 - Navy (`navy-500`) text on seashell and on every other accent.
 - Dark cyan with any text, and seashell on `navy-200`, reach only about 4:1. Use them for large or bold text only.
-
-**Layers:**
-
-| Layer | Background     | Pin            |
-| ----- | -------------- | -------------- |
-| PLACE | sunflower gold | navy-500       |
-| TASTE | brick red      | sunflower gold |
-| CRAFT | dark cyan      | brick red      |
 
 ### Theme
 
@@ -375,26 +328,30 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 
 ### Motion
 
-- **One stack for everyone: GSAP + ScrollTrigger + Lenis** (smooth scroll), through `@gsap/react` (`useGSAP`). Don't mix in Framer Motion or other animation libraries.
-- **Reduced motion:** every animation respects `prefers-reduced-motion` (`gsap.matchMedia`). Content appears with no tween, and there's no smooth scroll.
-- **Opening & rail docking:** the opening wordmark morph is scroll-scrubbed 1:1 (`scrub: true`) with no auto-snap, so the page stops wherever the user stops and Lenis smooth scroll (`wheelMultiplier: 1.0`, `lerp: 0.1`, off under reduced motion) is the only smoothing; past the opening end, the brand logo docks to the rail scrubbed directly by scroll (`power2.inOut` across ~0.48 vh total from opening end to header exit, overlapping the header's exit while holding the logo's viewport Y steady) using transform-only scaling, and secondary Home reveals are capped at ~1.4–1.6 s with shared `back.out(1.2)` overshoot and `0.5 s` edge/footer smoothing.
-- **Explore slides:** paced like home Layers (1.5 s); on arrival the layer name rises, its line draws away from the name and its caption opens, while all five gates animate as one group on a single ScrollTrigger (reversing only after all five leave the viewport and replaying together on re-entry).
-- **Point detail pages:** selecting any gate (from `/explore` or a point page's ĐỊA section) lifts the chosen photo immediately while opening its lime gate into a plain rectangle and retracting the other gates and heading (~0.45 s), resets scroll to top before measuring, and runs a content-matched FLIP (`power2.out`, ~1.15 s) into the hero before the headline, info bar and in-view story blocks reveal; direct loads play the standard arrival, and below-the-fold scroll reveals replay when scrolled back.
+- **One stack for everyone: GSAP + ScrollTrigger + Lenis** (smooth scroll), through `@gsap/react` (`useGSAP`). Don't mix in Framer Motion or other animation libraries, and no 3D/WebGL.
+- **Reduced motion:** every animation respects `prefers-reduced-motion` (`gsap.matchMedia`). Content appears with no tween, auto-advancing switchers stop, and there's no smooth scroll.
+- **Opening:** the existing opening wordmark morph into the header logo stays (scrubbed 1:1 by scroll, no auto-snap, Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). The v1 rail and its logo docking are retired with the rail.
+- **Header:** fixed. Each section declares the header colors it needs; the header switches as the section passes under it.
+- **Reference motions** (the plan says where each is used):
+  - **The Dots:** the switcher with a progress line, about 4 s per step, pausing on hover and focus; the media card growing to full width, scrubbed; the row hover fill with a round preview; the giant word holding while images scroll under it; stacked sticky cards; the node graph drifting.
+  - **Fyrtel:** line icons drawing themselves stroke by stroke; the wipe-up hover fill on cards; the sliding sub-unit lockup; map areas filling on hover.
+- Hover-only effects also play on keyboard focus. Auto-advancing motion pauses while hovered or focused, and has a visible pause control.
 
-### Images and audio
+### Images and video
 
 - Export JPG or PNG at **2400 px on the long edge**, under ~1 MB each. `next/image` resizes and serves AVIF/WebP automatically.
-- Put point files in `public/points/<slug>/` and event files in `public/events/`, with kebab-case names. Record `width`, `height` and `alt { vi, en }` in the YAML.
-- Audio: one optional Vietnamese MP3 per point, `public/points/<slug>/audio-vi.mp3`. The story text is its transcript.
+- Folders: `public/fields/`, `public/spaces/`, `public/projects/<slug>/`, `public/media/`, `public/downloads/`. Use kebab-case names, and record `width`, `height` and `alt` in the YAML.
+- Video: MP4 (H.264), under ~15 MB, with a poster image. It plays muted, inline and looped in the reel, and has controls on the media page.
 - Total: under 200 images, under 300 MB.
 - Figma files and raw exports never go in the repo (it's public).
 
 ### Map
 
-Free-form for now: the map owner picks the art, the stack and the interaction, and this spec sets no rules for them. Two limits still apply:
-
+- The network map uses our own artwork, the designer's map. The Leaflet setup and calibration code from v1 can be reused.
+- Spaces come from `src/content/`. Never keep a second copy of space data for the map.
 - No map API, tile service or API key.
-- Points come from `src/content/`. Never keep a second copy of point data for the map.
+- A space without `mapPosition` appears in the list but not on the map.
+- If the 128 spaces fall outside the artwork's coverage, the artwork needs extending. That is a design task, not a code workaround.
 
 ### Fonts
 
@@ -406,18 +363,13 @@ Fonts must include full Vietnamese glyphs. Load them via `next/font/google` with
 | Subheading              | Phudu | `--font-display` |
 | Body text, labels, meta | Inter | `--font-body`    |
 
-### Languages (VI/EN)
+Phudu has capitals only. The reference's condensed display type maps to Phudu 800–900, and its text face to Inter.
 
-- **Routes:** every public page is served at `/vi/…` (default) and `/en/…` (the VI/EN header toggle is removed). The locale of the last page visited is remembered in the `NEXT_LOCALE` cookie set by the proxy.
-  - Shared links open in the right language.
-  - Google indexes both languages.
-  - Both versions prerender as static pages.
-- **First visit to `/`:** the language comes from the cookie, then the browser's `Accept-Language`, then `vi`.
-- **Unprefixed paths:** the proxy redirects any path without a locale to `/<lang>/…`, and a wrong-case locale (`/EN/maps`) to lowercase. These paths keep no prefix: `/auth/*`, `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, and Next internals (`/_*`).
-- **Content:** every text field is `{ vi, en }` in the YAML. `vi` is the source and is required. `en` may stay empty (`""` or `[]`) until the team translates it: the page then shows the Vietnamese, and the build logs how many fields are untranslated. The content document's appendix fixes the English names of the layers and points.
-- **UI strings:** they live in `src/i18n/dictionaries/vi.json` and `en.json`, with the same keys in both.
-- **Slugs:** one slug per item, shared by both languages, with no diacritics.
-- **English copy:** the team writes it. No runtime machine translation.
+### Language
+
+- Vietnamese only. `src/i18n/config.ts` lists one locale, `vi`. Routes stay under `/vi/…`, and the proxy redirects `/` and unprefixed paths there.
+- UI strings live in `src/i18n/dictionaries/vi.json`.
+- Slugs have no diacritics.
 
 ---
 
@@ -431,49 +383,25 @@ Fonts must include full Vietnamese glyphs. Load them via `next/font/google` with
 
 - **Free tiers only:** Vercel Hobby, Supabase Free, GitHub Free.
 - **Env vars:**
+  - `NEXT_PUBLIC_SITE_URL` (production and local)
   - `NEXT_PUBLIC_SUPABASE_URL`
   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-  - `NEXT_PUBLIC_SITE_URL` (production and local)
 - **Branches:**
   - `main`: production. It only gets release PRs from `dev`.
-  - `dev`: development. Branch off `dev` (any name), open a PR into `dev`, and squash merge.
-  - Both branches are protected by rulesets: changes go through a PR, with no force-push or deletion. Squash is the only merge method on `dev`; merge commit is the only one on `main`.
+  - `dev`: development of v2. Branch off `dev` (any name), open a PR into `dev`, and squash merge.
+  - `v1`: the frozen v1 snapshot (`c7169bb`). Never commit to it.
+  - `main` and `dev` are protected by rulesets: changes go through a PR, with no force-push or deletion. Squash is the only merge method on `dev`; merge commit is the only one on `main`.
   - The commit format is in `AGENTS.md`.
-- **Release:**
-  1. Push new migrations to prod.
-  2. Open a PR `dev` → `main` and merge it with a merge commit.
-
-  Don't squash: a squashed release makes `dev` and `main` diverge. Env vars are set once per Vercel environment (Production/Preview), not per release.
-
-- **CI:** Prettier check, lint, typecheck and build, plus `pnpm test` for the few pure-logic tests.
-- **Deploys:** Vercel deploys previews for PRs and `dev`, and production from `main`.
-- **Migrations:**
-  - run `pnpm db:push` to dev after the PR into `dev` is approved, since the dev DB is shared;
-  - push to prod during a release, before merging into `main`.
-- **Instant navigation (opted out):**
-  - `explore/[slug]` sets `export const instant = false`.
-  - Why: the page awaits `params` at the top, outside `<Suspense>`. A click to it waits for the server before anything shows.
-  - Without the opt-out, Next's dev-only instant validation shows a red overlay. The build isn't affected, and the pages are prerendered via `generateStaticParams`, so the wait is short.
-  - To make it instant later:
-    1. Pass `params` (the Promise) to child components.
-    2. Await it inside `<Suspense>` with a content fallback.
-    3. Delete the `instant` export.
-  - See `node_modules/next/dist/docs/01-app/02-guides/instant-navigation.md`.
+- **Release:** open a PR `dev` → `main` and merge it with a merge commit. Don't squash: a squashed release makes `dev` and `main` diverge.
+- **CI:** Prettier check, lint, typecheck and build, plus `pnpm test` for the pure-logic tests.
+- **Deploys:** Vercel deploys previews for PRs, `dev` and `v1`, and production from `main`.
 - **PWA:** `manifest.ts` with 192, 512 and maskable icons. No service worker.
-- **SEO:** hreflang metadata, `sitemap.ts` (pages listed in Part 1, Sitemap), and a `robots.ts` that disallows `/auth/` and `/<lang>/account` for each locale.
+- **SEO:** Vietnamese metadata, `sitemap.ts` (pages listed in Part 1, Sitemap) and `robots.ts`.
 - **Security headers:** `nosniff`, `strict-origin-when-cross-origin`, `X-Frame-Options: DENY`.
-- Free Supabase projects pause after 7 days of inactivity.
 
 **Before the defense:**
 
-- [ ] Unpause both Supabase projects. Log in and post a comment on prod the day before.
-- [ ] Run the two-account check on prod:
-  - B can't see A's favorites.
-  - B can't delete A's comments.
-  - B can't make themself admin.
-  - Admin A can delete B's comment, and its replies go with it.
-  - A signed-out user sees the counts.
-  - A signed-out user can't comment.
 - [ ] Install the PWA on Android Chrome and iOS Safari.
-- [ ] Run Lighthouse on home and maps, in both languages.
-- [ ] Turn on the OS reduced-motion setting and check that nothing breaks.
+- [ ] Run Lighthouse on Home, Mạng lưới Không gian and Dự án & Sự kiện.
+- [ ] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances.
+- [ ] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px.

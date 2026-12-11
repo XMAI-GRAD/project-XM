@@ -72,6 +72,13 @@ components:
 
 # Design System: project-xm
 
+> **v2, 11 December 2026:**
+>
+> - **What stays:** the colors, ratio, fonts, glyphs, marks, logo, cursor and the opening morph. Tokens and type below remain current.
+> - **What's retired:** the side rail and the v1 page layouts.
+> - **Where v2 comes from:** its layouts and motion follow [SPEC.md](SPEC.md) Part 3 (References) and [the v2 plan](docs/plans/2026-12-11-v2-content-and-layout.md).
+> - **Out of date until rewritten:** the Layout, Components and Motion sections below describe v1. They get rewritten as v2 components land (plan issue 14).
+>
 > **Homepage update, 17 November 2026:** `/vi` and `/en` now use the team's extracted inline SVG components and homepage composition from `dev`, with our opening scroll/morph carried over. The canonical pipeline is `docs/lttem/svg/` → `scripts/home-art/` → `src/features/home/art/`. Read [the current implementation notes](research/design/2026-11-17-svg-homepage-migration.md) before changing artwork or animation. The earlier [source study](research/design/2026-11-16-homepage-source-study.md) remains useful design history; its image-based implementation and asset manifest are historical. Other routes retain their existing frame. SPEC reconciliation remains deferred under the owner's instruction; SPEC itself is unchanged.
 
 Colors, ratio and fonts are set in [SPEC.md](SPEC.md) Part 3. This file describes how they are used. When the two disagree, SPEC wins.
