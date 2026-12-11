@@ -21,6 +21,8 @@
   --lime-600: #c1d300;
   --mauve-600: #c68fff;
   --navy-100: #cce0f4;
+  /* The fixed header's height (src/components/site-header); pages clear it. */
+  --header-h: clamp(64px, 4.6vw, 88px);
   color-scheme: light;
 }
 

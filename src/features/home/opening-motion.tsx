@@ -545,12 +545,15 @@ export function HomeOpeningMotion({
             activeTimeline?.progress(1);
           }
         };
+        // The fixed header sits outside the board; its controls count too.
         board.addEventListener("focusin", revealFocusedContent);
+        header.addEventListener("focusin", revealFocusedContent);
         window.addEventListener("pageshow", schedule);
         return () => {
           cancelAnimationFrame(scheduled);
           observer.disconnect();
           board.removeEventListener("focusin", revealFocusedContent);
+          header.removeEventListener("focusin", revealFocusedContent);
           window.removeEventListener("pageshow", schedule);
           layout?.revert();
           host.style.removeProperty("--opening-scroll-vh");

@@ -5,7 +5,23 @@
   },
   "nav": {
     "home": "Trang chủ",
-    "label": "Điều hướng chính"
+    "label": "Điều hướng chính",
+    "about": "Giới thiệu",
+    "sectors": "Lĩnh vực & Dịch vụ",
+    "network": "Mạng lưới Không gian",
+    "projects": "Dự án & Sự kiện",
+    "collaborate": "Hợp tác & Liên hệ",
+    "menu": "Menu",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "close": "Đóng",
+    "menuLabel": "Menu trang",
+    "contactEmail": "Email liên hệ"
+  },
+  "search": {
+    "label": "Tìm kiếm",
+    "placeholder": "Tìm không gian, lĩnh vực, sự kiện...",
+    "submit": "Tìm"
   },
   "home": {
     "skipToContent": "Đến nội dung chính",
@@ -16,15 +32,8 @@
   },
   "footer": {
     "label": "Chân trang",
-    "contact": "Liên hệ",
-    "hours": "Mở cửa",
-    "phone": "Điện thoại",
-    "email": "Email",
-    "titles": {
-      "home": "Home",
-      "visit": "Visit us",
-      "contact": "Contact"
-    }
+    "hotline": "Hotline",
+    "units": "Các đầu mối của Trung tâm"
   },
   "errors": {
     "unauthenticated": "Bạn cần đăng nhập.",

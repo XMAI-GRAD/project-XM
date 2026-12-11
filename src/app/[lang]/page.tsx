@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { SiteFooter } from "@/components/site-footer";
-import { HomeHeader } from "@/features/home/home-header";
+import { SiteFooter } from "@/components/site-footer/site-footer";
+import { SiteHeader } from "@/components/site-header/site-header";
 import s from "@/features/home/home.module.css";
 import { Opening } from "@/features/home/opening";
 import { HomeOpeningMotion } from "@/features/home/opening-motion";
@@ -13,31 +13,42 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Home, interim (issue #99): the opening slide still morphs its wordmark into the
- * header logo; the v2 sections (SPEC Part 1, Screens) land from issue #102 on.
+ * Home: the opening slide morphs its wordmark into the fixed header's logo, then the
+ * v2 sections (SPEC Part 1, Screens → Home; they land from issue #102 on).
+ *
+ * The header stays outside `.home`: the opening moves the board with a transform, and
+ * `.home` is a size container (its comp units), which Chrome paints as its own stacking
+ * layer. Inside either, the fixed header would be pinned to the board or painted under
+ * the footer. It stays inside the motion host, where the opening finds its logo.
  */
 export default async function HomePage() {
   const lang = await getLocale();
   const { home } = getDictionary(lang);
   return (
     <>
-      <HomeOpeningMotion className={s.home}>
+      <HomeOpeningMotion className={s.host}>
         <HomeSectionLink
           href={`/${lang}#home-content-${lang}`}
           className={s.skipLink}
         >
           {home.skipToContent}
         </HomeSectionLink>
-        <Opening lang={lang} />
-        <div
-          className={`${s.board} ${s.interimBoard}`}
-          data-home-design="web-02"
-        >
-          <HomeHeader lang={lang} />
-          <main id={`home-content-${lang}`} tabIndex={-1} className={s.interim}>
-            <h1 className={s.interimTitle}>{home.building}</h1>
-            <p>{home.buildingNote}</p>
-          </main>
+        <SiteHeader lang={lang} id={`home-entry-${lang}`} />
+        <div className={s.home}>
+          <Opening lang={lang} />
+          <div
+            className={`${s.board} ${s.interimBoard}`}
+            data-home-design="web-02"
+          >
+            <main
+              id={`home-content-${lang}`}
+              tabIndex={-1}
+              className={s.interim}
+            >
+              <h1 className={s.interimTitle}>{home.building}</h1>
+              <p>{home.buildingNote}</p>
+            </main>
+          </div>
         </div>
       </HomeOpeningMotion>
       <SiteFooter lang={lang} />

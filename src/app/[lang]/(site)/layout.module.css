@@ -1,27 +1,13 @@
-/* Interim frame (issue #99): a top bar, the page, the footer. Colors: SPEC Part 3. */
+/* The v2 frame for every page but Home: the page clears the fixed header. */
 .shell {
-  --pad: clamp(16px, 2.4vw, 32px);
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
   overflow-x: clip;
 }
 
-.topbar {
-  padding: 16px var(--pad);
-  border-bottom: 1px solid var(--navy-500);
-}
-
-.brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.5rem;
-  line-height: 1;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
 .main {
   flex: 1;
-  padding: clamp(48px, 8vw, 120px) var(--pad);
+  padding: calc(var(--header-h) + clamp(32px, 6vw, 96px))
+    clamp(16px, 2.2vw, 42px) clamp(48px, 8vw, 120px);
 }

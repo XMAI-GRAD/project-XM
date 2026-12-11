@@ -1,0 +1,138 @@
+/* The v2 footer: a navy band (our design), four columns and the full-width wordmark
+   (layout from the "The Dots" reference). */
+
+.footer {
+  position: relative;
+  z-index: 2;
+  background: var(--navy-500);
+  color: var(--seashell);
+}
+.inner {
+  --gutter: clamp(16px, 2.2vw, 42px);
+  display: grid;
+  gap: clamp(40px, 5vw, 96px);
+  padding: clamp(64px, 8vw, 160px) var(--gutter) clamp(12px, 1.4vw, 28px);
+}
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer :focus-visible {
+  outline-color: var(--seashell);
+}
+
+/* The lockup: logo / a unit's name. */
+.lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 28px);
+}
+.logo {
+  display: block;
+  width: clamp(140px, 12vw, 232px);
+}
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.slash {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 4.4vw, 84px);
+  line-height: 1;
+  color: var(--mauve);
+}
+.lockupUnits {
+  display: grid;
+  overflow: clip;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 32px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.lockupUnit {
+  grid-area: 1 / 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lockupUnit + .lockupUnit {
+    visibility: hidden;
+  }
+}
+
+/* Four columns, stacking on narrow screens. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 2.4vw, 48px);
+}
+.title {
+  margin: 0 0 1em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(13px, 0.9vw, 17px);
+  color: color-mix(in srgb, var(--seashell) 62%, transparent);
+}
+.lines {
+  display: grid;
+  gap: 0.35em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+  font-size: clamp(14px, 0.94vw, 18px);
+  line-height: 1.35;
+}
+.unit {
+  display: grid;
+}
+.unit > span {
+  font-weight: 600;
+}
+.channels {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+@media (max-width: 1023px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 559px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--seashell) 30%, transparent);
+  font-size: clamp(12px, 0.8vw, 15px);
+}
+.credits p {
+  margin: 0;
+}
+
+/* The wordmark: Phudu at its heaviest, stretched to the full width. */
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.wordmark text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 164px;
+  fill: var(--seashell);
+}
