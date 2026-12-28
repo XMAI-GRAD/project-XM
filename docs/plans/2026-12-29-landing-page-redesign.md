@@ -101,7 +101,7 @@ Two tasks in the same wave touch different files, so they can run at the same ti
   - `<LazyPhotos />`: gives each `image[data-href]` its `href` when its drawing is within one screen of the viewport.
   - CSS classes `type-page-title`, `type-headline`, `type-subheading`, `type-number`, `type-body`, `type-kicker` (DESIGN.md 2.C) and `columns` (the 4 / 8 / 12 column grid of 2.E). Variables `--grid-margin`, `--grid-gutter`, `--section-y` (never plain `--gutter`: ten old style files set their own), and all 21 colors plus `--cobalt-line`.
 
-- [ ] **Step 1: Write the failing test** `src/components/brand/art.test.ts`. **Output:** the file.
+- [x] **Step 1: Write the failing test** `src/components/brand/art.test.ts`. **Output:** the file.
 
 ```ts
 const dir = new URL("./art/", import.meta.url);
@@ -183,15 +183,15 @@ test("the wordmark and the header logo have the same 17 letters", () => {
 });
 ```
 
-- [ ] **Step 2: Run it.** `node --experimental-strip-types --test src/components/brand/art.test.ts`. **Output:** four failures, the first `0 !== 30`.
-- [ ] **Step 3: Write the converter.** `node scripts/brand-art/build.mjs <designer set>/picked`. For each manifest entry it runs `npx --yes svgo@4`, maps the hex values to tokens (the table in SPEC Part 3), removes `id`s, renames attributes for JSX, points halftones at their served path, and writes the component. **Output:** the two scripts and 30 generated files.
+- [x] **Step 2: Run it.** `node --experimental-strip-types --test src/components/brand/art.test.ts`. **Output:** four failures, the first `0 !== 30`.
+- [x] **Step 3: Write the converter.** `node scripts/brand-art/build.mjs <designer set>/picked`. For each manifest entry it runs `npx --yes svgo@4`, maps the hex values to tokens (the table in SPEC Part 3), removes `id`s, renames attributes for JSX, points halftones at their served path, and writes the component. **Output:** the two scripts and 30 generated files.
   - SVGO settings: `floatPrecision: 2`, `multipass: true`, `preset-default` with `cleanupIds`, `collapseGroups`, `mergePaths`, `convertColors`, `moveElemsAttrsToGroup`, `moveGroupAttrsToElems` and `removeHiddenElems` off. These settings were tried on 18 of the files: no shape or layer is lost, and all of Home's drawings together compress to about 42 KB. Rounding the numbers without SVGO gives about 150 KB.
   - An unknown hex value stops the script with the file name.
   - Every component is `aria-hidden="true" focusable="false"` and spreads its props on `<svg>`. A drawing with a halftone writes `data-href`, or `href` when `eager` is set.
   - Manifest extras: drop the `badge-*` layers of `milestones`; tag the logo paths. In `logo-compact`, paths 0–13 are letters 0–13, 14 **and** 15 are letter 14, 16 is 15, 17 is 16; then 18 is the roof, 19 the base, 20 the middle tier. In `logo-symbol`, 0 is the roof, 1 the base, 2 the middle tier. In `logo-wordmark`, paths 0–19 are the UNESCO line (`data-tagline`) and 20–36 are letters 0–16.
-- [ ] **Step 4: Add the tokens and classes to `globals.css`** next to the old ones. Focus ring: `--cobalt-700`, and `--ivory` inside `[data-header="cobalt"]` and `[data-theme="cobalt"]`. `::selection`: ivory on `--cobalt-500`. Leave the body color, cursor and `.meta` for Task 15. **Output:** the diff.
-- [ ] **Step 5: Run the test again.** **Output:** 4 passing.
-- [ ] **Step 6: Finish.** The page itself must look unchanged. Also render the 30 drawings on one temporary page and compare them with `picked/preview.png` and `preview-2.png`, then delete that page. Commit: `feat(brand): add the designer's palette, type roles and drawings`
+- [x] **Step 4: Add the tokens and classes to `globals.css`** next to the old ones. Focus ring: `--cobalt-700`, and `--ivory` inside `[data-header="cobalt"]` and `[data-theme="cobalt"]`. `::selection`: ivory on `--cobalt-500`. Leave the body color, cursor and `.meta` for Task 15. **Output:** the diff.
+- [x] **Step 5: Run the test again.** **Output:** 4 passing.
+- [x] **Step 6: Finish.** The page itself must look unchanged. Also render the 30 drawings on one temporary page and compare them with `picked/preview.png` and `preview-2.png`, then delete that page. Commit: `feat(brand): add the designer's palette, type roles and drawings`
 
 ---
 
@@ -209,7 +209,7 @@ test("the wordmark and the header logo have the same 17 letters", () => {
   - `home.hero.title: string[]` (three lines) and `home.network.manifesto: { headline: string; body: string }`
   - New `vi.json` keys: `nav.logo` "Hanoi Creative City, về trang chủ" · `search.open` "Mở tìm kiếm" · `search.close` "Đóng tìm kiếm" · `search.seeAll` "Xem tất cả" · `home.pauseMotion` "Tạm dừng chuyển động"
 
-- [ ] **Step 1: Write the failing tests.** In the existing "empty text fails" test, change the edit to `c.home.hero.title[1] = "  "` and the pattern to `/home\.hero\.title\[1\]: empty text/`. Then add the test below. **Output:** the test file.
+- [x] **Step 1: Write the failing tests.** In the existing "empty text fails" test, change the edit to `c.home.hero.title[1] = "  "` and the pattern to `/home\.hero\.title\[1\]: empty text/`. Then add the test below. **Output:** the test file.
 
 ```ts
 test("Home copy must fit the drawings it sits on", () => {
@@ -232,12 +232,12 @@ test("Home copy must fit the drawings it sits on", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`. **Output:** both tests fail, because `title` is still a string and the checks don't exist.
-- [ ] **Step 3: Change the types, the checks and the YAML.** **Output:** the diff.
+- [x] **Step 2: Run** `pnpm test`. **Output:** both tests fail, because `title` is still a string and the checks don't exist.
+- [x] **Step 3: Change the types, the checks and the YAML.** **Output:** the diff.
   - Title lines: `Điều phối nguồn lực.` / `Kết nối sáng tạo` / `Hà Nội.` Manifesto: the client's two sentences, unchanged. Remove the comments about `{gold:…}` and `{glyph-…}` marks.
   - Old hero: `text={hero.title.join(" ")}`. Old network: headline and body with a space between.
-- [ ] **Step 4: Run** `pnpm test`. **Output:** all passing.
-- [ ] **Step 5: Finish.** Home must look the same, apart from the drawn `à`, which is now plain. Commit: `feat(content): shape Home copy for the new design`
+- [x] **Step 4: Run** `pnpm test`. **Output:** all passing.
+- [x] **Step 5: Finish.** Home must look the same, apart from the drawn `à`, which is now plain. Commit: `feat(content): shape Home copy for the new design`
 
 ---
 
