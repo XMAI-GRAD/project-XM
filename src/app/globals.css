@@ -139,8 +139,12 @@ textarea {
   cursor: text;
 }
 
-a {
+/* A link with a type role keeps the role's color: those rules sit in a layer, so this
+   one would win. `:where` keeps the weight of a plain `a`. */
+a:where(:not([class*="type-"])) {
   color: inherit;
+}
+a {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1px;
 }
