@@ -1,13 +1,15 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
+import { headerTheme } from "./header-theme";
 
 /**
- * The fixed header element. It reads the section under its middle and switches its
- * colors: a section marked `data-header="dark"` (navy, a photo…) turns the header's
- * ink seashell; `data-header="mauve"` keeps the ink navy but turns the mauve Menu pill
- * navy, so it doesn't vanish into a mauve panel; anything else keeps it navy (SPEC
- * Part 3, Motion → Header).
+ * The fixed header element. It reads the section under its middle (the element under
+ * the header's vertical centre, at the screen's centre) and sets `data-theme` to that
+ * section's ground, "ivory" or "cobalt" (headerTheme). It re-reads on scroll, on resize,
+ * on a route change, and when the page's height changes (content can arrive without a
+ * scroll).
  */
 export function HeaderShell({
   id,
@@ -19,6 +21,7 @@ export function HeaderShell({
   children: ReactNode;
 }) {
   const root = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const header = root.current;
@@ -32,9 +35,9 @@ export function HeaderShell({
         .find(
           (el) => !header.contains(el) && !(el instanceof HTMLDialogElement),
         );
-      const marked =
-        under?.closest<HTMLElement>("[data-header]")?.dataset.header;
-      const theme = marked === "dark" || marked === "mauve" ? marked : "light";
+      const theme = headerTheme(
+        under?.closest<HTMLElement>("[data-header]")?.dataset.header,
+      );
       if (header.dataset.theme !== theme) header.dataset.theme = theme;
     };
     const schedule = () => {
@@ -43,12 +46,15 @@ export function HeaderShell({
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    const heights = new ResizeObserver(schedule);
+    heights.observe(document.body);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      heights.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <header
@@ -57,7 +63,7 @@ export function HeaderShell({
       tabIndex={-1}
       className={className}
       data-site-header
-      data-theme="light"
+      data-theme="ivory"
     >
       {children}
     </header>

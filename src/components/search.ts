@@ -36,20 +36,21 @@ export interface SearchEntry {
 /**
  * The header search: the entries whose terms hold every word of the query (ignoring
  * case and diacritics), grouped by kind in `resultKinds` order, at most `limit` per
- * group. Groups with no match are left out.
+ * group. `total` counts every match in the group, not only the rows shown. Groups with
+ * no match are left out.
  */
 export function findEntries(
   entries: SearchEntry[],
   query: string,
   limit = 5,
-): { kind: ResultKind; items: SearchEntry[] }[] {
+): { kind: ResultKind; items: SearchEntry[]; total: number }[] {
   const words = fold(query).split(" ").filter(Boolean);
   if (!words.length) return [];
   const hits = entries.filter((e) => words.every((w) => e.terms.includes(w)));
   return resultKinds
-    .map((kind) => ({
-      kind,
-      items: hits.filter((e) => e.kind === kind).slice(0, limit),
-    }))
+    .map((kind) => {
+      const matches = hits.filter((e) => e.kind === kind);
+      return { kind, items: matches.slice(0, limit), total: matches.length };
+    })
     .filter((group) => group.items.length);
 }

@@ -63,3 +63,25 @@ test("findEntries finds nothing for an empty query and keeps to the limit", () =
   assert.equal(findEntries(many, "khong gian")[0].items.length, 5);
   assert.equal(findEntries(many, "khong gian", 3)[0].items.length, 3);
 });
+
+test("a group keeps its total when only five rows show", () => {
+  const spaces = Array.from({ length: 8 }, (_, i) => ({
+    kind: "space" as const,
+    title: `Không gian ${i}`,
+    href: "/vi#mang-luoi",
+    terms: `khong gian ${i}`,
+  }));
+  const [group] = findEntries(spaces, "không gian");
+  assert.equal(group.items.length, 5);
+  assert.equal(group.total, 8);
+});
+
+test("an endless limit returns every row", () => {
+  const spaces = Array.from({ length: 8 }, (_, i) => ({
+    kind: "space" as const,
+    title: `Không gian ${i}`,
+    href: "/vi#mang-luoi",
+    terms: `khong gian ${i}`,
+  }));
+  assert.equal(findEntries(spaces, "không gian", Infinity)[0].items.length, 8);
+});
