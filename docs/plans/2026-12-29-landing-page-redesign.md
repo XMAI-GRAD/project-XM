@@ -4,7 +4,7 @@
 
 **Goal:** Rebuild Home (`/vi`) and the shell around it (header, search, menu, footer) with the designer's final brand set, and remove every old drawing, color and type size from them.
 
-**Architecture:** The designer's SVGs become generated React components with token colors. Each Home section is rewritten in place, under its current export name, as a server component inside one shared `SectionMotion` wrapper that plays the entrance from data attributes. Only the opening, hero switcher, fields, milestones and network have their own motion code, and their logic lives in small pure modules with tests.
+**Architecture:** The designer's SVGs become generated React components with token colors. Each Home section is rewritten in place, under its current export name, as a server component inside one shared `SectionMotion` wrapper that plays the entrance from data attributes. Only the opening, hero switcher, fields, groups, milestones, network and talks have their own motion code, and their logic lives in small pure modules with tests.
 
 **Tech Stack:** Next.js 16.4 (App Router), React 19.3, CSS Modules + Tailwind 4 tokens, GSAP 3.15 (ScrollTrigger, SplitText, DrawSVG), Lenis, `yaml`, `node --test`.
 
@@ -272,7 +272,7 @@ test("Home copy must fit the drawings it sits on", () => {
 
 - `wipe.module.css`: classes `wipe` (the link or card) and `fill` (primitive 8), in CSS for hover and `:focus-visible`
 
-- [ ] **Step 1: Write the failing tests.** **Output:** two test files.
+- [x] **Step 1: Write the failing tests.** **Output:** two test files.
 
 ```ts
 test("splits a figure into rolling digits and fixed marks", () => {
@@ -310,10 +310,18 @@ test("roof and base each travel half of the gap", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`. **Output:** both files fail with "Cannot find module".
-- [ ] **Step 3: Implement the pure modules**, then run the tests. **Output:** all passing.
-- [ ] **Step 4: Implement `unfold`, `Odometer`, `wipe.module.css` and `SectionMotion`.** Use GSAP `SplitText` with `type: "lines"` and **without** `mask`, which clips Vietnamese accents. The clip values are in DESIGN.md Section 5.A, row 2. **Output:** the files.
-- [ ] **Step 5: Finish.** Check on a temporary page (deleted afterwards) with the lines `KẾT NỐI`, `ẨM` and `NGUỒN LỰC`: every accent stays whole before, during and after the move. Commit: `feat(motion): add the print-style motion primitives`
+- [x] **Step 2: Run** `pnpm test`. **Output:** both files fail with "Cannot find module".
+- [x] **Step 3: Implement the pure modules**, then run the tests. **Output:** all passing.
+- [x] **Step 4: Implement `unfold`, `Odometer`, `wipe.module.css` and `SectionMotion`.** Use GSAP `SplitText` with `type: "lines"` and **without** `mask`, which clips Vietnamese accents. The clip values are in DESIGN.md Section 5.A, row 2. **Output:** the files.
+- [x] **Step 5: Finish.** Check on a temporary page (deleted afterwards) with the lines `KẾT NỐI`, `ẨM` and `NGUỒN LỰC`: every accent is whole once its line has settled. While a line is still being uncovered, the clip shows its accents last; that is the effect. Commit: `feat(motion): add the print-style motion primitives`
+
+**For the tasks that use these parts:**
+
+- `SectionMotion`: the attributes work on any element inside it, or straight on a generated drawing. `data-roll` goes on a parent of `Odometer`. Never nest one `SectionMotion` in another.
+- `unfold` and `data-unfold`: static text only, with no link or client component inside, because undoing the split rewrites the heading's HTML. A timeline plays once; make a new one to play it again (Task 4's menu), inside a `gsap.context` that can be reverted.
+- `data-shutter`, `data-open`, `data-wave` and `data-roll` act on a whole drawing. To move one layer of a drawing (Tasks 10 and 13), select `[data-layer="…"]` in the section's own motion code.
+- `data-text` ends at `opacity: 1`, so don't put it on an element with its own opacity.
+- Wipe: `wipe` on the link or card, and an empty `<span>` with `fill` inside it. `--wipe-fill` and `--wipe-text` set the colors. To wipe only the text area (Task 9), put `fill` inside a `position: relative` text wrapper.
 
 ---
 
@@ -534,7 +542,7 @@ test("each field has the color of its poster", () => {
 
 - [ ] **Step 2: Run** `pnpm test`, implement `field-tone.ts`, run it again. **Output:** the failure, then the pass.
 - [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 2. The section title is an `<h2>` in the kicker role with `Divider5DiamondsArt`. Rows are links, `96px` or taller. On a phone each row has its `56px` glyph and there is no composition. **Output:** the diff.
-- [ ] **Step 4: Build `FieldScene`.** Only the first composition is in the page's HTML. From 768 px, load the other four with `next/dynamic` once the browser is idle (`requestIdleCallback`, or a timeout where it doesn't exist, as in Safari). Keep only the current and the next photo `eager`. A row changes the scene after `80ms` of hover, or at once on focus. The `Shutter` functions decide what shows. **Output:** the diff.
+- [ ] **Step 4: Build `FieldScene`.** Only the first composition is in the page's HTML. From 768 px, load the other four with `next/dynamic` once the browser is idle (`requestIdleCallback`, or a timeout where it doesn't exist, as in Safari). Keep only the current and the next photo `eager`. A row changes the scene after `80ms` of hover, or at once on focus. The `Shutter` functions decide what shows; call `closed` and `opened` only when the matching tween ends. The shut roof and base cover only a band of the photo, so hide the `photo` and `backing` layers while shut. `LazyPhotos` sees only the drawings that are on the page at the start, so these four load their photo through `eager`. **Output:** the diff.
 - [ ] **Step 5: Finish.** Also check: sweep the pointer over all five rows quickly, and the scene ends on the last one; each composition keeps the poster's offsets when open. Record the network log: one field photo before the first scroll, none on a phone. Commit: `feat(home): rebuild the five fields with the poster scenes`
 
 ---

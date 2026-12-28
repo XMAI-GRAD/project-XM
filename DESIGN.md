@@ -497,6 +497,8 @@ The TVC sets the direction: hairlines first, fast snaps, staggered beats, still 
 | **6** | Diamond wave    | `0.50s`                    | `sine.inOut`                 | `scale`, `stagger: { grid: [5, 5], from: "center", amount: 0.45 }`                                                                    | Enter           |
 | **8** | Card wipe       | `0.30s`                    | `expo.out`                   | Fill rises from the bottom edge by `clipPath`; text color switches at once                                                            | Hover and focus |
 
+Two small moves have no number. A picture opens from the bottom by `clip-path` (`0.42s`, `expo.out`, `0.08s` stagger). Body text fades in last (`0.3s`, `expo.out`).
+
 **Triggers**
 
 - **Enter:** when the section's top reaches `78%` of the screen, once. Nothing replays when scrolling back. On Home use `homeEnter(target, 0.78)`, which allows for the opening.
