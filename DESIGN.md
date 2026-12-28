@@ -416,7 +416,7 @@ The brand deck allows three treatments `[print]` (deck pp. 69–70):
 
 Use one treatment per section. New project photos default to cobalt monotone in lists and natural color on the detail page.
 
-**Only two projects have a picture:** the festival (`photos/festival-pavilion.webp`) and the 128-space map (`photos/map-128.webp`), both from the brand profile with their blue set to `--cobalt-500`. Neither is committed until the right to publish it is confirmed. All others have none, and events have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
+**Only two projects have a picture:** the festival (`photos/festival-pavilion.webp`) and the 128-space map (`photos/map-128.webp`), both from the brand profile with their blue set to `--cobalt-500`. The owner confirmed on 2026-12-29 that both may be published. All others have none, and events have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
 
 | Situation                                   | Show                                                                                                                             |
 | :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |

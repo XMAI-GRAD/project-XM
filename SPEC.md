@@ -140,7 +140,6 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 ### Open (not yet specified)
 
 - Accounts and login for v2, and what (if anything) people can save or comment on. The existing sign-in code and tables stay; no page shows an account button.
-- Whether the festival photo and the 128-space map from the brand profile may be published (photographer, map license). Confirm before they are committed, because this repo is public. Until then Home shows the field drawings instead.
 - A real video for the website (Home's media reel, the media library).
 
 ### Out of scope

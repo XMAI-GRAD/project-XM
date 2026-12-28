@@ -582,7 +582,7 @@ test("a project shows its photo, then its first field, then the mandala", () => 
 - [ ] **Step 2: Run** `pnpm test`, implement it, run it again. **Output:** the failure, then the pass.
 - [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 3: three cards of 4 columns aligned at the top, each picture at its own proportions (735 : 904, 1484 : 1337, 722 : 948), so the lower edges step. Number, title, field name and status label below. The whole card is one link named by its title. Photos use `next/image`. The wipe covers the text area only. **Output:** the diff.
 - [ ] **Step 4: Finish.** Commit: `feat(home): rebuild the featured projects`
-- [ ] **Step 5: Add the two pictures, only after the owner confirms they may be published.** The repo is public, so a commit already publishes them. Until then projects 01 and 02 use the fallback of Step 1, and nothing else waits. **Output:** the owner's answer; then the two files, their `images` entries in `data/projects.yaml`, and screenshots of Home and both detail pages, whose galleries show them too. Commit: `feat(content): add the festival and map pictures`
+- [ ] **Step 5: Add the two pictures.** The owner confirmed on 2026-12-29 that both may be published. **Output:** the two files, their `images` entries in `data/projects.yaml`, and screenshots of Home and both detail pages, whose galleries show them too. Commit: `feat(content): add the festival and map pictures`
   - `public/projects/le-hoi-thiet-ke-sang-tao-ha-noi/festival-pavilion.webp`, 735 × 904, alt "Sân lát đá nhìn từ trên cao: các vách gỗ hoa văn xếp vòng quanh một bục tròn có cây ở giữa, hai người đang ngồi nghỉ".
   - `public/projects/ban-do-128-khong-gian-sang-tao/map-128.webp`, 1484 × 1337, alt "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm".
 
@@ -806,18 +806,18 @@ test("Home and the shell use nothing from the old design", () => {
 
 Say so before the task starts if you want something else.
 
-| #   | Default                                                                                                                                                                          | Task |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| D1  | Seven PRs into `dev`, each on top of the last, instead of one large PR or fifteen small ones                                                                                     | all  |
-| D2  | No browser tests in the repo (SPEC); screenshots and recorded checks instead                                                                                                     | all  |
-| D3  | "Xem tất cả" in search opens the rest of the group in place, since spaces have no list page                                                                                      | 4    |
-| D4  | Under reduced motion the opening is hidden, not shown as a still                                                                                                                 | 6    |
-| D5  | The festival photo and the map wait for the owner's OK, because pushing them to this public repo already publishes them. Later they also appear in their detail pages' galleries | 9    |
-| D6  | A 2026 milestone joins the last badge, as the print groups 2025–2026                                                                                                             | 11   |
-| D7  | On phones the opening's letters fade out and only the mark lands in the header, because the phone header has no lettering                                                        | 6    |
+| #   | Default                                                                                                                                         | Task |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
+| D1  | Seven PRs into `dev`, each on top of the last, instead of one large PR or fifteen small ones                                                    | all  |
+| D2  | No browser tests in the repo (SPEC); screenshots and recorded checks instead                                                                    | all  |
+| D3  | "Xem tất cả" in search opens the rest of the group in place, since spaces have no list page                                                     | 4    |
+| D4  | Under reduced motion the opening is hidden, not shown as a still                                                                                | 6    |
+| D5  | The festival photo and the map also appear in the galleries of their detail pages. The owner confirmed on 2026-12-29 that both may be published | 9    |
+| D6  | A 2026 milestone joins the last badge, as the print groups 2025–2026                                                                            | 11   |
+| D7  | On phones the opening's letters fade out and only the mark lands in the header, because the phone header has no lettering                       | 6    |
 
 ## Not in this plan
 
 - Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện, Hợp tác & Liên hệ. They keep their look inside the new shell. Forms that show an address, the event panel and the poster copy of the fields land with them.
 - The release PR from `dev` to `main`.
-- **Waiting for the owner:** permission to publish the festival photo and the map (SPEC Part 1, Open). It blocks only Task 9, Step 5. The field photos and halftones come from the designer's posters; this plan takes them as cleared.
+- The field photos and halftones come from the designer's posters; this plan takes them as cleared.

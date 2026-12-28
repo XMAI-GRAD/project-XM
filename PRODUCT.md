@@ -42,7 +42,7 @@ The printed brand set, brought to the web. A screen should look like it belongs 
 ## Evidence on Hand
 
 - Copy is in the content brief (bản 10/12/2026). The posters add short copy for the five fields.
-- Two projects have a picture, waiting for the right to publish it. The other projects, the events and the talks have no photos, dates or venues yet, so the design without photos is the main design.
+- Two projects have a picture. The other projects, the events and the talks have no photos, dates or venues yet, so the design without photos is the main design.
 - Do not invent visitor numbers, awards or quotes.
 
 ## Product Principles
