@@ -1,0 +1,53 @@
+/*
+ * Primitive 8, card wipe (DESIGN.md 5.A): the fill rises from the bottom edge and the text
+ * colour switches at once. Put `wipe` on the link or card and an empty
+ * <span className={w.fill} /> inside it. Set --wipe-fill and --wipe-text to change the
+ * colours. Under reduced motion only the colour changes, with no movement.
+ */
+.wipe {
+  position: relative;
+  isolation: isolate;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--wipe-fill, var(--cobalt-500));
+  clip-path: inset(100% 0 0);
+  pointer-events: none;
+}
+
+/* A card that is not itself the link wipes when the link inside it has keyboard focus. */
+.wipe:is(:focus-visible, :has(:focus-visible)) {
+  color: var(--wipe-text, var(--ivory));
+}
+.wipe:is(:focus-visible, :has(:focus-visible)) * {
+  color: inherit;
+}
+.wipe:is(:focus-visible, :has(:focus-visible)) .fill {
+  clip-path: inset(0);
+}
+/* The ring of a link inside a card sits on the fill, so it takes the text colour. */
+.wipe:has(:focus-visible) :focus-visible {
+  outline-color: var(--wipe-text, var(--ivory));
+}
+
+@media (hover: hover) {
+  .wipe:hover {
+    color: var(--wipe-text, var(--ivory));
+  }
+  .wipe:hover * {
+    color: inherit;
+  }
+  .wipe:hover .fill {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
