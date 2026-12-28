@@ -15,7 +15,8 @@
     "closeMenu": "Đóng menu",
     "close": "Đóng",
     "menuLabel": "Menu trang",
-    "contactEmail": "Email liên hệ"
+    "contactEmail": "Email liên hệ",
+    "logo": "Hanoi Creative City, về trang chủ"
   },
   "search": {
     "label": "Tìm kiếm",
@@ -27,7 +28,10 @@
     "project": "Dự án & Sự kiện",
     "sample": "Dữ liệu mẫu",
     "none": "Không tìm thấy kết quả",
-    "count": "kết quả"
+    "count": "kết quả",
+    "open": "Mở tìm kiếm",
+    "close": "Đóng tìm kiếm",
+    "seeAll": "Xem tất cả"
   },
   "home": {
     "skipToContent": "Đến nội dung chính",
@@ -35,6 +39,7 @@
     "backToHeader": "Về đầu trang chủ",
     "pauseFunctions": "Tạm dừng tự chuyển",
     "playFunctions": "Tiếp tục tự chuyển",
+    "pauseMotion": "Tạm dừng chuyển động",
     "comingSoon": "Sắp có",
     "seeAllFields": "Xem tất cả lĩnh vực",
     "viewProject": "Xem dự án",

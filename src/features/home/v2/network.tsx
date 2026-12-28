@@ -25,7 +25,9 @@ export function Network({ lang }: { lang: Locale }) {
       <h2 id="home-network-title" className="sr-only">
         {network.title}
       </h2>
-      <p className={s.manifesto}>{network.manifesto}</p>
+      <p
+        className={s.manifesto}
+      >{`${network.manifesto.headline} ${network.manifesto.body}`}</p>
       <div className={s.photo}>
         <span className={s.temporary}>{home.temporaryPhoto}</span>
         <ol className={s.groups} aria-label={home.networkGroups}>

@@ -48,8 +48,27 @@ test("isDate accepts real days only", () => {
 
 test("empty text fails", () => {
   caught(
-    errorsAfter((c) => (c.home.hero.title = "  ")),
-    /home\.hero\.title: empty text/,
+    errorsAfter((c) => (c.home.hero.title[1] = "  ")),
+    /home\.hero\.title\[1\]: empty text/,
+  );
+});
+
+test("Home copy must fit the drawings it sits on", () => {
+  caught(
+    errorsAfter((c) => c.home.hero.title.pop()),
+    /home\.hero\.title: needs exactly 3 lines \(found 2\)/,
+  );
+  caught(
+    errorsAfter((c) => c.home.network.groups.push("Nhóm thứ bảy")),
+    /home\.network\.groups: needs exactly 6 groups \(found 7\)/,
+  );
+  caught(
+    errorsAfter((c) => c.home.network.figures.pop()),
+    /home\.network\.figures: needs exactly 3 figures \(found 2\)/,
+  );
+  caught(
+    errorsAfter((c) => c.home.functions.items.pop()),
+    /home\.functions\.items: needs exactly 3 functions \(found 2\)/,
   );
 });
 
@@ -59,6 +78,10 @@ test("a paragraph that parsed as a mapping fails", () => {
       (c) => ((c.fields.items[0].body as unknown[])[0] = { "(tiêu biểu": "x" }),
     ),
     /fields thiet-ke-ung-dung body\[0\]: must be text/,
+  );
+  caught(
+    errorsAfter((c) => ((c.home.hero.title as unknown[])[0] = { a: "x" })),
+    /home\.hero\.title\[0\]: must be text/,
   );
 });
 

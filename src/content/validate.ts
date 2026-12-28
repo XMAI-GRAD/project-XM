@@ -162,6 +162,18 @@ export function validateContent(
   for (const s of statuses)
     if (!c.projects.statuses[s]) fail(`projects.statuses: missing "${s}"`);
 
+  // Home copy that sits on a drawing: each item has its own place, so counts are fixed.
+  const exactly = (where: string, list: unknown[], n: number, what: string) => {
+    if (list.length !== n)
+      fail(`${where}: needs exactly ${n} ${what} (found ${list.length})`);
+  };
+  const { hero, functions, network } = c.home;
+  texts("home.hero.title", hero.title);
+  exactly("home.hero.title", hero.title, 3, "lines");
+  exactly("home.network.groups", network.groups, 6, "groups");
+  exactly("home.network.figures", network.figures, 3, "figures");
+  exactly("home.functions.items", functions.items, 3, "functions");
+
   // Media
   file("media.video", c.media.video.src);
   photo("media.video poster", c.media.video.poster);
