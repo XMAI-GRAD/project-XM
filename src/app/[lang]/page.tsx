@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LazyPhotos } from "@/components/brand/lazy-photos";
 import { SiteFooter } from "@/components/site-footer/site-footer";
 import { SiteHeader } from "@/components/site-header/site-header";
 import s from "@/features/home/home.module.css";
@@ -37,6 +38,7 @@ export default async function HomePage() {
   return (
     <>
       <HomeOpeningMotion className={s.host}>
+        <LazyPhotos />
         <HomeSectionLink
           href={`/${lang}#home-content-${lang}`}
           className={s.skipLink}

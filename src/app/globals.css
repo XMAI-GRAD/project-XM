@@ -21,6 +21,33 @@
   --lime-600: #c1d300;
   --mauve-600: #c68fff;
   --navy-100: #cce0f4;
+  /* Brand palette (DESIGN.md 2.A): ivory ground, five field colours in 700 / 500 / 300 / 100. */
+  --ivory: #fef0ea;
+  --cobalt-700: #1d3e8b;
+  --cobalt-500: #0058a5;
+  --cobalt-300: #4a96d2;
+  --cobalt-100: #cadcf3;
+  --jade-700: #00744d;
+  --jade-500: #00966d;
+  --jade-300: #66bea2;
+  --jade-100: #cbe6e1;
+  --vermilion-700: #c41718;
+  --vermilion-500: #e14243;
+  --vermilion-300: #ed6f75;
+  --vermilion-100: #f8c7ca;
+  --amber-700: #b06916;
+  --amber-500: #ed9a00;
+  --amber-300: #f9b549;
+  --amber-100: #ffeea4;
+  --cyan-700: #007b93;
+  --cyan-500: #00a3bc;
+  --cyan-300: #6ec6d8;
+  --cyan-100: #d0eaf6;
+  --cobalt-line: rgba(0, 88, 165, 0.22);
+  /* Page grid (DESIGN.md 2.E): side margin, gutter and vertical section rhythm. */
+  --grid-margin: clamp(20px, 3.4vw, 64px);
+  --grid-gutter: clamp(12px, 1.35vw, 26px);
+  --section-y: clamp(72px, 9vw, 160px);
   /* The fixed header's height (src/components/site-header); pages clear it. */
   --header-h: clamp(64px, 4.6vw, 88px);
   color-scheme: light;
@@ -44,6 +71,29 @@
   --color-lime-600: var(--lime-600);
   --color-mauve-600: var(--mauve-600);
   --color-navy-100: var(--navy-100);
+  /* Brand palette, exposed to Tailwind utilities (bg-cobalt-500, text-jade-700, ...). */
+  --color-ivory: var(--ivory);
+  --color-cobalt-700: var(--cobalt-700);
+  --color-cobalt-500: var(--cobalt-500);
+  --color-cobalt-300: var(--cobalt-300);
+  --color-cobalt-100: var(--cobalt-100);
+  --color-jade-700: var(--jade-700);
+  --color-jade-500: var(--jade-500);
+  --color-jade-300: var(--jade-300);
+  --color-jade-100: var(--jade-100);
+  --color-vermilion-700: var(--vermilion-700);
+  --color-vermilion-500: var(--vermilion-500);
+  --color-vermilion-300: var(--vermilion-300);
+  --color-vermilion-100: var(--vermilion-100);
+  --color-amber-700: var(--amber-700);
+  --color-amber-500: var(--amber-500);
+  --color-amber-300: var(--amber-300);
+  --color-amber-100: var(--amber-100);
+  --color-cyan-700: var(--cyan-700);
+  --color-cyan-500: var(--cyan-500);
+  --color-cyan-300: var(--cyan-300);
+  --color-cyan-100: var(--cyan-100);
+  --color-cobalt-line: var(--cobalt-line);
   /* --font-display (Phudu) and --font-body (Inter) come from next/font in the layout. */
   --font-sans: var(--font-body), system-ui, sans-serif;
 }
@@ -56,8 +106,8 @@ body {
 }
 
 ::selection {
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
 
 /* The site's cursor: the two-tone blue curved triangle (public/cursor.svg), tilted
@@ -96,8 +146,11 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--navy-500);
+  outline: 3px solid var(--cobalt-700);
   outline-offset: 3px;
+}
+:is([data-header="cobalt"], [data-theme="cobalt"]) :focus-visible {
+  outline-color: var(--ivory);
 }
 
 /* Small uppercase label for codes, dates, places and other metadata. */
@@ -131,4 +184,93 @@ html.lenis body {
   transition-property: overflow;
   transition-duration: 1ms;
   transition-behavior: allow-discrete;
+}
+
+/* Brand components (DESIGN.md 2.C, 2.E). Inside a layer, so utilities and CSS modules can override them. */
+@layer components {
+  /* Type roles: Phudu 600 for page titles and headlines, Inter 400 and 600 for the rest. */
+  .type-page-title,
+  .type-headline {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--cobalt-500);
+  }
+  .type-page-title {
+    font-size: clamp(2.25rem, 4.5vw, 4.5rem);
+  }
+  .type-headline {
+    font-size: clamp(1.625rem, 2.6vw, 2.5rem);
+  }
+
+  .type-subheading,
+  .type-number,
+  .type-body,
+  .type-kicker {
+    font-family: var(--font-body), system-ui, sans-serif;
+    color: var(--cobalt-700);
+  }
+  .type-subheading {
+    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.02em;
+  }
+  .type-number {
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--cobalt-500);
+  }
+  .type-body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  .type-kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.33;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  /* On a cobalt band every type role switches to ivory together. */
+  :is([data-header="cobalt"], [data-theme="cobalt"])
+    :is(
+      .type-page-title,
+      .type-headline,
+      .type-subheading,
+      .type-number,
+      .type-body,
+      .type-kicker
+    ) {
+    color: var(--ivory);
+  }
+
+  /* Page grid: 4 columns, 8 from 768px, 12 from 1024px (DESIGN.md 2.E). */
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    width: 100%;
+    max-width: 1920px;
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+  }
+  @media (min-width: 768px) {
+    .columns {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .columns {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
 }
