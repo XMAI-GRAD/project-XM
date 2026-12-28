@@ -47,12 +47,28 @@ export function SmoothScroll() {
   const prevPathname = useRef(pathname);
 
   useEffect(() => {
-    if (prevPathname.current !== pathname) {
+    const changed = prevPathname.current !== pathname;
+    if (changed) {
       prevPathname.current = pathname;
       stopSmoothScroll();
     }
     activeLenis?.resize();
+    // A layout that outlives the page (the footer) still holds the old page's positions.
+    if (changed) ScrollTrigger.refresh();
   }, [pathname]);
+
+  // The height can also change with no new pathname (the projects filter) or after the
+  // effect above has run (late content). `true` debounces and waits for scrolling to end.
+  useEffect(() => {
+    let height = document.body.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      if (document.body.offsetHeight === height) return;
+      height = document.body.offsetHeight;
+      ScrollTrigger.refresh(true);
+    });
+    observer.observe(document.body);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia(REDUCED_MOTION);
