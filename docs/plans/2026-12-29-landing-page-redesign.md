@@ -320,6 +320,7 @@ test("roof and base each travel half of the gap", () => {
 - `SectionMotion`: the attributes work on any element inside it, or straight on a generated drawing. `data-roll` goes on a parent of `Odometer`. Never nest one `SectionMotion` in another.
 - `unfold` and `data-unfold`: static text only, with no link or client component inside, because undoing the split rewrites the heading's HTML. A timeline plays once; make a new one to play it again (Task 4's menu), inside a `gsap.context` that can be reverted.
 - `data-shutter`, `data-open`, `data-wave` and `data-roll` act on a whole drawing. To move one layer of a drawing (Tasks 10 and 13), select `[data-layer="…"]` in the section's own motion code.
+- `data-shutter` moves only the roof and base. If the drawing has something between them (`people` in Task 14), hide that layer in the section's motion code until the halves part. In Task 13 the wave already does this, because the matrix and mandala start at scale 0.
 - `data-text` ends at `opacity: 1`, so don't put it on an element with its own opacity.
 - Wipe: `wipe` on the link or card, and an empty `<span>` with `fill` inside it. `--wipe-fill` and `--wipe-text` set the colors. To wipe only the text area (Task 9), put `fill` inside a `position: relative` text wrapper.
 
@@ -393,7 +394,7 @@ test("a group keeps its total when only five rows show", () => {
 - Produces: `SiteFooter({ lang })`, unchanged for its callers, marked `data-header="cobalt"`.
 
 - [ ] **Step 1: Rebuild the footer** from DESIGN.md 7.0: four cells divided by `--cobalt-300` rules, credits, `HalfLogoArt` flush with the **right** edge behind the cells, then the name in Phudu 600 at `min(10.3vw, 198px)` on one line, `aria-hidden`, and on three lines at `22.5vw` on a phone. The logo is all ivory: set `fill` on its paths in CSS. Channels without a URL are plain text. "UNESCO City of Design" is live text beside the logo. **Output:** the diff.
-- [ ] **Step 2: Finish.** Check the footer on Home and on one legacy page. There is no unit test: this task has no logic. Commit: `feat(shell): rebuild the footer`
+- [ ] **Step 2: Finish.** Check the footer on Home and on one legacy page. This is the first real use of `SectionMotion`: on Home, check that it plays once after the opening, with Lenis on, and that it also plays after a jump to the footer by keyboard. There is no unit test: this task has no logic. Commit: `feat(shell): rebuild the footer`
 
 ---
 
