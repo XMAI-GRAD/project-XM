@@ -1,52 +1,205 @@
-/* The v2 footer: a navy band (our design), four columns and the full-width wordmark
-   (layout from the "The Dots" reference). */
+/* The v2 footer: a cobalt band, four cells divided by hairlines, the half logo at the
+   right edge and the full-width name (DESIGN.md 7.0). Tokens only. */
 
+/* The name's lines start below the footer (SectionMotion); without this the page grows while they rise. */
 .footer {
   position: relative;
   z-index: 2;
-  background: var(--navy-500);
-  color: var(--seashell);
+  overflow: clip;
+  background: var(--cobalt-500);
+  color: var(--ivory);
+  padding: clamp(48px, 6vw, 112px) 0 clamp(16px, 2vw, 32px);
+}
+.body {
+  position: relative;
 }
 .inner {
-  --gutter: clamp(16px, 2.2vw, 42px);
-  display: grid;
-  gap: clamp(40px, 5vw, 96px);
-  padding: clamp(64px, 8vw, 160px) var(--gutter) clamp(12px, 1.4vw, 28px);
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
 }
-.footer a {
-  color: inherit;
-  text-decoration: none;
-}
-.footer a:hover {
-  text-decoration: underline;
-}
-.footer :focus-visible {
-  outline-color: var(--seashell);
+.footer p {
+  margin: 0;
 }
 
-/* The lockup: logo / a unit's name. */
+/* Ivory text crosses this shape. At 0.4 over cobalt-500 it keeps 4.6:1; solid
+   cobalt-300 would be 2.9:1. */
+.half {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(150px, 18vw, 260px);
+  height: auto;
+  aspect-ratio: 99.8 / 187.71;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.logo {
+  width: clamp(140px, 12vw, 200px);
+}
+.logo svg {
+  width: 100%;
+  height: auto;
+}
+.logo svg path {
+  fill: var(--ivory);
+}
+
 .lockup {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(12px, 1.4vw, 28px);
+  gap: var(--grid-gutter);
+  margin-bottom: clamp(32px, 4vw, 64px);
 }
-.logo {
+
+/* One column below 768px, two from 768px, four from 1024px (the 12-column grid). */
+.cells {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+@media (min-width: 768px) {
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .cells {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  padding: 24px var(--grid-gutter) 24px 0;
+}
+.cell > h2 {
+  margin: 0 0 1em;
+}
+/* Hairlines: the top one on every cell; the side ones where a column divides. */
+.ruleTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--cobalt-300);
+}
+.ruleSide {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--cobalt-300);
+}
+@media (min-width: 768px) {
+  .cell {
+    padding: 24px var(--grid-gutter);
+  }
+  .cell:nth-child(2n + 1) {
+    padding-left: 0;
+  }
+  .cell:nth-child(2n) .ruleSide {
+    display: block;
+  }
+}
+@media (min-width: 1024px) {
+  .cell:nth-child(2n + 1) {
+    padding-left: var(--grid-gutter);
+  }
+  .cell:first-child {
+    padding-left: 0;
+  }
+  .cell:nth-child(n + 2) .ruleSide {
+    display: block;
+  }
+}
+
+.rule {
   display: block;
-  width: clamp(140px, 12vw, 232px);
+  height: 1px;
+  background: var(--cobalt-300);
 }
-.logo svg {
-  display: block;
-  width: 100%;
-  height: auto;
+
+.lines {
+  display: grid;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+  overflow-wrap: anywhere;
 }
-.slash {
+.unit {
+  display: grid;
+  /* Room for the email's focus ring under the unit's name. */
+  row-gap: 6px;
+}
+.unit > span {
+  font-weight: 600;
+}
+/* The link's box, and so its focus ring, is as wide as its text. */
+.unit > a {
+  justify-self: start;
+}
+
+/* Links in the cells (not the logo). */
+.footer a:not(.logo) {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.footer a:not(.logo):hover,
+.footer a:not(.logo):focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 16px;
+}
+
+/* The name: one line across the full width, Phudu 600. */
+.nameBox {
+  container-type: inline-size;
+}
+.name {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(40px, 4.4vw, 84px);
-  line-height: 1;
-  color: var(--mauve);
+  font-weight: 600;
+  /* 11.1cqw only bites when a visible scrollbar makes 10.3vw too wide. */
+  font-size: min(10.3vw, 11.1cqw, 198px);
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* The headline spacing; with it the line is 9em, the content width. */
+  letter-spacing: 0.03em;
 }
+@media (max-width: 639px) {
+  .name {
+    font-size: 22.5vw;
+    white-space: normal;
+  }
+}
+
+/* Kept for unit-lockup.tsx, which the About page still uses. */
 .lockupUnits {
   display: grid;
   overflow: clip;
@@ -63,76 +216,4 @@
   .lockupUnit + .lockupUnit {
     visibility: hidden;
   }
-}
-
-/* Four columns, stacking on narrow screens. */
-.columns {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(24px, 2.4vw, 48px);
-}
-.title {
-  margin: 0 0 1em;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: clamp(13px, 0.9vw, 17px);
-  color: color-mix(in srgb, var(--seashell) 62%, transparent);
-}
-.lines {
-  display: grid;
-  gap: 0.35em;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-style: normal;
-  font-size: clamp(14px, 0.94vw, 18px);
-  line-height: 1.35;
-}
-.unit {
-  display: grid;
-}
-.unit > span {
-  font-weight: 600;
-}
-.channels {
-  font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-}
-@media (max-width: 1023px) {
-  .columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 559px) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.credits {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding-top: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--seashell) 30%, transparent);
-  font-size: clamp(12px, 0.8vw, 15px);
-}
-.credits p {
-  margin: 0;
-}
-
-/* The wordmark: Phudu at its heaviest, stretched to the full width. */
-.wordmark {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.wordmark text {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 164px;
-  fill: var(--seashell);
 }
