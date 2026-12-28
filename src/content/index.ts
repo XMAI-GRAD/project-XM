@@ -62,7 +62,6 @@ export interface Pages {
     services: Omit<Content["services"], "items">;
   };
   projects: Omit<Content["projects"], "items">;
-  network: Content["network"];
   collaborate: Content["collaborate"];
 }
 
@@ -75,7 +74,6 @@ const pages: Pages = {
   about: content.about,
   sectors: { ...fieldsPage, services: servicesPage },
   projects: projectsPage,
-  network: content.network,
   collaborate: content.collaborate,
 };
 
@@ -89,10 +87,7 @@ export const getField = (slug: string) =>
 
 export const getServices = () => serviceItems;
 
-export const getSpaces = (filter?: { field?: string }): Space[] =>
-  filter?.field
-    ? content.spaces.items.filter((s) => s.fields.includes(filter.field!))
-    : content.spaces.items;
+export const getSpaces = (): Space[] => content.spaces.items;
 
 /** Newest first by start date; undated items follow, in file order. */
 const byDate = [...projectItems].sort((a, b) =>

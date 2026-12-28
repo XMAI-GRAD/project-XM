@@ -124,16 +124,6 @@ export function validateContent(
   );
   for (const s of spaces) {
     fieldRefs(`spaces ${s.slug}`, s.fields);
-    if (
-      s.mapPosition &&
-      !(
-        Number.isFinite(s.mapPosition.x) &&
-        Number.isFinite(s.mapPosition.y) &&
-        s.mapPosition.x >= 0 &&
-        s.mapPosition.y >= 0
-      )
-    )
-      fail(`spaces ${s.slug}: mapPosition must be two numbers ≥ 0`);
     photo(`spaces ${s.slug} image`, s.image);
   }
 

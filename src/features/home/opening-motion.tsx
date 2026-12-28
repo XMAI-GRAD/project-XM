@@ -565,7 +565,7 @@ export function HomeOpeningMotion({
           entry.removeAttribute("tabindex");
         };
       });
-      // The shared About/Explore header can navigate here while the retained home
+      // The shared header can navigate here while the retained home
       // DOM is hidden. Finish the requested entry after the motion is initialized;
       // otherwise Next sees the translated header at y=0 and skips anchor scrolling.
       const entryFrame = requestAnimationFrame(() => {

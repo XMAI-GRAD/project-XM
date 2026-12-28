@@ -11,7 +11,6 @@ const opening = "WEB-01-Opening.svg";
 const home = "01.HOME/02-Home.svg";
 const footer = "WEB-07-Footer.svg";
 const about = "02.ABOUT US/01-AboutUs.svg";
-const earth = "WEB-06-EARTH.svg";
 
 // Stable animation hooks, paired by letter rather than the export's paint order.
 const wordmarkLetters = [
@@ -77,24 +76,6 @@ export const pieces = [
     paths: ["/10"],
     note: "The tag-shaped outline of the search box.",
   },
-  {
-    name: "frame-left",
-    source: home,
-    paths: ["/57"],
-    note: "The frame, left side.",
-  },
-  {
-    name: "frame-right",
-    source: home,
-    paths: ["/61"],
-    note: "The frame, right side.",
-  },
-  {
-    name: "rail-mark",
-    source: home,
-    paths: ["/75"],
-    note: "The seashell mark on the left frame.",
-  },
 
   // Hero
   {
@@ -151,66 +132,12 @@ export const pieces = [
     paths: ["/90/13"],
     note: "The Ă of NGÀN NĂM.",
   },
-  {
-    name: "thread-line",
-    source: home,
-    paths: ["/99"],
-    note: "The line between MẠCH NỐI and NGÀN NĂM.",
-  },
-  {
-    name: "thread-pattern",
-    source: home,
-    paths: ["/89"],
-    note: "The woven pattern: navy, mauve and brick red.",
-    // The export draws it as one flat list: the lower half's six pieces, then the
-    // upper half's.
-    parts: {
-      top: ["/89/6", "/89/7", "/89/8", "/89/9", "/89/10", "/89/11"],
-      bottom: ["/89/0", "/89/1", "/89/2", "/89/3", "/89/4", "/89/5"],
-    },
-  },
-  {
-    name: "join-mark",
-    source: home,
-    paths: ["/41"],
-    note: "The icon above the join link.",
-  },
 
   // Stats band
-  { name: "stats-band", source: home, paths: ["/9"] },
-  { name: "stat-library", source: home, paths: ["/15"] },
-  { name: "stat-university", source: home, paths: ["/12"] },
-  { name: "stat-theatre", source: home, paths: ["/13"] },
-  { name: "stat-cinema", source: home, paths: ["/14"] },
 
   // Roles: Nhà nước · Nghệ sỹ · Công chúng
-  {
-    name: "roles-cluster",
-    source: home,
-    paths: ["/91"],
-    note: "The three actors as buildings, with the line that links them; clipped to the card.",
-    parts: {
-      "artists-crown": "/91/0/2/0",
-      star: "/91/0/2/1/0",
-      "state-house": "/91/0/2/1/1",
-      "state-roof": "/91/0/2/1/2",
-      artists: "/91/0/2/1/3",
-      public: "/91/0/2/1/4",
-      line: ["/91/0/2/1/5", "/91/0/2/1/6"],
-    },
-  },
-  {
-    name: "roles-line",
-    source: home,
-    paths: ["/51"],
-    note: "The line's start, from the card's left edge.",
-  },
-  { name: "roles-petal", source: home, paths: ["/24"] },
-  { name: "roles-cloud", source: home, paths: ["/95", "/96"] },
-  { name: "roles-wave", source: home, paths: ["/97"] },
 
   // Heritage numbers
-  { name: "heritage-wave", source: home, paths: ["/98"] },
 
   // Three layers
   {
@@ -219,12 +146,6 @@ export const pieces = [
     paths: ["/101/2", "/101/7"],
     note: "The À of THÀNH.",
   },
-  { name: "layer-place-line", source: home, paths: ["/42"] },
-  { name: "layer-place-shapes", source: home, paths: ["/37"] },
-  { name: "layer-taste-line", source: home, paths: ["/44"] },
-  { name: "layer-taste-shapes", source: home, paths: ["/38"] },
-  { name: "layer-craft-line", source: home, paths: ["/43"] },
-  { name: "layer-craft-shapes", source: home, paths: ["/39"] },
   {
     name: "map-mark",
     source: home,
@@ -340,19 +261,5 @@ export const pieces = [
     source: about,
     paths: ["/84"],
     note: "The frame's last slide on the right, with its bottom corner.",
-  },
-
-  // Explore · ĐỊA (SVG-06)
-  {
-    name: "explore-gate",
-    source: earth,
-    paths: ["/21/0"],
-    note: "A point's card: the lime gate its photo is cut to.",
-  },
-  {
-    name: "explore-place-line",
-    source: earth,
-    paths: ["/16"],
-    note: "The line from ĐỊA to its caption.",
   },
 ];

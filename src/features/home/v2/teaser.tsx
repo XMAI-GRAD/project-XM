@@ -10,8 +10,8 @@ import s from "./teaser.module.css";
  * Home section 7 (plan: Home 7): a lime statement with a graph of our map marks linked
  * by thin lines, drifting slowly (the "The Dots" yellow statement). A node grows into
  * a circle on hover; the photo for it isn't supplied, so the circle is a temporary
- * stand-in. This is the `#mang-luoi` anchor: the nav links here, and the network
- * map will live here (the standalone map page was dropped).
+ * stand-in. This is the `#mang-luoi` anchor: the hero CTA and the header search
+ * results land here. The graph is decorative; there is no map (SPEC Part 1, Network).
  */
 export function Teaser({ lang }: { lang: Locale }) {
   const { teaser } = getPage("home");

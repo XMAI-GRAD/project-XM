@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parse } from "yaml";
@@ -28,6 +28,15 @@ const caught = (errors: string[], pattern: RegExp) =>
 
 test("the content in data/ is valid", () => {
   assert.deepEqual(validateContent(load()), []);
+});
+
+test("no map leftovers: spaces carry no mapPosition, no network page", () => {
+  const c = load() as unknown as Record<string, unknown>;
+  const spaces = (c.spaces as { items: object[] }).items;
+  assert.ok(spaces.every((s) => !("mapPosition" in s)));
+  assert.ok(!(contentFiles as readonly string[]).includes("network"));
+  assert.ok(!existsSync(join(process.cwd(), "data", "network.yaml")));
+  assert.ok(!existsSync(join(process.cwd(), "data", "map-calibration.yaml")));
 });
 
 test("isDate accepts real days only", () => {

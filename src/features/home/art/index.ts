@@ -4,43 +4,11 @@ import { OpeningWordmark, box as openingWordmarkBox } from "./opening-wordmark";
 import { OpeningPetal, box as openingPetalBox } from "./opening-petal";
 import { Logo, box as logoBox } from "./logo";
 import { SearchFrame, box as searchFrameBox } from "./search-frame";
-import { FrameLeft, box as frameLeftBox } from "./frame-left";
-import { FrameRight, box as frameRightBox } from "./frame-right";
-import { RailMark, box as railMarkBox } from "./rail-mark";
 import { HeroSkyline, box as heroSkylineBox } from "./hero-skyline";
 import { HeroWave, box as heroWaveBox } from "./hero-wave";
 import { GlyphHeroA, box as glyphHeroABox } from "./glyph-hero-a";
 import { GlyphThreadA, box as glyphThreadABox } from "./glyph-thread-a";
-import { ThreadLine, box as threadLineBox } from "./thread-line";
-import { ThreadPattern, box as threadPatternBox } from "./thread-pattern";
-import { JoinMark, box as joinMarkBox } from "./join-mark";
-import { StatsBand, box as statsBandBox } from "./stats-band";
-import { StatLibrary, box as statLibraryBox } from "./stat-library";
-import { StatUniversity, box as statUniversityBox } from "./stat-university";
-import { StatTheatre, box as statTheatreBox } from "./stat-theatre";
-import { StatCinema, box as statCinemaBox } from "./stat-cinema";
-import { RolesCluster, box as rolesClusterBox } from "./roles-cluster";
-import { RolesLine, box as rolesLineBox } from "./roles-line";
-import { RolesPetal, box as rolesPetalBox } from "./roles-petal";
-import { RolesCloud, box as rolesCloudBox } from "./roles-cloud";
-import { RolesWave, box as rolesWaveBox } from "./roles-wave";
-import { HeritageWave, box as heritageWaveBox } from "./heritage-wave";
 import { GlyphLayersA, box as glyphLayersABox } from "./glyph-layers-a";
-import { LayerPlaceLine, box as layerPlaceLineBox } from "./layer-place-line";
-import {
-  LayerPlaceShapes,
-  box as layerPlaceShapesBox,
-} from "./layer-place-shapes";
-import { LayerTasteLine, box as layerTasteLineBox } from "./layer-taste-line";
-import {
-  LayerTasteShapes,
-  box as layerTasteShapesBox,
-} from "./layer-taste-shapes";
-import { LayerCraftLine, box as layerCraftLineBox } from "./layer-craft-line";
-import {
-  LayerCraftShapes,
-  box as layerCraftShapesBox,
-} from "./layer-craft-shapes";
 import { MapMark, box as mapMarkBox } from "./map-mark";
 import { FooterLogo, box as footerLogoBox } from "./footer-logo";
 import { AboutPetal, box as aboutPetalBox } from "./about-petal";
@@ -94,11 +62,6 @@ import {
   AboutFrameEndRight,
   box as aboutFrameEndRightBox,
 } from "./about-frame-end-right";
-import { ExploreGate, box as exploreGateBox } from "./explore-gate";
-import {
-  ExplorePlaceLine,
-  box as explorePlaceLineBox,
-} from "./explore-place-line";
 
 export type { ArtBox, ArtComponent, ArtProps } from "./types";
 export {
@@ -110,12 +73,6 @@ export {
   logoBox,
   SearchFrame,
   searchFrameBox,
-  FrameLeft,
-  frameLeftBox,
-  FrameRight,
-  frameRightBox,
-  RailMark,
-  railMarkBox,
   HeroSkyline,
   heroSkylineBox,
   HeroWave,
@@ -124,48 +81,8 @@ export {
   glyphHeroABox,
   GlyphThreadA,
   glyphThreadABox,
-  ThreadLine,
-  threadLineBox,
-  ThreadPattern,
-  threadPatternBox,
-  JoinMark,
-  joinMarkBox,
-  StatsBand,
-  statsBandBox,
-  StatLibrary,
-  statLibraryBox,
-  StatUniversity,
-  statUniversityBox,
-  StatTheatre,
-  statTheatreBox,
-  StatCinema,
-  statCinemaBox,
-  RolesCluster,
-  rolesClusterBox,
-  RolesLine,
-  rolesLineBox,
-  RolesPetal,
-  rolesPetalBox,
-  RolesCloud,
-  rolesCloudBox,
-  RolesWave,
-  rolesWaveBox,
-  HeritageWave,
-  heritageWaveBox,
   GlyphLayersA,
   glyphLayersABox,
-  LayerPlaceLine,
-  layerPlaceLineBox,
-  LayerPlaceShapes,
-  layerPlaceShapesBox,
-  LayerTasteLine,
-  layerTasteLineBox,
-  LayerTasteShapes,
-  layerTasteShapesBox,
-  LayerCraftLine,
-  layerCraftLineBox,
-  LayerCraftShapes,
-  layerCraftShapesBox,
   MapMark,
   mapMarkBox,
   FooterLogo,
@@ -230,10 +147,6 @@ export {
   aboutFrameEndLeftBox,
   AboutFrameEndRight,
   aboutFrameEndRightBox,
-  ExploreGate,
-  exploreGateBox,
-  ExplorePlaceLine,
-  explorePlaceLineBox,
 };
 
 /** Every piece by name, for pieces picked in data/ (e.g. a stat's icon). */
@@ -242,34 +155,11 @@ export const pieces: Record<string, { Art: ArtComponent; box: ArtBox }> = {
   "opening-petal": { Art: OpeningPetal, box: openingPetalBox },
   logo: { Art: Logo, box: logoBox },
   "search-frame": { Art: SearchFrame, box: searchFrameBox },
-  "frame-left": { Art: FrameLeft, box: frameLeftBox },
-  "frame-right": { Art: FrameRight, box: frameRightBox },
-  "rail-mark": { Art: RailMark, box: railMarkBox },
   "hero-skyline": { Art: HeroSkyline, box: heroSkylineBox },
   "hero-wave": { Art: HeroWave, box: heroWaveBox },
   "glyph-hero-a": { Art: GlyphHeroA, box: glyphHeroABox },
   "glyph-thread-a": { Art: GlyphThreadA, box: glyphThreadABox },
-  "thread-line": { Art: ThreadLine, box: threadLineBox },
-  "thread-pattern": { Art: ThreadPattern, box: threadPatternBox },
-  "join-mark": { Art: JoinMark, box: joinMarkBox },
-  "stats-band": { Art: StatsBand, box: statsBandBox },
-  "stat-library": { Art: StatLibrary, box: statLibraryBox },
-  "stat-university": { Art: StatUniversity, box: statUniversityBox },
-  "stat-theatre": { Art: StatTheatre, box: statTheatreBox },
-  "stat-cinema": { Art: StatCinema, box: statCinemaBox },
-  "roles-cluster": { Art: RolesCluster, box: rolesClusterBox },
-  "roles-line": { Art: RolesLine, box: rolesLineBox },
-  "roles-petal": { Art: RolesPetal, box: rolesPetalBox },
-  "roles-cloud": { Art: RolesCloud, box: rolesCloudBox },
-  "roles-wave": { Art: RolesWave, box: rolesWaveBox },
-  "heritage-wave": { Art: HeritageWave, box: heritageWaveBox },
   "glyph-layers-a": { Art: GlyphLayersA, box: glyphLayersABox },
-  "layer-place-line": { Art: LayerPlaceLine, box: layerPlaceLineBox },
-  "layer-place-shapes": { Art: LayerPlaceShapes, box: layerPlaceShapesBox },
-  "layer-taste-line": { Art: LayerTasteLine, box: layerTasteLineBox },
-  "layer-taste-shapes": { Art: LayerTasteShapes, box: layerTasteShapesBox },
-  "layer-craft-line": { Art: LayerCraftLine, box: layerCraftLineBox },
-  "layer-craft-shapes": { Art: LayerCraftShapes, box: layerCraftShapesBox },
   "map-mark": { Art: MapMark, box: mapMarkBox },
   "footer-logo": { Art: FooterLogo, box: footerLogoBox },
   "about-petal": { Art: AboutPetal, box: aboutPetalBox },
@@ -305,6 +195,4 @@ export const pieces: Record<string, { Art: ArtComponent; box: ArtBox }> = {
     Art: AboutFrameEndRight,
     box: aboutFrameEndRightBox,
   },
-  "explore-gate": { Art: ExploreGate, box: exploreGateBox },
-  "explore-place-line": { Art: ExplorePlaceLine, box: explorePlaceLineBox },
 };

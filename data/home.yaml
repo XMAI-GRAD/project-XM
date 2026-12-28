@@ -12,7 +12,7 @@ hero:
   designation: UNESCO City of Design
   title: "Điều phối nguồn lực. Kết nối sáng tạo H{glyph-hero-a:à} Nội."
   lead: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội — điểm hẹn kết nối công – tư, cung cấp hạ tầng không gian và đồng hành cùng cộng đồng sáng tạo Thủ đô.
-  # [Khám phá 128 Không gian →] opens the network map; [Đề xuất Hợp tác] the collaboration page.
+  # [Khám phá 128 Không gian →] links to the network section on Home (#mang-luoi); [Đề xuất Hợp tác] the collaboration page.
   ctas:
     network: Khám phá 128 Không gian
     collaborate: Đề xuất Hợp tác
@@ -59,7 +59,7 @@ network:
     - value: "1.000+"
       label: Nhà Sáng tạo
 
-# The teaser before the talks: the network's name, leading to the map.
+# The teaser before the talks: the network's name, in the #mang-luoi section.
 teaser:
   title: Mạng lưới 128 Không gian Văn hóa Sáng tạo
 

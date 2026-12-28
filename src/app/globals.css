@@ -100,20 +100,6 @@ a {
   outline-offset: 3px;
 }
 
-/* Layer colors (SPEC Part 3, Color): set data-layer, read --layer-bg and --layer-pin. */
-[data-layer="place"] {
-  --layer-bg: var(--sunflower-gold);
-  --layer-pin: var(--navy-500);
-}
-[data-layer="taste"] {
-  --layer-bg: var(--brick-red);
-  --layer-pin: var(--sunflower-gold);
-}
-[data-layer="craft"] {
-  --layer-bg: var(--dark-cyan);
-  --layer-pin: var(--brick-red);
-}
-
 /* Small uppercase label for codes, dates, places and other metadata. */
 .meta {
   font-size: 0.72rem;
