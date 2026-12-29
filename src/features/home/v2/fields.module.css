@@ -7,12 +7,6 @@
   padding: clamp(8px, 0.7vw, 14px);
   background: var(--navy-500);
 }
-@media (prefers-reduced-motion: no-preference) {
-  /* Slide over the reel's last screen (reel.module.css). */
-  .fields {
-    margin-top: -100svh;
-  }
-}
 .panel {
   --gutter: clamp(16px, 2.2vw, 42px);
   min-height: calc(100svh - 2 * clamp(8px, 0.7vw, 14px));
