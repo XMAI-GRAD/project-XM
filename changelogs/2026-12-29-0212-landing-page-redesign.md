@@ -9,6 +9,7 @@
   - 2026-12-29 10:41: part 4 of 7, five fields and featured projects
   - 2026-12-29 13:27: part 5 of 7, manifesto, groups, figures and milestones
   - 2026-12-29 13:36: part 6 of 7, network, talks and call to collaborate
+  - 2026-12-29 15:25: part 7 of 7, new icons, link preview picture and the normal cursor
 
 ## What changes for visitors
 
@@ -31,3 +32,8 @@
 - The talks are two printed tickets, one blue and one red. The video card is gone, until a real video exists.
 - The call to collaborate shows the drawing of people at a table beside three links. Each link opens its own form.
 - All nine sections of the landing page now have the new design.
+- The browser tab, the home screen and an installed app show the new mark on cream.
+- A shared link shows a preview picture with the new logo and part of the network drawing.
+- The pointer is your system's normal cursor again, on every page.
+- With JavaScript turned off, the header links now wrap onto their own row on a narrow screen instead of running off the edge.
+- The small numbers beside the header links are easier to read.

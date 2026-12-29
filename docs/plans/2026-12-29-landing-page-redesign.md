@@ -788,7 +788,7 @@ for (const [name, targets, left] of [
 
 - Produces: `RichText` with only `{b:…}`, which the Giới thiệu page needs later.
 
-- [ ] **Step 1: Write the failing test.** It reads every `.tsx` and `.css` file directly in `src/features/home/`, in `src/features/home/v2/` (except `field-art.ts` and what it imports), `src/components/brand/`, `src/components/site-header/`, `src/components/site-footer/` (except `unit-lockup.tsx` and its rules) and `src/app/[lang]/page.tsx`. **Output:** the test, and the list of leftovers it reports.
+- [x] **Step 1: Write the failing test.** It reads every `.tsx` and `.css` file directly in `src/features/home/`, in `src/features/home/v2/` (except `field-art.ts` and what it imports), `src/components/brand/`, `src/components/site-header/`, `src/components/site-footer/` (except `unit-lockup.tsx` and its rules) and `src/app/[lang]/page.tsx`. **Output:** the test, and the list of leftovers it reports.
 
 ```ts
 test("Home and the shell use nothing from the old design", () => {
@@ -804,18 +804,18 @@ test("Home and the shell use nothing from the old design", () => {
 });
 ```
 
-- [ ] **Step 2: Remove the leftovers** until it passes. In `home.module.css`, set the `.host` and `.home` ground to `--ivory` (until then the old ground shows for a moment while the opening fades) and the text to `--cobalt-700`, and drop `--u`, `.at`, `.section` and the other comp rules nothing uses. Then delete each unused drawing, the cursor and its CSS, and unused `vi.json` keys (`temporaryPhoto`, `talkVideo`, `talksRow`, `playFunctions`, …), checking each name with `grep` first. Keep whatever the legacy pages still import. **Output:** the passing test, and the list of deleted files.
-- [ ] **Step 3: Make the icons** from `logo-symbol.svg` on ivory; on the maskable one the mark stays inside the central 80%. Make the share image at 1200 × 630: ivory, the full logo on the left, part of the network drawing on the right. Set the theme and background colors to `#FEF0EA`. **Output:** the images, and the manifest diff.
-- [ ] **Step 4: Check the whole page.** **Output:** a table with a result for each line, attached to PR 7.
-  - [ ] Every section at rest matches its print source, side by side.
-  - [ ] The header matches the ground below it all the way down.
-  - [ ] No sideways scroll at 320 px; everything works at 200% zoom.
-  - [ ] One `<h1>`, no skipped heading level.
-  - [ ] Keyboard only, reduced motion, JavaScript off: all content is readable and reachable.
-  - [ ] Lighthouse on Home, mobile: LCP at most 2.5 s, CLS at most 0.1, accessibility 100.
-  - [ ] The four legacy pages look as they did, apart from the header and footer.
-  - [ ] SPEC's "Before the defense" list is run again. #132 ticked it for the old design, so clear the ticks and set them from this run.
-- [ ] **Step 5: Finish.** Commit: `chore(home): remove the old design and refresh the icons`
+- [x] **Step 2: Remove the leftovers** until it passes. In `home.module.css`, set the `.host` and `.home` ground to `--ivory` (until then the old ground shows for a moment while the opening fades) and the text to `--cobalt-700`, and drop `--u`, `.at`, `.section` and the other comp rules nothing uses. Then delete each unused drawing, the cursor and its CSS, and unused `vi.json` keys (`temporaryPhoto`, `talkVideo`, `talksRow`, `playFunctions`, …), checking each name with `grep` first. Keep whatever the legacy pages still import. **Output:** the passing test, and the list of deleted files.
+- [x] **Step 3: Make the icons** from `logo-symbol.svg` on ivory; on the maskable one the mark stays inside the central 80%. Make the share image at 1200 × 630: ivory, the full logo on the left, part of the network drawing on the right. Set the theme and background colors to `#FEF0EA`. **Output:** the images, and the manifest diff.
+- [x] **Step 4: Check the whole page.** **Output:** a table with a result for each line, attached to PR 7.
+  - [x] Every section at rest matches its print source, side by side.
+  - [x] The header matches the ground below it all the way down.
+  - [x] No sideways scroll at 320 px; everything works at 200% zoom.
+  - [x] One `<h1>`, no skipped heading level.
+  - [x] Keyboard only, reduced motion, JavaScript off: all content is readable and reachable.
+  - [ ] Lighthouse on Home, mobile: LCP at most 2.5 s, CLS at most 0.1, accessibility 100. Measured 2026-12-29: CLS 0 and accessibility 100 pass. LCP is 4.3 s in the default simulation (2.2 s with applied throttling), so this line does not pass.
+  - [x] The four legacy pages look as they did, apart from the header and footer.
+  - [x] SPEC's "Before the defense" list is run again. #132 ticked it for the old design, so clear the ticks and set them from this run.
+- [x] **Step 5: Finish.** Commit: `chore(home): remove the old design and refresh the icons`
 
 ---
 
