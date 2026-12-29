@@ -8,15 +8,6 @@
 
 .main {
   flex: 1;
-  --inset-top: calc(var(--header-h) + clamp(32px, 6vw, 96px));
-  --inset-x: clamp(16px, 2.2vw, 42px);
-  --inset-bottom: clamp(48px, 8vw, 120px);
-  padding: var(--inset-top) var(--inset-x) var(--inset-bottom);
-}
-
-/* Let this article use the full width without changing the layout of a sibling
-   route that Next keeps mounted during client navigation. */
-.main > [data-brand-page] {
-  margin: calc(-1 * var(--inset-top)) calc(-1 * var(--inset-x))
-    calc(-1 * var(--inset-bottom));
+  padding: calc(var(--header-h) + clamp(32px, 6vw, 96px))
+    clamp(16px, 2.2vw, 42px) clamp(48px, 8vw, 120px);
 }

@@ -1,507 +1,417 @@
-/* DESIGN.md §7.2. Each band supplies the ground under the fixed header. */
+/* Giới thiệu (src/features/about/about-page.tsx). Each section's layout comes from the
+   reference that suits it ("The Dots" typography and rows, Fyrtel cards, icon strip
+   and lockup). Colors and type follow the brand palette in SPEC Part 3. */
+
 .page {
-  background: var(--ivory);
-  color: var(--cobalt-700);
-  padding-top: var(--header-h);
-}
-
-.rule {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--cobalt-line);
-}
-
-.runningHead {
   position: relative;
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 12px;
-}
-
-/* Opening. Keep the seal out of the reading column when the disclosure opens. */
-.opening {
-  overflow: clip;
-}
-.opener {
-  position: relative;
-  padding-block: 16px var(--section-y);
-}
-.chapter {
-  position: absolute;
-  bottom: 24px;
-  right: var(--grid-margin);
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.chapter svg {
-  width: 80px;
-  transform: scaleX(-1);
-}
-.title {
-  grid-column: 1 / -1;
-  margin-block: clamp(48px, 5vw, 96px) 32px;
-  text-wrap: balance;
-}
-.seal {
-  position: relative;
-  grid-column: 4 / -1;
-  grid-row: 3;
-  pointer-events: none;
-}
-.seal svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(200% + 2 * var(--grid-margin));
-  height: auto;
-}
-.intro {
-  grid-column: 1 / 4;
-  grid-row: 3;
-  max-width: 42ch;
-}
-.more {
-  margin-top: 16px;
-}
-.more summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 48px;
-  padding-inline: 24px;
-  border: 1px solid var(--cobalt-500);
-  border-radius: 999px;
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-.more summary::-webkit-details-marker {
-  display: none;
-}
-.more summary::after {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background:
-    linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
-}
-.more[open] summary::after {
-  background-size:
-    100% 1.5px,
-    0 0;
-}
-.more summary:is(:hover, :focus-visible) {
-  color: var(--ivory);
-  background: var(--cobalt-500);
-}
-.more:not([open]) .readLess,
-.more[open] .readMore {
-  display: none;
-}
-.more p {
-  margin-top: 16px;
-}
-
-/* The supplied WebP has a transparent background. Its alpha preserves the
-   designer's individual dots while the ink switches to light cobalt. */
-.founding,
-.operators {
-  background: var(--cobalt-500);
-  color: var(--ivory);
-}
-.founding .rule,
-.operators .rule {
-  background: var(--cobalt-300);
-}
-.foundingGrid {
-  padding-block: clamp(48px, 6vw, 112px);
-  align-items: center;
-  row-gap: 32px;
-}
-.museum {
-  grid-column: 1 / -1;
-  width: 100%;
-  aspect-ratio: 3702 / 1616;
-  background: var(--cobalt-100);
-  mask: url("/media/halftone/hanoi-museum.webp") center / contain no-repeat;
-}
-.statement {
-  position: relative;
-  grid-column: 1 / -1;
-  padding-top: 12px;
-}
-.statement p {
-  margin-top: 24px;
-  max-width: 42ch;
-}
-.statement strong {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Timeline. Subgrids keep the table cells on the same tracks as the opener. */
-.timeline {
-  position: relative;
-  padding-block: var(--section-y);
-}
-.timelineSeal {
-  display: none;
-}
-.timelineHead {
-  grid-column: 1 / -1;
-  margin-bottom: 32px;
-}
-.years,
-.years li,
-.yearRow,
-.publications,
-.units {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
-}
-.yearRow {
-  position: relative;
-  align-items: center;
-  padding-block: 24px;
-}
-.yearRow > span[data-roll] {
-  grid-column: 1 / 2;
-}
-.yearRow p {
-  grid-column: 2 / -1;
-}
-.years,
-.roofList,
-.bodies {
-  border-bottom: 1px solid var(--cobalt-line);
-}
-
-/* The printed compositions are shared with Home. The list stays in roof order. */
-.roofs {
-  align-items: center;
-  row-gap: 32px;
-}
-.divider {
-  flex: none;
-  width: 80px;
-}
-.poster {
-  display: none;
-}
-.poster svg {
-  width: 100%;
-  height: auto;
-  max-height: min(48svh, 520px);
-}
-.roofList {
-  grid-column: 1 / -1;
-}
-.roofRow,
-.bodyRow,
-.structureIntro,
-.units li {
-  position: relative;
-}
-.roof {
-  display: grid;
-  width: 100%;
-  gap: 8px;
-  padding-block: 24px;
-  text-align: left;
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
-.field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.glyph {
-  width: 28px;
-  height: 28px;
-  flex: none;
-}
-
-.cobalt {
-  --tone: var(--cobalt-700);
-}
-.jade {
-  --tone: var(--jade-700);
-}
-.amber {
-  --tone: var(--amber-700);
-}
-.cyan {
-  --tone: var(--cyan-700);
-}
-.vermilion {
-  --tone: var(--vermilion-700);
-}
-
-.roof[aria-pressed] {
-  cursor: pointer;
-}
-.roof[aria-pressed="true"] .roofName {
-  color: var(--tone);
-}
-.roof[aria-pressed="true"]::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--tone);
-}
-.roof[aria-pressed="true"] .field {
-  font-weight: 600;
-}
-
-/* Governance and publications. */
-.structure {
-  padding-block: var(--section-y);
-  row-gap: 32px;
-}
-.structureIntro,
-.bodies {
-  grid-column: 1 / -1;
-}
-.structureIntro {
-  padding-top: 24px;
-  text-wrap: balance;
-}
-.bodyRow {
-  padding-block: 24px;
-}
-.publications {
-  row-gap: 16px;
-  margin-top: 16px;
-}
-.publications h3,
-.cards {
-  grid-column: 1 / -1;
-}
-.cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--grid-gutter);
-}
-.card {
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  gap: clamp(72px, 9vw, 176px);
+  color: var(--cobalt-700);
+}
+/* Extend the ivory ground through the shared main's padding (up to 120px by 42px). */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: -120px -42px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--ivory);
+}
+
+.sectionTitle {
+  margin: 0 0 0.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.4vw, 88px);
+  line-height: 1.15;
+  color: var(--cobalt-500);
+  text-transform: uppercase;
+}
+
+/* ---------- The opening ("The Dots" detail typography) ---------- */
+
+.opening {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 26vw);
+  gap: clamp(24px, 3vw, 64px) clamp(24px, 4vw, 96px);
+  align-items: center;
+}
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(44px, 6.2vw, 128px);
+  line-height: 1.15;
+  color: var(--cobalt-500);
+  text-transform: uppercase;
+}
+/* Each word rises out of its own line (about-motion.tsx). The clip leaves room above
+   for the stacked accents and below for the dots under Ạ, Ộ, Ậ. */
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.22em 0.16em;
+  margin-block: -0.22em -0.16em;
+  padding-inline: 0.03em 0.18em;
+  margin-inline: -0.03em -0.18em;
+  vertical-align: top;
+}
+.word > span {
+  display: inline-block;
+}
+.petal {
+  width: 100%;
+  height: auto;
+}
+/* Kept out of sight until the motion sets where they rise from. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .word > span,
+  .petal {
+    visibility: hidden;
+  }
+}
+
+/* The lead: the founding paragraph, marked like "The Dots" bulleted lead. */
+.lead {
   position: relative;
+  grid-column: 1 / -1;
+  max-width: 52ch;
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: clamp(20px, 1.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.lead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--vermilion-500);
+}
+.intro {
+  grid-column: 1 / -1;
+  columns: 2;
+  column-gap: clamp(24px, 4vw, 80px);
+}
+.intro p {
+  margin: 0 0 1em;
+  break-inside: avoid;
+  font-size: clamp(17px, 1.1vw, 21px);
+  line-height: 1.6;
+}
+
+/* ---------- The timeline (Fyrtel year cards) ---------- */
+
+.years {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 1.6vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* An open box: ruled on its top and its left, open to the right and below. */
+.yearCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(220px, 17vw, 340px);
+  padding: clamp(16px, 1.4vw, 28px);
+  border-top: 2px solid var(--cobalt-500);
+  border-left: 2px solid var(--cobalt-500);
+}
+/* The fill a hover raises from the card's foot (about-motion.tsx). Without hover
+   motion it simply shows on hover. */
+.cardFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cobalt-100);
+  transform: translateY(101%);
+}
+@media (hover: hover) {
+  .yearCard:hover .cardFill {
+    transform: none;
+  }
+}
+.year {
+  margin: 0;
+  font-size: clamp(54px, 5.3vw, 110px);
+  line-height: 1;
+  color: var(--cobalt-500);
+}
+.yearShape {
+  position: absolute;
+  top: clamp(16px, 1.4vw, 28px);
+  right: clamp(16px, 1.4vw, 28px);
+  width: clamp(56px, 5vw, 104px);
+  height: auto;
+}
+.yearBody {
+  max-width: 30ch;
+  margin: auto 0 0;
+  padding-top: 1em;
+  font-size: clamp(16px, 1.05vw, 20px);
+  line-height: 1.45;
+}
+
+/* ---------- 5 Nếp Mái (Fyrtel numbered icon strip) ---------- */
+
+.roofsPanel {
+  padding: clamp(24px, 3vw, 64px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--cobalt-100);
+}
+.roofsHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px clamp(24px, 4vw, 80px);
+  align-items: end;
+  padding-bottom: clamp(16px, 1.6vw, 32px);
+  border-bottom: 1px solid var(--cobalt-500);
+}
+.roofsHead .sectionTitle {
+  margin: 0;
+}
+.roofsLead {
+  max-width: 48ch;
+  margin: 0;
+  font-size: clamp(16px, 1.05vw, 20px);
+  line-height: 1.5;
+}
+.roofs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(12px, 1.4vw, 28px);
+  margin: clamp(24px, 2.4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.roof {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+}
+.roofNumber {
+  font-weight: 600;
+  font-size: clamp(16px, 1.2vw, 24px);
+}
+.roofIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: clamp(8px, 0.7vw, 14px);
+  background: var(--ivory);
+}
+.roofFrame {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 188px;
-  text-align: left;
-  padding: 24px max(24%, 80px) 24px 24px;
-  border: 1px solid var(--cobalt-line);
+  overflow: visible;
+}
+.roofFrame rect {
+  fill: none;
+  stroke: var(--cobalt-500);
+  stroke-width: 1.2;
+}
+.roofMark {
+  position: absolute;
+  top: 15%;
+  width: 62%;
+  height: 56%;
+}
+.roofPending {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  font-size: clamp(10px, 0.65vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.roofName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(20px, 1.6vw, 30px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.roofField {
+  margin: 0;
+  font-size: clamp(13px, 0.85vw, 16px);
+}
+
+/* ---------- Governance and downloads ("The Dots" two-column rows) ---------- */
+
+.governance {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 96px);
+}
+.govLead {
+  max-width: 40ch;
+  margin: 0;
+  font-size: clamp(17px, 1.1vw, 21px);
+  line-height: 1.5;
+}
+.govRows {
+  display: flex;
+  flex-direction: column;
+}
+.govRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 16px 32px;
+  padding-block: clamp(20px, 2vw, 36px);
+  border-top: 1px solid var(--cobalt-500);
+}
+.govRow:last-child {
+  border-bottom: 1px solid var(--cobalt-500);
+}
+.govName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 1.8vw, 34px);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.govPending {
+  margin: 0;
+  font-size: clamp(15px, 1vw, 18px);
+  color: var(--cobalt-500);
+}
+.downloads {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.download {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 0.9em 1.3em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
+  color: var(--cobalt-500);
+  font-weight: 600;
+  font-size: clamp(15px, 1vw, 18px);
   text-decoration: none;
 }
-.half {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 22%;
-  height: 100%;
-  pointer-events: none;
+a.download:hover,
+a.download:focus-visible {
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
-.status {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding-inline: 10px;
-  border-radius: 999px;
-  background: var(--cobalt-100);
-  margin-bottom: 24px;
+.download[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: var(--cobalt-700);
+  box-shadow: inset 0 0 0 1px var(--cobalt-300);
 }
-.card > :global(.type-subheading) {
-  margin-top: auto;
+.downloadMeta {
+  font-weight: 400;
 }
+
+/* ---------- Operators (the Fyrtel lockup) ---------- */
+
 .operators {
-  padding-top: var(--section-y);
-  padding-bottom: 32px;
+  padding: clamp(24px, 3vw, 64px);
+  border-radius: clamp(12px, 1.2vw, 24px);
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
-.operatorTitle {
-  grid-column: 1 / -1;
-  margin-bottom: 24px;
+.operators .sectionTitle {
+  color: inherit;
 }
-.units li {
-  grid-column: 1 / -1;
-  padding-block: 24px;
+.lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 28px);
+  margin-top: clamp(8px, 1vw, 20px);
+}
+.lockupLogo {
+  width: clamp(140px, 12vw, 232px);
+  height: auto;
+}
+.lockupLogo path {
+  fill: currentColor;
+}
+.slash {
+  font-size: clamp(48px, 5.2vw, 104px);
+  line-height: 1;
+  color: var(--cobalt-100);
+}
+.lockup .lockupUnits {
+  font-weight: 600;
+  font-size: clamp(24px, 2.6vw, 52px);
+}
+@media (scripting: none) {
+  .lockupUnits [data-unit] + [data-unit] {
+    visibility: hidden;
+  }
+}
+.operatorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: clamp(24px, 2.4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.operatorList li {
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ivory) 50%, transparent);
+  font-size: clamp(14px, 0.9vw, 17px);
 }
 
-@media (scripting: none) and (max-width: 767px) {
-  .page {
-    padding-top: 0;
+/* ---------- Narrow windows ---------- */
+
+@media (max-width: 1100px) {
+  .roofs {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
-
-@media (max-width: 639px) {
-  .yearRow {
-    row-gap: 12px;
+@media (max-width: 900px) {
+  .opening,
+  .roofsHead,
+  .governance,
+  .govRow {
+    grid-template-columns: 1fr;
   }
-  .yearRow > span[data-roll],
-  .yearRow p {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 640px) {
-  .cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .units li {
-    grid-column: span 2;
-  }
-}
-
-@media (min-width: 768px) {
-  .title {
-    grid-column: 1 / 7;
-    text-wrap: initial;
-  }
-  .title [data-line] {
-    display: block;
-  }
-  .title [data-line="1"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 6);
-  }
-  .title [data-line="2"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 3);
-  }
-  .seal {
-    grid-column: 7 / -1;
-    grid-row: 2 / 4;
-  }
-  .seal svg {
-    top: clamp(32px, 4vw, 64px);
+  .petal {
+    max-width: 280px;
   }
   .intro {
-    grid-column: 1 / 6;
+    columns: 1;
   }
-  .museum {
-    max-width: 720px;
+  .years {
+    grid-template-columns: 1fr 1fr;
   }
-  .statement {
-    grid-column: 1 / 7;
-  }
-  .yearRow > span[data-roll] {
-    grid-column: 1 / 3;
-  }
-  .yearRow p {
-    grid-column: 4 / -1;
-  }
-  .poster {
-    display: block;
-    grid-column: 1 / -1;
-  }
-  .roof {
-    grid-template-columns: 96px minmax(0, 1fr) minmax(0, 32%);
-    column-gap: var(--grid-gutter);
-    align-items: center;
-    min-height: 112px;
-  }
-  /* Reserve the first track for the five roof drawings once the set is complete. */
-  .roofName {
-    grid-column: 2;
-  }
-  .units li {
-    grid-column: span 4;
+  .roofs {
+    grid-template-columns: 1fr 1fr;
   }
 }
-
-@media (min-width: 1024px) {
-  .title {
-    grid-column: 1 / 9;
-  }
-  .title [data-line="1"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 8);
-  }
-  .title [data-line="2"] {
-    margin-left: calc((100% + var(--grid-gutter)) * 3 / 8);
-  }
-  .seal {
-    grid-column: 9 / -1;
-  }
-  .intro {
-    grid-column: 1 / 5;
-  }
-  .museum {
-    grid-column: 1 / 7;
-    max-width: none;
-  }
-  .statement {
-    grid-column: 7 / 12;
-  }
-  .timelineSeal {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translate(50%, -50%);
-    width: 26%;
-    pointer-events: none;
-  }
-  .yearRow > span[data-roll] {
-    grid-column: 1 / 4;
-  }
-  .yearRow p {
-    grid-column: 5 / -1;
-    padding-right: 12vw;
-  }
-  .poster {
-    grid-column: 1 / 7;
-    position: sticky;
-    top: calc(var(--header-h) + 24px);
-    align-self: start;
-  }
-  .poster svg {
-    max-height: min(680px, calc(100svh - var(--header-h) - 48px));
-  }
-  .roofList {
-    grid-column: 7 / -1;
-  }
-  .roof {
-    grid-template-columns: 96px minmax(0, 1fr);
-    padding-block: 20px;
-    min-height: 128px;
-  }
-  .field {
-    grid-column: 2;
-  }
-  .structureIntro {
-    grid-column: 1 / 5;
-  }
-  .bodies {
-    grid-column: 5 / -1;
-  }
-  .publications {
-    margin-top: 32px;
-  }
-  .publications h3 {
-    grid-column: 1 / 5;
-  }
-  .cards {
-    grid-column: 5 / -1;
-  }
-  .units li {
-    grid-column: span 3;
-  }
-}
-
-@media (min-width: 1536px) {
-  .roof {
-    grid-template-columns: 96px minmax(0, 1fr) 30%;
-  }
-  .field {
-    grid-column: 3;
+@media (max-width: 520px) {
+  .years {
+    grid-template-columns: 1fr;
   }
 }

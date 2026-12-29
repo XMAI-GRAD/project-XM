@@ -198,3 +198,22 @@
     white-space: normal;
   }
 }
+
+/* Kept for unit-lockup.tsx, which the About page still uses. */
+.lockupUnits {
+  display: grid;
+  overflow: clip;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(18px, 1.6vw, 32px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.lockupUnit {
+  grid-area: 1 / 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lockupUnit + .lockupUnit {
+    visibility: hidden;
+  }
+}

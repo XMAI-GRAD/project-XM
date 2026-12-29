@@ -96,7 +96,7 @@ components:
 
 **Where this comes from.** The designer's final brand set and the design handoff written from it (29 December 2026). The raw files are kept outside the repo, which is public. This file is the copy that travels with the code.
 
-**Status.** The shell, Home ([plan](docs/plans/2026-12-29-landing-page-redesign.md)) and Giới thiệu ([plan](docs/plans/2026-12-29-gioi-thieu.md)) use this system. Sections 7.3–7.6 describe the remaining pages. Section 9 applies until they are rebuilt.
+**Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
 **Which document wins**
 
@@ -854,11 +854,13 @@ Which source goes with which section is our choice, except where the print page 
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
 - **Motion:** the frame opens with the scroll, 1:1: shut when the drawing's top is at `85%` of the screen, open as printed when the drawing is centered. The people open with the halves. Both matrices open in the last quarter, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
-**Sections 7.3–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
+**Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
 
 Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.2 Giới thiệu (`/vi/gioi-thieu`)
+
+**Current page.** Keep the original five sections, full introduction, year cards, numbered roof strip, governance rows and rotating operator names. Use the vivid mandala, four year badges, five field glyphs and compact logo in the original artwork positions. The six-section layout below remains a proposal.
 
 | #   | Section                 | Ground | Layout     |
 | :-- | :---------------------- | :----- | :--------- |

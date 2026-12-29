@@ -72,9 +72,9 @@
     "services": "Ba nhóm dịch vụ"
   },
   "about": {
-    "readMore": "Xem thêm",
-    "readLess": "Thu gọn",
-    "founding": "Thành lập Trung tâm",
+    "pairedField": "Lĩnh vực",
+    "roofPending": "Hình vẽ sắp có",
+    "membersPending": "Danh sách thành viên sắp có",
     "pages": "trang · PDF",
     "comingSoon": "Sắp có",
     "downloads": "Ấn phẩm"
