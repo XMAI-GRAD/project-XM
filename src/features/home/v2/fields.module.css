@@ -1,171 +1,189 @@
-/* Home section 3: the five fields (layout from the "The Dots" list; a mauve panel
-   inset from the window, big Phudu rows, accent fills on hover). */
+/* Home section 2: the five fields (DESIGN.md 7.1, section 2). A poster stage beside a
+   list of rows; on phones the stage is hidden and the rows stack alone. Colours are
+   tokens only. */
 
 .fields {
   position: relative;
   z-index: 2;
-  padding: clamp(8px, 0.7vw, 14px);
-  background: var(--navy-500);
+  overflow: clip;
+  padding-block: var(--section-y);
+  background: var(--ivory);
+  color: var(--cobalt-700);
 }
-.panel {
-  --gutter: clamp(16px, 2.2vw, 42px);
-  min-height: calc(100svh - 2 * clamp(8px, 0.7vw, 14px));
-  padding: calc(var(--header-h) + clamp(8px, 1vw, 20px)) var(--gutter)
-    clamp(32px, 4vw, 72px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--mauve);
-  color: var(--navy-500);
-}
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+.grid {
+  row-gap: clamp(16px, 2.4vw, 48px);
   align-items: center;
-  gap: 12px;
-  padding-bottom: clamp(12px, 1.2vw, 24px);
-  border-bottom: 1px solid var(--navy-500);
 }
-.kicker {
-  margin: 0;
-  font-size: clamp(12px, 0.8vw, 15px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.seeAll {
-  padding: 0.6em 1.2em;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--navy-500);
-  font-size: clamp(12px, 0.8vw, 15px);
-  font-weight: 600;
-  text-decoration: none;
-}
-.seeAll:hover {
-  background: var(--navy-500);
-  color: var(--mauve);
+.head,
+.stage,
+.list {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
-/* The list and its preview share a box, so the preview is placed relative to it. */
-.list {
+/* ---------- Head ---------- */
+
+.head {
+  position: relative;
+  padding-top: 12px;
+}
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--cobalt-line);
+}
+.item {
   position: relative;
 }
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.divider {
+  width: 80px;
+  height: auto;
+  flex: none;
+}
+
+/* ---------- Stage: the posters, one shown at a time ---------- */
+
+.stage {
+  display: none;
+}
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.layer {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.layer[data-shown] {
+  visibility: visible;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--header-h) - 96px);
+}
+
+/* ---------- Rows ---------- */
+
 .rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.rowItem {
-  overflow: clip;
-  border-bottom: 1px solid color-mix(in srgb, var(--navy-500) 35%, transparent);
-}
 .row {
   display: grid;
-  grid-template-columns: clamp(32px, 4vw, 80px) minmax(0, 1fr) auto;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-areas:
+    "glyph code"
+    "glyph name";
+  align-content: center;
   align-items: center;
-  gap: 12px;
-  padding: clamp(10px, 1.2vw, 22px) clamp(8px, 1vw, 20px);
+  column-gap: 16px;
+  row-gap: 4px;
+  min-height: 96px;
+  padding-block: 12px;
   text-decoration: none;
 }
+.glyph {
+  grid-area: glyph;
+  display: block;
+  width: 56px;
+  height: 56px;
+}
+.glyph svg {
+  width: 100%;
+  height: 100%;
+}
 .code {
-  font-size: clamp(12px, 0.8vw, 15px);
-  font-variant-numeric: tabular-nums;
+  grid-area: code;
+  margin: 0;
 }
 .name {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(32px, 4.6vw, 96px);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-}
-.arrow {
-  display: grid;
-  place-items: center;
-  width: clamp(36px, 3vw, 56px);
-  aspect-ratio: 1;
-  border: 1.5px solid var(--navy-500);
-  border-radius: 50%;
-  font-size: clamp(14px, 1.2vw, 22px);
-  opacity: 0;
-  translate: -12px 0;
-}
-.row:hover,
-.row:focus-visible {
-  background: var(--row-fill);
-}
-.row:hover .arrow,
-.row:focus-visible .arrow {
-  opacity: 1;
-  translate: 0 0;
-}
-.row:focus-visible {
-  outline-offset: -3px;
+  grid-area: name;
+  display: block;
+  margin: 0;
+  text-wrap: balance;
 }
 
-/* Accents per field (field-art.ts): the row fill, and the preview's ground. */
-.frosted {
-  --row-fill: var(--frosted-blue);
+/* Tone of each field (field-tone.ts): the colour of its active name. */
+.cobalt {
+  --tone: var(--cobalt-700);
 }
-.gold {
-  --row-fill: var(--sunflower-gold);
+.jade {
+  --tone: var(--jade-700);
 }
-.mauve {
-  --row-fill: var(--mauve-100);
+.vermilion {
+  --tone: var(--vermilion-700);
 }
-.lime {
-  --row-fill: var(--lime);
+.amber {
+  --tone: var(--amber-700);
 }
-.red {
-  --row-fill: color-mix(in srgb, var(--brick-red) 22%, var(--seashell));
+.cyan {
+  --tone: var(--cyan-700);
 }
 
-/* The round preview: a circle that follows the pointer along the hovered row. */
-.preview {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: clamp(140px, 16vw, 300px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  pointer-events: none;
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.previewItem {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--seashell);
-  box-shadow: inset 0 0 0 clamp(6px, 0.8vw, 14px) var(--row-fill);
+.seeAll:hover,
+.seeAll:focus-visible {
+  text-decoration-thickness: 2px;
 }
-.previewArt {
-  width: 62%;
-  height: auto;
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 768px) {
+  .stage {
+    display: block;
+  }
+  .row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-areas: "code name";
+  }
+  .glyph {
+    display: none;
+  }
+  .row .name {
+    color: color-mix(in srgb, var(--cobalt-500) 65%, transparent);
+  }
+  .row[data-active] .name {
+    color: var(--tone);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* The graphic and the rows stack here, so the graphic keeps to half the screen. */
+  .art {
+    max-height: 48svh;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    grid-column: 1 / 7;
+  }
+  .list {
+    grid-column: 7 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .row,
-  .arrow {
-    transition:
-      background-color 0.2s,
-      opacity 0.2s,
-      translate 0.25s;
-  }
-  .seeAll {
-    transition:
-      background-color 0.15s,
-      color 0.15s;
-  }
-}
-@media (max-width: 699px) {
-  /* No pointer to follow on a phone: no preview, and the arrow gives its column to
-     the name. */
-  .preview,
-  .arrow {
-    display: none;
-  }
-  .row {
-    grid-template-columns: 28px minmax(0, 1fr);
+  .name {
+    transition: color 0.2s;
   }
 }
