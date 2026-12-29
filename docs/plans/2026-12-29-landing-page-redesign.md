@@ -534,7 +534,7 @@ test("arrow keys wrap around the tabs", () => {
 - Consumes: `FieldThietKeUngDungArt` and the four other field drawings, `fieldGlyphs`, `Divider5DiamondsArt`, `openShutter` / `request` / `closed` / `opened` / `shutterTravel`.
 - Produces: `FieldsList({ lang })`; `fieldTone(slug: string): "cobalt" | "jade" | "vermilion" | "amber" | "cyan"`; `<FieldScene active={slug} first={ReactNode} />`.
 
-- [ ] **Step 1: Write the failing test.** **Output:** `field-tone.test.ts`.
+- [x] **Step 1: Write the failing test.** **Output:** `field-tone.test.ts`.
 
 ```ts
 test("each field has the color of its poster", () => {
@@ -552,10 +552,10 @@ test("each field has the color of its poster", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`, implement `field-tone.ts`, run it again. **Output:** the failure, then the pass.
-- [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 2. The section title is an `<h2>` in the kicker role with `Divider5DiamondsArt`. Rows are links, `96px` or taller. On a phone each row has its `56px` glyph and there is no composition. **Output:** the diff.
-- [ ] **Step 4: Build `FieldScene`.** Only the first composition is in the page's HTML. From 768 px, load the other four with `next/dynamic` once the browser is idle (`requestIdleCallback`, or a timeout where it doesn't exist, as in Safari). Keep only the current and the next photo `eager`. A row changes the scene after `80ms` of hover, or at once on focus. The `Shutter` functions decide what shows; call `closed` and `opened` only when the matching tween ends. The shut roof and base cover only a band of the photo, so hide the `photo` and `backing` layers while shut. `LazyPhotos` sees only the drawings that are on the page at the start, so these four load their photo through `eager`. **Output:** the diff.
-- [ ] **Step 5: Finish.** Also check: sweep the pointer over all five rows quickly, and the scene ends on the last one; each composition keeps the poster's offsets when open. Record the network log: one field photo before the first scroll, none on a phone. Commit: `feat(home): rebuild the five fields with the poster scenes`
+- [x] **Step 2: Run** `pnpm test`, implement `field-tone.ts`, run it again. **Output:** the failure, then the pass.
+- [x] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 2. The section title is an `<h2>` in the kicker role with `Divider5DiamondsArt`. Rows are links, `96px` or taller. On a phone each row has its `56px` glyph and there is no composition. **Output:** the diff.
+- [x] **Step 4: Build `FieldScene`.** Only the first composition is in the page's HTML. From 768 px, load the other four with `next/dynamic` once the browser is idle (`requestIdleCallback`, or a timeout where it doesn't exist, as in Safari). Keep only the current and the next photo `eager`. A row changes the scene after `80ms` of hover, or at once on focus. The `Shutter` functions decide what shows; call `closed` and `opened` only when the matching tween ends. The shut roof and base cover only a band of the photo, so hide the `photo` and `backing` layers while shut. `LazyPhotos` sees only the drawings that are on the page at the start, so these four load their photo through `eager`. **Output:** the diff.
+- [x] **Step 5: Finish.** Also check: sweep the pointer over all five rows quickly, and the scene ends on the last one; each composition keeps the poster's offsets when open. Record the network log: one field photo before the first scroll, none on a phone. Commit: `feat(home): rebuild the five fields with the poster scenes`
 
 ---
 
@@ -572,7 +572,7 @@ test("each field has the color of its poster", () => {
 - Consumes: `fieldDrawings`, `MandalaVividArt`, `SectionMotion`, `wipe.module.css`, `project.images`.
 - Produces: `FeaturedProjects({ lang })`; `featuredPicture(project: Pick<Project, "images" | "fields">): { kind: "photo"; photo: Photo } | { kind: "field"; slug: string } | { kind: "mandala" }`.
 
-- [ ] **Step 1: Write the failing test.** **Output:** `featured-picture.test.ts`.
+- [x] **Step 1: Write the failing test.** **Output:** `featured-picture.test.ts`.
 
 ```ts
 const photo = {
@@ -599,10 +599,10 @@ test("a project shows its photo, then its first field, then the mandala", () => 
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`, implement it, run it again. **Output:** the failure, then the pass.
-- [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 3: three cards of 4 columns aligned at the top, each picture at its own proportions (735 : 904, 1484 : 1337, 722 : 948), so the lower edges step. Number, title, field name and status label below. The whole card is one link named by its title. Photos use `next/image`. The wipe covers the text area only. **Output:** the diff.
-- [ ] **Step 4: Finish.** Commit: `feat(home): rebuild the featured projects`
-- [ ] **Step 5: Add the two pictures.** The owner confirmed on 2026-12-29 that both may be published. **Output:** the two files, their `images` entries in `data/projects.yaml`, and screenshots of Home and both detail pages, whose galleries show them too. Commit: `feat(content): add the festival and map pictures`
+- [x] **Step 2: Run** `pnpm test`, implement it, run it again. **Output:** the failure, then the pass.
+- [x] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 3: three cards of 4 columns aligned at the top, each picture at its own proportions (735 : 904, 1484 : 1337, 722 : 948), so the lower edges step. Number, title, field name and status label below. The whole card is one link named by its title. Photos use `next/image`. The wipe covers the text area only. **Output:** the diff.
+- [x] **Step 4: Finish.** Commit: `feat(home): rebuild the featured projects`
+- [x] **Step 5: Add the two pictures.** The owner confirmed on 2026-12-29 that both may be published. **Output:** the two files, their `images` entries in `data/projects.yaml`, and screenshots of Home and both detail pages, whose galleries show them too. Commit: `feat(content): add the festival and map pictures`
   - `public/projects/le-hoi-thiet-ke-sang-tao-ha-noi/festival-pavilion.webp`, 735 × 904, alt "Sân lát đá nhìn từ trên cao: các vách gỗ hoa văn xếp vòng quanh một bục tròn có cây ở giữa, hai người đang ngồi nghỉ".
   - `public/projects/ban-do-128-khong-gian-sang-tao/map-128.webp`, 1484 × 1337, alt "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm".
 
@@ -762,6 +762,12 @@ for (const [name, targets, left] of [
 ---
 
 ### Task 15: Cleanup, icons and final check
+
+> **Found while building parts 3 and 4:**
+>
+> - With JavaScript off, a drawing's photo never loads (`lazy-photos.tsx` sets its `href`), so a field drawing shows only its roof and base. Decide on a `<noscript>` copy or accept it.
+> - The browser warns that Home preloads the CSS of three other pages without using it. It was there before part 4.
+> - `home.viewProject` in `vi.json` has no users left.
 
 **Files:**
 

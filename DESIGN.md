@@ -658,15 +658,15 @@ Which source goes with which section is our choice, except where the print page 
 **2. Five fields**
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
-- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả` at the end.
-- **Phone:** each row has its glyph (`56px`) on the left. No composition and no preview.
-- **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover or focus after `80ms`, so a fast pass does not flicker. No auto-advance.
+- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
+- **Phone:** each row has its glyph (`56px`) on the left, and every name is `--cobalt-500`. No composition and no preview.
+- **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
 
 **3. Featured projects**
 
 - **Content:** `getFeaturedProjects()`; `home.projects.title`, `featuredLabel`.
-- **Desktop:** three cards of 4 columns, aligned at the top. **Each picture keeps its printed proportions**, which gives the stepped lower edge without cropping. Under each: `01`–`03` in the big number role, title in the subheading role, field name and status label.
+- **Desktop:** three cards of 4 columns, aligned at the top. **Each picture keeps its printed proportions**, which gives the stepped lower edge without cropping. Under each: `01`–`03` in the big number role, title in the subheading role, field name and status label. Above the cards: a `1px` rule, `featuredLabel` as a kicker and `title` as the section headline. No progress rail, because all three cards show.
 
 | Card | Project                                                   | Picture                                              | Proportions   |
 | :--- | :-------------------------------------------------------- | :--------------------------------------------------- | :------------ |
@@ -675,8 +675,8 @@ Which source goes with which section is our choice, except where the print page 
 | `03` | Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên | `fields/thu-cong-my-nghe.svg`, since no photo exists | `722 : 948`   |
 
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
-- **Phone:** one column, same proportions.
-- **Motion:** 1 on the top rule, pictures open by `clip-path` from the bottom, `0.08s` apart. Hover: 8 on the text area only.
+- **Phone:** one column below `768px`, same proportions.
+- **Motion:** 1 on the top rule, the kicker and headline fade in, pictures open by `clip-path` from the bottom, `0.08s` apart. Hover: 8 on the text area only.
 
 **4. Manifesto** (cobalt)
 
