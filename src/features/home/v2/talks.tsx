@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { TicketCobaltArt } from "@/components/brand/art/ticket-cobalt";
 import { TicketVermilionArt } from "@/components/brand/art/ticket-vermilion";
+import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { TalksMotion } from "./talks-motion";
 import s from "./talks.module.css";
@@ -38,7 +39,12 @@ export function Talks({ lang }: { lang: Locale }) {
             const Art = i % 2 === 0 ? TicketCobaltArt : TicketVermilionArt;
             const titleId = `home-talk-${i}`;
             return (
-              <li key={talk.title} className={s.ticket}>
+              <Drift
+                as="li"
+                key={talk.title}
+                by={i % 2 === 0 ? 0.04 : 0.13}
+                className={s.ticket}
+              >
                 <TalksMotion>
                   <SectionMotion as="div">
                     <Art className={s.art} data-shutter />
@@ -73,7 +79,7 @@ export function Talks({ lang }: { lang: Locale }) {
                     </p>
                   )}
                 </SectionMotion>
-              </li>
+              </Drift>
             );
           })}
         </ul>

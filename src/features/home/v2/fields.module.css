@@ -70,6 +70,8 @@
   width: 100%;
   height: auto;
   max-height: calc(100svh - var(--header-h) - 96px);
+  /* The layers drift past the drawing's edge between two steps. */
+  overflow: visible;
 }
 
 /* ---------- Rows ---------- */
@@ -179,6 +181,37 @@
   }
   .list {
     grid-column: 7 / -1;
+  }
+}
+
+/* The pinned stage: the section stays while the scroll steps through the fields, 45svh
+   each. The height is set here, not by script, so a link to a later section lands in the
+   right place. The same query as STAGE in motion/gsap.ts. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 640px) {
+  .fields {
+    height: 325svh;
+    padding-block: 0;
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-content: center;
+    height: 100svh;
+    padding-block: calc(var(--header-h) + 16px) 16px;
+    overflow: clip;
+  }
+  .art {
+    max-height: calc(100svh - var(--header-h) - 140px);
+  }
+  /* The five rows share the height left by the head, the last link and the paddings. */
+  .row {
+    min-height: clamp(
+      72px,
+      calc((100svh - var(--header-h) - 190px) / 5),
+      120px
+    );
+    padding-block: 8px;
   }
 }
 

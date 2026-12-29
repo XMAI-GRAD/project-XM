@@ -4,6 +4,7 @@ import w from "@/components/brand/wipe.module.css";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { CollaborateMotion } from "./collaborate-motion";
 import s from "./collaborate.module.css";
@@ -51,11 +52,14 @@ export function Collaborate({ lang }: { lang: Locale }) {
             ))}
           </ul>
         </SectionMotion>
-        <SectionMotion as="div" className={s.picture}>
+        <Drift
+          layers={{ "matrix-1": -0.05, "matrix-2": 0.05 }}
+          className={s.picture}
+        >
           <CollaborateMotion>
-            <CollaborateArt className={s.art} data-shutter />
+            <CollaborateArt className={s.art} />
           </CollaborateMotion>
-        </SectionMotion>
+        </Drift>
       </div>
     </section>
   );

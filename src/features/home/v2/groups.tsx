@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { GroupsArt } from "@/components/brand/art/groups";
 import { FiguresArt } from "@/components/brand/art/figures";
 import { Odometer } from "@/components/brand/odometer";
+import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import s from "./groups.module.css";
 
@@ -104,7 +105,15 @@ export function Groups({ lang }: { lang: Locale }) {
           </ol>
         </div>
 
-        <div className={s.figures}>
+        <Drift
+          by={0.14}
+          layers={{
+            "mandala-1": 0.04,
+            "mandala-2": 0.04,
+            "mandala-pastel": 0.04,
+          }}
+          className={s.figures}
+        >
           <FiguresArt className={s.drawing} />
           <dl className={s.values} aria-label={home.networkFigures}>
             {network.figures.map((figure, i) => {
@@ -130,7 +139,7 @@ export function Groups({ lang }: { lang: Locale }) {
               );
             })}
           </dl>
-        </div>
+        </Drift>
       </div>
     </section>
   );
