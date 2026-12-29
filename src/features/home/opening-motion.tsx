@@ -159,6 +159,18 @@ export function HomeOpeningMotion({
             const partnered = pairs.filter((pair) => pair.partner);
             const unpartnered = pairs.filter((pair) => !pair.partner);
 
+            // Next lands a #section with scrollIntoView() while the board is still held
+            // up, and would stop short by that hold. Taking it off the margin cancels it.
+            const targets = [
+              ...board.querySelectorAll<HTMLElement>("main[id], section[id]"),
+            ].map((section) => {
+              section.style.removeProperty("scroll-margin-top");
+              return {
+                section,
+                margin: getComputedStyle(section).scrollMarginTop,
+              };
+            });
+
             const timeline = gsap.timeline({
               defaults: { duration: 1, ease: "none" },
               scrollTrigger: {
@@ -283,6 +295,9 @@ export function HomeOpeningMotion({
               );
 
             const syncPhase = () => {
+              const hold = -Number(gsap.getProperty(board, "y"));
+              for (const { section, margin } of targets)
+                section.style.scrollMarginTop = `calc(${margin} - ${hold}px)`;
               const progress = timeline.progress();
               const phase =
                 progress === 0
@@ -332,6 +347,10 @@ export function HomeOpeningMotion({
           window.removeEventListener("pageshow", schedule);
           layout?.revert();
           overlay.replaceChildren();
+          for (const section of board.querySelectorAll<HTMLElement>(
+            "main[id], section[id]",
+          ))
+            section.style.removeProperty("scroll-margin-top");
           host.style.removeProperty("--opening-scroll-vh");
           delete host.dataset.openingMotion;
           delete host.dataset.openingPhase;
