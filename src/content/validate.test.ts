@@ -169,7 +169,7 @@ test("unknown status, kind and roof fail", () => {
 
 test("missing files fail when files are checked", () => {
   const c = load();
-  c.about.downloads[0].file = "/downloads/brand-catalogue.pdf";
+  c.about.downloads[0].file = "/downloads/brand-profile.pdf";
   c.projects.items[0].images.push({
     src: "/projects/x/cover.jpg",
     width: 2400,
@@ -177,7 +177,7 @@ test("missing files fail when files are checked", () => {
     alt: "Ảnh",
   });
   const errors = validateContent(c, () => false);
-  caught(errors, /missing file public\/downloads\/brand-catalogue\.pdf/);
+  caught(errors, /missing file public\/downloads\/brand-profile\.pdf/);
   caught(errors, /missing file public\/projects\/x\/cover\.jpg/);
   // Without a file checker (production runtime), files aren't checked.
   assert.deepEqual(validateContent(c), []);

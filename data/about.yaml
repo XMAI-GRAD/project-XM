@@ -60,10 +60,10 @@ governance:
 
 # A download without `file` shows as "Sắp có" until its PDF is in public/downloads/.
 downloads:
-  - label: Tải Brand Catalogue
-    pages: 36
   - label: Tải Brand Profile
     pages: 28
+  - label: Tải Brand Guideline
+    pages: 36
 
 operators:
   title: Đơn vị vận hành

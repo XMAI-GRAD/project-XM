@@ -84,7 +84,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 - **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
 - **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
-- **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Catalogue, 36 pages, PDF; Brand Profile, 28 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
+- **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Profile, 28 pages, PDF; Brand Guideline, 36 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
 - **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
 
 **Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
