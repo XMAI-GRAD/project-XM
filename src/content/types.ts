@@ -111,8 +111,15 @@ export interface Flow {
   steps: { title: string; fields: FormField[] }[];
 }
 
+/** A space on Home's map: `at` is [latitude, longitude]. */
+export interface MapPoint {
+  name: string;
+  at: [number, number];
+}
+
 /** The parsed data/ files, one key per file. */
 export interface Content {
+  map: { source: { name: string; url: string }; items: MapPoint[] };
   site: {
     brand: string;
     designation: string;
@@ -197,6 +204,7 @@ export const contentFiles = [
   "fields",
   "services",
   "spaces",
+  "map",
   "projects",
   "media",
   "collaborate",

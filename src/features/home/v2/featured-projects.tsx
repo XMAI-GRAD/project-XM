@@ -4,6 +4,7 @@ import {
   getFeaturedProjects,
   getField,
   getFields,
+  getMap,
   getPage,
   getProjects,
 } from "@/content";
@@ -17,10 +18,14 @@ import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { SpreadHeading } from "./editorial";
 import { featuredPicture } from "./featured-picture";
+import { NetworkMap } from "./network-map";
 import s from "./projects.module.css";
 
 /** The cards stand at three depths, the middle one nearest. */
 const DEPTHS = [0.05, 0.16, 0.1];
+
+/** Proof of concept: this project's picture is a live map of the spaces. */
+const MAP_PROJECT = "ban-do-128-khong-gian-sang-tao";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -113,10 +118,24 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
           {featured.map((project, i) => {
             const titleId = `featured-${project.slug}`;
             const metaId = `featured-${project.slug}-meta`;
+            const isMap = project.slug === MAP_PROJECT;
+            const { items: points, source } = getMap();
             return (
               <li key={project.slug}>
                 <Drift by={DEPTHS[i % DEPTHS.length]}>
                   <SectionMotion as="div">
+                    {/* The map takes the pointer, so it stands outside the link. */}
+                    {isMap && (
+                      <div className={s.picture} data-open>
+                        <NetworkMap
+                          points={points}
+                          source={source}
+                          t={home.map}
+                        >
+                          <Picture project={project} />
+                        </NetworkMap>
+                      </div>
+                    )}
                     <Link
                       href={`/${lang}/du-an-su-kien/${project.slug}`}
                       className={`${w.wipe} ${s.card}`}
@@ -129,9 +148,11 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
                       {Array.from({ length: i }, (_, k) => (
                         <span key={k} data-open hidden aria-hidden="true" />
                       ))}
-                      <div className={s.picture} data-open>
-                        <Picture project={project} />
-                      </div>
+                      {!isMap && (
+                        <div className={s.picture} data-open>
+                          <Picture project={project} />
+                        </div>
+                      )}
                       <div className={s.text} data-text>
                         <span className={w.fill} />
                         <p
