@@ -8,7 +8,8 @@ import { HomeSectionLink } from "@/features/home/section-link";
 /**
  * The header logo. From another page it opens Home past its opening. On Home, where
  * the header is fixed and an anchor can't move the page, it scrolls back to the top
- * of the content (the end of the opening) instead.
+ * of the content (the end of the opening) instead. With reduced motion the opening is
+ * hidden, so that is the top of the page.
  */
 export function BrandLink({
   onClick,
@@ -16,7 +17,10 @@ export function BrandLink({
 }: ComponentProps<typeof HomeSectionLink>) {
   const backToContent = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
-    const opening = document.querySelector("[data-opening]");
+    // Only this page's opening: Next keeps Home's DOM hidden after leaving it.
+    const opening = event.currentTarget
+      .closest("[data-opening-host]")
+      ?.querySelector("[data-opening]");
     if (event.defaultPrevented || !opening) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey)
       return;
@@ -24,6 +28,7 @@ export function BrandLink({
     const top = openingTransitionEnd(
       opening.getBoundingClientRect().bottom,
       window.scrollY,
+      opening.getClientRects().length === 0,
     );
     const lenis = getLenis();
     if (lenis) lenis.scrollTo(top, { duration: 0.9, force: true });

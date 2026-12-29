@@ -1,65 +1,22 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "gsap";
-import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, type ReactNode } from "react";
+import { gsap, ScrollTrigger, useGSAP, MOTION } from "./motion/gsap";
 import { scrollToImmediate } from "@/components/smooth-scroll";
-import { resolveUnscaledSize } from "./header-docking";
+import { takeHomeEntry } from "./section-link";
+import { letterMove, unionBox } from "./letter-move";
 import {
-  OPENING_REVEAL_TIMING,
+  OPENING_REVEAL_TIMING as T,
   OPENING_SCROLL_VH,
   openingTransitionEnd,
+  tiersStartFor,
 } from "./opening-snap";
-import { normalizeMorphPair, rawPathBounds } from "./opening-morph";
 import s from "./opening-motion.module.css";
-import { takeHomeEntry } from "./section-link";
 
-gsap.registerPlugin(useGSAP, MorphSVGPlugin, ScrollTrigger);
-
-const WORDMARK_END = OPENING_REVEAL_TIMING.wordmarkEnd;
-const REVEAL_DURATION = 1 - WORDMARK_END;
-
-function svgNode<K extends keyof SVGElementTagNameMap>(name: K) {
-  return document.createElementNS("http://www.w3.org/2000/svg", name);
-}
-
-/** Project original Bezier anchors/control points into homepage coordinates. */
-function projectRawPath(
-  d: string,
-  viewBox: DOMRect,
-  box: DOMRect,
-  origin: DOMRect,
-): number[][] {
-  const raw = MorphSVGPlugin.stringToRawPath(d);
-  for (const segment of raw) {
-    for (let i = 0; i < segment.length; i += 2) {
-      segment[i] =
-        box.left -
-        origin.left +
-        ((segment[i] - viewBox.x) * box.width) / viewBox.width;
-      segment[i + 1] =
-        box.top -
-        origin.top +
-        ((segment[i + 1] - viewBox.y) * box.height) / viewBox.height;
-    }
-  }
-  return raw;
-}
-
-function projectPath(
-  d: string,
-  viewBox: DOMRect,
-  box: DOMRect,
-  origin: DOMRect,
-) {
-  return MorphSVGPlugin.rawPathToString(
-    projectRawPath(d, viewBox, box, origin),
-  );
-}
-
-/** The generated SVG components supply all geometry; this owns only the motion. */
+/**
+ * Moves the opening's wordmark into the header logo as the page scrolls. The static
+ * artwork stays in the DOM; a copy of it is moved in a fixed layer above the header.
+ */
 export function HomeOpeningMotion({
   className,
   children,
@@ -68,271 +25,151 @@ export function HomeOpeningMotion({
   children: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
-  const overlay = useRef<SVGSVGElement>(null);
-  const id = `home-brand-${useId().replace(/:/g, "")}`;
+  const layer = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const host = root.current;
-      const svg = overlay.current;
+      const overlay = layer.current;
       const opening = host?.querySelector<HTMLElement>("[data-opening]");
-      const backdrop = opening?.querySelector<HTMLElement>(
-        "[data-opening-backdrop]",
-      );
-      const board = host?.querySelector<HTMLElement>(
-        '[data-home-design="web-02"]',
-      );
-      const source = host?.querySelector<HTMLElement>("[data-opening-origin]");
-      const entry = source?.querySelector<HTMLAnchorElement>(
-        "[data-opening-logo]",
-      );
-      const sourceArt = entry?.querySelector("svg");
-      const target = host?.querySelector<SVGSVGElement>(
-        "[data-header-logo] svg",
-      );
-      const header = target?.closest("header");
-      if (
-        !host ||
-        !svg ||
-        !opening ||
-        !backdrop ||
-        !board ||
-        !source ||
-        !entry ||
-        !sourceArt ||
-        !target ||
-        !header
-      )
-        return;
-
-      const sourceLetters = [
-        ...sourceArt.querySelectorAll<SVGPathElement>("[data-brand-letter]"),
-      ];
-      const targetLetters = new Map(
-        [...target.querySelectorAll<SVGPathElement>("[data-brand-letter]")].map(
-          (path) => [path.dataset.brandLetter!, path],
-        ),
-      );
-      // An incomplete re-export must retain the static artwork, never hide it.
-      if (
-        sourceLetters.length !== 17 ||
-        targetLetters.size !== 17 ||
-        new Set(sourceLetters.map((path) => path.dataset.brandLetter)).size !==
-          17 ||
-        sourceLetters.some(
-          (path) => !targetLetters.has(path.dataset.brandLetter!),
-        )
-      )
-        return;
+      const header = host?.querySelector<HTMLElement>("[data-site-header]");
+      if (!host || !overlay || !opening || !header) return;
+      const contentTop = () =>
+        openingTransitionEnd(
+          opening.getBoundingClientRect().bottom,
+          window.scrollY,
+          opening.getClientRects().length === 0,
+        );
 
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const definitions = svg.querySelector("[data-morph-definitions]")!;
-        const blueLetters = svg.querySelector("[data-blue-letters]")!;
-        const paperLetters = svg.querySelector("[data-paper-letters]")!;
-        const movingLetters = svg.querySelector("[data-morph-movement]")!;
-        const detailGroup = svg.querySelector("[data-brand-details]")!;
-        const blueClip = svg.querySelector("[data-blue-clip]");
-        const paperClip = svg.querySelector("[data-paper-clip]");
-        // Imperative children belong to this media context, not a second asset store.
-        const letters = sourceLetters.map((original) => {
-          const key = original.dataset.brandLetter!;
-          const destination = targetLetters.get(key)!;
-          const path = svgNode("path");
-          path.id = `${id}-${key}`;
-          path.dataset.morphLetter = key;
-          definitions.append(path);
-          const sourceUses: SVGUseElement[] = [];
-          const targetUses: SVGUseElement[] = [];
-          const sourceFill = getComputedStyle(original).fill;
-          const targetFill = getComputedStyle(destination).fill;
-          const needsCrossfade =
-            MorphSVGPlugin.stringToRawPath(original.getAttribute("d")!).length >
-              1 &&
-            MorphSVGPlugin.stringToRawPath(destination.getAttribute("d")!)
-              .length >
-              MorphSVGPlugin.stringToRawPath(original.getAttribute("d")!)
-                .length;
-          let targetPath: SVGPathElement | null = null;
-          if (needsCrossfade) {
-            targetPath = svgNode("path");
-            targetPath.id = `${id}-${key}-target`;
-            targetPath.dataset.morphLetterTarget = key;
-            definitions.append(targetPath);
-          }
-          for (const [group, fill] of [
-            [blueLetters, sourceFill],
-            [paperLetters, targetFill],
-          ] as const) {
-            const use = svgNode("use");
-            use.setAttribute("href", `#${path.id}`);
-            use.setAttribute("fill", fill);
-            group.append(use);
-            sourceUses.push(use);
-            if (targetPath) {
-              const targetUse = svgNode("use");
-              targetUse.setAttribute("href", `#${targetPath.id}`);
-              targetUse.setAttribute("fill", fill);
-              targetUse.style.opacity = "0";
-              group.append(targetUse);
-              targetUses.push(targetUse);
-            }
-          }
-          return {
-            path,
-            targetPath,
-            sourceUses,
-            targetUses,
-            source: original.getAttribute("d")!,
-            target: destination.getAttribute("d")!,
-          };
-        });
-        const details = [
-          ...target.querySelectorAll<SVGPathElement>("[data-brand-detail]"),
-        ].map((original) => {
-          const path = original.cloneNode(true) as SVGPathElement;
-          path.removeAttribute("id");
-          detailGroup.append(path);
-          return { path, d: original.getAttribute("d")! };
-        });
+      media.add(MOTION, () => {
+        const backdrop = opening.querySelector<HTMLElement>(
+          "[data-opening-backdrop]",
+        );
+        const entry = opening.querySelector<HTMLAnchorElement>(
+          "[data-opening-logo]",
+        );
+        const art = entry?.querySelector<SVGSVGElement>("svg");
+        const board = host.querySelector<HTMLElement>(
+          '[data-home-design="web-02"]',
+        );
+        const logo = header.querySelector<HTMLElement>("[data-header-logo]");
+        const marks = logo
+          ? [...logo.querySelectorAll<SVGSVGElement>(":scope > svg")]
+          : [];
+        if (!backdrop || !entry || !art || !board || !logo || !marks.length)
+          return;
 
-        let layout: gsap.Context | undefined;
-        let activeTimeline: gsap.core.Timeline | undefined;
-        let scheduled = 0;
-        let previousSize = "";
-        // Activate the decoupled 0.7*vh scroll height before the first measurement
-        // so openingEnd, sourceBox, and header-motion all read the exact same end.
+        const wordmark = art.cloneNode(true) as SVGSVGElement;
+        overlay.replaceChildren(wordmark);
+        const letters = [
+          ...wordmark.querySelectorAll<SVGPathElement>("[data-letter]"),
+        ];
+        const taglines = [
+          ...wordmark.querySelectorAll<SVGPathElement>("[data-tagline]"),
+        ];
+        const real = [
+          ...logo.querySelectorAll<SVGPathElement>("[data-letter]"),
+        ];
+
+        // The scroll height and the phase must be set before the first measurement.
         host.style.setProperty(
           "--opening-scroll-vh",
           String(OPENING_SCROLL_VH),
         );
         host.dataset.openingMotion = "active";
+
+        let layout: gsap.Context | undefined;
+        let current: gsap.core.Timeline | undefined;
+        let scheduled = 0;
+        let previous = "";
         const rebuild = () => {
+          const mark = marks.find((m) => m.getClientRects().length > 0);
+          if (!mark) return;
           const origin = host.getBoundingClientRect();
-          const sourceBox = source.getBoundingClientRect();
-          // Measure the untransformed header slot, even while the brand link is
-          // scaled for rail docking (`getBoundingClientRect` would read scaled px).
-          const headerRect = header.getBoundingClientRect();
-          const targetLink = target.parentElement!;
-          const targetStyle = getComputedStyle(targetLink);
-          const targetSvgStyle = getComputedStyle(target);
-          const targetSize = resolveUnscaledSize({
-            cssWidth: targetSvgStyle.width,
-            cssHeight: targetSvgStyle.height,
-            fallbackWidth: targetLink.offsetWidth,
-            fallbackHeight: targetLink.offsetHeight,
-          });
+          const artRect = art.getBoundingClientRect();
+          const slot = mark.getBoundingClientRect();
           const edge = opening.getBoundingClientRect().bottom - origin.top;
-          const headerHeight = headerRect.height;
-          const viewHeight = Math.max(window.innerHeight, headerHeight);
-          // Project both endpoints into fixed viewport coordinates so the pinned
-          // overlay never relies on scroll compensation and never leaves the viewport.
-          const viewportOrigin = new DOMRect(0, 0, origin.width, viewHeight);
-          const sourceViewportBox = new DOMRect(
-            sourceBox.left,
-            sourceBox.top - origin.top,
-            sourceBox.width,
-            sourceBox.height,
-          );
-          const targetViewportBox = new DOMRect(
-            headerRect.left + parseFloat(targetStyle.left),
-            parseFloat(targetStyle.top),
-            targetSize.width,
-            targetSize.height,
-          );
-          if (!origin.width || !sourceBox.width || !targetViewportBox.width)
-            return;
-          const size = [
+          if (!origin.width || !artRect.width) return;
+          // Where the wordmark sits at scroll 0.
+          const box = {
+            left: artRect.left,
+            top: artRect.top - origin.top,
+            width: artRect.width,
+            height: artRect.height,
+          };
+          const key = [
             origin.width,
             edge,
-            viewHeight,
-            sourceViewportBox.width,
-            sourceViewportBox.height,
-            sourceViewportBox.left,
-            sourceViewportBox.top,
-            targetViewportBox.width,
-            targetViewportBox.height,
-            targetViewportBox.left,
-            targetViewportBox.top,
+            box.left,
+            box.top,
+            box.width,
+            box.height,
+            slot.left,
+            slot.top,
+            slot.width,
+            slot.height,
           ]
-            .map((n) => n.toFixed(3))
-            .join(",");
-          if (size === previousSize) return;
-          previousSize = size;
+            .map((n) => n.toFixed(2))
+            .join();
+          if (key === previous) return;
+          previous = key;
           layout?.revert();
           layout = gsap.context(() => {
-            gsap.set(svg, {
-              attr: { viewBox: `0 0 ${origin.width} ${viewHeight}` },
-              height: viewHeight,
+            gsap.set(wordmark, {
+              position: "absolute",
+              left: box.left,
+              top: box.top,
+              width: box.width,
+              height: box.height,
+              overflow: "visible",
             });
-            gsap.set(blueClip, {
-              attr: { x: 0, y: 0, width: origin.width, height: viewHeight },
-            });
-            gsap.set(paperClip, {
-              attr: { x: 0, y: 0, width: origin.width, height: 0 },
-            });
-            const pairs = letters.map((letter) => {
-              const sourceRaw = projectRawPath(
-                letter.source,
-                sourceArt.viewBox.baseVal,
-                sourceViewportBox,
-                viewportOrigin,
+            // Measured after the placement above.
+            const view = wordmark.viewBox.baseVal;
+            const at = wordmark.getBoundingClientRect();
+            const unit = {
+              x: view.width / at.width,
+              y: view.height / at.height,
+            };
+            const pairs = letters.map((path) => {
+              const key = path.dataset.letter ?? "";
+              const target = unionBox(
+                [
+                  ...logo.querySelectorAll<SVGPathElement>(
+                    `[data-letter="${key}"]`,
+                  ),
+                ].map((p) => p.getBoundingClientRect()),
               );
-              const targetRaw = projectRawPath(
-                letter.target,
-                target.viewBox.baseVal,
-                targetViewportBox,
-                viewportOrigin,
-              );
-              const normalized = normalizeMorphPair(sourceRaw, targetRaw);
-              if (normalized.mode === "crossfade") {
-                return {
-                  mode: "crossfade" as const,
-                  source: MorphSVGPlugin.rawPathToString(normalized.source),
-                  target: MorphSVGPlugin.rawPathToString(normalized.target),
-                  sourceBounds: rawPathBounds(normalized.source),
-                  targetBounds: rawPathBounds(normalized.target),
-                  aligned: true,
-                };
-              }
+              const from = path.getBBox();
+              const to = target.width
+                ? {
+                    x: view.x + (target.x - at.left) * unit.x,
+                    y: view.y + (target.y - at.top) * unit.y,
+                    width: target.width * unit.x,
+                    height: target.height * unit.y,
+                  }
+                : { x: 0, y: 0, width: 0, height: 0 };
               return {
-                mode: "morph" as const,
-                source: MorphSVGPlugin.rawPathToString(normalized.source),
-                target: MorphSVGPlugin.rawPathToString(normalized.target),
-                aligned: normalized.aligned,
+                path,
+                from,
+                move: letterMove(from, to),
+                partner: target.width > 0,
               };
             });
-            const targets = pairs.map((pair) => pair.target);
-            letters.forEach((letter, index) =>
-              gsap.set(letter.path, { attr: { d: targets[index] } }),
-            );
-            // The accessible link follows the wordmark; these reads happen only at setup.
-            const bounds = letters.map((letter) => letter.path.getBBox());
-            const left = Math.min(...bounds.map((box) => box.x));
-            const top = Math.min(...bounds.map((box) => box.y));
-            const right = Math.max(...bounds.map((box) => box.x + box.width));
-            const bottom = Math.max(...bounds.map((box) => box.y + box.height));
-            letters.forEach((letter, index) => {
-              const pair = pairs[index];
-              gsap.set(letter.path, { attr: { d: pair.source } });
-              if (pair.mode === "crossfade" && letter.targetPath) {
-                gsap.set(letter.targetPath, { attr: { d: pair.target } });
-                gsap.set(letter.sourceUses, { opacity: 1 });
-                gsap.set(letter.targetUses, { opacity: 0 });
-              }
+            const partnered = pairs.filter((pair) => pair.partner);
+            const unpartnered = pairs.filter((pair) => !pair.partner);
+
+            // Next lands a #section with scrollIntoView() while the board is still held
+            // up, and would stop short by that hold. Taking it off the margin cancels it.
+            const targets = [
+              ...board.querySelectorAll<HTMLElement>("main[id], section[id]"),
+            ].map((section) => {
+              section.style.removeProperty("scroll-margin-top");
+              return {
+                section,
+                margin: getComputedStyle(section).scrollMarginTop,
+              };
             });
-            details.forEach((detail) =>
-              gsap.set(detail.path, {
-                attr: {
-                  d: projectPath(
-                    detail.d,
-                    target.viewBox.baseVal,
-                    targetViewportBox,
-                    viewportOrigin,
-                  ),
-                },
-              }),
-            );
 
             const timeline = gsap.timeline({
               defaults: { duration: 1, ease: "none" },
@@ -343,170 +180,131 @@ export function HomeOpeningMotion({
                 scrub: true,
               },
             });
-            activeTimeline = timeline;
-            // Hold the destination in the viewport while the wordmark arrives.
+            current = timeline;
+            // The board holds in view while the wordmark arrives.
             timeline.fromTo(board, { y: -edge }, { y: 0 }, 0);
-            // Keep the navy backdrop in the viewport while it dissolves.
             timeline.fromTo(backdrop, { y: 0 }, { y: edge }, 0);
+            // Solid until the board comes in; the page behind it still has the old ground.
             timeline.fromTo(
               backdrop,
               { opacity: 1 },
-              { opacity: 0, duration: WORDMARK_END, ease: "power1.inOut" },
-              0,
-            );
-            // An opaque ink wipe avoids blending the wordmark into the fading ground.
-            timeline.to(
-              blueClip,
-              { attr: { y: viewHeight, height: 0 }, duration: 0.24 },
-              0.32,
-            );
-            timeline.to(
-              paperClip,
-              { attr: { height: viewHeight }, duration: 0.24 },
-              0.32,
+              {
+                opacity: 0,
+                duration: T.wordmarkEnd - T.boardFadeStart,
+                ease: "power1.inOut",
+              },
+              T.boardFadeStart,
             );
             timeline.fromTo(
               board,
               { opacity: 0 },
               {
                 opacity: 1,
-                duration:
-                  OPENING_REVEAL_TIMING.boardFadeEnd -
-                  OPENING_REVEAL_TIMING.boardFadeStart,
+                duration: T.boardFadeEnd - T.boardFadeStart,
                 ease: "power1.inOut",
               },
-              OPENING_REVEAL_TIMING.boardFadeStart,
+              T.boardFadeStart,
             );
-            // The header's other controls enter from above once the wordmark settles.
-            const headerParts = [...header.children].filter(
-              (child) => !child.contains(target),
-            );
-            if (headerParts.length)
-              timeline.fromTo(
-                headerParts,
-                { y: OPENING_REVEAL_TIMING.headerSlideY, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration:
-                    OPENING_REVEAL_TIMING.headerEnterEnd -
-                    OPENING_REVEAL_TIMING.headerEnterStart,
-                  ease: "power2.out",
-                },
-                OPENING_REVEAL_TIMING.headerEnterStart,
-              );
-            // Keep the overlay letters stationary in viewport coordinates; only
-            // the document-flow entry link tracks them across the opening scroll.
-            gsap.set(movingLetters, { y: 0 });
-            timeline.to(
-              entry,
-              {
-                x: left - sourceViewportBox.left,
-                y: top + edge * WORDMARK_END - sourceViewportBox.top,
-                scaleX: (right - left) / sourceViewportBox.width,
-                scaleY: (bottom - top) / sourceViewportBox.height,
-                transformOrigin: "0 0",
-                duration: WORDMARK_END,
-              },
-              0,
-            );
-            timeline.to(
-              entry,
-              {
-                y: top + edge - sourceViewportBox.top,
-                duration: REVEAL_DURATION,
-              },
-              WORDMARK_END,
-            );
-            letters.forEach((letter, index) => {
-              const pair = pairs[index];
-              if (pair.mode === "crossfade" && letter.targetPath) {
-                const sb = pair.sourceBounds;
-                const tb = pair.targetBounds;
-                const sw = sb.maxX - sb.minX || 1;
-                const sh = sb.maxY - sb.minY || 1;
-                const tw = tb.maxX - tb.minX || 1;
-                const th = tb.maxY - tb.minY || 1;
-                timeline.fromTo(
-                  letter.path,
-                  {
-                    x: 0,
-                    y: 0,
-                    scaleX: 1,
-                    scaleY: 1,
-                    svgOrigin: `${sb.minX} ${sb.minY}`,
-                  },
-                  {
-                    x: tb.minX - sb.minX,
-                    y: tb.minY - sb.minY,
-                    scaleX: tw / sw,
-                    scaleY: th / sh,
-                    duration: WORDMARK_END,
-                  },
-                  0,
-                );
-                timeline.fromTo(
-                  letter.targetPath,
-                  {
-                    x: sb.minX - tb.minX,
-                    y: sb.minY - tb.minY,
-                    scaleX: sw / tw,
-                    scaleY: sh / th,
-                    svgOrigin: `${tb.minX} ${tb.minY}`,
-                  },
-                  {
-                    x: 0,
-                    y: 0,
-                    scaleX: 1,
-                    scaleY: 1,
-                    duration: WORDMARK_END,
-                  },
-                  0,
-                );
-                timeline.to(
-                  letter.targetUses,
-                  { opacity: 1, duration: WORDMARK_END * 0.3 },
-                  WORDMARK_END * 0.2,
-                );
-                timeline.to(
-                  letter.sourceUses,
-                  { opacity: 0, duration: WORDMARK_END * 0.3 },
-                  WORDMARK_END * 0.5,
-                );
-                return;
-              }
+            const fading = [
+              ...taglines,
+              ...unpartnered.map((pair) => pair.path),
+            ];
+            if (fading.length)
               timeline.to(
-                letter.path,
+                fading,
+                { opacity: 0, duration: T.taglineFadeEnd },
+                0,
+              );
+            for (const pair of partnered)
+              timeline.to(
+                pair.path,
                 {
-                  morphSVG: {
-                    shape: targets[index],
-                    type: "linear",
-                    shapeIndex: pair.aligned ? 0 : "auto",
-                  },
-                  duration: WORDMARK_END,
+                  ...pair.move,
+                  svgOrigin: `${pair.from.x} ${pair.from.y}`,
+                  duration: T.crossfadeStart,
                 },
                 0,
               );
-            });
+            // Cross-fade the copy into the real logo letters, with no dip in between.
+            const half = (T.crossfadeEnd - T.crossfadeStart) / 2;
             timeline.fromTo(
-              detailGroup,
+              real,
               { opacity: 0 },
-              {
-                opacity: 1,
-                duration:
-                  OPENING_REVEAL_TIMING.detailFadeEnd -
-                  OPENING_REVEAL_TIMING.detailFadeStart,
-              },
-              OPENING_REVEAL_TIMING.detailFadeStart,
+              { opacity: 1, duration: half },
+              T.crossfadeStart,
             );
+            if (partnered.length)
+              timeline.to(
+                partnered.map((pair) => pair.path),
+                { opacity: 0, duration: half },
+                T.crossfadeStart + half,
+              );
+
+            const roof =
+              mark.querySelector<SVGGraphicsElement>('[data-tier="roof"]');
+            const base =
+              mark.querySelector<SVGGraphicsElement>('[data-tier="base"]');
+            const middle = mark.querySelector<SVGGraphicsElement>(
+              '[data-tier="middle"]',
+            );
+            if (roof && base && middle) {
+              const tiersStart = tiersStartFor(partnered.length);
+              const height = unionBox(
+                [
+                  ...mark.querySelectorAll<SVGGraphicsElement>("[data-tier]"),
+                ].map((tier) => tier.getBBox()),
+              ).height;
+              const tierVars = {
+                duration: T.tiersEnd - tiersStart,
+                ease: "power2.out",
+              };
+              timeline.fromTo(
+                roof,
+                { y: -height, opacity: 0 },
+                { y: 0, opacity: 1, ...tierVars },
+                tiersStart,
+              );
+              timeline.fromTo(
+                base,
+                { y: height, opacity: 0 },
+                { y: 0, opacity: 1, ...tierVars },
+                tiersStart,
+              );
+              timeline.fromTo(
+                middle,
+                { scale: 0, transformOrigin: "50% 50%" },
+                { scale: 1, ...tierVars },
+                tiersStart,
+              );
+            }
+            // The header's other controls enter from above once the wordmark settles.
+            const parts = [...header.children].filter(
+              (child) => child !== logo,
+            );
+            if (parts.length)
+              timeline.fromTo(
+                parts,
+                { y: T.headerSlideY, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration: T.headerEnterEnd - T.headerEnterStart,
+                  ease: "power2.out",
+                },
+                T.headerEnterStart,
+              );
+
             const syncPhase = () => {
+              const hold = -Number(gsap.getProperty(board, "y"));
+              for (const { section, margin } of targets)
+                section.style.scrollMarginTop = `calc(${margin} - ${hold}px)`;
               const progress = timeline.progress();
               const phase =
                 progress === 0
                   ? "start"
                   : progress === 1
                     ? "end"
-                    : progress < WORDMARK_END
+                    : progress < T.wordmarkEnd
                       ? "morph"
                       : "reveal";
               if (host.dataset.openingPhase !== phase) {
@@ -515,37 +313,29 @@ export function HomeOpeningMotion({
               }
             };
             timeline.eventCallback("onUpdate", syncPhase);
-            // Global refresh so HomeHeaderMotion and Home section triggers re-measure
-            // after the opening's 0.7*vh scroll height takes effect.
+            // Re-measure the Home triggers now that the opening's scroll height applies.
             ScrollTrigger.refresh();
             syncPhase();
-            host.dataset.openingMotion = "active";
           }, host);
         };
         const schedule = () => {
           cancelAnimationFrame(scheduled);
           scheduled = requestAnimationFrame(rebuild);
         };
-        const observer = new ResizeObserver(schedule);
         rebuild();
-        [host, opening, source, target, header].forEach((element) =>
+        const observer = new ResizeObserver(schedule);
+        [host, opening, art, header].forEach((element) =>
           observer.observe(element),
         );
-        const getOpeningEnd = () =>
-          openingTransitionEnd(
-            opening.getBoundingClientRect().bottom,
-            window.scrollY,
-          );
 
         // Keyboard users must never focus controls behind the fading backdrop.
         const revealFocusedContent = () => {
-          const end = getOpeningEnd();
+          const end = contentTop();
           if (window.scrollY < end) {
             scrollToImmediate(end);
-            activeTimeline?.progress(1);
+            current?.progress(1);
           }
         };
-        // The fixed header sits outside the board; its controls count too.
         board.addEventListener("focusin", revealFocusedContent);
         header.addEventListener("focusin", revealFocusedContent);
         window.addEventListener("pageshow", schedule);
@@ -556,28 +346,26 @@ export function HomeOpeningMotion({
           header.removeEventListener("focusin", revealFocusedContent);
           window.removeEventListener("pageshow", schedule);
           layout?.revert();
+          overlay.replaceChildren();
+          for (const section of board.querySelectorAll<HTMLElement>(
+            "main[id], section[id]",
+          ))
+            section.style.removeProperty("scroll-margin-top");
           host.style.removeProperty("--opening-scroll-vh");
-          [definitions, blueLetters, paperLetters, detailGroup].forEach(
-            (group) => group.replaceChildren(),
-          );
           delete host.dataset.openingMotion;
           delete host.dataset.openingPhase;
           entry.removeAttribute("tabindex");
         };
       });
-      // The shared header can navigate here while the retained home
-      // DOM is hidden. Finish the requested entry after the motion is initialized;
-      // otherwise Next sees the translated header at y=0 and skips anchor scrolling.
+
+      // The shared header can navigate here while the retained home DOM is hidden.
+      // Finish the requested entry after the motion is set up; otherwise Next sees the
+      // translated header at y=0 and skips anchor scrolling.
       const entryFrame = requestAnimationFrame(() => {
         // Consume after scheduling so React's development effect replay can cancel
         // the first frame without losing the navigation request.
         if (!takeHomeEntry(header.id)) return;
-        scrollToImmediate(
-          openingTransitionEnd(
-            opening.getBoundingClientRect().bottom,
-            window.scrollY,
-          ),
-        );
+        scrollToImmediate(contentTop());
         header.focus({ preventScroll: true });
       });
       return () => {
@@ -585,34 +373,18 @@ export function HomeOpeningMotion({
         media.revert();
       };
     },
-    { scope: root, dependencies: [id], revertOnUpdate: true },
+    { scope: root },
   );
 
   return (
-    <div ref={root} className={`${className} ${s.root}`}>
+    <div ref={root} className={`${className} ${s.root}`} data-opening-host>
       {children}
-      <svg
-        ref={overlay}
-        viewBox="0 0 1 1"
+      <div
+        ref={layer}
         className={s.overlay}
         aria-hidden="true"
-        focusable="false"
-      >
-        <defs>
-          <g data-morph-definitions />
-          <clipPath id={`${id}-blue`} clipPathUnits="userSpaceOnUse">
-            <rect data-blue-clip x={0} y={0} width={0} height={0} />
-          </clipPath>
-          <clipPath id={`${id}-paper`} clipPathUnits="userSpaceOnUse">
-            <rect data-paper-clip x={0} y={0} width={0} height={0} />
-          </clipPath>
-        </defs>
-        <g data-morph-movement>
-          <g clipPath={`url(#${id}-blue)`} data-blue-letters />
-          <g clipPath={`url(#${id}-paper)`} data-paper-letters />
-        </g>
-        <g data-brand-details />
-      </svg>
+        data-opening-layer
+      />
     </div>
   );
 }

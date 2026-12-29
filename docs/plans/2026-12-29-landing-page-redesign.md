@@ -326,6 +326,9 @@ test("roof and base each travel half of the gap", () => {
 - `data-shutter`, `data-open`, `data-wave` and `data-roll` act on a whole drawing. To move one layer of a drawing (Tasks 10 and 13), select `[data-layer="…"]` in the section's own motion code.
 - `data-shutter` moves only the roof and base. If the drawing has something between them (`people` in Task 14), hide that layer in the section's motion code until the halves part. In Task 13 the wave already does this, because the matrix and mandala start at scale 0.
 - `data-text` ends at `opacity: 1`, so don't put it on an element with its own opacity.
+- `unfold` wraps each split line in its own div while it runs, so `:nth-of-type` stops matching. Place lines with a data attribute, as `data-line` in `hero.tsx`.
+- Everything that must wait for the entrance needs one of the attributes. A part without one is visible before the rest.
+- A link target on Home must be a `main[id]` or `section[id]`. `opening-motion.tsx` corrects only those, so a link from another page lands in the right place.
 - Wipe: `wipe` on the link or card, and an empty `<span>` with `fill` inside it. `--wipe-fill` and `--wipe-text` set the colors. To wipe only the text area (Task 9), put `fill` inside a `position: relative` text wrapper.
 
 ---
@@ -404,7 +407,7 @@ test("a group keeps its total when only five rows show", () => {
 
 ### Task 6: Opening
 
-> Since Task 4, the old opening stands still: it looks for `data-brand-letter` in the header, and the new logo has `data-letter`. It also leaves `data-opening-phase` unset, and the logo link from another page stops at the opening instead of going past it. This task brings all three back. Check them with the page change code in `smooth-scroll.tsx`, which has not run with a moving opening and the new header together: compare a fresh load with arriving from another page, and go back to Home from another page.
+> **As built:** the logo link, the opening's phases and `takeHomeEntry` work again. With no letter to land on (a phone), the tiers start at `taglineFadeEnd`. `homeEnter` now lets the hero start at `boardFadeEnd`, before the opening ends. A link from another page to a section on Home landed too high, since before this redesign; that is fixed in its own commit, in `smooth-scroll.tsx` and `opening-motion.tsx`.
 
 **Files:**
 
@@ -420,7 +423,7 @@ test("a group keeps its total when only five rows show", () => {
   - `openingTransitionEnd(openingBottom: number, scrollY: number, hidden?: boolean): number`
   - `HomeOpeningMotion`, `Opening`, `OPENING_SCROLL_VH` and the `[data-opening]` marker keep their names: `homeEnter`, `page.tsx` and `brand-link.tsx` use them.
 
-- [ ] **Step 1: Write the failing tests.** Replace the `detailFade*` assertions in `opening-snap.test.ts`. **Output:** the test files.
+- [x] **Step 1: Write the failing tests.** Replace the `detailFade*` assertions in `opening-snap.test.ts`. **Output:** the test files.
 
 ```ts
 test("a wordmark letter lands exactly on its letter in the header", () => {
@@ -454,15 +457,17 @@ test("the mark arrives last and the real logo takes over at the end", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`. **Output:** the new tests fail.
-- [ ] **Step 3: Implement the pure parts.** `OPENING_REVEAL_TIMING` keeps `wordmarkEnd: 0.72` and its board and header values, drops `detailFade*`, and gains `taglineFadeEnd: 0.3`, `tiersStart: 0.5`, `tiersEnd: 0.72`, `crossfadeStart: 0.66`, `crossfadeEnd: 0.72` (all are scroll progress). **Output:** tests passing.
-- [ ] **Step 4: Rewrite `opening-motion.tsx`** without MorphSVG. Keep the scrubbed timeline, the board and header reveal, the focus handling (`revealFocusedContent`), the resize rebuild and `takeHomeEntry`. Replace the letter code: move the 17 wordmark letters with `letterMove`, measured from their on-screen boxes; fade the UNESCO line; bring the roof in from above, the base from below and the middle tier by scale; cross-fade to the real logo. **Below 640 px** the header shows only the mark, so the letters have nowhere to land: they fade out with the UNESCO line, and the three tiers land on `LogoSymbolArt`. If the header logo is missing altogether, leave the artwork still. **Output:** the diff. The file should end up much shorter than its 618 lines.
-- [ ] **Step 5: Make the opening ivory** (`data-header="ivory"`, no petal). Under `prefers-reduced-motion: reduce`, hide it with `display: none` in CSS, so it never flashes. `brand-link.tsx` and the entry code pass `hidden` when `opening.getClientRects().length === 0`. **Output:** the diff.
-- [ ] **Step 6: Finish.** Also check: screenshots at scroll progress 0, 0.3, 0.6, 0.72 and 1, at 390 and at 1490 px; turning a phone sideways across 640 px rebuilds the opening; the logo doesn't jump at the hand-over; with reduced motion, the header logo returns to the top; Tab from the address bar reaches the content, not a hidden control; opening `/vi` from another page by the logo lands past the opening. Commit: `feat(home): rebuild the opening with the new logo`
+- [x] **Step 2: Run** `pnpm test`. **Output:** the new tests fail.
+- [x] **Step 3: Implement the pure parts.** `OPENING_REVEAL_TIMING` keeps `wordmarkEnd: 0.72` and its board and header values, drops `detailFade*`, and gains `taglineFadeEnd: 0.3`, `tiersStart: 0.5`, `tiersEnd: 0.72`, `crossfadeStart: 0.66`, `crossfadeEnd: 0.72` (all are scroll progress). **Output:** tests passing.
+- [x] **Step 4: Rewrite `opening-motion.tsx`** without MorphSVG. Keep the scrubbed timeline, the board and header reveal, the focus handling (`revealFocusedContent`), the resize rebuild and `takeHomeEntry`. Replace the letter code: move the 17 wordmark letters with `letterMove`, measured from their on-screen boxes; fade the UNESCO line; bring the roof in from above, the base from below and the middle tier by scale; cross-fade to the real logo. **Below 640 px** the header shows only the mark, so the letters have nowhere to land: they fade out with the UNESCO line, and the three tiers land on `LogoSymbolArt`. If the header logo is missing altogether, leave the artwork still. **Output:** the diff. The file should end up much shorter than its 618 lines.
+- [x] **Step 5: Make the opening ivory** (`data-header="ivory"`, no petal). Under `prefers-reduced-motion: reduce`, hide it with `display: none` in CSS, so it never flashes. `brand-link.tsx` and the entry code pass `hidden` when `opening.getClientRects().length === 0`. **Output:** the diff.
+- [x] **Step 6: Finish.** Also check: screenshots at scroll progress 0, 0.3, 0.6, 0.72 and 1, at 390 and at 1490 px; turning a phone sideways across 640 px rebuilds the opening; the logo doesn't jump at the hand-over; with reduced motion, the header logo returns to the top; Tab from the address bar reaches the content, not a hidden control; opening `/vi` from another page by the logo lands past the opening. Commit: `feat(home): rebuild the opening with the new logo`
 
 ---
 
 ### Task 7: Hero
+
+> **As built:** `hero-motion.tsx` is deleted, because `SectionMotion` does its job. `fields.module.css` lost the overlap that only the media reel needed.
 
 **Files:**
 
@@ -475,7 +480,7 @@ test("the mark arrives last and the real logo takes over at the end", () => {
 - Consumes: `FunctionsArt`, `unfold`, `home.hero.title: string[]`.
 - Produces: `Hero({ lang })`; `switcherRuns(state): boolean`; `tabForKey(key: string, active: number, count: number): number | undefined`.
 
-- [ ] **Step 1: Write the failing tests.** **Output:** `switcher.test.ts`.
+- [x] **Step 1: Write the failing tests.** **Output:** `switcher.test.ts`.
 
 ```ts
 const running = {
@@ -508,11 +513,11 @@ test("arrow keys wrap around the tabs", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`. **Output:** "Cannot find module".
-- [ ] **Step 3: Implement `switcher.ts`**, moving the key map out of `function-switcher.tsx`. **Output:** tests passing.
-- [ ] **Step 4: Rebuild the hero** from DESIGN.md 7.1, section 1. Each title line is its own block inside one `<h1>`, starting in columns 1, 2 and 4 from 768 px. The tabs are the diamonds: place three buttons over `FunctionsArt`, centered at 13.8% / 76.2%, 50% / 23.8% and 86.2% / 76.2% of the drawing, each 27.6% × 47.6% of it. The pause button is `44 × 44px` with `aria-pressed`. On a phone, show only the active diamond, with the rail and three small tabs below it. **Output:** the diff.
-- [ ] **Step 5: Remove the media reel** from the page and delete its files. **Output:** the diff.
-- [ ] **Step 6: Finish.** Also check that no accent is clipped in the title, and that the switcher stays still after a choice. Commit: `feat(home): rebuild the hero and drop the media reel`
+- [x] **Step 2: Run** `pnpm test`. **Output:** "Cannot find module".
+- [x] **Step 3: Implement `switcher.ts`**, moving the key map out of `function-switcher.tsx`. **Output:** tests passing.
+- [x] **Step 4: Rebuild the hero** from DESIGN.md 7.1, section 1. Each title line is its own block inside one `<h1>`, starting in columns 1, 2 and 4 from 768 px. The tabs are the diamonds: place three buttons over `FunctionsArt`, centered at 13.8% / 76.2%, 50% / 23.8% and 86.2% / 76.2% of the drawing, each 27.6% × 47.6% of it. The pause button is `44 × 44px` with `aria-pressed`. On a phone, show only the active diamond, with the rail and three small tabs below it. **Output:** the diff.
+- [x] **Step 5: Remove the media reel** from the page and delete its files. **Output:** the diff.
+- [x] **Step 6: Finish.** Also check that no accent is clipped in the title, and that the switcher stays still after a choice. Commit: `feat(home): rebuild the hero and drop the media reel`
 
 ---
 
@@ -785,7 +790,7 @@ test("Home and the shell use nothing from the old design", () => {
 });
 ```
 
-- [ ] **Step 2: Remove the leftovers** until it passes. In `home.module.css`, set the `.host` and `.home` ground to `--ivory` and the text to `--cobalt-700`, and drop `--u`, `.at`, `.section` and the other comp rules nothing uses. Then delete each unused drawing, the cursor and its CSS, and unused `vi.json` keys (`temporaryPhoto`, `talkVideo`, `talksRow`, `playFunctions`, …), checking each name with `grep` first. Keep whatever the legacy pages still import. **Output:** the passing test, and the list of deleted files.
+- [ ] **Step 2: Remove the leftovers** until it passes. In `home.module.css`, set the `.host` and `.home` ground to `--ivory` (until then the old ground shows for a moment while the opening fades) and the text to `--cobalt-700`, and drop `--u`, `.at`, `.section` and the other comp rules nothing uses. Then delete each unused drawing, the cursor and its CSS, and unused `vi.json` keys (`temporaryPhoto`, `talkVideo`, `talksRow`, `playFunctions`, …), checking each name with `grep` first. Keep whatever the legacy pages still import. **Output:** the passing test, and the list of deleted files.
 - [ ] **Step 3: Make the icons** from `logo-symbol.svg` on ivory; on the maskable one the mark stays inside the central 80%. Make the share image at 1200 × 630: ivory, the full logo on the left, part of the network drawing on the right. Set the theme and background colors to `#FEF0EA`. **Output:** the images, and the manifest diff.
 - [ ] **Step 4: Check the whole page.** **Output:** a table with a result for each line, attached to PR 7.
   - [ ] Every section at rest matches its print source, side by side.

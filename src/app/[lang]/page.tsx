@@ -10,7 +10,6 @@ import { FeaturedProjects } from "@/features/home/v2/featured-projects";
 import { FieldsList } from "@/features/home/v2/fields-list";
 import { Collaborate } from "@/features/home/v2/collaborate";
 import { Hero } from "@/features/home/v2/hero";
-import { MediaReel } from "@/features/home/v2/media-reel";
 import { Milestones } from "@/features/home/v2/milestones";
 import { Network } from "@/features/home/v2/network";
 import { Talks } from "@/features/home/v2/talks";
@@ -24,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Home: the opening slide morphs its wordmark into the fixed header's logo, then the
- * v2 sections (SPEC Part 1, Screens → Home): hero, media reel, fields, featured
+ * v2 sections (SPEC Part 1, Screens → Home): hero, fields, featured
  * projects, network, milestones, teaser, talks, collaborate CTA.
  *
  * The header stays outside `.home`: the opening moves the board with a transform, and
@@ -51,7 +50,6 @@ export default async function HomePage() {
           <div className={s.board} data-home-design="web-02">
             <main id={`home-content-${lang}`} tabIndex={-1} className={s.main}>
               <Hero lang={lang} />
-              <MediaReel lang={lang} />
               <FieldsList lang={lang} />
               <FeaturedProjects lang={lang} />
               <Network lang={lang} />

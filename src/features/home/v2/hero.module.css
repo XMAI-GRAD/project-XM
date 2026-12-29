@@ -1,271 +1,403 @@
-/* Home section 1: the hero (layout from the "The Dots" reference; our type, palette
-   and art). Three columns on desktop: intro, centrepiece, functions. */
+/* Home section 1: the hero (DESIGN.md 7.1, section 1). Intro and actions at the left,
+   the three functions at the right. Colours are tokens only. */
 
 .hero {
-  --gutter: clamp(16px, 2.2vw, 42px);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr) minmax(0, 0.9fr);
-  grid-template-areas: "intro centre switcher";
-  align-items: center;
-  gap: clamp(24px, 3vw, 64px);
   min-height: 100svh;
-  padding: calc(var(--header-h) + clamp(16px, 2.4vw, 48px)) var(--gutter)
-    clamp(32px, 4vw, 72px);
-  background: var(--seashell);
-  color: var(--navy-500);
+  padding-top: var(--header-h);
+  background: var(--ivory);
+  color: var(--cobalt-700);
 }
 
-/* ---------- Intro ---------- */
-
-.intro {
-  grid-area: intro;
-  display: grid;
-  justify-items: start;
-  gap: clamp(16px, 1.6vw, 32px);
+.grid {
+  grid-template-rows: auto 1fr;
+  row-gap: clamp(16px, 2.4vw, 48px);
+  padding-block: 16px clamp(32px, 4vw, 72px);
 }
-.dots {
-  --dot: clamp(32px, 3.2vw, 64px);
+
+.head,
+.intro,
+.functions {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ---------- Head: the hairline and the kickers ---------- */
+
+.head {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-top: 12px;
 }
-.dots > span {
-  width: var(--dot);
-  aspect-ratio: 1;
-  border-radius: 50%;
-}
-.dots > span + span {
-  margin-left: calc(var(--dot) * -0.36);
-}
-.mauve {
-  background: var(--mauve);
-}
-.lime {
-  background: var(--lime);
-}
-.navy {
-  background: var(--navy-400);
-}
-.gold {
-  background: var(--sunflower-gold);
-}
-.red {
-  background: var(--brick-red);
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--cobalt-line);
 }
 .label {
-  display: grid;
-  gap: 0.2em;
   margin: 0;
-  font-size: clamp(11px, 0.72vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
-  text-transform: uppercase;
 }
-.label span + span {
-  color: var(--navy-300);
-}
+
+/* ---------- Intro: headline, lead, actions ---------- */
+
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(40px, 4.3vw, 92px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
 }
 .lead {
+  margin: 24px 0 0;
   max-width: 38ch;
-  margin: 0;
-  font-size: clamp(16px, 1.1vw, 21px);
-  line-height: 1.45;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 24px;
 }
 .primary,
-.secondary {
+.outline {
   display: inline-flex;
   align-items: center;
-  gap: 0.6em;
-  padding: 0.9em 1.5em;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 24px;
   border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(14px, 0.9vw, 18px);
-  line-height: 1;
-  text-transform: uppercase;
+  font:
+    600 1rem/1.2 var(--font-body),
+    system-ui,
+    sans-serif;
   text-decoration: none;
 }
-/* The primary button: brick red, seashell text (DESIGN.md). */
 .primary {
-  background: var(--brick-red);
-  color: var(--seashell);
+  background: var(--vermilion-700);
+  color: var(--ivory);
 }
-.primary:hover {
-  background: var(--navy-500);
+.primary:hover,
+.primary:focus-visible {
+  background: var(--cobalt-700);
 }
-.secondary {
-  box-shadow: inset 0 0 0 1.5px var(--navy-500);
+.outline {
+  border: 1px solid var(--cobalt-500);
+  color: var(--cobalt-700);
 }
-.secondary:hover {
-  background: var(--navy-500);
-  color: var(--seashell);
+.outline:hover,
+.outline:focus-visible {
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
-
-/* ---------- Centrepiece: the petal ---------- */
-
-.centre {
-  grid-area: centre;
-  position: relative;
-  justify-self: center;
-  width: min(100%, 34vw);
-  aspect-ratio: 1;
+.arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
-.petal {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.primary:hover .arrow,
+.primary:focus-visible .arrow {
+  transform: translateX(4px);
 }
 
 /* ---------- Functions switcher ---------- */
 
 .switcher {
-  grid-area: switcher;
   display: grid;
-  gap: clamp(16px, 1.6vw, 28px);
+  gap: 16px;
+  min-width: 0;
 }
 .kicker {
   margin: 0;
-  font-size: clamp(11px, 0.72vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.solo {
+  display: none;
 }
 .tabs {
-  display: grid;
-  border-top: 1px solid var(--navy-500);
+  position: absolute;
+  inset: 0;
 }
 .tab {
+  position: absolute;
+  width: 27.6%;
+  height: 47.6%;
+  transform: translate(-50%, -50%);
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: baseline;
-  gap: 0.8em;
-  padding: 0.7em 0;
+  place-items: center;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--navy-500);
   background: none;
-  color: var(--navy-300);
   font: inherit;
-  text-align: left;
 }
-.tabNumber {
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
+.tab[data-i="0"] {
+  left: 13.8%;
+  top: 76.2%;
+  color: var(--vermilion-500);
 }
-.tabName {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(18px, 1.5vw, 30px);
-  line-height: 1;
-  text-transform: uppercase;
+.tab[data-i="1"] {
+  left: 50%;
+  top: 23.8%;
+  color: var(--jade-500);
 }
-.tabSubtitle {
-  font-size: 0.8em;
-  font-style: italic;
+.tab[data-i="2"] {
+  left: 86.2%;
+  top: 76.2%;
+  color: var(--cobalt-500);
 }
-.tab[aria-selected="true"],
-.tab:hover {
-  color: var(--navy-500);
+/* After the data-i rules: the selected one wins. */
+.tab[aria-selected="true"] {
+  color: var(--cobalt-700);
 }
-.tab[aria-selected="true"] .tabName::before {
-  content: "● ";
-  color: var(--brick-red);
-  font-size: 0.6em;
-  vertical-align: 0.25em;
+.tab .tabNumber {
+  color: inherit;
+  font-size: 11.6cqw;
 }
-.tab:focus-visible {
-  outline-offset: 2px;
+
+.panels {
+  display: grid;
 }
 .panel {
-  overflow: clip;
-  min-height: 7.5lh;
-  font-size: clamp(16px, 1.15vw, 22px);
-  line-height: 1.45;
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
-.panelText {
+.panel[data-on] {
+  visibility: visible;
+}
+.panel[data-i="0"] {
+  color: var(--vermilion-700);
+}
+.panel[data-i="1"] {
+  color: var(--jade-700);
+}
+.panel[data-i="2"] {
+  color: var(--cobalt-700);
+}
+.panel .name,
+.panel .body,
+.panel .subtitle {
+  color: inherit;
+}
+.name,
+.body {
   margin: 0;
 }
-.progress {
+.body {
+  margin-top: 8px;
+  max-width: 38ch;
+}
+.subtitle {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.panelNumber {
+  display: none;
+}
+
+.rail {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
+  min-height: 44px;
 }
-.progressLine {
+.track {
   position: relative;
+  /* Decoration only: the marker's wrapper reaches past the line, over the pause button. */
+  pointer-events: none;
   flex: 1;
   height: 1px;
-  background: color-mix(in srgb, var(--navy-500) 25%, transparent);
+  background: var(--cobalt-line);
 }
-.progressFill {
+.fill {
   position: absolute;
   inset: 0;
-  background: var(--navy-500);
+  background: var(--cobalt-500);
   transform-origin: 0 50%;
   transform: scaleX(0);
+}
+.marker {
+  position: absolute;
+  inset: 0;
+  color: var(--cobalt-500);
+}
+.marker svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
 }
 .pause {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--navy-500);
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--cobalt-500);
+  border-radius: 999px;
   background: none;
-  color: inherit;
-  font-size: 10px;
+  color: var(--cobalt-700);
 }
 .pause:hover {
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-500);
+  color: var(--ivory);
+}
+.pause[data-done] {
+  visibility: hidden;
 }
 
-/* ---------- Narrower screens: functions below, then one column ---------- */
+/* ---------- Breakpoints ---------- */
 
-@media (max-width: 1099px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    grid-template-areas:
-      "intro centre"
-      "switcher switcher";
+@media (min-width: 768px) {
+  .line {
+    display: block;
   }
-  .centre {
+  .line[data-line="1"] {
+    margin-left: calc((100% + var(--grid-gutter)) / 8);
+  }
+  .line[data-line="2"] {
+    margin-left: calc((100% + var(--grid-gutter)) * 3 / 8);
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    grid-column: 1 / span 6;
+    align-self: start;
+  }
+  .functions {
+    grid-column: 7 / -1;
+    align-self: start;
+  }
+  .line[data-line="1"] {
+    margin-left: calc((100% + var(--grid-gutter)) / 6);
+  }
+  .line[data-line="2"] {
+    margin-left: calc((100% + var(--grid-gutter)) / 2);
+  }
+  .lead {
+    max-width: min(
+      38ch,
+      calc((100% + var(--grid-gutter)) * 4 / 6 - var(--grid-gutter))
+    );
+  }
+  /* On a short screen the drawing shrinks, and the text and rail stay as wide as it. */
+  .switcher {
+    max-width: max(360px, calc((100svh - var(--header-h) - 320px) * 1.7253));
+  }
+}
+
+/* Phone: only the active diamond, and the tabs become pills under it. */
+@media (max-width: 767px) {
+  .art {
+    display: none;
+  }
+  .solo {
+    display: block;
+    position: relative;
+    width: min(60vw, 240px);
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+  .soloArt {
+    display: block;
     width: 100%;
+    height: auto;
+  }
+  .soloNumber {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font:
+      600 42cqw/1 var(--font-body),
+      system-ui,
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--cobalt-700);
+  }
+  .tabs {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  /* Same specificity as the data-i rules above, and placed after them. */
+  .tab,
+  .tab[data-i] {
+    position: static;
+    transform: none;
+    width: auto;
+    min-width: 64px;
+    height: 44px;
+    border: 1px solid var(--cobalt-500);
+    border-radius: 999px;
+    color: var(--cobalt-700);
+  }
+  .tab[aria-selected="true"],
+  .tab[data-i][aria-selected="true"] {
+    background: var(--cobalt-500);
+    border-color: var(--cobalt-500);
+    color: var(--ivory);
+  }
+  .tab .tabNumber {
+    font-size: 1rem;
   }
 }
-@media (max-width: 699px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "intro"
-      "centre"
-      "switcher";
+
+/* Without script: the three functions stack, each in full, and nothing cycles. */
+@media (scripting: none) {
+  .panels {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
   }
-  .centre {
-    width: min(72vw, 320px);
+  .panel {
+    visibility: visible;
+  }
+  .panelNumber {
+    display: inline;
+    margin-right: 8px;
+  }
+  .rail {
+    display: none;
+  }
+  .tab {
+    pointer-events: none;
+  }
+}
+@media (scripting: none) and (max-width: 767px) {
+  .art {
+    display: block;
+  }
+  .solo,
+  .tabs {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .primary,
-  .secondary,
+  .outline,
   .tab,
   .pause {
     transition:
-      background-color 0.15s,
-      color 0.15s;
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .arrow {
+    transition: transform 0.2s;
   }
 }

@@ -82,20 +82,25 @@ svg.at,
   text-align: right;
 }
 
-/* ---------- Opening (WEB-01) ---------- */
+/* ---------- Opening (DESIGN 7.1, Hero) ---------- */
 
 .opening {
   position: relative;
   height: 100svh;
   min-height: calc(540 * var(--u));
-  background: var(--navy-500);
+  background: var(--ivory);
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    display: none;
+  }
 }
 .wordmark {
   position: absolute;
   z-index: 11;
   top: 50%;
   left: 50%;
-  width: calc(371 * var(--u));
+  width: min(68vw, 56svh);
   height: auto;
   translate: -50% -50%;
 }
@@ -106,13 +111,12 @@ svg.at,
   height: auto;
 }
 .wordmark a:focus-visible {
-  outline-color: var(--frosted-blue);
+  outline-color: var(--cobalt-700);
   outline-offset: 16px;
 }
-.openingArtwork {
+.backdrop {
   position: absolute;
   inset: 0;
-  overflow: clip;
   pointer-events: none;
 }
 .skipLink {
@@ -127,15 +131,7 @@ svg.at,
 }
 .skipLink:focus {
   transform: none;
-  outline-color: var(--frosted-blue);
-}
-/* The petal peeking in at the bottom edge, as in the comp. */
-.openingPetal {
-  position: absolute;
-  left: calc(54 * var(--u));
-  bottom: calc((1080 - 1060 - 669) * var(--u));
-  width: calc(302 * var(--u));
-  height: auto;
+  outline-color: var(--cobalt-700);
 }
 
 /* The header the wordmark lands in is the shared fixed header

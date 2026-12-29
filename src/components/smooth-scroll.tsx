@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/features/home/motion/gsap";
@@ -20,10 +20,14 @@ export function getLenis(): Lenis | null {
   return activeLenis;
 }
 
-/** Cancel any running Lenis scrollTo/inertia and release lock at the current scroll position. */
+/** Cancel any running Lenis scrollTo/inertia and take the position the page is at. */
 export function stopSmoothScroll() {
-  if (!activeLenis) return;
-  activeLenis.scrollTo(window.scrollY, { immediate: true, force: true });
+  // A locked Lenis (an open menu) has nothing running and must stay locked.
+  if (!activeLenis || activeLenis.isStopped) return;
+  // stop() + start() resets without scrolling. A scrollTo() here would be clamped to
+  // the previous page's height, before resize() has run, and undo the jump to a #section.
+  activeLenis.stop();
+  activeLenis.start();
   ScrollTrigger.update();
 }
 
@@ -46,15 +50,22 @@ export function SmoothScroll() {
   const pathname = usePathname();
   const prevPathname = useRef(pathname);
 
+  const changed = useRef(false);
+
+  // In the commit that brings the new page, before a frame can run: inertia still
+  // running from the old page would scroll over Next's jump to a #section.
+  useLayoutEffect(() => {
+    if (prevPathname.current === pathname) return;
+    prevPathname.current = pathname;
+    changed.current = true;
+    stopSmoothScroll();
+  }, [pathname]);
+
   useEffect(() => {
-    const changed = prevPathname.current !== pathname;
-    if (changed) {
-      prevPathname.current = pathname;
-      stopSmoothScroll();
-    }
     activeLenis?.resize();
     // A layout that outlives the page (the footer) still holds the old page's positions.
-    if (changed) ScrollTrigger.refresh();
+    if (changed.current) ScrollTrigger.refresh();
+    changed.current = false;
   }, [pathname]);
 
   // The height can also change with no new pathname (the projects filter) or after the

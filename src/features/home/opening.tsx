@@ -1,13 +1,13 @@
 import { HomeSectionLink } from "./section-link";
-import { OpeningPetal, OpeningWordmark } from "./art";
+import { LogoWordmarkArt } from "@/components/brand/art/logo-wordmark";
 import s from "./home.module.css";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
- * The opening slide (WEB-01): the wordmark on navy. It stays at the top of the page;
- * the original extracted wordmark supplies both the static art and the scroll morph.
+ * The opening slide (WEB-01): the wordmark on ivory. opening-motion.tsx moves it into
+ * the header logo as the page scrolls. Under reduced motion the opening is hidden.
  */
 export function Opening({ lang }: { lang: Locale }) {
   const { home } = getDictionary(lang);
@@ -17,7 +17,7 @@ export function Opening({ lang }: { lang: Locale }) {
       aria-label={getPage("site").brand}
       data-opening
       data-home-design="web-01"
-      data-header="dark"
+      data-header="ivory"
     >
       <div className={s.wordmark} data-opening-origin>
         <HomeSectionLink
@@ -25,16 +25,10 @@ export function Opening({ lang }: { lang: Locale }) {
           data-opening-logo
           aria-label={home.enterHomepage}
         >
-          <OpeningWordmark />
+          <LogoWordmarkArt />
         </HomeSectionLink>
       </div>
-      <div
-        className={s.openingArtwork}
-        data-opening-backdrop
-        aria-hidden="true"
-      >
-        <OpeningPetal className={s.openingPetal} />
-      </div>
+      <div className={s.backdrop} data-opening-backdrop aria-hidden="true" />
     </section>
   );
 }
