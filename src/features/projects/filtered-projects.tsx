@@ -1,47 +1,23 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useRef } from "react";
-import { wipeUp } from "@/components/wipe-up";
-import { statuses as statusKeys, type Status } from "@/content/types";
-import { gsap, HOVER, useGSAP } from "@/features/home/motion/gsap";
-import { ProjectsView, type ProjectsViewProps } from "./projects-view";
+import { LazyPhotos } from "@/components/brand/lazy-photos";
+import { ProjectsView } from "./projects-view";
+import type { ProjectsViewProps } from "./shared";
+import { useFilter } from "./use-filter";
 
 /**
- * Dự án & Sự kiện filtered by its URL: `?linh-vuc=<field slug>&trang-thai=<status>`.
- * A value that isn't a known field or status is ignored, so a stale or mistyped link
- * shows everything rather than nothing. Rendered under Suspense, with the unfiltered
- * list as its fallback, so the page itself stays prerendered.
- *
- * The cards get the wipe-up on hover and focus, set again whenever the filters change
- * the cards on the page.
+ * Dự án & Sự kiện filtered by its URL (see `useFilter`). Rendered under Suspense, with the
+ * unfiltered list as its fallback, so the page itself stays prerendered. A new filter
+ * brings new drawings, so their photos are looked up again.
  */
 export function FilteredProjects(
-  props: Omit<ProjectsViewProps, "field" | "status">,
+  props: Omit<ProjectsViewProps, "field" | "status" | "still">,
 ) {
-  const params = useSearchParams();
-  const root = useRef<HTMLDivElement>(null);
-  const fieldParam = params.get("linh-vuc");
-  const statusParam = params.get("trang-thai");
-  const field =
-    fieldParam && props.fields.some((f) => f.slug === fieldParam)
-      ? fieldParam
-      : null;
-  const status =
-    statusParam && (statusKeys as readonly string[]).includes(statusParam)
-      ? (statusParam as Status)
-      : null;
-
-  useGSAP(
-    () => {
-      gsap.matchMedia().add(HOVER, () => wipeUp(root.current!));
-    },
-    { scope: root, dependencies: [field, status], revertOnUpdate: true },
-  );
-
+  const { field, status, key, still } = useFilter(props.fields);
   return (
-    <div ref={root}>
-      <ProjectsView {...props} field={field} status={status} />
-    </div>
+    <>
+      <ProjectsView {...props} field={field} status={status} still={still} />
+      <LazyPhotos key={key} />
+    </>
   );
 }

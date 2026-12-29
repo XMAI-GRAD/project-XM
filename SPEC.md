@@ -101,7 +101,8 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Two filter rows:** the five fields, and the status (**Đang diễn ra · Sắp tới 2027 · Đã thực hiện 2024–2026**). Filters live in the URL query (`?linh-vuc=<field slug>&trang-thai=<status>`).
 - **Group 1, the four proposed key events of 2027:** Lễ hội Thiết kế Sáng tạo 2027 – Nhịp Đô Thị Mới · Nhạc hội Âm Vang Kinh Kỳ · Tết Sáng Tạo Hà Nội · Tuần lễ Sân Khấu Mở Hà Nội.
 - **Group 2, the project archive 2024–2026:** projects across the five fields.
-- **Group 3, the media & dialogue library:** the motion-identity video, recordings of the talks, and press photos.
+- **Group 3, the media & dialogue library:** the motion-identity video and the recordings of the talks, as three printed tickets. One without a file says so ("Video sắp có", "Bản ghi sắp có"). Press photos join when there are any.
+- An event without a date or a venue shows "Thời gian sắp có" and "Địa điểm sắp có". A group with no match for the filters keeps its heading and says "Chưa có mục nào khớp bộ lọc này."
 
 **Project or event detail (`/vi/du-an-su-kien/[slug]`)**
 
@@ -332,7 +333,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 #### Legacy tokens
 
-Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
+The project detail pages and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
 `navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
 

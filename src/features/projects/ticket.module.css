@@ -1,0 +1,51 @@
+/* A printed ticket on a cobalt band, as Home's talks (DESIGN.md 7.1). The type roles turn
+   ivory on the band, so every text on the ivory stub sets its own colour. */
+.ticket {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+/* The extra px covers the hairline gap at the drawing's right edge. */
+.art {
+  display: block;
+  width: calc(100% + 1px);
+  max-width: none;
+  height: auto;
+}
+.stub {
+  position: relative;
+  flex: 1;
+  margin-top: -1px;
+  padding: 6% 0 10% 18.5%;
+  background: var(--ivory);
+}
+.stub .kicker,
+.stub .title,
+.stub .meta,
+.stub .foot {
+  margin: 0 10% 0 0;
+  color: var(--cobalt-700);
+}
+.stub .title,
+.stub .meta {
+  margin-top: 8px;
+}
+.rule {
+  display: block;
+  height: 1px;
+  margin: 16px 0 12px;
+  background: var(--cobalt-line);
+}
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.foot a:focus-visible {
+  outline-color: var(--cobalt-700);
+}
+.foot video {
+  display: block;
+  width: 100%;
+}

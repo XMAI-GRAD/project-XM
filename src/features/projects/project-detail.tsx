@@ -1,11 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getField, getPage, type Project } from "@/content";
+import { FieldStar, type ArtComponent } from "@/features/home/art";
+import { fieldArt } from "@/features/home/v2/field-art";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { projectArt } from "./projects-view";
 import { Registration } from "./registration";
 import s from "./projects.module.css";
+
+/** A project's mark and accent: its first field's, or the star for one with none. */
+function projectArt(project: Pick<Project, "fields">): {
+  Art: ArtComponent;
+  tone: string;
+} {
+  const art = fieldArt[project.fields[0] ?? ""];
+  return art ?? { Art: FieldStar, tone: "frosted" };
+}
 
 /**
  * A project or event (SPEC Part 1, Screens → detail). Its header is the Fyrtel

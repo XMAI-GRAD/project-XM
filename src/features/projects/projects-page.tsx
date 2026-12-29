@@ -1,38 +1,28 @@
 import { Suspense } from "react";
-import { WipeGroup } from "@/components/wipe-group";
-import { getFields, getMedia, getPage, getProjects } from "@/content";
+import { TicketCobaltArt } from "@/components/brand/art/ticket-cobalt";
+import { TicketJadeArt } from "@/components/brand/art/ticket-jade";
+import { TicketVermilionArt } from "@/components/brand/art/ticket-vermilion";
 import type { Locale } from "@/i18n/config";
-import { getDictionary } from "@/i18n/dictionaries";
+import { libraryData, projectsData } from "./art";
 import { FilteredProjects } from "./filtered-projects";
-import { ProjectsView, type ProjectsViewProps } from "./projects-view";
-import s from "./projects.module.css";
+import { Opener } from "./opener";
+import { ProjectsView } from "./projects-view";
+import { GroupHead } from "./shared";
+import { Ticket } from "./ticket";
+import s from "./projects-list.module.css";
 
 /**
- * Dự án & Sự kiện (SPEC Part 1, Screens). Two filter rows (fields, status) kept in the
- * URL, then three groups: the proposed 2027 events, the 2024–2026 archive, and the
- * media library as a "The Dots" row of cards. The filters apply to the first two; the
- * library is the Centre's media, not a project.
+ * Dự án & Sự kiện (SPEC Part 1, Screens; DESIGN.md 7.4). Two filter rows kept in the URL, then three groups: the
+ * proposed 2027 events, the 2024–2026 archive, and the media library as a row of printed
+ * tickets. The filters apply to the first two.
  */
 export function ProjectsPage({ lang }: { lang: Locale }) {
-  const page = getPage("projects");
-  const { projects: t, home } = getDictionary(lang);
-  const media = getMedia();
-  const view: Omit<ProjectsViewProps, "field" | "status"> = {
-    lang,
-    projects: getProjects(),
-    fields: getFields().map(({ slug, code, name }) => ({ slug, code, name })),
-    statuses: page.statuses,
-    groups: page.groups,
-    t,
-    proposed: home.proposed,
-  };
+  const view = projectsData(lang);
+  const { title, media, t } = libraryData(lang);
 
   return (
-    <article className={s.page}>
-      <header className={s.intro}>
-        <p className={s.introKicker}>{page.subtitle}</p>
-        <h1 className={s.title}>{page.title}</h1>
-      </header>
+    <article className={s.page} data-brand-page="">
+      <Opener lang={lang} className={s.opener} />
 
       <Suspense
         fallback={<ProjectsView {...view} field={null} status={null} />}
@@ -41,50 +31,50 @@ export function ProjectsPage({ lang }: { lang: Locale }) {
       </Suspense>
 
       <section
-        className={`${s.group} ${s.mediaBand}`}
-        data-header="dark"
+        className={s.library}
+        data-header="cobalt"
         aria-labelledby="projects-media"
       >
-        <h2 id="projects-media" className={s.groupTitle}>
-          {page.groups.media}
-        </h2>
-        <WipeGroup className={s.media}>
-          <li className={`${s.mediaCard} ${s.video}`} data-wipe>
-            <span className={s.fill} aria-hidden="true" data-fill />
-            <span className={s.kicker}>{media.video.duration}</span>
-            <span className={s.mediaTitle}>{media.video.title}</span>
-            {media.video.src ? (
-              <video
-                className={s.mediaVideo}
-                src={media.video.src}
-                poster={media.video.poster?.src}
-                controls
-                muted
-                playsInline
-                preload="none"
-              />
-            ) : (
-              <span className={s.pending}>{t.videoTbd}</span>
-            )}
-          </li>
-          {media.talks.map((talk) => (
-            <li key={talk.title} className={s.mediaCard} data-wipe>
-              <span className={s.fill} aria-hidden="true" data-fill />
-              <span className={s.kicker}>{talk.kind}</span>
-              <span className={s.mediaTitle}>{talk.title}</span>
-              {talk.speakers && (
-                <span className={s.mediaMeta}>{talk.speakers}</span>
-              )}
-              {talk.recording ? (
-                <a className={s.mediaLink} href={talk.recording}>
-                  {talk.title} <span aria-hidden="true">→</span>
-                </a>
+        <div className={`columns ${s.group}`}>
+          <GroupHead id="projects-media" className={s.libraryHead}>
+            {title}
+          </GroupHead>
+          <ul className={`${s.wide} ${s.media}`}>
+            <Ticket
+              Art={TicketJadeArt}
+              kicker={media.video.duration}
+              title={media.video.title}
+            >
+              {media.video.src ? (
+                <video
+                  src={media.video.src}
+                  poster={media.video.poster?.src}
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                />
               ) : (
-                <span className={s.pending}>{t.recordingTbd}</span>
+                t.videoTbd
               )}
-            </li>
-          ))}
-        </WipeGroup>
+            </Ticket>
+            {media.talks.map((talk, i) => (
+              <Ticket
+                key={talk.title}
+                Art={i % 2 === 0 ? TicketCobaltArt : TicketVermilionArt}
+                kicker={talk.kind}
+                title={talk.title}
+                meta={talk.speakers}
+              >
+                {talk.recording ? (
+                  <a href={talk.recording}>{talk.title}</a>
+                ) : (
+                  t.recordingTbd
+                )}
+              </Ticket>
+            ))}
+          </ul>
+        </div>
       </section>
     </article>
   );
