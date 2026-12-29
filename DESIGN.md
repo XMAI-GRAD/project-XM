@@ -915,16 +915,19 @@ The page now has the brand artwork, colors and type weights in its original layo
 
 **List page** — ivory
 
-- **Content:** `projects.yaml`: `title`, `statuses`, `groups`, `items`; `media.yaml` for group 3.
-- **Filters:** two rows of filter pills (fields; statuses). They stick under the header. Filters live in `?linh-vuc=&trang-thai=`. Result count beside them in the kicker role, announced politely.
-- **Group 1, four events of 2027:** L7 cards, `3` columns each, alternating heights. Title, subtitle, `Dự kiến`. No date until one exists.
-- **Group 2, archive 2024–2026:** L3. 12 projects, three cards per row, pictures alternating `3:4` and `1:1`, with title, field and status. All are shown; no pagination.
-- **Group 3, library:** cobalt band, L5. The two talks as tickets, as on the landing page. No video and no press photos until real ones exist.
-- **Phone:** filter rows scroll sideways; one card per row.
-- **States:** filters apply to groups 1 and 2. A group with no match disappears. Nothing at all: "Không có dự án phù hợp" and a `Xóa bộ lọc` button. No loading state, since the content is static. Selected filters survive the back button.
-- **Motion:** 1 on group rules, 2 on group headlines. Filtering changes the list at once, without animation.
+Built in the page's original layout, with the brand artwork, colors and type (owner's choice, 2026-12-29, issue #160).
 
-**Detail page (`[slug]`)** — ivory
+- **Content:** `projects.yaml`: `title`, `subtitle`, `statuses`, `groups`, `items`; `media.yaml` for group 3. Missing dates, venues, video and recordings show their `sắp có` text; this page is the exception to the empty rows in Section 3.D.
+- **Opener:** `subtitle` above the page title, `chevron-bar` with `03` at the lower right.
+- **Filters:** two rows of filter pills (fields; statuses), in the page's flow. Filters live in `?linh-vuc=&trang-thai=`.
+- **Group 1, four events of 2027:** four equal cards in a row, two from `640px`, one on phones. The drawing on top (first field's composition, or `mandala-vivid`), then labels, title, subtitle, date and venue, round arrow. Every drawing box is `722 / 948`, the compositions' own proportions, so the texts of all four start on one line.
+- **Group 2, archive 2024–2026:** ruled rows: number, field glyph, title, field name, status, round arrow. The whole row is a link and wipes to cobalt.
+- **Group 3, library:** cobalt band, three printed tickets: the video on `ticket-jade`, the talks on `ticket-cobalt` and `ticket-vermilion`. They scroll sideways below `1024px`.
+- **Phone:** filter rows scroll sideways; one card per row.
+- **States:** filters apply to groups 1 and 2. A group with no match keeps its heading and says so. Selected filters survive the back button.
+- **Motion:** 1 on group rules, 2 on group headlines, pictures open from the bottom, the tickets as on Home. Filtering changes the list at once, without animation.
+
+**Detail page (`[slug]`)** — ivory. Not built yet; it keeps the first v2 look (Section 9).
 
 - **Opener:** title in cols 1–6 (up to 3 lines), subtitle, status, `Dự kiến` when `proposed`. Photo, or the field composition, in cols 7–12.
 - **Facts row:** date, venue (`map-pin`), partners, field. Only those that exist.
@@ -988,7 +991,7 @@ Copy never goes in a component, so these keys must exist before the page that us
 
 ## 9. Legacy pages
 
-Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
+The project detail pages (`/vi/du-an-su-kien/[slug]`) and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
 
 - the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
 - Phudu at 800 and 900, down to subheadings;
