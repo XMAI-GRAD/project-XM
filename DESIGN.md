@@ -193,7 +193,6 @@ Plus `--cobalt-line`: `rgba(0, 88, 165, 0.22)`, the `1px` grid rule on ivory. It
 | `navy-200`                               | `--cobalt-300` (never for text)                                      |
 | `seashell`                               | `--ivory`                                                            |
 | `frosted-blue`                           | `--cyan-100` as a surface, `--cyan-300` as an accent                 |
-| `dark-cyan`                              | `--jade-500`, or `--jade-700` for text                               |
 | `brick-red`                              | `--vermilion-700` for buttons and text, `--vermilion-500` for shapes |
 | `sunflower-gold`                         | `--amber-300`                                                        |
 | `lime`, `mauve`, `mauve-100`             | Retired. Use the section's field color or a `-100` surface           |
@@ -454,6 +453,11 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 - **Drawings** are generated React components in `src/components/brand/art/`, with token colors, no `id`, and the file's `data-layer` groups and path order. Never edit them by hand: rerun `scripts/brand-art/build.mjs` with the path of the designer's set.
 - **File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`) are the names in the designer's set. The component has the same name plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`, and `fields/<slug>.svg` is in `art/field-<slug>.tsx`.
 - **Pictures** are served from `public/fields/<slug>.webp` (field halftones), `public/media/halftone/` (other halftones) and `public/projects/<slug>/` (project photos).
+- **App icons and share image** are renders of `logo/logo-symbol.svg`, `logo/logo-full.svg` and `scenes/network-wide.svg` on `--ivory`, made once and committed as PNG and ICO:
+  - `src/app/favicon.ico` (16, 32 and 48px), `src/app/apple-icon.png` (180px) and `public/icons/icon-192.png`, `icon-512.png`: the mark at `66%` of the square, which leaves the roof's height free on every side;
+  - `public/icons/icon-maskable-512.png`: the mark at `56%`, so that it stays inside the central `80%` circle;
+  - `src/app/[lang]/opengraph-image.png` (1200 × 630, alt text beside it): the full logo on the left, part of the network drawing on the right.
+- There is no custom cursor: the system cursor is used on every page.
 - A halftone inside a drawing loads only when the drawing comes near the screen (`src/components/brand/lazy-photos.tsx`).
 - The halftone WebP files are lossless. Do not resize them: smaller versions come out larger, because resizing adds gray dot edges.
 
@@ -583,6 +587,7 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 - **Content:** `site.brand`, `site.email`; labels from `vi.json`.
 - **Desktop:** `compact` logo in cols 1–2 · email as a text link in 3–4 · search pill from column 5, at most `448px` wide · links `01`–`04` and the `Menu` pill at the right. Filled with the current section's ground, so page text never shows through, with a `1px` rule below. Below `1536px` the pill follows the email instead of the grid, so its placeholder is never cut. Link text is `15px`, or `13px` below `1600px`. Hide the email below `1280px` and fold the four links into `Menu` below `1100px`.
 - **Phone:** logo (`symbol` below `640px`), search button, `Menu` pill.
+- **Without JavaScript:** the four links show at every width; search and `Menu` hide. Below `768px` the links wrap under the logo and the header scrolls away with the page.
 - **States:** each section sets `data-header="ivory"` or `"cobalt"`; fill, text, logo and rule switch in `0.2s` when the section passes under. The current page's link has a `◆` before its number and `aria-current="page"`.
 - Every anchor target sets `scroll-margin-top` to the header height.
 

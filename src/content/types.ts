@@ -9,18 +9,6 @@ export interface Photo {
   alt: string;
 }
 
-/** Accent colors a text mark can set on a word: `{gold:word}` (src/features/home/rich-text.tsx). */
-export const tones = [
-  "navy",
-  "red",
-  "gold",
-  "lime",
-  "frosted",
-  "mauve",
-  "cyan",
-] as const;
-export type Tone = (typeof tones)[number];
-
 /** The five roofs of "Triết lý 5 Nếp Mái Hà Nội", 1049 → 2010. */
 export const roofs = [
   "chua-mot-cot",

@@ -1,31 +1,24 @@
-/* Home: the opening slide (docs/svg/01.HOME, WEB-01) and the board it reveals, scaled
-   to the window.
+/* Home: the opening slide and the board that follows it.
 
-   Units. The comp is 1920 wide; 1 comp unit = var(--u), so the page keeps the comp's
-   proportions at any width. Numbers below are comp units, read straight off the comp.
-
-   Placement. A section sets --sy and --sh, its band of the board. Inside, an `.at`
-   element sits at --x, --y (comp coordinates, not section ones) and is --w wide.
-   Text is trimmed to its cap height and baseline (text-box), so a text block's --y is
-   the top of its capitals, as measured in the comp.
-
-   Fonts. Sizes come from the comp's cap heights: Phudu's capitals are 0.703 em,
-   Inter's 0.727 em. */
+   Units. The comp is 1920 wide; 1 comp unit = var(--u). The opening fills the window
+   height, and is never less than 540 units. The wordmark lands in the shared fixed
+   header (src/components/site-header). */
 
 /* The motion host: holds the skip link, the fixed header and .home. */
 .host {
-  background: var(--seashell);
+  background: var(--ivory);
 }
 
 .home {
   container-type: inline-size;
+  /* One comp unit: .opening and opening-motion.module.css read it. */
   --u: calc(100cqw / 1920);
-  background: var(--seashell);
-  color: var(--navy-500);
+  background: var(--ivory);
+  color: var(--cobalt-700);
   overflow-x: clip;
 }
 
-/* The board the opening reveals: v2's sections, in normal flow. */
+/* The board the opening reveals. */
 .board {
   position: relative;
   isolation: isolate;
@@ -34,55 +27,7 @@
   outline: none;
 }
 
-.section {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--sy) * var(--u));
-  height: calc(var(--sh) * var(--u));
-}
-
-.at {
-  position: absolute;
-  left: calc(var(--x) * var(--u));
-  top: calc((var(--y) - var(--sy, 0)) * var(--u));
-  width: calc(var(--w) * var(--u));
-  margin: 0;
-}
-svg.at,
-.at > svg {
-  display: block;
-  height: auto;
-}
-.at > svg {
-  width: 100%;
-}
-
-/* Text blocks trimmed to cap top and baseline. */
-.text {
-  text-box: cap alphabetic;
-}
-/* The same cap-top placement for display headings that split into moving words,
-   without text-box: Chrome lays out a trimmed multi-line block wrongly, and keeps it
-   wrong, while inline-block words inside it move. Instead the block moves up by what
-   the trim would cut above the capitals, from Phudu's metrics (ascent 1.025 em,
-   descent 0.2 em, capitals 0.703 em): the half-leading plus ascent minus cap height. */
-.capTop {
-  margin-top: calc((1.225em - 1lh) / 2 - 0.322em);
-}
-.display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.right {
-  left: auto;
-  right: calc((1920 - var(--r)) * var(--u));
-  width: max-content;
-  text-align: right;
-}
-
-/* ---------- Opening (DESIGN 7.1, Hero) ---------- */
+/* ---------- Opening ---------- */
 
 .opening {
   position: relative;
@@ -125,14 +70,11 @@ svg.at,
   left: 12px;
   z-index: 50;
   padding: 12px 20px;
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-700);
+  color: var(--ivory);
   transform: translateY(-180%);
 }
 .skipLink:focus {
   transform: none;
   outline-color: var(--cobalt-700);
 }
-
-/* The header the wordmark lands in is the shared fixed header
-   (src/components/site-header). */

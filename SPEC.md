@@ -47,7 +47,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email hides, and below 1100 px the links fold into Menu. On a phone: logo, search button, Menu.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email hides, and below 1100 px the links fold into Menu. On a phone: logo, search button, Menu. With JavaScript off the four links show at every width and search and Menu hide; below 768 px the links wrap under the logo and the header scrolls with the page.
 - **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails, the social channels and the UNESCO designation. It has no search; the header has it. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and **HANOI CREATIVE CITY** across the full width (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
@@ -329,7 +329,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
-`navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `dark-cyan` `#008b86` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`, and the `-600` steps of frosted blue, gold, lime and mauve.
+`navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
 
 ### Theme
 
@@ -396,13 +396,13 @@ Phudu has capitals only, and its accents overhang the text box: never clip it ti
 - **Release:** open a PR `dev` → `main` and merge it with a merge commit. Don't squash: a squashed release makes `dev` and `main` diverge.
 - **CI:** Prettier check, lint, typecheck and build, plus `pnpm test` for the pure-logic tests.
 - **Deploys:** Vercel deploys previews for PRs, `dev` and `v1`, and production from `main`.
-- **PWA:** `manifest.ts` with 192, 512 and maskable icons. No service worker.
+- **PWA:** `manifest.ts` with 192, 512 and maskable icons, ivory theme and background colors. No service worker. The favicon, the Apple touch icon and the 1200 × 630 share image are Next metadata files (`DESIGN.md`, Section 3.F).
 - **SEO:** Vietnamese metadata, `sitemap.ts` (pages listed in Part 1, Sitemap) and `robots.ts`.
 - **Security headers:** `nosniff`, `strict-origin-when-cross-origin`, `X-Frame-Options: DENY`.
 
 **Before the defense:**
 
 - [ ] Install the PWA on Android Chrome and iOS Safari.
-- [x] Run Lighthouse on Home, Dự án & Sự kiện and Hợp tác & Liên hệ (all four categories 100, mobile and desktop; 2026-12-12, issue #111).
-- [x] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances (CDP emulation on every page; 2026-12-12, issue #111).
-- [x] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px (2026-12-12, issue #111).
+- [ ] Run Lighthouse on Home, Dự án & Sự kiện and Hợp tác & Liên hệ (all four categories 100, mobile and desktop). Measured 2026-12-29, issue #139: accessibility, best practices and SEO are 100 on all three pages, mobile and desktop. Performance is 99, 100 and 100 on desktop and 77, 87 and 87 on mobile.
+- [x] Turn on the OS reduced-motion setting and check that nothing breaks and nothing auto-advances (CDP emulation on every page; 2026-12-29, issue #139).
+- [x] Check every page at 1920×1080, at a 1490×714 laptop viewport, and at 390 px (2026-12-29, issue #139).

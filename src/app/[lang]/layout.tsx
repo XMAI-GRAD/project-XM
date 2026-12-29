@@ -23,12 +23,11 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: { default: meta.siteName, template: `%s | ${meta.siteName}` },
     description: meta.description,
-    icons: { apple: "/icons/icon-192.png" },
   };
 }
 
-// The browser chrome takes the navy of the header (SPEC Part 3), and the PWA matches it.
-export const viewport: Viewport = { themeColor: "#0d1855" };
+// The browser chrome takes the ivory ground the pages sit on, and the PWA manifest matches it.
+export const viewport: Viewport = { themeColor: "#fef0ea" };
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

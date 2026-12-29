@@ -123,7 +123,7 @@
   font-size: 0.75em;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  opacity: 0.7;
+  opacity: 0.8;
 }
 .diamond {
   flex: none;
@@ -188,7 +188,7 @@
 
 /* No JavaScript: the four links are the way to the pages, so they show at every width,
    in a scrollable row, and the search and the Menu (which need JavaScript) hide. Keep
-   this last so it wins over the folds above. */
+   these last so they win over the folds above. */
 @media (scripting: none) {
   .nav {
     display: block;
@@ -204,5 +204,28 @@
   /* The scrolling row would clip a ring drawn outside the link. */
   .navLink:focus-visible {
     outline-offset: -3px;
+  }
+}
+
+/* On a narrow screen that row runs past the edge, so the links wrap onto their own
+   lines under the logo. The taller header can't stay fixed over the page. */
+@media (scripting: none) and (max-width: 47.999rem) {
+  .header {
+    position: static;
+    height: auto;
+    min-height: var(--header-h);
+    flex-wrap: wrap;
+    padding-block: 8px;
+  }
+  .nav {
+    order: 1;
+    flex-basis: 100%;
+    overflow: visible;
+  }
+  .nav ol {
+    flex-wrap: wrap;
+  }
+  .navLink:focus-visible {
+    outline-offset: 3px;
   }
 }

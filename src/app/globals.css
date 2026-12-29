@@ -8,18 +8,11 @@
   --navy-200: #5c76ba;
   --seashell: #fff6f1;
   --frosted-blue: #9ceaff;
-  --dark-cyan: #008b86;
   --brick-red: #b7262a;
   --sunflower-gold: #fec35a;
   --lime: #cbdb2b;
   --mauve: #dbb8ff;
   --mauve-100: #e6cdff;
-  /* Deeper accents the home comp uses for words and numbers on seashell, and its pale
-     hairline. Large or bold text only: they sit near the base accents in contrast. */
-  --frosted-blue-600: #69dfff;
-  --sunflower-gold-600: #ffb126;
-  --lime-600: #c1d300;
-  --mauve-600: #c68fff;
   --navy-100: #cce0f4;
   /* Brand palette (DESIGN.md 2.A): ivory ground, five field colours in 700 / 500 / 300 / 100. */
   --ivory: #fef0ea;
@@ -60,16 +53,11 @@
   --color-navy-200: var(--navy-200);
   --color-seashell: var(--seashell);
   --color-frosted-blue: var(--frosted-blue);
-  --color-dark-cyan: var(--dark-cyan);
   --color-brick-red: var(--brick-red);
   --color-sunflower-gold: var(--sunflower-gold);
   --color-lime: var(--lime);
   --color-mauve: var(--mauve);
   --color-mauve-100: var(--mauve-100);
-  --color-frosted-blue-600: var(--frosted-blue-600);
-  --color-sunflower-gold-600: var(--sunflower-gold-600);
-  --color-lime-600: var(--lime-600);
-  --color-mauve-600: var(--mauve-600);
   --color-navy-100: var(--navy-100);
   /* Brand palette, exposed to Tailwind utilities (bg-cobalt-500, text-jade-700, ...). */
   --color-ivory: var(--ivory);
@@ -108,35 +96,6 @@ body {
 ::selection {
   background: var(--cobalt-500);
   color: var(--ivory);
-}
-
-/* The site's cursor: the two-tone blue curved triangle (public/cursor.svg), tilted
-   like a standard arrow pointer (~22.5 deg axis) and outlined in seashell so it reads on
-   navy too. Its top-left tip, the hotspot, is at 7 2 in the 32 px image. Text fields
-   keep the text cursor. */
-html {
-  cursor:
-    url("/cursor.svg") 7 2,
-    auto;
-}
-a,
-button,
-summary,
-label[for],
-select {
-  cursor:
-    url("/cursor.svg") 7 2,
-    pointer;
-}
-input:not(
-  [type="checkbox"],
-  [type="radio"],
-  [type="submit"],
-  [type="button"],
-  [type="range"]
-),
-textarea {
-  cursor: text;
 }
 
 /* A link with a type role keeps the role's color: those rules sit in a layer, so this

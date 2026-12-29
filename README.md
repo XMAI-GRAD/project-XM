@@ -46,7 +46,7 @@ src/
   lib/supabase/   # Supabase clients
   components/     # shell (header, footer) and shared pieces
 data/             # all page content as YAML (SPEC Part 2)
-public/           # icons, cursor, content images
+public/           # icons, content images
 supabase/
   migrations/     # SQL migrations; the only way to change the DB schema
 ```
