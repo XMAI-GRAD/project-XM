@@ -4,6 +4,7 @@ import { NetworkTallArt } from "@/components/brand/art/network-tall";
 import { NetworkWideArt } from "@/components/brand/art/network-wide";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { TeaserMotion } from "./teaser-motion";
 import s from "./teaser.module.css";
@@ -32,14 +33,16 @@ export function Teaser({ lang }: { lang: Locale }) {
           </h2>
         </SectionMotion>
         <TeaserMotion className={s.stage} pauseLabel={home.pauseMotion}>
-          <div className={s.wide} data-scene="wide">
-            <NetworkWideArt className={s.art} data-drawing />
-            <MandalaVividArt className={s.mandala} data-mandala />
-          </div>
-          <div className={s.tall} data-scene="tall">
-            <NetworkTallArt className={s.art} data-drawing />
-            <MandalaVividArt className={s.mandala} data-mandala />
-          </div>
+          <Drift layers={{ roof: 0.08, base: -0.08 }}>
+            <div className={s.wide} data-scene="wide">
+              <NetworkWideArt className={s.art} data-drawing />
+              <MandalaVividArt className={s.mandala} data-mandala />
+            </div>
+            <div className={s.tall} data-scene="tall">
+              <NetworkTallArt className={s.art} data-drawing />
+              <MandalaVividArt className={s.mandala} data-mandala />
+            </div>
+          </Drift>
         </TeaserMotion>
       </div>
     </section>

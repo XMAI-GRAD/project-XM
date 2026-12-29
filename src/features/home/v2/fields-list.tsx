@@ -21,60 +21,62 @@ export function FieldsList({ lang }: { lang: Locale }) {
   const First = fieldDrawings[items[0].slug];
   return (
     <section className={s.fields} data-header="ivory">
-      <div className={`columns ${s.grid}`}>
-        <SectionMotion as="div" className={s.head}>
-          <span className={s.rule} data-rule aria-hidden="true" />
-          <h2 className={`type-kicker ${s.title}`} data-text>
-            {fields.title}
-            <Divider5DiamondsArt className={s.divider} />
-          </h2>
-        </SectionMotion>
-        <FieldsListMotion
-          initial={items[0].slug}
-          drawing={<First className={s.art} />}
-        >
-          <ol className={s.rows}>
-            {items.map((field, i) => {
-              const Glyph = fieldGlyphs[field.slug];
-              return (
-                <li key={field.slug}>
-                  <SectionMotion as="div" className={s.item}>
-                    {i > 0 && (
-                      <span className={s.rule} data-rule aria-hidden="true" />
-                    )}
-                    <Link
-                      href={`/${lang}/linh-vuc-dich-vu#${field.slug}`}
-                      className={`${s.row} ${s[fieldTone(field.slug)]}`}
-                      data-field-row={field.slug}
-                      data-active={i === 0 ? "" : undefined}
-                    >
-                      {Glyph && (
-                        <span className={s.glyph} data-text>
-                          <Glyph />
-                        </span>
-                      )}
-                      <span className={`type-kicker ${s.code}`} data-text>
-                        {field.code}
-                      </span>
-                      <span className={`type-headline ${s.name}`} data-unfold>
-                        {field.name}
-                      </span>
-                    </Link>
-                  </SectionMotion>
-                </li>
-              );
-            })}
-          </ol>
-          <SectionMotion as="div">
-            <Link
-              href={`/${lang}/linh-vuc-dich-vu`}
-              className={`type-body ${s.seeAll}`}
-              data-text
-            >
-              {home.seeAllFields}
-            </Link>
+      <div className={s.pin} data-pin>
+        <div className={`columns ${s.grid}`}>
+          <SectionMotion as="div" className={s.head}>
+            <span className={s.rule} data-rule aria-hidden="true" />
+            <h2 className={`type-kicker ${s.title}`} data-text>
+              {fields.title}
+              <Divider5DiamondsArt className={s.divider} />
+            </h2>
           </SectionMotion>
-        </FieldsListMotion>
+          <FieldsListMotion
+            initial={items[0].slug}
+            drawing={<First className={s.art} />}
+          >
+            <ol className={s.rows}>
+              {items.map((field, i) => {
+                const Glyph = fieldGlyphs[field.slug];
+                return (
+                  <li key={field.slug}>
+                    <SectionMotion as="div" className={s.item}>
+                      {i > 0 && (
+                        <span className={s.rule} data-rule aria-hidden="true" />
+                      )}
+                      <Link
+                        href={`/${lang}/linh-vuc-dich-vu#${field.slug}`}
+                        className={`${s.row} ${s[fieldTone(field.slug)]}`}
+                        data-field-row={field.slug}
+                        data-active={i === 0 ? "" : undefined}
+                      >
+                        {Glyph && (
+                          <span className={s.glyph} data-text>
+                            <Glyph />
+                          </span>
+                        )}
+                        <span className={`type-kicker ${s.code}`} data-text>
+                          {field.code}
+                        </span>
+                        <span className={`type-headline ${s.name}`} data-unfold>
+                          {field.name}
+                        </span>
+                      </Link>
+                    </SectionMotion>
+                  </li>
+                );
+              })}
+            </ol>
+            <SectionMotion as="div">
+              <Link
+                href={`/${lang}/linh-vuc-dich-vu`}
+                className={`type-body ${s.seeAll}`}
+                data-text
+              >
+                {home.seeAllFields}
+              </Link>
+            </SectionMotion>
+          </FieldsListMotion>
+        </div>
       </div>
     </section>
   );

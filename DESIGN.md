@@ -602,7 +602,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 
 - **Enter:** when the section's top reaches `78%` of the screen, once. Nothing replays when scrolling back. On Home use `homeEnter(target, 0.78)`, which allows for the opening.
 - **Scrub:** `scrub: true`, 1:1 with Lenis (`lerp: 0.1`).
-- One pinned or scrubbed effect per section, and never in two neighboring sections.
+- One pinned stage on a page, besides the opening. Depth drift (Section 5.E) may run in every section.
 - Order inside a section: hairline → headline → graphic → text. The whole entrance ends within `1.2s`.
 
 ### B. Rules
@@ -633,6 +633,25 @@ Under `(prefers-reduced-motion: reduce)`:
 | 8                 | Color change only                |
 | Switcher, network | Do not start                     |
 | Lenis             | Off                              |
+| Depth, stage      | Off: the printed layout, no pin  |
+
+### E. Depth
+
+Every section is a gate: the roof and base are the near plane, photos and people the middle one, mandalas and matrices the far one. The scroll moves the planes at different rates. Depth comes only from rate, scale and overlap of printed shapes: no shadow, no blur, no new shape.
+
+**Drift** (`motion/drift.tsx`, from `1280px`). A part stands off its place by a share of the screen's height as its section arrives, passes its place when the section is centered, and leaves by as much on the other side. It slows down near its place, so the print holds for a moment. The heading of a section never drifts away from its text, and no part drifts over a heading that is still on screen.
+
+| Section     | What moves                                                                                                 |
+| :---------- | :--------------------------------------------------------------------------------------------------------- |
+| Hero        | Only as it leaves: headline and buttons `12%` faster, the function switcher `20%` slower, under the fields |
+| Projects    | The three cards, `5%`, `16%` and `10%`                                                                     |
+| Manifesto   | The mandala grows out of its corner, `0.5 → 1 → 1.2`                                                       |
+| Groups      | The figures `14%`, their mandalas `4%` more                                                                |
+| Network     | Roof and base part by `8%` each                                                                            |
+| Talks       | The two tickets, `4%` and `13%`                                                                            |
+| Collaborate | The two matrices, `5%`, away from the roof and base                                                        |
+
+**Pinned stage** (five fields, from `1024px` wide and `640px` tall). The section is `325svh` tall and its content sticks to the screen. Each field takes a fifth of the way. Around the middle of its step the poster stands as printed; toward the ends its photo stands off by up to `24` units and its accents by `55` and `90`, of the canvas's `948`. The roof and base belong to the shutter and do not drift. The height is set in CSS, so links to later sections land in the right place.
 
 ---
 
@@ -761,6 +780,7 @@ Which source goes with which section is our choice, except where the print page 
 - **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
 - **Phone:** each row has its glyph (`56px`) on the left, and every name is `--cobalt-500`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
+- **Pinned stage:** Section 5.E. The scroll shows the fields in order, `01` to `05`. A field shown by pointing or focus stays until the scroll reaches the next step.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
 
 **3. Featured projects**
@@ -832,7 +852,7 @@ Which source goes with which section is our choice, except where the print page 
 - **From `768px` to `1023px`:** the scene, then headline and rows.
 - **Phone:** headline, rows, scene.
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
-- **Motion:** 3 opens the frame once. The people open with the halves. Both matrices follow `0.14s` later, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
+- **Motion:** the frame opens with the scroll, 1:1: shut when the drawing's top is at `85%` of the screen, open as printed when the drawing is centered. The people open with the halves. Both matrices open in the last quarter, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
 **Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
 

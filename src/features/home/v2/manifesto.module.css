@@ -1,6 +1,7 @@
 /* Home section 4: the manifesto band (cobalt-500, ivory type). Colours are tokens only. */
 
 .manifesto {
+  overflow: clip;
   background: var(--cobalt-500);
   color: var(--ivory);
 }

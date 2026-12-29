@@ -119,7 +119,10 @@
   }
 }
 
+/* Above the drawing: its base moves down past the edge as the section leaves. */
 .pause {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 44px;
@@ -127,7 +130,7 @@
   padding: 0;
   border: 1px solid var(--cobalt-500);
   border-radius: 999px;
-  background: none;
+  background: var(--ivory);
   color: var(--cobalt-700);
 }
 .pause:hover {

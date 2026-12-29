@@ -7,9 +7,13 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { fieldDrawings } from "@/components/brand/fields";
 import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
 import w from "@/components/brand/wipe.module.css";
+import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { featuredPicture } from "./featured-picture";
 import s from "./projects.module.css";
+
+/** The cards stand at three depths, the middle one nearest. */
+const DEPTHS = [0.05, 0.16, 0.1];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -70,58 +74,63 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
             const metaId = `featured-${project.slug}-meta`;
             return (
               <li key={project.slug}>
-                <SectionMotion as="div">
-                  <Link
-                    href={`/${lang}/du-an-su-kien/${project.slug}`}
-                    className={`${w.wipe} ${s.card}`}
-                    aria-labelledby={titleId}
-                    aria-describedby={metaId}
-                  >
-                    {/* SectionMotion staggers `data-open` by 0.08s within one section; these
+                <Drift by={DEPTHS[i % DEPTHS.length]}>
+                  <SectionMotion as="div">
+                    <Link
+                      href={`/${lang}/du-an-su-kien/${project.slug}`}
+                      className={`${w.wipe} ${s.card}`}
+                      aria-labelledby={titleId}
+                      aria-describedby={metaId}
+                    >
+                      {/* SectionMotion staggers `data-open` by 0.08s within one section; these
                         empty targets give card 2 and 3 their place in that sequence
                         (DESIGN.md 7.1: pictures open 0.08s apart). */}
-                    {Array.from({ length: i }, (_, k) => (
-                      <span key={k} data-open hidden aria-hidden="true" />
-                    ))}
-                    <div className={s.picture} data-open>
-                      <Picture project={project} />
-                    </div>
-                    <div className={s.text} data-text>
-                      <span className={w.fill} />
-                      <p
-                        className={`type-number ${s.number}`}
-                        aria-hidden="true"
-                      >
-                        {pad(i + 1)}
-                      </p>
-                      <h3 id={titleId} className={`type-subheading ${s.name}`}>
-                        {project.title}
-                      </h3>
-                      <p id={metaId} className={s.meta}>
-                        {project.fields.length > 0 && (
-                          <span className="type-kicker">
-                            {project.fields
-                              .map((slug) => getField(slug)?.name)
-                              .join(" · ")}
-                          </span>
-                        )}
-                        <span
-                          className={`type-kicker ${s.label}`}
-                          data-status={project.status}
+                      {Array.from({ length: i }, (_, k) => (
+                        <span key={k} data-open hidden aria-hidden="true" />
+                      ))}
+                      <div className={s.picture} data-open>
+                        <Picture project={project} />
+                      </div>
+                      <div className={s.text} data-text>
+                        <span className={w.fill} />
+                        <p
+                          className={`type-number ${s.number}`}
+                          aria-hidden="true"
                         >
-                          {statuses[project.status]}
-                        </span>
-                        {project.proposed && (
+                          {pad(i + 1)}
+                        </p>
+                        <h3
+                          id={titleId}
+                          className={`type-subheading ${s.name}`}
+                        >
+                          {project.title}
+                        </h3>
+                        <p id={metaId} className={s.meta}>
+                          {project.fields.length > 0 && (
+                            <span className="type-kicker">
+                              {project.fields
+                                .map((slug) => getField(slug)?.name)
+                                .join(" · ")}
+                            </span>
+                          )}
                           <span
-                            className={`type-kicker ${s.label} ${s.proposed}`}
+                            className={`type-kicker ${s.label}`}
+                            data-status={project.status}
                           >
-                            {home.proposed}
+                            {statuses[project.status]}
                           </span>
-                        )}
-                      </p>
-                    </div>
-                  </Link>
-                </SectionMotion>
+                          {project.proposed && (
+                            <span
+                              className={`type-kicker ${s.label} ${s.proposed}`}
+                            >
+                              {home.proposed}
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    </Link>
+                  </SectionMotion>
+                </Drift>
               </li>
             );
           })}
