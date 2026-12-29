@@ -54,6 +54,16 @@ test("no shape or layer is lost", () => {
     "matrix-1",
     "matrix-2",
   ]);
+  // Print (QC p. 1) has the lower matrix behind the base; the set's file has it in front.
+  assert.deepEqual(layers("network-tall"), [
+    "matrix-2",
+    "roof",
+    "base",
+    "nodes",
+    "links",
+    "people",
+    "matrix-1",
+  ]);
   assert.deepEqual(layers("field-thu-cong-my-nghe"), [
     "base",
     "accent-1",

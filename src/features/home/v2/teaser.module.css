@@ -1,110 +1,143 @@
-/* Home section 7: the network teaser (layout from the "The Dots" yellow statement; a
-   lime panel inset from the window, navy type, a graph of our map marks). */
+/* Home section 7: the network. A drawing of our network beside its headline; on entrance a
+   mandala of diamonds flies into the drawing. Colours are tokens only. */
 
-.teaser {
+.network {
   scroll-margin-top: var(--header-h);
   position: relative;
   z-index: 2;
-  padding: clamp(8px, 0.7vw, 14px);
-  background: var(--navy-400);
-}
-.panel {
-  --gutter: clamp(16px, 2.2vw, 42px);
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: clamp(20px, 2.4vw, 48px);
-  min-height: min(100svh, 56vw);
-  padding: calc(var(--header-h) + clamp(16px, 2vw, 40px)) var(--gutter)
-    clamp(32px, 4vw, 80px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--lime);
-  color: var(--navy-500);
   overflow: clip;
+  padding-block: var(--section-y);
+  background: var(--ivory);
+  color: var(--cobalt-700);
 }
-.title {
-  position: relative;
-  z-index: 1;
-  max-width: 14ch;
+.grid {
+  row-gap: clamp(16px, 2.4vw, 48px);
+  align-items: start;
+}
+.head,
+.stage {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.head h2 {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(32px, 5.4vw, 112px);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
-/* The graph fills the panel behind the text, on the right. */
-.graph {
-  position: absolute;
-  inset: 8% 4% 8% 36%;
-  z-index: 2;
-}
-@media (max-width: 760px) {
-  .panel {
-    min-height: 120svh;
-  }
-  .graph {
-    inset: 38% 4% 4%;
-  }
-}
-.lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  stroke: var(--navy-500);
-  stroke-width: 1;
-  opacity: 0.55;
-}
-.lines line {
-  vector-effect: non-scaling-stroke;
-}
-.node {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: clamp(40px, 4.6vw, 88px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-}
-.mark {
+/* ---------- Stage: the drawing and its pause button ---------- */
+
+.stage {
   position: relative;
-  width: 70%;
-  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
 }
-/* On hover a node grows into a circle: the photo's place, "temporary" until it exists. */
-.disc {
+.scene {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  /* The whole wide drawing fits on a short screen when a link lands here: the height left
+     under the header and the section's top padding, never below 360px wide. */
+  .scene {
+    width: min(
+      100%,
+      max(
+        360px,
+        calc((100svh - var(--header-h) - var(--section-y) - 16px) * 635 / 487)
+      )
+    );
+    margin-inline-start: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .head {
+    grid-column: 1 / 5;
+  }
+  .stage {
+    grid-column: 5 / -1;
+  }
+}
+
+.wide,
+.tall {
+  position: relative;
+}
+.tall {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .wide {
+    display: none;
+  }
+  .tall {
+    display: block;
+  }
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* The mandala sits over the drawing's centre until the entrance; it is hidden until then. */
+.mandala {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--frosted-blue);
-  color: var(--navy-500);
-  font-size: 0;
-  scale: 0.4;
-  opacity: 0;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: block;
+  width: 32%;
+  height: auto;
+  overflow: visible;
+  visibility: hidden;
+  pointer-events: none;
+}
+.tall .mandala {
+  width: 56%;
+}
+
+/* A node grows to 1.25 on hover, about its own centre, so its links still meet it there.
+   While the entrance moves a node it carries a transform attribute, and the origin is left
+   alone until that is cleared. The halftone people lie on top, so they let the pointer by. */
+.art :global([data-layer="nodes"]) path:not([transform]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art :global([data-layer="people"]) {
+  pointer-events: none;
 }
 @media (hover: hover) {
-  .graph {
-    pointer-events: auto;
-  }
-  .node:hover {
-    z-index: 2;
-  }
-  .node:hover .disc {
-    scale: 2.2;
-    opacity: 1;
-    font-size: 10px;
+  .art :global([data-layer="nodes"]) path:not([transform]):hover {
+    scale: 1.25;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .disc {
+  .art :global([data-layer="nodes"]) path {
+    transition: scale 0.2s;
+  }
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--cobalt-500);
+  border-radius: 999px;
+  background: none;
+  color: var(--cobalt-700);
+}
+.pause:hover {
+  background: var(--cobalt-500);
+  color: var(--ivory);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pause {
     transition:
-      scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s;
+      background-color 0.2s,
+      color 0.2s;
   }
 }

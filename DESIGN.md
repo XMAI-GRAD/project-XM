@@ -708,10 +708,10 @@ Which source goes with which section is our choice, except where the print page 
 **7. Network (`#mang-luoi`)**
 
 - **Content:** `home.teaser.title`. No button, no list.
-- **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, `scenes/network-wide.svg` in cols 5–12.
-- **Phone:** headline, then `scenes/network-tall.svg` at full width. It has 5 diamonds and 4 links, and both matrices.
-- **Motion:** the TVC shows the mandala opening into the network, and this keeps that movement with the printed shapes only. Start with `vector/mandala-vivid.svg` in the middle of the frame. When the section enters, 12 of its 110 diamonds fly to the node positions (5 on phones), 50 form the two corner matrices, and the rest shrink to nothing. Match colors: the desktop nodes are 3 cobalt, 3 cyan, 2 jade, 2 amber, 2 vermilion; each matrix has 5 of every color. Then the links draw (1) and the people fade in. `1.2s` in total, once. It ends exactly on the printed picture.
-- **After that:** nodes and links drift up to `6px` on `6–9s` sine loops, with a pause button.
+- **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, `scenes/network-wide.svg` in cols 5–12. On a short screen the drawing narrows to fit under the header, never below `360px`. From `768px` to `1023px` the headline sits above the drawing.
+- **Phone:** headline, then `scenes/network-tall.svg` at full width. It has 5 diamonds and 4 links, and both matrices. The lower matrix sits behind the base `[print]`; the set's file has it in front, so `scripts/brand-art/manifest.mjs` moves it back.
+- **Motion:** the TVC shows the mandala opening into the network, and this keeps that movement with the printed shapes only. Start with `vector/mandala-vivid.svg` in the middle of the frame. When that middle reaches 78% of the screen, 12 of its 110 diamonds fly to the node positions (5 on phones), 50 form the two corner matrices, and the rest shrink to nothing. Match colors: the desktop nodes are 3 cobalt, 3 cyan, 2 jade, 2 amber, 2 vermilion; each matrix has 5 of every color. A mandala diamond takes the shape of its printed diamond as its flight starts. Then the links draw (1) and the people fade in. `1.2s` in total, once. It ends exactly on the printed picture.
+- **After that:** nodes and links drift together, up to `6px` on `6–9s` sine loops, with a pause button. The drift also stops on hover, on keyboard focus, off screen and in a hidden tab.
 - **Hover:** a node grows to `1.25×`. It does not turn into a circle.
 - **A11y:** the scene is `aria-hidden`; the headline carries the meaning.
 - Search results for spaces land here with nothing selected.
@@ -719,18 +719,20 @@ Which source goes with which section is our choice, except where the print page 
 **8. Talks** (cobalt)
 
 - **Content:** `home.media.title`, `media.talks`. Leave `media.video` out.
-- **Desktop:** title in cols 1–4. Two tickets in cols 5–8 and 9–12: `scenes/ticket-cobalt.svg` for "Giúp nhau làm nghề", `scenes/ticket-vermilion.svg` for "Di sản tự sinh". The files hold the upper half of the printed ticket. The lower half is HTML on ivory: `kind` in the kicker role, title in the subheading role, a `1px` rule, then `Sắp có`. Text is `--cobalt-700`.
+- **Desktop:** title in cols 1–4. Two tickets in cols 5–8 and 9–12: `scenes/ticket-cobalt.svg` for "Giúp nhau làm nghề", `scenes/ticket-vermilion.svg` for "Di sản tự sinh". The files hold the upper half of the printed ticket. The lower half is HTML on ivory: `kind` in the kicker role, title in the subheading role, a `1px` rule that runs to the ticket's right edge `[print]`, then `Sắp có`, or the link `Xem bản ghi` when the talk has a recording. Text is `--cobalt-700`. More talks wrap to a new row, cobalt and vermilion in turn.
 - The printed tickets also have a number, date, gate, price and barcode. The site has none of these for talks, so leave them out.
-- **Phone:** the two tickets one below the other.
-- **Motion:** 3 opens each ticket's roof and base once; 6 on the matrix and mandala.
+- **Phone:** the two tickets one below the other, each `440px` wide at most.
+- **Motion:** 3 opens each ticket's roof and base once; 6 on the 35 diamonds of the matrix; the mandala scales in as one shape, to stay under the limit in Section 8.
 - **States:** a talk without a recording is not a link and shows `Sắp có`.
 
 **9. Collaborate**
 
 - **Content:** `home.collaborate`, `collaborate.flows` (titles).
-- **Desktop:** `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. Headline, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12.
+- **Desktop:** `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. Headline, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12. The row titles use the subheading role, without an arrow.
+- **From `768px` to `1023px`:** the scene, then headline and rows.
 - **Phone:** headline, rows, scene.
-- **Motion:** 3 opens the frame once; 1 and 2 on the rows; 8 on hover.
+- **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
+- **Motion:** 3 opens the frame once. The people open with the halves. Both matrices follow `0.14s` later, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
 The other pages get their blueprint here when their turn comes.
 

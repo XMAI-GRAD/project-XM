@@ -8,6 +8,7 @@
   - 2026-12-29 09:05: part 3 of 7, opening and hero
   - 2026-12-29 10:41: part 4 of 7, five fields and featured projects
   - 2026-12-29 13:27: part 5 of 7, manifesto, groups, figures and milestones
+  - 2026-12-29 13:36: part 6 of 7, network, talks and call to collaborate
 
 ## What changes for visitors
 
@@ -26,4 +27,7 @@
 - "Không chỉ là một danh hiệu." has its own blue band, with the ring of diamonds from the business card in the corner.
 - The six groups of the network are coloured diamonds joined by lines, as in the brand profile. The three figures sit on red, blue and green roofs, and their digits roll into place.
 - The milestones follow one line with four year badges. The line draws as you scroll, and each badge closes and opens when the line reaches it. On a phone the badges stand under each other.
-- The rest of the landing page looks the same for now. The new sections arrive in the next parts.
+- The network section shows the printed network scene. A mandala opens into the network once, then it moves gently. You can pause it.
+- The talks are two printed tickets, one blue and one red. The video card is gone, until a real video exists.
+- The call to collaborate shows the drawing of people at a table beside three links. Each link opens its own form.
+- All nine sections of the landing page now have the new design.

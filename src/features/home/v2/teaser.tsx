@@ -1,51 +1,47 @@
 import { getPage } from "@/content";
+import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
+import { NetworkTallArt } from "@/components/brand/art/network-tall";
+import { NetworkWideArt } from "@/components/brand/art/network-wide";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { MapMark } from "../art";
-import { LINKS, NODES } from "./teaser-graph";
+import { SectionMotion } from "../motion/section-motion";
 import { TeaserMotion } from "./teaser-motion";
 import s from "./teaser.module.css";
 
 /**
- * Home section 7 (plan: Home 7): a lime statement with a graph of our map marks linked
- * by thin lines, drifting slowly (the "The Dots" yellow statement). A node grows into
- * a circle on hover; the photo for it isn't supplied, so the circle is a temporary
- * stand-in. This is the `#mang-luoi` anchor: the hero CTA and the header search
- * results land here. The graph is decorative; there is no map (SPEC Part 1, Network).
+ * Home section 7, "Network". The network drawing beside its headline; on entrance a
+ * mandala of diamonds flies out and each diamond settles into its place in the drawing.
+ * Only the drawing shown at the current width is animated: a wide one from 768px up, a
+ * tall one below. This is the `#mang-luoi` anchor: the hero CTA and the header search
+ * results land here. The drawing is decorative (SPEC Part 1, Network).
  */
 export function Teaser({ lang }: { lang: Locale }) {
   const { teaser } = getPage("home");
   const { home } = getDictionary(lang);
   return (
-    <TeaserMotion id="mang-luoi" className={s.teaser}>
-      <div className={s.panel}>
-        <h2 id="home-teaser-title" className={s.title}>
-          {teaser.title}
-        </h2>
-        <div className={s.graph} aria-hidden="true" data-graph>
-          <svg
-            className={s.lines}
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            focusable="false"
-          >
-            {LINKS.map(([a, b]) => (
-              <line key={`${a}-${b}`} data-link={`${a}-${b}`} />
-            ))}
-          </svg>
-          {NODES.map(([x, y], i) => (
-            <span
-              key={i}
-              className={s.node}
-              data-node={i}
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              <span className={s.disc}>{home.temporaryPhoto}</span>
-              <MapMark className={s.mark} />
-            </span>
-          ))}
-        </div>
+    <section
+      id="mang-luoi"
+      className={s.network}
+      data-header="ivory"
+      aria-labelledby="home-network-title"
+    >
+      <div className={`columns ${s.grid}`}>
+        <SectionMotion as="div" className={s.head}>
+          <h2 id="home-network-title" className="type-headline" data-unfold>
+            {teaser.title}
+          </h2>
+        </SectionMotion>
+        <TeaserMotion className={s.stage} pauseLabel={home.pauseMotion}>
+          <div className={s.wide} data-scene="wide">
+            <NetworkWideArt className={s.art} data-drawing />
+            <MandalaVividArt className={s.mandala} data-mandala />
+          </div>
+          <div className={s.tall} data-scene="tall">
+            <NetworkTallArt className={s.art} data-drawing />
+            <MandalaVividArt className={s.mandala} data-mandala />
+          </div>
+        </TeaserMotion>
       </div>
-    </TeaserMotion>
+    </section>
   );
 }
