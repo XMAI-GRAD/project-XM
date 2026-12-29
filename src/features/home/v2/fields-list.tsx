@@ -10,7 +10,7 @@ import { FieldsListMotion } from "./fields-list-motion";
 import s from "./fields.module.css";
 
 /**
- * Home section 2: the five fields (DESIGN.md 7.1, section 2; print: QC pp. 7–11). A
+ * Home section 5: the five fields (DESIGN.md 7.1, section 5; print: QC pp. 7–11). A
  * poster stage beside a list of rows; each row opens its section on Lĩnh vực & Dịch vụ. The first field shows until a row is pointed at or
  * focused (see `FieldsListMotion`). The stage is hidden on phones.
  */

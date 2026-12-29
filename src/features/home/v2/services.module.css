@@ -1,0 +1,94 @@
+/* Home section 9: the services, a band across the screen and three columns (DESIGN.md
+   7.1). Colours are tokens only. */
+
+.services {
+  position: relative;
+  z-index: 2;
+  overflow: clip;
+  padding-block: var(--section-y);
+  background: var(--ivory);
+  color: var(--cobalt-700);
+}
+.ticker {
+  border-block: 1px solid var(--cobalt-line);
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
+.photo {
+  background: var(--cobalt-100);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  row-gap: clamp(32px, 4vw, 64px);
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.head,
+.list,
+.action {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.list {
+  display: grid;
+  gap: 48px var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--cobalt-line);
+}
+.code {
+  margin: 12px 0 0;
+}
+.name {
+  margin: 12px 0 0;
+}
+.body {
+  max-width: 48ch;
+  margin: 16px 0 0;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 24px;
+  border: 1px solid var(--cobalt-500);
+  border-radius: 999px;
+  font:
+    600 1rem/1.2 var(--font-body),
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  color: var(--cobalt-700);
+}
+.cta:hover,
+.cta:focus-visible {
+  background: var(--cobalt-500);
+  color: var(--ivory);
+}
+
+@media (min-width: 1024px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .list > li:nth-child(2) {
+    margin-top: 64px;
+  }
+  .list > li:nth-child(3) {
+    margin-top: 128px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+}

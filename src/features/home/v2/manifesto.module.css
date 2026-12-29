@@ -1,13 +1,16 @@
-/* Home section 4: the manifesto band (cobalt-500, ivory type). Colours are tokens only. */
+/* Home section 4: the manifesto, a large quote on cobalt-500 (DESIGN.md 7.1). Colours are
+   tokens only. */
 
 .manifesto {
+  position: relative;
+  z-index: 2;
   overflow: clip;
   background: var(--cobalt-500);
   color: var(--ivory);
 }
 
 .text {
-  padding-block: var(--section-y) 32px;
+  padding-block: var(--section-y) clamp(40px, 5vw, 88px);
 }
 .title,
 .body {
@@ -15,44 +18,51 @@
   margin: 0;
 }
 .title {
-  text-wrap: balance;
+  font-size: clamp(2rem, 6.4vw, 7.5rem);
 }
-.body {
-  margin-top: 16px;
-  max-width: 38ch;
+/* Outlined: the band's own color inside an ivory line. The line is painted first, so the
+   seams inside the letters stay hidden. */
+.manifesto .body {
+  margin-top: 0.4em;
+  font-size: clamp(1.5rem, 4.4vw, 5.25rem);
+  color: var(--cobalt-500);
+  -webkit-text-stroke: clamp(1.75px, 0.2vw, 3px) var(--ivory);
+  paint-order: stroke fill;
 }
 
-/* The mandala: its width is a share of the band, and it sits on the band's left edge. */
+/* The mandala's width is a share of the band, and it sits on the band's left edge. */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--grid-gutter);
+}
 .art {
-  width: max(31%, 180px);
+  flex: none;
+  width: 31%;
 }
 .art svg {
   display: block;
   width: 100%;
   height: auto;
 }
+.photo {
+  width: 58%;
+  background: var(--ivory);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
 @media (min-width: 1024px) {
-  .manifesto {
-    display: grid;
-  }
-  .text,
-  .art {
-    grid-area: 1 / 1;
-  }
-  .text {
-    align-self: start;
-    padding-bottom: var(--section-y);
-  }
-  .art {
-    align-self: end;
-    justify-self: start;
-    margin-top: var(--section-y);
-  }
-  .title {
-    grid-column: 5 / -1;
-  }
   .body {
-    grid-column: 5 / 10;
+    grid-column: 3 / -1;
+  }
+}
+@media (forced-colors: active) {
+  .manifesto .body {
+    -webkit-text-stroke: 0;
   }
 }

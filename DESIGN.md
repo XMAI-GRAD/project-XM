@@ -238,14 +238,16 @@ Both load with `next/font/google`, `subsets: ["latin", "vietnamese"]`. Use only 
 
 **Balance**
 
-- One `Phudu` size per section. Never put two `Phudu` sizes side by side.
+- One `Phudu` size per section. Never put two `Phudu` sizes side by side. Home is the exception (below).
 - **Exception 1, name lists.** The five field names and the five roof names are poster headlines, so each row uses the section headline style. The section's own title above them then drops to the kicker style (still an `<h2>`).
 - **Exception 2, the footer name.** `HANOI CREATIVE CITY` runs the full width of the footer in `Phudu` 600 (Section 7.0).
 - **Exception 3, the menu.** The four links in the full-screen menu use the section headline style.
-- The page title stays at or below `4.5×` body size. The posters use `5.4×` on a whole printed page `[print]`.
+- **Exception 4, Home's display sizes** (owner's layout, 2026-12-29). Home sets some lines far larger than the roles: the hero title `clamp(1.95rem, min(7vw, 15svh), 8.5rem)`, the quote `6.4vw` and `4.4vw`, the group names `5.4vw`, the decision and its date `4.2vw`, the closing running title `11vw`, and in `Inter` the figure `128` and the active year at `9vw`. Everything else on Home keeps its role. Weight, line height, spacing and color do not change.
+- Outside Home the page title stays at or below `4.5×` body size. The posters use `5.4×` on a whole printed page `[print]`.
 - Tagline block, as on the posters `[print]`: tagline in the subheading role, a `1px` `--cobalt-500` rule, then one short paragraph.
 - Two-tone headlines: first clause `--cobalt-500`, second clause the same color at `65%` opacity. On cobalt: ivory, then `--cobalt-100`.
-- Align text left. Center it only inside a number cap or year badge.
+- An outlined line is the ground's own color inside an ivory line (`paint-order: stroke fill`, so the seams inside the letters stay hidden). Only the quote on Home uses it.
+- Align text left. Center it only inside a number cap or year badge, and in the group names on Home.
 
 **`Phudu` limits**
 
@@ -270,6 +272,7 @@ Designer's note: there is too much text and it is too big. The posters are the m
 | Kicker    | `6` words; official names such as `hero.label` may be longer |
 
 - The graphic takes **about half the width** of every feature section (columns 1–6 or 7–12). A tall banner scene may take 4 or 5 columns. Text sits in one narrow column (`28–38ch`) beside it.
+- **Home shows more** (owner's request, 2026-12-29): the introduction, the founding paragraph and the three service bodies stand in full, always as small body text in narrow columns. The limits above hold for headlines and cards there too.
 - Longer text goes behind `Xem thêm` (a native `<details>`), on a detail page or in a PDF.
 - Shorten by adding a short version to `data/*.yaml` next to the full text. Never delete the client's text. New short copy needs the client's approval.
 
@@ -563,17 +566,24 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 > [!CAUTION]
 > **Take proportion and pacing from the moodboard, never its colors.** Black and dark gray become `--cobalt-500`. White and gray grounds become `--ivory`. Stock photos become the treatments in Section 3.D.
 
-| #      | Layout              | Moodboard  | Structure at 12 columns                                                                                                |
-| :----- | :------------------ | :--------- | :--------------------------------------------------------------------------------------------------------------------- |
-| **L1** | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty             |
-| **L2** | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                        |
-| **L3** | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above |
-| **L4** | Number stack        | 09, 10     | Short headline in 1–5, numbers in 7–12, each cut by its baseline while rolling                                         |
-| **L5** | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active; the rest are muted                            |
-| **L6** | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                          |
-| **L7** | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                             |
-| **L8** | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                         |
+| #       | Layout              | Moodboard  | Structure at 12 columns                                                                                                |
+| :------ | :------------------ | :--------- | :--------------------------------------------------------------------------------------------------------------------- |
+| **L1**  | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty             |
+| **L2**  | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                        |
+| **L3**  | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above |
+| **L4**  | Number stack        | 09, 10     | Short headline in 1–5, numbers in 7–12, each cut by its baseline while rolling                                         |
+| **L5**  | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active; the rest are muted                            |
+| **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                          |
+| **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                             |
+| **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                         |
+| **L9**  | Overlapping title   | Owner      | Title over three lines at display size, lying over a drawing in 5–8; lead low in 10–12, buttons low in 1–4             |
+| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; the active one large over a mandala. Ruled rows in 4–12 below       |
+| **L11** | Staggered pictures  | Owner      | Pictures at three sizes in 1–5, 7–12 and 2–5, each lower than the last; ruled rows fill the free side                  |
+| **L12** | Numbered blocks     | Owner      | Number in 1–3, content in 4–12, a rule above each block                                                                |
+| **L13** | Band                | Owner      | Running words and a photo as wide as the screen, then columns that step down                                           |
 
+- L9–L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
+- A heading whose parts stand apart on one line (`SpreadHeading`) is one heading for readers. Its parts are a list in `data/`.
 - Two neighboring sections never use the same layout.
 - `moodboard/07` is the source for the footer cells.
 - Text and graphic swap sides from one section to the next where the page allows it.
@@ -602,6 +612,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 
 - **Enter:** when the section's top reaches `78%` of the screen, once. Nothing replays when scrolling back. On Home use `homeEnter(target, 0.78)`, which allows for the opening.
 - **Scrub:** `scrub: true`, 1:1 with Lenis (`lerp: 0.1`).
+- **Running words** (`Running`) move sideways with the scroll, never by themselves, so they need no pause button. They repeat text that the section says elsewhere and are `aria-hidden`.
 - One pinned stage on a page, besides the opening. Depth drift (Section 5.E) may run in every section.
 - Order inside a section: hairline → headline → graphic → text. The whole entrance ends within `1.2s`.
 
@@ -617,7 +628,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 
 ### C. Anything that moves by itself
 
-The function switcher (`4s` per step) and the drifting network run without input. Each one:
+The drifting network runs without input. Anything like it:
 
 - has a visible pause button (`44 × 44px`, `aria-pressed`), and pauses on hover and focus;
 - stops while off screen and while the tab is hidden.
@@ -626,14 +637,14 @@ The function switcher (`4s` per step) and the drifting network run without input
 
 Under `(prefers-reduced-motion: reduce)`:
 
-| Primitive         | Result                           |
-| :---------------- | :------------------------------- |
-| 1, 2, 4, 5, 6     | Final state from the first paint |
-| 3                 | Instant swap                     |
-| 8                 | Color change only                |
-| Switcher, network | Do not start                     |
-| Lenis             | Off                              |
-| Depth, stage      | Off: the printed layout, no pin  |
+| Primitive     | Result                           |
+| :------------ | :------------------------------- |
+| 1, 2, 4, 5, 6 | Final state from the first paint |
+| 3             | Instant swap                     |
+| 8             | Color change only                |
+| Network       | Does not start                   |
+| Lenis         | Off                              |
+| Depth, stage  | Off: the printed layout, no pin  |
 
 ### E. Depth
 
@@ -641,15 +652,16 @@ Every section is a gate: the roof and base are the near plane, photos and people
 
 **Drift** (`motion/drift.tsx`, from `1280px`). A part stands off its place by a share of the screen's height as its section arrives, passes its place when the section is centered, and leaves by as much on the other side. It slows down near its place, so the print holds for a moment. The heading of a section never drifts away from its text, and no part drifts over a heading that is still on screen.
 
-| Section     | What moves                                                                                                 |
-| :---------- | :--------------------------------------------------------------------------------------------------------- |
-| Hero        | Only as it leaves: headline and buttons `12%` faster, the function switcher `20%` slower, under the fields |
-| Projects    | The three cards, `5%`, `16%` and `10%`                                                                     |
-| Manifesto   | The mandala grows out of its corner, `0.5 → 1 → 1.2`                                                       |
-| Groups      | The figures `14%`, their mandalas `4%` more                                                                |
-| Network     | Roof and base part by `8%` each                                                                            |
-| Talks       | The two tickets, `4%` and `13%`                                                                            |
-| Collaborate | The two matrices, `5%`, away from the roof and base                                                        |
+| Section        | What moves                                                                                             |
+| :------------- | :----------------------------------------------------------------------------------------------------- |
+| Hero           | Only as it leaves: the title `10%` faster, the drawing `14%` slower; the ring of the seal turns `120°` |
+| Core functions | The mandala turns `70°` each way                                                                       |
+| Manifesto      | The mandala grows out of its corner, `0.5 → 1 → 1.2`                                                   |
+| Projects       | The three cards, `5%`, `16%` and `10%`                                                                 |
+| Network        | Roof and base part by `8%` each                                                                        |
+| Services       | The running words, `14%` of the width                                                                  |
+| Talks          | The two tickets, `4%` and `13%`                                                                        |
+| Collaborate    | The running title, `14%` of the width; the two matrices, `5%`, away from the roof and base             |
 
 **Pinned stage** (five fields, from `1024px` wide and `640px` tall). The section is `325svh` tall and its content sticks to the screen. Each field takes a fifth of the way. Around the middle of its step the poster stands as printed; toward the ends its photo stands off by up to `24` units and its accents by `55` and `90`, of the canvas's `948`. The roof and base belong to the shutter and do not drift. The height is set in CSS, so links to later sections land in the right place.
 
@@ -729,52 +741,62 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 
 ### 7.1 Trang chủ (`/vi`)
 
-**The graphic in every section below comes from a designer's page.** Open that page next to your work: the graphic, its colors and the way its parts sit together must match. The layout around it (columns, rows, cards) follows the moodboard layout named in the second table. Do not add a shape, pattern or picture that is not in the source.
+The layout follows the page the owner chose as reference (2026-12-29, issue #156). **Every graphic still comes from a designer's page.** Open that page next to your work: the graphic, its colors and the way its parts sit together must match. Do not add a shape, pattern or picture that is not in the source.
 
-Which source goes with which section is our choice, except where the print page has the same topic: fields, projects, groups, figures, milestones and network.
+| #   | Section                | Ground | Layout                             | Graphic and source                                                                     |
+| :-- | :--------------------- | :----- | :--------------------------------- | :------------------------------------------------------------------------------------- |
+| —   | Header                 | —      | —                                  | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)         |
+| —   | Opening                | Ivory  | —                                  | `logo/logo-wordmark.svg` (logo sheet)                                                  |
+| 1   | Hero                   | Ivory  | L9                                 | `fields/nghe-thuat-bieu-dien.svg` (QC p. 10), `vector/mandala-vivid.svg`               |
+| 2   | Core functions         | Ivory  | L6, turned                         | `halftone/collaborate-hands`, `vector/mandala-pastel.svg`                              |
+| 3   | Milestones             | Ivory  | L10                                | `vector/mandala-pastel.svg`                                                            |
+| 4   | Manifesto              | Cobalt | L1                                 | `vector/mandala-cobalt.svg` (business card, office set p. 17), `halftone/process-team` |
+| 5   | Five fields            | Ivory  | L5                                 | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                           |
+| 6   | Projects and events    | Ivory  | L11                                | `photos/festival-pavilion.webp`, `photos/map-128.webp`, `fields/thu-cong-my-nghe.svg`  |
+| 7   | Profile                | Ivory  | L12                                | None: type and rules only                                                              |
+| 8   | Network (`#mang-luoi`) | Ivory  | Text left, scene right, as printed | `scenes/network-wide.svg`, `scenes/network-tall.svg` (QC p. 3, phones p. 1)            |
+| 9   | Services               | Ivory  | L13                                | `halftone/gallery-room`                                                                |
+| 10  | Talks                  | Cobalt | Two tickets                        | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg` (office set pp. 12 and 14)   |
+| 11  | Collaborate            | Ivory  | L5                                 | `scenes/collaborate.svg` (QC p. 4)                                                     |
+| —   | Footer                 | Cobalt | —                                  | `logo/logo-compact.svg`, `vector/half-logo.svg` (office set pp. 28 and 30)             |
 
-| #   | Section                | Designer source                                                   | Files                                                                                 |
-| :-- | :--------------------- | :---------------------------------------------------------------- | :------------------------------------------------------------------------------------ |
-| —   | Header                 | Letterhead, office set p. 26                                      | `logo/logo-compact.svg`, `logo/logo-symbol.svg`                                       |
-| —   | Opening                | Logo sheet                                                        | `logo/logo-wordmark.svg`, `logo/logo-compact.svg`                                     |
-| 1   | Hero                   | Brand profile pp. 2 and 8                                         | `scenes/functions.svg`                                                                |
-| 2   | Five fields            | Field posters, QC pp. 7–11                                        | `fields/<slug>.svg`, `vector/glyph-<slug>.svg`                                        |
-| 3   | Featured projects      | Brand profile pp. 25–26; QC p. 11                                 | `photos/festival-pavilion.webp`, `photos/map-128.webp`, `fields/thu-cong-my-nghe.svg` |
-| 4   | Manifesto              | Business card, office set p. 17                                   | `vector/mandala-cobalt.svg`                                                           |
-| 5   | Groups and figures     | Brand profile p. 10; QC p. 2                                      | `scenes/groups.svg`, `scenes/figures.svg`                                             |
-| 6   | Milestones             | Brand profile p. 9                                                | `scenes/milestones.svg`, `vector/year-badge-*.svg`                                    |
-| 7   | Network (`#mang-luoi`) | QC p. 3; phones QC p. 1                                           | `scenes/network-wide.svg`, `scenes/network-tall.svg`                                  |
-| 8   | Talks                  | Tickets, office set pp. 12 and 14                                 | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg`                             |
-| 9   | Collaborate            | QC p. 4                                                           | `scenes/collaborate.svg`                                                              |
-| —   | Footer                 | Envelope and folder, office set pp. 28 and 30; brand profile p. 2 | `logo/logo-compact.svg`, `vector/half-logo.svg`                                       |
+The printed scenes for the functions, groups, figures and milestones are not on Home any more. Their drawings stay in the repo.
 
-**The media reel is left out.** Its only video is the TVC, which may not be used, and no other video exists. When the designer supplies a real video, the section returns between the hero and the fields.
-
-| #   | Section            | Ground | Layout                             |
-| :-- | :----------------- | :----- | :--------------------------------- |
-| 1   | Hero               | Ivory  | L2 + L8                            |
-| 2   | Five fields        | Ivory  | L5                                 |
-| 3   | Featured projects  | Ivory  | L3                                 |
-| 4   | Manifesto          | Cobalt | L1                                 |
-| 5   | Groups and figures | Ivory  | L4                                 |
-| 6   | Milestones         | Ivory  | Line of badges, as printed         |
-| 7   | Network            | Ivory  | Text left, scene right, as printed |
-| 8   | Talks              | Cobalt | Two tickets                        |
-| 9   | Collaborate        | Ivory  | L5                                 |
+**The media reel is left out.** Its only video is the TVC, which may not be used, and no other video exists. When the designer supplies a real video, the section returns between the hero and the core functions.
 
 **1. Hero**
 
-- **Content:** `home.hero`, `home.functions`. Store the title as three lines so the breaks are placed, not automatic.
-- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. Headline in cols 1–6: line 1 from col 1, line 2 from col 2, line 3 from col 4. Lead in cols 1–4 (`38ch`), buttons below it.
+- **Content:** `home.hero`. Store the title as three lines so the breaks are placed, not automatic.
+- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title from col 1 at its display size. The drawing in cols 5–8 starts behind the second line and fills the rest of the screen; the title lies over it. Lead in cols 10–12 and buttons in cols 1–4, both at the bottom.
+- **Seal:** the vivid mandala with `hero.designation` set in a ring around it, on the drawing's right edge. `aria-hidden`; the same words are in the head.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to `/vi#mang-luoi`. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
-- **Graphic:** `scenes/functions.svg` in cols 7–12: `01` low left, `02` high in the center, `03` low right. All three diamonds keep their printed `-300` fill and `-500` number. The active one shows its number in `--cobalt-700`. The other two numbers are low contrast on purpose, as printed: this is the one exception to the text pairs in Section 2.A. The rail repeats the number in readable text, and each tab's accessible name is the number and the function's name. Colors follow the function: Điều phối vermilion, Kết nối jade, Cung cấp Dịch vụ cobalt. Below: the active function's name, its English subtitle and its text, over a progress rail (`01 / 03`).
-- **Short desktop screens:** the whole switcher narrows, so the text and rail stay aligned with the drawing. Never below `360px` wide.
-- **Phone:** label, headline, lead, buttons, then one diamond with the function text and the rail. Lines break naturally.
-- **Motion:** opening first (below), then 1 → 2 → diamonds with 6. The entrance starts once the page has fully faded in, at `0.86` of the opening. The switcher changes every `4s`: 2 on the text, color change on the numbers.
-- **States:** the three functions are real tabs (`role="tablist"`), reachable by arrow keys. Choosing one stops the auto-advance for good and hides the pause button; the rail is then filled through the chosen one. The pause button keeps one label and uses `aria-pressed`. Pointing holds the switcher for a mouse only, and focus holds it for keyboard focus only, so a tap never leaves it stuck.
+- **Phone:** label, title, the drawing under its last line, lead, buttons.
+- **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening.
 - **Opening:** keep the scroll-driven logo opening with new artwork. Start: `logo-wordmark.svg`, `min(68vw, 56svh)` wide, on ivory. End: `logo-compact.svg` in the header. Both have the same 17 letters in the same order. Each letter of the wordmark moves and scales (`x`, `y`, `scale`) to the place of its partner; the "UNESCO City of Design" line fades out on the way. The outlines differ slightly, so do not morph them: over the last stretch of the scroll, cross-fade from the moved letters to the real `logo-compact.svg`. The three tiers of the mark arrive last: roof from above, base from below, middle tier by scale. Below `640px` the header has only the mark: the letters fade out with the UNESCO line and the three tiers land on `logo-symbol.svg`, starting as soon as the letters are gone. The opening is `70svh` of scroll; its timings are in `opening-snap.ts`. The rule under the header stays hidden until the header's controls appear. With reduced motion or an anchor in the URL, skip it.
 
-**2. Five fields**
+**2. Core functions**
+
+- **Content:** `home.functions`, the first of `home.network.figures`.
+- **Desktop:** the heading spread over the page. The figure at display size in cols 1–3 over the pastel mandala, which goes behind the photo in cols 4–7. The three functions stacked in cols 9–12, from the photo's top to its bottom: `01 / 03` and the English subtitle as a kicker, the name as a section headline, the text.
+- **Phone:** heading, figure, photo, functions.
+- **Motion:** 5 on the figure, the photo opens from the bottom, 2 on the names.
+
+**3. Milestones**
+
+- **Content:** `about.timeline`.
+- **Line:** a hairline across the whole screen with a diamond per year and its label below. The pastel mandala stands on the active year with the year at display size over it.
+- **Table:** all entries as ruled rows in cols 4–12: the year in the big number role, then its text.
+- **Motion:** while the line goes from `60%` to `10%` of the screen, the mandala moves from the first year to the last, 1:1 with the scroll, and turns `180°`. The large year is the nearest one. Works at every width.
+- **A11y:** the table is an ordered list with every entry; the line is `aria-hidden`. Under reduced motion and without JavaScript the line rests on the first year.
+
+**4. Manifesto** (cobalt)
+
+- **Content:** `home.network.manifesto`.
+- **Desktop:** the first sentence in solid ivory from col 1, the second outlined from col 3, both at display size. Below: `vector/mandala-cobalt.svg` flush in the lower left corner, `31%` of the width as printed, and the photo on ivory in the lower right corner.
+- **Phone:** the same, one below the other.
+- **Motion:** 2 on the first sentence, the second fades in, 6 on the mandala, the photo opens from the bottom.
+
+**5. Five fields**
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
 - **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
@@ -783,49 +805,29 @@ Which source goes with which section is our choice, except where the print page 
 - **Pinned stage:** Section 5.E. The scroll shows the fields in order, `01` to `05`. A field shown by pointing or focus stays until the scroll reaches the next step.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
 
-**3. Featured projects**
+**6. Projects and events**
 
-- **Content:** `getFeaturedProjects()`; `home.projects.title`, `featuredLabel`.
-- **Desktop:** three cards of 4 columns, aligned at the top. **Each picture keeps its printed proportions**, which gives the stepped lower edge without cropping. Under each: `01`–`03` in the big number role, title in the subheading role, field name and status label. Above the cards: a `1px` rule, `featuredLabel` as a kicker and `title` as the section headline. No progress rail, because all three cards show.
-
-| Card | Project                                                   | Picture                                              | Proportions   |
-| :--- | :-------------------------------------------------------- | :--------------------------------------------------- | :------------ |
-| `01` | Lễ hội Thiết kế Sáng tạo Hà Nội                           | `photos/festival-pavilion.webp`                      | `735 : 904`   |
-| `02` | Công bố Bản đồ 128 Không gian Sáng tạo                    | `photos/map-128.webp`                                | `1484 : 1337` |
-| `03` | Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên | `fields/thu-cong-my-nghe.svg`, since no photo exists | `722 : 948`   |
-
+- **Content:** `getFeaturedProjects()`, `home.projects`; the other items of `data/projects.yaml` with `projects.groups`.
+- **Desktop:** the featured cards in cols 1–5, 7–12 (lower) and 2–5 (next row). **Each picture keeps its printed proportions.** Under each: `01`–`03` in the big number role, title in the subheading role, field name and status label. The key events as ruled rows in cols 7–12 beside the third card. The archive below in one column per field, each `48px` lower than the one before.
+- Pictures: `photos/festival-pavilion.webp`, `photos/map-128.webp`, and `fields/thu-cong-my-nghe.svg` for the third, since no photo exists.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
-- **Phone:** one column below `768px`, same proportions.
-- **Motion:** 1 on the top rule, the kicker and headline fade in, pictures open by `clip-path` from the bottom, `0.08s` apart. Hover: 8 on the text area only.
+- **Phone:** one column.
+- **Motion:** 1 on the top rule, 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
 
-**4. Manifesto** (cobalt)
+**7. Profile**
 
-- **Content:** `home.network.manifesto`.
-- **Desktop:** as on the business card: `vector/mandala-cobalt.svg` flush in the lower left corner, about `31%` of the width, as printed, and never narrower than `180px`. First sentence as an ivory headline in cols 5–12, second sentence as the paragraph in cols 5–9.
-- **Phone:** text on top, mandala in the lower left corner below it.
-- **Motion:** 2 on the headline, 6 on the mandala.
+- **Content:** `about.heading`, `intro`, `founded`, `founding`, `roofs`, `operators`, `governance`, `downloads`; `home.network.title`, `groups` and the last two `figures`.
+- **Desktop:** the heading in cols 1–9; the introduction in three columns that step down. Then five blocks, each with a rule, its number in cols 1–3 and its content in cols 4–12:
+  1. the decision at the left and its date at the right edge, at display size, then the founding paragraph;
+  2. the five roofs with their fields, as ruled cells in two columns;
+  3. the operators, the same way;
+  4. the heading spread, the six group names as one centered text at display size with a vermilion diamond between them, then the two figures;
+  5. the governance bodies and the publications as ruled cells, and the link to Giới thiệu.
+- **Phone:** the number above its block; cells in one column.
+- **Motion:** 1 on the rules, 2 on the headings, 5 on the figures.
+- **States:** a publication without a file is not a link and says `Sắp có`. The groups are not links.
 
-**5. Groups and figures** (ivory, one section)
-
-- **Content:** `home.network.title`, `groups`, `figures`.
-- **Desktop:** title in the upper left. `scenes/groups.svg` in cols 1–7 below it. `scenes/figures.svg` in cols 9–12, three caps stacked with their mandalas, as printed. Below `1280px` the figures go under the groups, `360px` wide at most.
-- **Groups:** order 1-3-5 in the left zigzag, 2-4-6 in the right. Colors as printed: Cơ quan Nhà nước `--vermilion-100` · Nghệ sĩ & Nhà thiết kế `--cobalt-100` · Nghệ nhân Làng nghề `--cobalt-100` · Doanh nghiệp `--amber-100` · Đại học & Viện NC `--jade-100` · Đối tác Quốc tế `--cyan-100`. Name in the subheading role over the diamond, `--cobalt-700`, left-aligned where print puts it, not centered: its left edge at the diamond's left corner or up to `26%` of the diamond further left, its middle `2–12%` above the diamond's. Below `768px` every name starts at the corner. Names only; the site has no text for them.
-- **Figures:** `128` on the vermilion cap, `500+` on cobalt, `1.000+` on jade. The number sits on the roof half and the label on the base half, as printed (colors in Section 3.C). Print shows `128`, `05`, `500+`; the site keeps its own three figures and labels.
-- **Phone:** groups as two columns of three diamonds without links; then the figures.
-- **Motion:** 2 on the title; diamonds with 6 and links with 1; 5 on the figures. The section is taller than the screen, so each diamond, each figure, and the upper and lower half of the links start when they are reached.
-- **States:** the groups are not links, so they have no hover effect.
-
-**6. Milestones**
-
-- **Content:** `about.timeline.items` (six entries).
-- **Desktop (from `1280px`):** `scenes/milestones.svg` exactly as printed: **four badges**, 2019 at the upper left, down, then right through `2021 – 2023`, `2024` and `2025`. The three entries for 2021, 2022 and 2023 share one badge, as in print. Print also groups `2025 – 2026`; the site has no 2026 entry, so that badge says `2025`. The section title uses the section headline role, like the groups' title: print sets both the same way.
-- **Building it:** use the scene for the line and the small diamonds, across the full content width. Place the badges as separate elements at a fixed `150px` width, because the scene's own badges are narrower than the number needs. Centers, measured from the left edge of the scene: 2019 and `2021 – 2023` at `11.7%`, `2024` at `43.8%`, `2025` at `76.7%`. Each badge has an ivory ground, so the line does not show in the gap between its two halves.
-- **Text:** under the 2019 badge and to the right of the other three, as printed, `22ch` at most. **The line breaks behind each text** `[print]`: the scene has these gaps in its `label-gaps` layer, and each text block also has an ivory background in case it is longer than the gap. In the shared badge's text, each entry starts with its year in `Inter` 600.
-- **Below `1280px`:** one vertical line on the left with the four badges stacked on it.
-- **Motion:** the line draws with scroll (scrub); each badge closes and opens once with 3 as the line reaches it; the year rolls with 5.
-- **A11y:** an ordered list with all six entries. The line is `aria-hidden`.
-
-**7. Network (`#mang-luoi`)**
+**8. Network (`#mang-luoi`)**
 
 - **Content:** `home.teaser.title`. No button, no list.
 - **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, `scenes/network-wide.svg` in cols 5–12. On a short screen the drawing narrows to fit under the header, never below `360px`. From `768px` to `1023px` the headline sits above the drawing.
@@ -836,7 +838,14 @@ Which source goes with which section is our choice, except where the print page 
 - **A11y:** the scene is `aria-hidden`; the headline carries the meaning.
 - Search results for spaces land here with nothing selected.
 
-**8. Talks** (cobalt)
+**9. Services**
+
+- **Content:** `data/services.yaml`.
+- **Desktop:** the English subtitles as running words between two rules, then the photo as wide as the screen. The title and the place as a spread heading. The three services with their full texts in three columns that step down by `64px`, then the outline button to `?luong=2`.
+- **Phone:** one column.
+- **Motion:** the words run with the scroll; the photo opens from the bottom.
+
+**10. Talks** (cobalt)
 
 - **Content:** `home.media.title`, `media.talks`. Leave `media.video` out.
 - **Desktop:** title in cols 1–4. Two tickets in cols 5–8 and 9–12: `scenes/ticket-cobalt.svg` for "Giúp nhau làm nghề", `scenes/ticket-vermilion.svg` for "Di sản tự sinh". The files hold the upper half of the printed ticket. The lower half is HTML on ivory: `kind` in the kicker role, title in the subheading role, a `1px` rule that runs to the ticket's right edge `[print]`, then `Sắp có`, or the link `Xem bản ghi` when the talk has a recording. Text is `--cobalt-700`. More talks wrap to a new row, cobalt and vermilion in turn.
@@ -845,12 +854,12 @@ Which source goes with which section is our choice, except where the print page 
 - **Motion:** 3 opens each ticket's roof and base once; 6 on the 35 diamonds of the matrix; the mandala scales in as one shape, to stay under the limit in Section 8.
 - **States:** a talk without a recording is not a link and shows `Sắp có`.
 
-**9. Collaborate**
+**11. Collaborate**
 
-- **Content:** `home.collaborate`, `collaborate.flows` (titles).
-- **Desktop:** `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. Headline, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12. The row titles use the subheading role, without an arrow.
+- **Content:** `home.collaborate`, `collaborate.flows` (titles and audiences), `collaborate.process`.
+- **Desktop:** the title and the lead as running words at display size across the screen. Below, `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. Headline, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12. The row titles use the subheading role, without an arrow, with the audience under each. Then the four steps of the process in four columns that step down by `32px`.
 - **From `768px` to `1023px`:** the scene, then headline and rows.
-- **Phone:** headline, rows, scene.
+- **Phone:** headline, rows, scene, process.
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
 - **Motion:** the frame opens with the scroll, 1:1: shut when the drawing's top is at `85%` of the screen, open as printed when the drawing is centered. The people open with the halves. Both matrices open in the last quarter, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
@@ -937,14 +946,15 @@ Ivory. `half-logo.svg` flush with the right edge, a short headline, search and t
 
 Copy never goes in a component, so these keys must exist before the page that uses them. Update the shapes in `SPEC.md` Part 2 and the validation in `src/content/` in the same PR.
 
-| File · key                                         | Change                                         | Text comes from                                                                                |
-| :------------------------------------------------- | :--------------------------------------------- | :--------------------------------------------------------------------------------------------- |
-| `fields.yaml` · `items[].tagline`, `items[].short` | New text                                       | Poster copy, Section 2.D                                                                       |
-| `services.yaml` · `items[].short`                  | New text, optional                             | The client. Until it exists, a row opens to its `subtitle` and the full text behind `Xem thêm` |
-| `services.yaml` · `floors`                         | New list of `number` and `name`                | The five museum floors in Section 7.3                                                          |
-| `collaborate.yaml` · `flows[].email`               | New: the address for each flow                 | The matching entry in `site.yaml` · `contacts`                                                 |
-| `about.yaml` · `founding`                          | Mark the decision number and date with `{b:…}` | Same words                                                                                     |
-| `src/i18n/dictionaries/vi.json`                    | New interface text                             | Every quoted interface text in Sections 7.2–7.6                                                |
+| File · key                                         | Change                                                  | Text comes from                                                                                |
+| :------------------------------------------------- | :------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
+| `fields.yaml` · `items[].tagline`, `items[].short` | New text                                                | Poster copy, Section 2.D                                                                       |
+| `services.yaml` · `items[].short`                  | New text, optional                                      | The client. Until it exists, a row opens to its `subtitle` and the full text behind `Xem thêm` |
+| `services.yaml` · `floors`                         | New list of `number` and `name`                         | The five museum floors in Section 7.3                                                          |
+| `collaborate.yaml` · `flows[].email`               | New: the address for each flow                          | The matching entry in `site.yaml` · `contacts`                                                 |
+| `about.yaml` · `founded`                           | Added for Home: the decision and the date by themselves | Same words as `founding`                                                                       |
+| `about.yaml` · `founding`                          | Mark the decision number and date with `{b:…}`          | Same words                                                                                     |
+| `src/i18n/dictionaries/vi.json`                    | New interface text                                      | Every quoted interface text in Sections 7.2–7.6                                                |
 
 ---
 

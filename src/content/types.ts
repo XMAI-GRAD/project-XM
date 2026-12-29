@@ -140,13 +140,13 @@ export interface Content {
       ctas: { network: string; collaborate: string };
     };
     functions: {
-      title: string;
+      title: string[]; // spread across the page
       items: { name: string; subtitle: string; body: string }[];
     };
     fields: { title: string };
-    projects: { title: string; featuredLabel: string };
+    projects: { title: string[]; featuredLabel: string };
     network: {
-      title: string;
+      title: string[];
       manifesto: { headline: string; body: string };
       groups: string[];
       figures: { value: string; label: string }[];
@@ -159,6 +159,7 @@ export interface Content {
     heading: string;
     intro: string[];
     founding: string;
+    founded: { decision: string; date: string };
     timeline: { title: string; items: { year: string; body: string }[] };
     roofs: {
       title: string;
