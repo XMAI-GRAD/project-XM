@@ -67,6 +67,10 @@ test("Home copy must fit the drawings it sits on", () => {
     /home\.network\.figures: needs exactly 3 figures \(found 2\)/,
   );
   caught(
+    errorsAfter((c) => (c.home.projects.title[0] = "")),
+    /home\.projects\.title\[0\]: empty text/,
+  );
+  caught(
     errorsAfter((c) => c.home.functions.items.pop()),
     /home\.functions\.items: needs exactly 3 functions \(found 2\)/,
   );

@@ -10,7 +10,7 @@ import { TeaserMotion } from "./teaser-motion";
 import s from "./teaser.module.css";
 
 /**
- * Home section 7, "Network". The network drawing beside its headline; on entrance a
+ * Home section 8, "Network". The network drawing beside its headline; on entrance a
  * mandala of diamonds flies out and each diamond settles into its place in the drawing.
  * Only the drawing shown at the current width is animated: a wide one from 768px up, a
  * tall one below. This is the `#mang-luoi` anchor: the hero CTA and the header search

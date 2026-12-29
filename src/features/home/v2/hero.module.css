@@ -1,23 +1,26 @@
-/* Home section 1: the hero (DESIGN.md 7.1, section 1). Intro and actions at the left,
-   the three functions at the right. Colours are tokens only. */
+/* Home section 1: the hero (DESIGN.md 7.1, section 1). A very large title over a printed
+   drawing, the lead low at the right, the buttons low at the left. Colours are tokens only. */
 
 .hero {
+  /* The longest line is 9.7em wide: it fits every width, and three lines fit the height. */
+  --title: clamp(1.95rem, min(7vw, 15svh), 8.5rem);
+  position: relative;
   display: grid;
   min-height: 100svh;
   padding-top: var(--header-h);
   background: var(--ivory);
   color: var(--cobalt-700);
 }
-
 .grid {
-  grid-template-rows: auto 1fr;
-  row-gap: clamp(16px, 2.4vw, 48px);
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  row-gap: 24px;
   padding-block: 16px clamp(32px, 4vw, 72px);
 }
-
 .head,
-.intro,
-.functions {
+.heading,
+.lead,
+.actions {
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -43,20 +46,72 @@
   margin: 0;
 }
 
-/* ---------- Intro: headline, lead, actions ---------- */
+/* ---------- The title, over the picture ---------- */
 
+.heading {
+  position: relative;
+  z-index: 1;
+}
 .title {
   margin: 0;
+  font-size: var(--title);
 }
-.lead {
-  margin: 24px 0 0;
+.line {
+  display: block;
+}
+
+.picture {
+  grid-column: 2 / -1;
+  justify-self: center;
+  margin-top: calc(var(--title) * -0.9);
+}
+.frame {
+  position: relative;
+  width: fit-content;
+}
+.art {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(280px, 46svh, 460px);
+}
+.seal {
+  position: absolute;
+  right: -14%;
+  top: 34%;
+  width: clamp(88px, 9vw, 156px);
+}
+.ring {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ring text {
+  font:
+    600 10.5px/1 var(--font-body),
+    system-ui,
+    sans-serif;
+  text-transform: uppercase;
+  fill: var(--cobalt-700);
+}
+.mandala {
+  position: absolute;
+  inset: 24%;
+  width: 52%;
+  height: 52%;
+}
+
+/* ---------- Lead and actions ---------- */
+
+.lead p {
+  margin: 0;
   max-width: 38ch;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
 }
 .primary,
 .outline {
@@ -99,300 +154,48 @@
   transform: translateX(4px);
 }
 
-/* ---------- Functions switcher ---------- */
-
-.switcher {
-  display: grid;
-  gap: 16px;
-  min-width: 0;
-}
-.kicker {
-  margin: 0;
-}
-.stage {
-  position: relative;
-  width: 100%;
-  margin-inline: auto;
-  container-type: inline-size;
-}
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.solo {
-  display: none;
-}
-.tabs {
-  position: absolute;
-  inset: 0;
-}
-.tab {
-  position: absolute;
-  width: 27.6%;
-  height: 47.6%;
-  transform: translate(-50%, -50%);
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-}
-.tab[data-i="0"] {
-  left: 13.8%;
-  top: 76.2%;
-  color: var(--vermilion-500);
-}
-.tab[data-i="1"] {
-  left: 50%;
-  top: 23.8%;
-  color: var(--jade-500);
-}
-.tab[data-i="2"] {
-  left: 86.2%;
-  top: 76.2%;
-  color: var(--cobalt-500);
-}
-/* After the data-i rules: the selected one wins. */
-.tab[aria-selected="true"] {
-  color: var(--cobalt-700);
-}
-.tab .tabNumber {
-  color: inherit;
-  font-size: 11.6cqw;
-}
-
-.panels {
-  display: grid;
-}
-.panel {
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-.panel[data-on] {
-  visibility: visible;
-}
-.panel[data-i="0"] {
-  color: var(--vermilion-700);
-}
-.panel[data-i="1"] {
-  color: var(--jade-700);
-}
-.panel[data-i="2"] {
-  color: var(--cobalt-700);
-}
-.panel .name,
-.panel .body,
-.panel .subtitle {
-  color: inherit;
-}
-.name,
-.body {
-  margin: 0;
-}
-.body {
-  margin-top: 8px;
-  max-width: 38ch;
-}
-.subtitle {
-  display: block;
-  font-size: 1rem;
-  font-weight: 400;
-}
-.panelNumber {
-  display: none;
-}
-
-.rail {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-.track {
-  position: relative;
-  /* Decoration only: the marker's wrapper reaches past the line, over the pause button. */
-  pointer-events: none;
-  flex: 1;
-  height: 1px;
-  background: var(--cobalt-line);
-}
-.fill {
-  position: absolute;
-  inset: 0;
-  background: var(--cobalt-500);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-.marker {
-  position: absolute;
-  inset: 0;
-  color: var(--cobalt-500);
-}
-.marker svg {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  transform: translate(-50%, -50%);
-}
-.pause {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--cobalt-500);
-  border-radius: 999px;
-  background: none;
-  color: var(--cobalt-700);
-}
-.pause:hover {
-  background: var(--cobalt-500);
-  color: var(--ivory);
-}
-.pause[data-done] {
-  visibility: hidden;
-}
-
 /* ---------- Breakpoints ---------- */
 
-@media (min-width: 768px) {
-  .line {
-    display: block;
-  }
-  .line[data-line="1"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 8);
-  }
-  .line[data-line="2"] {
-    margin-left: calc((100% + var(--grid-gutter)) * 3 / 8);
-  }
-}
-
 @media (min-width: 1024px) {
-  .intro {
-    grid-column: 1 / span 6;
-    align-self: start;
+  .grid {
+    grid-template-rows: auto auto 1fr;
+    align-content: stretch;
+    row-gap: 16px;
   }
-  .functions {
-    grid-column: 7 / -1;
-    align-self: start;
+  .heading {
+    grid-row: 2;
   }
-  .line[data-line="1"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 6);
+  /* The roof starts behind the second line, and the drawing fills the rest of the screen. */
+  .picture {
+    grid-column: 5 / 9;
+    grid-row: 2 / 4;
+    justify-self: start;
+    margin-top: calc(var(--title) * 1.7);
   }
-  .line[data-line="2"] {
-    margin-left: calc((100% + var(--grid-gutter)) / 2);
-  }
-  .lead {
-    max-width: min(
-      38ch,
-      calc((100% + var(--grid-gutter)) * 4 / 6 - var(--grid-gutter))
+  .art {
+    height: clamp(
+      260px,
+      calc(100svh - var(--header-h) - var(--title) * 1.7 - 128px),
+      640px
     );
   }
-  /* On a short screen the drawing shrinks, and the text and rail stay as wide as it. */
-  .switcher {
-    max-width: max(360px, calc((100svh - var(--header-h) - 320px) * 1.7253));
+  .lead {
+    grid-column: 10 / -1;
+    grid-row: 3;
+    align-self: end;
   }
-}
-
-/* Phone: only the active diamond, and the tabs become pills under it. */
-@media (max-width: 767px) {
-  .art {
-    display: none;
-  }
-  .solo {
-    display: block;
-    position: relative;
-    width: min(60vw, 240px);
-    margin-inline: auto;
-    container-type: inline-size;
-  }
-  .soloArt {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .soloNumber {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font:
-      600 42cqw/1 var(--font-body),
-      system-ui,
-      sans-serif;
-    font-variant-numeric: tabular-nums;
-    color: var(--cobalt-700);
-  }
-  .tabs {
-    position: static;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 16px;
-  }
-  /* Same specificity as the data-i rules above, and placed after them. */
-  .tab,
-  .tab[data-i] {
-    position: static;
-    transform: none;
-    width: auto;
-    min-width: 64px;
-    height: 44px;
-    border: 1px solid var(--cobalt-500);
-    border-radius: 999px;
-    color: var(--cobalt-700);
-  }
-  .tab[aria-selected="true"],
-  .tab[data-i][aria-selected="true"] {
-    background: var(--cobalt-500);
-    border-color: var(--cobalt-500);
-    color: var(--ivory);
-  }
-  .tab .tabNumber {
-    font-size: 1rem;
-  }
-}
-
-/* Without script: the three functions stack, each in full, and nothing cycles. */
-@media (scripting: none) {
-  .panels {
-    display: flex;
+  .actions {
+    grid-column: 1 / 5;
+    grid-row: 3;
     flex-direction: column;
-    gap: 24px;
-  }
-  .panel {
-    visibility: visible;
-  }
-  .panelNumber {
-    display: inline;
-    margin-right: 8px;
-  }
-  .rail {
-    display: none;
-  }
-  .tab {
-    pointer-events: none;
-  }
-}
-@media (scripting: none) and (max-width: 767px) {
-  .art {
-    display: block;
-  }
-  .solo,
-  .tabs {
-    display: none;
+    align-items: flex-start;
+    align-self: end;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .primary,
-  .outline,
-  .tab,
-  .pause {
+  .outline {
     transition:
       background-color 0.2s,
       color 0.2s;

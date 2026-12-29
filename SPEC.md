@@ -62,17 +62,22 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 1. **Hero:**
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
    - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
-   - the **three core functions** as a switcher over the three printed diamonds, "01 / 03 Điều phối · 02 / 03 Kết nối · 03 / 03 Cung cấp Dịch vụ". The functions are real tabs. It advances every 4 s with a progress rail and shows the selected function's text. Choosing one stops the auto-advance for good.
-2. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. On a desktop the section is pinned and the scroll steps through the five fields; pointing or focus still wins until the next step. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
-3. **Featured projects:** the **three featured projects** as cards of different heights, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition.
-4. **Manifesto:** "Không chỉ là một danh hiệu." as the headline and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as the text, on a cobalt band.
-5. **Groups and figures:** the **six participant groups** as linked diamonds (not links; they have no text of their own), and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
-6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). The printed line with **four badges**: 2019, 2021–2023 (three entries), 2024 and 2025. Every entry stays, in one ordered list. A later entry (2026) joins the last badge.
-7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces land on this anchor.
-8. **Talks:** the talks "Giúp nhau làm nghề" and "Di sản tự sinh" as two printed tickets. A talk without a recording is not a link and shows "Sắp có".
-9. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
+   - the title is set as large as the page allows and lies over a printed drawing.
+2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo and the figure **128 Không gian Thành viên**. Nothing advances by itself.
+3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A line across the screen marks every year, and the scroll moves a mandala and a large year along it. All entries stand below in one ordered list.
+4. **Manifesto:** "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as a very large quote on a cobalt band.
+5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. On a desktop the section is pinned and the scroll steps through the five fields; pointing or focus still wins until the next step. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
+6. **Projects and events:**
+   - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
+   - the four key events planned for 2027, marked "Dự kiến";
+   - the archive of projects, one column per field. A field with no archived project has no column.
+7. **Profile:** the Giới thiệu page's heading and introduction, then five numbered blocks from `data/about.yaml` and `data/home.yaml`: the founding decision and its date; the five roofs with their fields; the operators; the **six participant groups** with **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**; the governance bodies and the publications ("Sắp có" until the file exists). It ends with a link to the Giới thiệu page.
+8. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces land on this anchor.
+9. **Services:** the three service groups at Hanoi Museum with their full texts, under a photo as wide as the screen. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
+10. **Talks:** the talks "Giúp nhau làm nghề" and "Di sản tự sinh" as two printed tickets. A talk without a recording is not a link and shows "Sắp có".
+11. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`, who each one is for, and the four steps of the process.
 
-There is no media reel: no video for the website exists yet. When the designer supplies one, the section returns between the hero and the fields.
+There is no media reel: no video for the website exists yet. When the designer supplies one, the section returns between the hero and the core functions.
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 
@@ -90,7 +95,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 7 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
+**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 8 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -264,10 +269,11 @@ Home copy that is tied to a drawing:
 
 ```ts
 hero.title: string[]; // exactly three lines, placed by hand
-functions.items: … // exactly three, one per diamond
+functions.title, projects.title, network.title: string[]; // parts that stand apart on one line
+functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
-network.groups: string[]; // exactly six, one per diamond
-network.figures: … // exactly three, one per cap
+network.groups: string[]; // exactly six
+network.figures: … // exactly three; the first stands beside the core functions
 ```
 
 **Build check.** `src/content/` validates all YAML when it loads, so **a bad edit fails the build on the Vercel preview, not on prod.** The build fails when any of these happens:
@@ -277,7 +283,7 @@ network.figures: … // exactly three, one per cap
 - `featured` positions aren't exactly 1, 2 and 3;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - any text is empty (an optional field is left out, not left blank);
-- Home doesn't have exactly three title lines, three functions, six groups and three figures, because each has its own place in a drawing;
+- Home doesn't have exactly three title lines, three functions, six groups and three figures, because each has its own place in the layout;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
 - an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
 

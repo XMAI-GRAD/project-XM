@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getFeaturedProjects, getField, getPage } from "@/content";
+import {
+  getFeaturedProjects,
+  getField,
+  getFields,
+  getPage,
+  getProjects,
+} from "@/content";
 import type { Project } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -9,6 +15,7 @@ import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
 import w from "@/components/brand/wipe.module.css";
 import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
+import { SpreadHeading } from "./editorial";
 import { featuredPicture } from "./featured-picture";
 import s from "./projects.module.css";
 
@@ -37,15 +44,51 @@ function Picture({ project }: { project: Project }) {
   return <MandalaVividArt className={s.art} />;
 }
 
+/** A project as one ruled line that links to its page. */
+function Row({ project, lang }: { project: Project; lang: Locale }) {
+  const { home } = getDictionary(lang);
+  return (
+    <li>
+      <Link
+        href={`/${lang}/du-an-su-kien/${project.slug}`}
+        className={`${w.wipe} ${s.row}`}
+      >
+        <span className={w.fill} />
+        <span>
+          {project.title}
+          {project.subtitle && (
+            <span className={s.sub}>{project.subtitle}</span>
+          )}
+        </span>
+        {project.proposed && (
+          <span className={`type-kicker ${s.label} ${s.proposed}`}>
+            {home.proposed}
+          </span>
+        )}
+      </Link>
+    </li>
+  );
+}
+
 /**
- * Home section 3: the three featured projects as cards in a row. Each card is one link;
- * its picture opens from the bottom and its text fills on hover or focus (wipe).
+ * Home section 6 (DESIGN.md 7.1): the three featured projects at three sizes, staggered
+ * down the page, with the key events of the coming year beside the last one. Under them the
+ * archive, one column per field, each a step lower than the one before.
  */
 export function FeaturedProjects({ lang }: { lang: Locale }) {
   const { projects: copy } = getPage("home");
-  const { statuses } = getPage("projects");
+  const { statuses, groups } = getPage("projects");
   const { home } = getDictionary(lang);
   const featured = getFeaturedProjects();
+  const others = getProjects().filter((project) => !project.featured);
+  const events = others.filter((project) => project.kind === "event");
+  const archive = getFields().flatMap((field) => {
+    const items = others.filter(
+      (project) =>
+        project.kind === "project" && project.fields[0] === field.slug,
+    );
+    return items.length ? [{ field, items }] : [];
+  });
 
   return (
     <section
@@ -59,13 +102,11 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
           <p className={`type-kicker ${s.kicker}`} data-text>
             {copy.featuredLabel}
           </p>
-          <h2
+          <SpreadHeading
             id="home-projects-title"
-            className={`type-headline ${s.title}`}
-            data-text
-          >
-            {copy.title}
-          </h2>
+            parts={copy.title}
+            className={s.title}
+          />
         </SectionMotion>
 
         <ol className={s.list}>
@@ -135,6 +176,41 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
             );
           })}
         </ol>
+
+        <SectionMotion as="div" className={s.events}>
+          <h3 className={`type-subheading ${s.groupTitle}`} data-text>
+            {groups.events}
+          </h3>
+          <ul className={s.rows} data-text>
+            {events.map((project) => (
+              <Row key={project.slug} project={project} lang={lang} />
+            ))}
+          </ul>
+        </SectionMotion>
+
+        <div className={s.archive}>
+          <SectionMotion as="div">
+            <h3 className={`type-subheading ${s.groupTitle}`} data-text>
+              {groups.archive}
+            </h3>
+          </SectionMotion>
+          <ul className={s.steps}>
+            {archive.map(({ field, items }) => (
+              <li key={field.slug}>
+                <SectionMotion as="div">
+                  <h4 className={`type-kicker ${s.field}`} data-text>
+                    {field.code} · {field.name}
+                  </h4>
+                  <ul className={s.rows} data-text>
+                    {items.map((project) => (
+                      <Row key={project.slug} project={project} lang={lang} />
+                    ))}
+                  </ul>
+                </SectionMotion>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

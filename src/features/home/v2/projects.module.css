@@ -1,4 +1,4 @@
-/* Home section 3: the featured projects, three cards in a row on ivory (DESIGN.md 7.1).
+/* Home section 6: the featured projects, staggered on ivory (DESIGN.md 7.1).
    Colours are tokens only. Each card is one link that wipes on hover and focus. */
 
 .projects {
@@ -16,7 +16,9 @@
 /* ---------- Head: the hairline, kicker and title ---------- */
 
 .head,
-.list {
+.list,
+.events,
+.archive {
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -48,11 +50,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-@media (min-width: 768px) {
-  .list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 .card {
@@ -118,4 +115,96 @@
   background: var(--amber-100);
   border-color: transparent;
   color: var(--cobalt-700);
+}
+
+/* ---------- The events and the archive: ruled rows ---------- */
+
+.groupTitle,
+.field {
+  margin: 0;
+}
+.rows {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--cobalt-line);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--cobalt-line);
+  font:
+    600 1rem/1.4 var(--font-body),
+    system-ui,
+    sans-serif;
+  text-decoration: none;
+  color: var(--cobalt-700);
+}
+.sub {
+  display: block;
+  font-weight: 400;
+}
+.row .label {
+  flex: none;
+}
+.row .label.proposed {
+  background: var(--amber-100);
+  border-color: transparent;
+  color: var(--cobalt-700);
+}
+.steps {
+  display: grid;
+  gap: 40px var(--grid-gutter);
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Breakpoints ---------- */
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The cards and the events share the page's own grid: a tall one at the left, a wide one
+   lower at the right, a small one under them beside the events. */
+@media (min-width: 1024px) {
+  .list {
+    display: contents;
+  }
+  .list > li {
+    min-width: 0;
+  }
+  .list > li:nth-child(1) {
+    grid-column: 1 / 6;
+  }
+  .list > li:nth-child(2) {
+    grid-column: 7 / -1;
+    margin-top: clamp(96px, 13vw, 240px);
+  }
+  .list > li:nth-child(3) {
+    grid-column: 2 / 6;
+  }
+  .events {
+    grid-column: 7 / -1;
+    align-self: end;
+  }
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .steps > li:nth-child(4n + 2) {
+    margin-top: 48px;
+  }
+  .steps > li:nth-child(4n + 3) {
+    margin-top: 96px;
+  }
+  .steps > li:nth-child(4n + 4) {
+    margin-top: 144px;
+  }
 }

@@ -1,25 +1,106 @@
-/* Home section 6: the milestones on the printed line (DESIGN.md 7.1). Colours are
-   tokens only. Below 80rem one vertical line with the badges stacked; from 80rem the
-   scene as printed, placed in the scene file's own units (--u). */
+/* Home section 3: the milestones, a line across the screen and a ruled table (DESIGN.md
+   7.1). Colours are tokens only. */
 
 .milestones {
   position: relative;
   z-index: 2;
+  overflow: clip;
   padding-block: var(--section-y);
   background: var(--ivory);
   color: var(--cobalt-700);
 }
-.inner {
-  max-width: 1920px;
-  margin-inline: auto;
-  padding-inline: var(--grid-margin);
+.title {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 
-/* ---------- Head ---------- */
+/* ---------- The line ---------- */
 
-.head {
+.line {
+  --size: clamp(220px, 27vw, 480px);
+  --big: clamp(3.5rem, 9vw, 10.75rem);
   position: relative;
-  padding-top: 12px;
+  height: var(--size);
+  margin-block: clamp(32px, 4vw, 64px);
+}
+.line::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--cobalt-300);
+}
+/* From the first year to the last. The large year is centered on them, so half of it has
+   to fit beside each end. */
+.track {
+  position: absolute;
+  inset: 50% max(14vw, 84px) auto;
+}
+/* As wide as the track: moving it by its own width takes it from one end to the other. */
+.marker {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+}
+.mandala,
+.big {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.mandala {
+  width: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+}
+.mandala svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.big {
+  translate: -50% -50%;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--big);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-500);
+}
+.tick {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  font-size: 24px;
+  line-height: 0;
+  color: var(--cobalt-300);
+  translate: -50% -50%;
+}
+.tick[data-active] {
+  color: var(--vermilion-500);
+}
+/* Below the large year, so the two never touch. */
+.tickYear {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--big) * 0.5 + 8px);
+  translate: -50% 0;
+}
+
+/* ---------- The table ---------- */
+
+.list {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: var(--grid-gutter);
+  align-items: baseline;
+  padding-block: clamp(16px, 1.6vw, 28px);
 }
 .rule {
   position: absolute;
@@ -27,190 +108,19 @@
   height: 1px;
   background: var(--cobalt-line);
 }
-.title {
-  margin: 0;
-}
-.scene {
-  margin-top: clamp(32px, 4vw, 64px);
-  container-type: inline-size;
-}
-
-/* ---------- Narrow: one line, badges stacked on it ---------- */
-
-.board {
-  --badge: 150px;
-  position: relative;
-}
-.art_line {
-  display: none;
-}
-.spine {
-  position: absolute;
-  top: 43px;
-  bottom: 0;
-  left: calc(var(--badge) / 2);
-  width: 1px;
-  background: var(--cobalt-300);
-}
-.list {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.entry + .entry:has([data-badge]) {
-  margin-top: 32px;
-}
-
-/* The ivory ground hides the line in the gap between the two halves, as printed. */
-.badge {
-  background: var(--ivory);
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: var(--badge);
-}
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-/* The two printed halves: roof 19.52 of 43.66 units high, base from 24.79 down. */
-.roof,
-.base {
-  position: absolute;
-  inset-inline: 0;
-  display: flex;
-  justify-content: center;
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1;
-}
-.roof {
-  top: 0;
-  height: 44.7%;
-  align-items: flex-end;
-  padding-bottom: 2px;
-  color: var(--ivory);
-}
-.base {
-  top: 56.8%;
-  bottom: 0;
-  align-items: center;
-  color: var(--cobalt-700);
-}
-.badge[data-badge="amber"] .roof {
-  color: var(--cobalt-700);
-}
-
 .text {
-  max-width: 22ch;
-  margin: 0 0 0 calc(var(--badge) / 2 + 16px);
-  padding-block: 8px;
-  text-wrap: pretty;
-}
-.year {
-  font-weight: 600;
+  max-width: 38ch;
+  margin: 0;
 }
 
-/* ---------- From 1280px: the scene as printed ---------- */
-
-@media (min-width: 80rem) {
-  .board {
-    /* One unit of scenes/milestones.svg (viewBox 74.3 150.2 725.7 247.3). */
-    --u: calc(100cqw / 725.7);
-  }
-  .art_line {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .spine {
-    display: none;
-  }
-  /* The box is centred on the lower line (y 356.07) and ends at the scene's foot, so
-     the texts centre on the line and may run past it on both sides. Columns start at
-     the printed diamonds: x 224.15, 462.2 and 700.96. */
+@media (min-width: 1024px) {
   .list {
-    position: absolute;
-    inset: calc(164.44 * var(--u)) 0 0;
-    display: grid;
-    grid-template-columns:
-      calc(149.85 * var(--u))
-      calc(238.05 * var(--u))
-      calc(238.76 * var(--u))
-      minmax(0, 1fr);
-    grid-template-rows: repeat(var(--rows), auto);
-    align-content: center;
+    grid-column: 4 / -1;
   }
-  .entry {
-    grid-row: var(--row) / var(--end);
-    align-self: center;
-  }
-  .entry + .entry:has([data-badge]) {
-    margin-top: 0;
-  }
-  /* Texts that share a badge close up on each other, whatever height the rows of the
-     other columns give them. */
-  .entry[data-shared="first"] {
-    align-self: end;
-  }
-  .entry[data-shared="next"] {
-    align-self: start;
-  }
-  .entry[data-tone="red"] {
-    grid-column: 1;
-  }
-  .entry[data-tone="blue"] {
-    grid-column: 2;
-  }
-  .entry[data-tone="green"] {
-    grid-column: 3;
-  }
-  .entry[data-tone="amber"] {
-    grid-column: 4;
-  }
+}
 
-  /* Printed centres: 11.7%, 11.7%, 43.8% and 76.7% across; y 172.56 and 358.91. */
-  .badge {
-    position: absolute;
-    top: calc(44.27 * var(--u));
-    left: 11.7%;
-    translate: -50% -50%;
-  }
-  .badge[data-badge="red"] {
-    top: calc(-142.08 * var(--u));
-  }
-  .badge[data-badge="green"] {
-    left: 43.8%;
-  }
-  .badge[data-badge="amber"] {
-    left: 76.7%;
-  }
-
-  /* Each text starts past its diamond and stops before the next badge. The ivory
-     ground breaks the line behind it, as printed. */
-  .text {
-    margin: 0 0 0 calc(4 * var(--u));
-    padding: 4px 8px;
-    background: var(--ivory);
-  }
-  .entry[data-tone="blue"] .text,
-  .entry[data-tone="green"] .text {
-    max-width: min(22ch, calc(164.28 * var(--u) - var(--badge) / 2 - 8px));
-  }
-  .entry[data-tone="amber"] .text {
-    max-width: min(22ch, calc(95.04 * var(--u)));
-  }
-  /* 2019 sits under its badge, below its diamond, its first letter at the badge's left
-     edge as printed (the 8px is the text's own padding). It stops before 2021's column. */
-  .entry[data-tone="red"] .text {
-    position: absolute;
-    top: calc(-89.9 * var(--u));
-    left: calc(84.9 * var(--u) - var(--badge) / 2 - 8px);
-    box-sizing: border-box;
-    width: min(22ch, calc(68.95 * var(--u) + var(--badge) / 2));
-    margin: 0;
+@media (prefers-reduced-motion: no-preference) {
+  .tick {
+    transition: color 0.2s;
   }
 }

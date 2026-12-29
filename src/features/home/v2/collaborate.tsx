@@ -7,19 +7,22 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { CollaborateMotion } from "./collaborate-motion";
+import { Running } from "./editorial";
 import s from "./collaborate.module.css";
 
 /**
- * Home section 9 (DESIGN.md 7.1, section 9; print: QC p. 4): the closing call. The title
- * and the three collaboration flows sit beside the drawing on ivory. Each flow opens
- * its form on Hợp tác & Liên hệ (`?luong=1|2|3`).
+ * Home section 11 (DESIGN.md 7.1; print: QC p. 4): the closing call. The title runs across
+ * the screen very large; under it the title and the three collaboration flows sit beside
+ * the drawing, then the four steps of the process. Each flow opens its form on
+ * Hợp tác & Liên hệ (`?luong=1|2|3`).
  */
 export function Collaborate({ lang }: { lang: Locale }) {
   const { collaborate: copy } = getPage("home");
-  const { flows } = getPage("collaborate");
+  const { flows, process } = getPage("collaborate");
   const { home } = getDictionary(lang);
   return (
     <section className={s.collaborate} data-header="ivory">
+      <Running items={[copy.title, copy.lead]} className={s.running} />
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.text}>
           <span className={s.rule} data-rule aria-hidden="true" />
@@ -41,11 +44,16 @@ export function Collaborate({ lang }: { lang: Locale }) {
                   <span className={`type-kicker ${s.code}`} data-text>
                     {flow.code}
                   </span>
-                  <span
-                    className={`type-subheading ${s.flowTitle}`}
-                    data-unfold
-                  >
-                    {flow.title}
+                  <span>
+                    <span
+                      className={`type-subheading ${s.flowTitle}`}
+                      data-unfold
+                    >
+                      {flow.title}
+                    </span>{" "}
+                    <span className={`type-body ${s.audience}`} data-text>
+                      {flow.audience}
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -60,6 +68,28 @@ export function Collaborate({ lang }: { lang: Locale }) {
             <CollaborateArt className={s.art} />
           </CollaborateMotion>
         </Drift>
+        <SectionMotion as="div" className={s.process}>
+          <h3 className="type-subheading" data-text>
+            {process.title}
+          </h3>
+          <ol className={s.steps}>
+            {process.steps.map((step, i) => (
+              <li key={step}>
+                <span className={s.rule} data-rule aria-hidden="true" />
+                <span
+                  className={`type-number ${s.stepNumber}`}
+                  aria-hidden="true"
+                  data-text
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="type-body" data-text>
+                  {step}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </SectionMotion>
       </div>
     </section>
   );

@@ -169,6 +169,9 @@ export function validateContent(
   };
   const { hero, functions, network } = c.home;
   texts("home.hero.title", hero.title);
+  texts("home.functions.title", functions.title);
+  texts("home.projects.title", c.home.projects.title);
+  texts("home.network.title", network.title);
   exactly("home.hero.title", hero.title, 3, "lines");
   exactly("home.network.groups", network.groups, 6, "groups");
   exactly("home.network.figures", network.figures, 3, "figures");

@@ -5,9 +5,9 @@ import { SectionMotion } from "../motion/section-motion";
 import s from "./manifesto.module.css";
 
 /**
- * Home section 4: the manifesto on a cobalt band. The headline unfolds and the
- * body fades in beside it; the mandala sits flush with the band's left and bottom edges.
- * All the copy is content, so it needs no `lang`.
+ * Home section 4 (DESIGN.md 7.1): the manifesto as a very large quote on a cobalt band.
+ * Its first sentence is solid and its second outlined. Below stand the mandala, flush with
+ * the left and bottom edges, and a photo. All the copy is content, so it needs no `lang`.
  */
 export function Manifesto() {
   const { network } = getPage("home");
@@ -26,16 +26,31 @@ export function Manifesto() {
         >
           {headline}
         </h2>
-        <p className={`type-body ${s.body}`} data-text>
+        <p className={`type-headline ${s.body}`} data-text>
           {body}
         </p>
       </SectionMotion>
-      <SectionMotion as="div" className={s.art}>
-        {/* It grows out of the corner it is cut for, so both edges stay flush. */}
-        <Drift scale={[0.5, 1.2]} origin="0% 100%">
-          <MandalaCobaltArt data-wave />
-        </Drift>
-      </SectionMotion>
+      <div className={s.foot}>
+        <SectionMotion as="div" className={s.art}>
+          {/* It grows out of the corner it is cut for, so both edges stay flush. */}
+          <Drift scale={[0.5, 1.2]} origin="0% 100%">
+            <MandalaCobaltArt data-wave />
+          </Drift>
+        </SectionMotion>
+        <SectionMotion as="div" className={s.photo}>
+          <div data-open>
+            {/* A halftone: next/image would resize it (DESIGN.md 3.F). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/halftone/process-team.webp"
+              width={1835}
+              height={811}
+              alt=""
+              loading="lazy"
+            />
+          </div>
+        </SectionMotion>
+      </div>
     </section>
   );
 }

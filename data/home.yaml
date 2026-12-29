@@ -3,6 +3,7 @@
 # Text marks, read by src/features/home/rich-text.tsx:
 #   {b:word}          bold
 # Phudu has capitals only, so headings can be written in any case.
+# A `title` that is a list is spread across the page, one part per line of the list.
 
 hero:
   label: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
@@ -17,9 +18,11 @@ hero:
     network: Khám phá 128 Không gian
     collaborate: Đề xuất Hợp tác
 
-# The three core functions, shown as the hero's 01/03–03/03 switcher.
+# The three core functions, 01/03–03/03, beside the photo and the first figure.
 functions:
-  title: 03 Tính chất Cốt lõi
+  title:
+    - 03 Tính chất
+    - Cốt lõi
   items:
     - name: Điều phối
       subtitle: Coordinate
@@ -36,13 +39,18 @@ fields:
   title: 05 Lĩnh vực Trọng tâm
 
 # Home's three featured projects are the projects with `featured` in data/projects.yaml.
-# `featuredLabel` tabs their stacked cards ("03 Thẻ Dự án nổi bật" in the brief).
+# `featuredLabel` is the small label above the title ("03 Thẻ Dự án nổi bật" in the brief).
 projects:
-  title: Dự án & Chuỗi Đối thoại
+  title:
+    - Dự án &
+    - Chuỗi Đối thoại
   featuredLabel: Dự án nổi bật
 
 network:
-  title: Mạng lưới 6 Chủ thể & Chỉ số
+  title:
+    - Mạng lưới
+    - 6 Chủ thể
+    - "& Chỉ số"
   manifesto:
     headline: Không chỉ là một danh hiệu.
     body: Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.
@@ -53,6 +61,8 @@ network:
     - Doanh nghiệp
     - Đại học & Viện NC
     - Đối tác Quốc tế
+  # The first figure stands very large beside the photo, so keep it to three digits. The
+  # two others are in the profile, under the six groups.
   figures:
     - value: "128"
       label: Không gian Thành viên

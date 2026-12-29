@@ -9,7 +9,6 @@ import {
   useGSAP,
 } from "../motion/gsap";
 import { mandalaFlight, type Dot } from "./mandala-flight";
-import { switcherRuns } from "./switcher";
 import s from "./teaser.module.css";
 
 const WIDE = "(min-width: 768px)";
@@ -304,15 +303,14 @@ export function TeaserMotion({
     };
   }, [motion, entered, scene]);
 
-  const runs = switcherRuns({
-    motion,
-    entered,
-    chosen: false,
-    paused,
-    held: hovered || focused,
-    onScreen,
-    tabVisible,
-  });
+  const runs =
+    motion &&
+    entered &&
+    onScreen &&
+    tabVisible &&
+    !paused &&
+    !hovered &&
+    !focused;
 
   useEffect(() => {
     drift.current.forEach((t) => t[runs ? "resume" : "pause"]());

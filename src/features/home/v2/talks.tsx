@@ -9,7 +9,7 @@ import { TalksMotion } from "./talks-motion";
 import s from "./talks.module.css";
 
 /**
- * Home section 8 (DESIGN.md 7.1): the talks as printed tickets on a cobalt band, cobalt
+ * Home section 10 (DESIGN.md 7.1): the talks as printed tickets on a cobalt band, cobalt
  * and vermilion in turn. The drawing is the ticket's upper half; the lower half is HTML.
  */
 export function Talks({ lang }: { lang: Locale }) {
