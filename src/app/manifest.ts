@@ -2,7 +2,6 @@ import type { MetadataRoute } from "next";
 import { defaultLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-// Placeholder icons in public/icons/; replace with the designed ones.
 export default function manifest(): MetadataRoute.Manifest {
   const { meta } = getDictionary(defaultLocale);
   return {
@@ -11,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: meta.description,
     start_url: "/",
     display: "standalone",
-    background_color: "#fff6f1",
-    theme_color: "#0d1855",
+    background_color: "#fef0ea",
+    theme_color: "#fef0ea",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
