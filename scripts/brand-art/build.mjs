@@ -114,7 +114,7 @@ function jsxAttr(file, key, value) {
   if (
     (key === "fill" || key === "stroke") &&
     value !== "none" &&
-    !/^var\(--[\w-]+\)$/.test(value)
+    !/^(var\(--[\w-]+\)|url\(#[\w-]+\))$/.test(value)
   )
     throw new Error(`${file}: ${key}="${value}" is neither none nor a token`);
   if (key.startsWith("data-") || key.startsWith("aria-"))
@@ -164,8 +164,12 @@ function convert(entry) {
     root.index + root[0].length,
     stacked.lastIndexOf("</svg>"),
   );
-  body = body.replace(/\sid="[^"]*"/g, "").replace(/\sxmlns="[^"]*"/g, "");
-  if (/<!--|<\?|<!\[CDATA|<style|<text|<defs/.test(body))
+  if (!entry.gradient) body = body.replace(/\sid="[^"]*"/g, "");
+  body = body.replace(/\sxmlns="[^"]*"/g, "");
+  if (
+    /<!--|<\?|<!\[CDATA|<style|<text/.test(body) ||
+    (!entry.gradient && /<defs/.test(body))
+  )
     throw new Error(`${file}: unsupported markup`);
 
   body = body.replace(/#[0-9a-fA-F]+\b/g, (hex) => {
@@ -173,7 +177,8 @@ function convert(entry) {
     if (!token) throw new Error(`${file}: unknown colour ${hex}`);
     return token;
   });
-  if (/url\(/.test(body)) throw new Error(`${file}: url() is not supported`);
+  if (!entry.gradient && /url\(/.test(body))
+    throw new Error(`${file}: url() is not supported`);
 
   if (entry.name in LOGO_PATHS) {
     if (pathCount(body) !== LOGO_PATHS[entry.name])

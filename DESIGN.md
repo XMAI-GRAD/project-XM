@@ -201,7 +201,7 @@ Also set `::selection` to ivory on `--cobalt-500`, and `theme-color` and the PWA
 
 ### B. Logo
 
-Six variants, all in the designer's set. The site uses `compact`, `symbol` and `wordmark` as components (Section 3.F); add another only when a page needs it.
+Six variants, all available as components (Section 3.F). The site uses `compact`, `symbol` and `wordmark` so far.
 
 | Variant · file                       | What it is                                                                                                                                  | Shape (w:h) | Use                                                                                                                                |
 | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------ | :---------- | :--------------------------------------------------------------------------------------------------------------------------------- |
@@ -458,17 +458,84 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 
 ---
 
-### F. Where the drawings live
+### F. Where the assets are and how to use them
 
-- **Drawings** are generated React components in `src/components/brand/art/`, with token colors, no `id`, and the file's `data-layer` groups and path order. Never edit them by hand: rerun `scripts/brand-art/build.mjs` with the path of the designer's set.
-- **File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`) are the names in the designer's set. The component has the same name plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`, and `fields/<slug>.svg` is in `art/field-<slug>.tsx`.
-- **Pictures** are served from `public/fields/<slug>.webp` (field halftones), `public/media/halftone/` (other halftones) and `public/projects/<slug>/` (project photos).
+**Everything a page needs is already in the repo.** Look here first; go back to the designer's files only for a shape that is in none of these places.
+
+| What                                  | In the repo                                    | Names                                                                                                                                                                                                                                                                                                   |
+| :------------------------------------ | :--------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Logos (6)                             | `src/components/brand/art/logo-*.tsx`          | `full`, `compact`, `symbol`, `vertical`, `expressive`, `wordmark`                                                                                                                                                                                                                                       |
+| Field compositions (5) and glyphs (5) | `art/field-<slug>.tsx`, `art/glyph-<slug>.tsx` | By slug through `fieldDrawings` and `fieldGlyphs` in `src/components/brand/fields.ts`                                                                                                                                                                                                                   |
+| Scenes (11)                           | `art/<name>.tsx`                               | `functions`, `groups`, `figures`, `milestones`, `network-wide`, `network-tall`, `fields-row`, `collaborate`, `ticket-cobalt`, `ticket-vermilion`, `ticket-jade`                                                                                                                                         |
+| Two-roof frames (12)                  | `art/frame-<color>-<part>.tsx`                 | `blue`, `red`, `green`, `amber`, `cyan`, `wide`; each `roof` and `base`                                                                                                                                                                                                                                 |
+| Supporting shapes (20)                | `art/<name>.tsx`                               | `mandala-vivid`, `mandala-cobalt`, `mandala-pastel`, `matrix-gable`, `matrix-rect`, `matrix-diagonal-a`, `matrix-diagonal-b`, `divider-5-diamonds`, `arrow-diamonds`, `chevron-bar`, `number-cap-{red,blue,green}`, `year-badge-{red,blue,green,amber}`, `half-logo`, `gable-card`, `museum-floor-plan` |
+| Icons (16)                            | `art/icon-<name>.tsx`                          | Names in Section 3.E                                                                                                                                                                                                                                                                                    |
+| Field halftones (5)                   | `public/fields/<slug>.webp`                    | Already inside the field compositions                                                                                                                                                                                                                                                                   |
+| Other halftones (8)                   | `public/media/halftone/<name>.webp`            | Table below                                                                                                                                                                                                                                                                                             |
+| Project photos (2)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`; size and `alt` in `data/projects.yaml`                                                                                                                                                                                                                                  |
+
+**File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`, `icons/…`) are the names in the designer's set. The component has the same name in PascalCase plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`. Fields and icons get a prefix: `fields/<slug>.svg` is in `art/field-<slug>.tsx`, and `icons/map-pin.svg` is `IconMapPinArt` in `art/icon-map-pin.tsx`.
+
+**Placing a drawing.** It is an inline SVG that is already `aria-hidden`. Give it a width in CSS; the height follows from its `viewBox`. Text goes over it in HTML.
+
+```tsx
+import { FieldsRowArt } from "@/components/brand/art/fields-row";
+import { IconMapPinArt } from "@/components/brand/art/icon-map-pin";
+import { fieldDrawings } from "@/components/brand/fields";
+
+const FieldArt = fieldDrawings[field.slug]; // server components only
+
+<FieldsRowArt className={s.row} />
+<IconMapPinArt width={24} height={24} />
+<FieldArt className={s.composition} />
+```
+
+- Import drawings in server components, so their paths stay out of the client bundle. Animate their `data-layer` groups from a small client component around them.
+- `field-*`, `network-*` and `collaborate` contain a halftone. It loads only when the drawing comes near the screen, and only on a page that renders `LazyPhotos` (`src/components/brand/lazy-photos.tsx`). Pass `eager` to load it at once.
+- `chevron-bar` is the only drawing with an `id` (its fade is a gradient). Show it once per page.
+- `museum-floor-plan` uses `--gray-100`, `--gray-200` and `--gray-400` as printed. They exist only for this drawing.
+- To put a color drawing on a cobalt band, override its fills in CSS, as the footer does for the logo.
+
+**Halftones in `public/media/halftone/`.** Use a plain `<img>` with `alt=""`, `width` and `height`; `next/image` would resize them.
+
+| File                | Pixels        | Shows                                                                                 | For                              |
+| :------------------ | :------------ | :------------------------------------------------------------------------------------ | :------------------------------- |
+| `collaborate-hands` | `2000 × 3000` | Hands reaching for each other                                                         | Hợp tác opener (7.5)             |
+| `collaborate-table` | `2001 × 2840` | Three people at a table                                                               | Inside `collaborate`             |
+| `gallery-room`      | `3059 × 1339` | A museum room with framed pictures and two busts on plinths (brand profile pp. 39–40) | Exhibitions; no page uses it yet |
+| `hanoi-museum`      | `3702 × 1616` | Bảo tàng Hà Nội from the front                                                        | Founding story (7.2)             |
+| `network-people`    | `3058 × 1901` | People seen from above                                                                | Inside `network-wide`            |
+| `network-walkers`   | `1426 × 2142` | Five people walking                                                                   | Inside `network-tall`            |
+| `people-scenes`     | `2958 × 1140` | Small groups at work                                                                  | Fields page opener (7.3)         |
+| `process-team`      | `1835 × 811`  | A team in discussion                                                                  | Four-step process (7.5)          |
+
+**Adding or updating a drawing**
+
+1. The designer's set is in `Final assets/picked/`, next to the project folder and outside the repo, because the repo is public. Ask the project owner for it if you don't have it.
+2. Add the file to `entries` in `scripts/brand-art/manifest.mjs`. Add a new halftone to `photos` in the same file.
+3. Run this from the project root. It rewrites every drawing and copies every halftone:
+
+   ```bash
+   node scripts/brand-art/build.mjs "../Final assets/picked"
+   ```
+
+4. Update the count in `src/components/brand/art.test.ts` and the tables above.
+
+Never edit a file in `art/` by hand. The script swaps hex values for tokens, keeps the `data-layer` groups and path order, and stops on a color it doesn't know.
+
+**Not in the repo on purpose**
+
+- **The photos on brand profile pp. 28–32** (framed openings, drawings on a blue wall, a light installation) are stand-ins, not confirmed pictures of real events. Don't use them for a project or event.
+- **The photo of two children** (brand profile p. 25) needs a parent's consent.
+- **Staff portraits, partner logos and product mockups**, and anything from the TVC.
+
+**Other files**
+
 - **App icons and share image** are renders of `logo/logo-symbol.svg`, `logo/logo-full.svg` and `scenes/network-wide.svg` on `--ivory`, made once and committed as PNG and ICO:
   - `src/app/favicon.ico` (16, 32 and 48px), `src/app/apple-icon.png` (180px) and `public/icons/icon-192.png`, `icon-512.png`: the mark at `66%` of the square, which leaves the roof's height free on every side;
   - `public/icons/icon-maskable-512.png`: the mark at `56%`, so that it stays inside the central `80%` circle;
   - `src/app/[lang]/opengraph-image.png` (1200 × 630, alt text beside it): the full logo on the left, part of the network drawing on the right.
 - There is no custom cursor: the system cursor is used on every page.
-- A halftone inside a drawing loads only when the drawing comes near the screen (`src/components/brand/lazy-photos.tsx`).
 - The halftone WebP files are lossless. Do not resize them: smaller versions come out larger, because resizing adds gray dot edges.
 
 ### G. Color conversion for raw files
@@ -769,7 +836,7 @@ Which source goes with which section is our choice, except where the print page 
 
 **Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
 
-Most of their drawings, icons and halftones are not in the repo yet. Add a drawing to `scripts/brand-art/manifest.mjs` and rerun the build (Section 3.F); copy a halftone's `.webp` unchanged to `public/media/halftone/`.
+Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.2 Giới thiệu (`/vi/gioi-thieu`)
 

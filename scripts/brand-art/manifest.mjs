@@ -46,6 +46,52 @@ export const entries = [
   { src: "vector/year-badge-green.svg", name: "year-badge-green" },
   { src: "vector/year-badge-amber.svg", name: "year-badge-amber" },
   { src: "vector/divider-5-diamonds.svg", name: "divider-5-diamonds" },
+  { src: "logo/logo-full.svg", name: "logo-full" },
+  { src: "logo/logo-vertical.svg", name: "logo-vertical" },
+  { src: "logo/logo-expressive.svg", name: "logo-expressive" },
+  { src: "scenes/fields-row.svg", name: "fields-row" },
+  { src: "scenes/ticket-jade.svg", name: "ticket-jade" },
+  { src: "vector/frame-blue-roof.svg", name: "frame-blue-roof" },
+  { src: "vector/frame-blue-base.svg", name: "frame-blue-base" },
+  { src: "vector/frame-red-roof.svg", name: "frame-red-roof" },
+  { src: "vector/frame-red-base.svg", name: "frame-red-base" },
+  { src: "vector/frame-green-roof.svg", name: "frame-green-roof" },
+  { src: "vector/frame-green-base.svg", name: "frame-green-base" },
+  { src: "vector/frame-amber-roof.svg", name: "frame-amber-roof" },
+  { src: "vector/frame-amber-base.svg", name: "frame-amber-base" },
+  { src: "vector/frame-cyan-roof.svg", name: "frame-cyan-roof" },
+  { src: "vector/frame-cyan-base.svg", name: "frame-cyan-base" },
+  { src: "vector/frame-wide-roof.svg", name: "frame-wide-roof" },
+  { src: "vector/frame-wide-base.svg", name: "frame-wide-base" },
+  { src: "vector/mandala-pastel.svg", name: "mandala-pastel" },
+  { src: "vector/matrix-gable.svg", name: "matrix-gable" },
+  { src: "vector/matrix-rect.svg", name: "matrix-rect" },
+  { src: "vector/matrix-diagonal-a.svg", name: "matrix-diagonal-a" },
+  { src: "vector/matrix-diagonal-b.svg", name: "matrix-diagonal-b" },
+  { src: "vector/arrow-diamonds.svg", name: "arrow-diamonds" },
+  { src: "vector/number-cap-red.svg", name: "number-cap-red" },
+  { src: "vector/number-cap-blue.svg", name: "number-cap-blue" },
+  { src: "vector/number-cap-green.svg", name: "number-cap-green" },
+  { src: "vector/gable-card.svg", name: "gable-card" },
+  { src: "vector/museum-floor-plan.svg", name: "museum-floor-plan" },
+  { src: "icons/accessible.svg", name: "icon-accessible" },
+  { src: "icons/centre.svg", name: "icon-centre" },
+  { src: "icons/direction.svg", name: "icon-direction" },
+  { src: "icons/elevator.svg", name: "icon-elevator" },
+  { src: "icons/entrance.svg", name: "icon-entrance" },
+  { src: "icons/exit.svg", name: "icon-exit" },
+  { src: "icons/gallery.svg", name: "icon-gallery" },
+  { src: "icons/info.svg", name: "icon-info" },
+  { src: "icons/map-pin.svg", name: "icon-map-pin" },
+  { src: "icons/no-smoking.svg", name: "icon-no-smoking" },
+  { src: "icons/parking.svg", name: "icon-parking" },
+  { src: "icons/restroom.svg", name: "icon-restroom" },
+  { src: "icons/stairs.svg", name: "icon-stairs" },
+  { src: "icons/talk.svg", name: "icon-talk" },
+  { src: "icons/ticket.svg", name: "icon-ticket" },
+  { src: "icons/wifi.svg", name: "icon-wifi" },
+  // Its fade is a gradient, so this drawing keeps one id.
+  { src: "vector/chevron-bar.svg", name: "chevron-bar", gradient: true },
 ];
 
 // Hex in the designer's files -> CSS token.
@@ -71,9 +117,14 @@ export const colours = {
   "#00a3bc": "var(--cyan-500)",
   "#6ec6d8": "var(--cyan-300)",
   "#d0eaf6": "var(--cyan-100)",
+  // Only in the museum floor plan.
+  "#e9e9e6": "var(--gray-100)",
+  "#dedfdd": "var(--gray-200)",
+  "#adb0ae": "var(--gray-400)",
 };
 
-// <image href> in the designer's files -> served path in public/.
+// Halftone in the designer's files -> served path in public/. All are copied; drawings
+// that contain an <image> also get their href from here.
 export const photos = {
   "../halftone/field-thiet-ke-ung-dung.webp": "/fields/thiet-ke-ung-dung.webp",
   "../halftone/field-kien-truc-do-thi.webp": "/fields/kien-truc-do-thi.webp",
@@ -85,4 +136,10 @@ export const photos = {
   "../halftone/network-walkers.webp": "/media/halftone/network-walkers.webp",
   "../halftone/collaborate-table.webp":
     "/media/halftone/collaborate-table.webp",
+  "../halftone/collaborate-hands.webp":
+    "/media/halftone/collaborate-hands.webp",
+  "../halftone/gallery-room.webp": "/media/halftone/gallery-room.webp",
+  "../halftone/hanoi-museum.webp": "/media/halftone/hanoi-museum.webp",
+  "../halftone/people-scenes.webp": "/media/halftone/people-scenes.webp",
+  "../halftone/process-team.webp": "/media/halftone/process-team.webp",
 };

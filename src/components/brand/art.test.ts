@@ -12,17 +12,17 @@ const count = (name: string, pattern: RegExp) =>
 const layers = (name: string) =>
   [...read(name).matchAll(/data-layer="([^"]+)"/g)].map((m) => m[1]);
 
-test("every drawing for Home and the shell exists", () => {
-  assert.equal(files.length, 30);
+test("every drawing of the designer's set exists", () => {
+  assert.equal(files.length, 75);
 });
 
-test("drawings use token colors, no id and served photos", () => {
+test("drawings use token colors, no id except one gradient, and served photos", () => {
   const css = readFileSync("src/app/globals.css", "utf8");
   assert.ok(files.length);
   for (const file of files) {
     const source = readFileSync(new URL(file, dir), "utf8");
     assert.doesNotMatch(source, /#[0-9a-f]{3,8}\b/i, file);
-    assert.doesNotMatch(source, /\sid="/, file);
+    if (file !== "chevron-bar.tsx") assert.doesNotMatch(source, /\sid="/, file);
     for (const [, name] of source.matchAll(/var\((--[\w-]+)\)/g))
       assert.ok(css.includes(`${name}:`), `${file}: ${name} is not a token`);
     for (const [, src] of source.matchAll(/"(\/[\w/-]+\.webp)"/g))
