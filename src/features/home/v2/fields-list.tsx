@@ -1,68 +1,79 @@
 import Link from "next/link";
+import { Divider5DiamondsArt } from "@/components/brand/art/divider-5-diamonds";
+import { fieldDrawings, fieldGlyphs } from "@/components/brand/fields";
 import { getFields, getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { fieldArt } from "./field-art";
+import { SectionMotion } from "../motion/section-motion";
+import { fieldTone } from "./field-tone";
 import { FieldsListMotion } from "./fields-list-motion";
 import s from "./fields.module.css";
 
 /**
- * Home section 3 (plan: Home 3): the five fields as big rows (the "The Dots" list).
- * Each opens its section on Lĩnh vực & Dịch vụ. On hover or focus a row fills with its
- * accent, shows its arrow, and a round preview of its mark follows the pointer.
+ * Home section 2: the five fields (DESIGN.md 7.1, section 2; print: QC pp. 7–11). A
+ * poster stage beside a list of rows; each row opens its section on Lĩnh vực & Dịch vụ. The first field shows until a row is pointed at or
+ * focused (see `FieldsListMotion`). The stage is hidden on phones.
  */
 export function FieldsList({ lang }: { lang: Locale }) {
   const { fields } = getPage("home");
   const { home } = getDictionary(lang);
   const items = getFields();
+  const First = fieldDrawings[items[0].slug];
   return (
-    <section className={s.fields} data-header="dark">
-      <div className={s.panel} data-header="mauve">
-        <div className={s.head}>
-          <p className={s.kicker}>
-            <span aria-hidden="true">(↓)</span> {fields.title}
-          </p>
-          <Link href={`/${lang}/linh-vuc-dich-vu`} className={s.seeAll}>
-            {home.seeAllFields} <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <FieldsListMotion className={s.list}>
+    <section className={s.fields} data-header="ivory">
+      <div className={`columns ${s.grid}`}>
+        <SectionMotion as="div" className={s.head}>
+          <span className={s.rule} data-rule aria-hidden="true" />
+          <h2 className={`type-kicker ${s.title}`} data-text>
+            {fields.title}
+            <Divider5DiamondsArt className={s.divider} />
+          </h2>
+        </SectionMotion>
+        <FieldsListMotion
+          initial={items[0].slug}
+          drawing={<First className={s.art} />}
+        >
           <ol className={s.rows}>
-            {items.map((field) => {
-              const tone = fieldArt[field.slug]?.tone ?? "gold";
+            {items.map((field, i) => {
+              const Glyph = fieldGlyphs[field.slug];
               return (
-                <li key={field.slug} className={s.rowItem}>
-                  <Link
-                    href={`/${lang}/linh-vuc-dich-vu#${field.slug}`}
-                    className={`${s.row} ${s[tone]}`}
-                    data-field-row={field.slug}
-                  >
-                    <span className={s.code}>{field.code}</span>
-                    <span className={s.name}>{field.name}</span>
-                    <span className={s.arrow} aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
+                <li key={field.slug}>
+                  <SectionMotion as="div" className={s.item}>
+                    {i > 0 && (
+                      <span className={s.rule} data-rule aria-hidden="true" />
+                    )}
+                    <Link
+                      href={`/${lang}/linh-vuc-dich-vu#${field.slug}`}
+                      className={`${s.row} ${s[fieldTone(field.slug)]}`}
+                      data-field-row={field.slug}
+                      data-active={i === 0 ? "" : undefined}
+                    >
+                      {Glyph && (
+                        <span className={s.glyph} data-text>
+                          <Glyph />
+                        </span>
+                      )}
+                      <span className={`type-kicker ${s.code}`} data-text>
+                        {field.code}
+                      </span>
+                      <span className={`type-headline ${s.name}`} data-unfold>
+                        {field.name}
+                      </span>
+                    </Link>
+                  </SectionMotion>
                 </li>
               );
             })}
           </ol>
-          <div className={s.preview} aria-hidden="true" data-field-preview>
-            {items.map((field) => {
-              const art = fieldArt[field.slug];
-              if (!art) return null;
-              const { Art, tone } = art;
-              return (
-                <div
-                  key={field.slug}
-                  className={`${s.previewItem} ${s[tone]}`}
-                  data-preview={field.slug}
-                >
-                  <Art className={s.previewArt} />
-                </div>
-              );
-            })}
-          </div>
+          <SectionMotion as="div">
+            <Link
+              href={`/${lang}/linh-vuc-dich-vu`}
+              className={`type-body ${s.seeAll}`}
+              data-text
+            >
+              {home.seeAllFields}
+            </Link>
+          </SectionMotion>
         </FieldsListMotion>
       </div>
     </section>

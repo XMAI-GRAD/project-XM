@@ -6,6 +6,7 @@
   - 2026-12-29 02:12: part 1 of 7, groundwork
   - 2026-12-29 03:50: part 2 of 7, header, search, menu and footer
   - 2026-12-29 09:05: part 3 of 7, opening and hero
+  - 2026-12-29 10:41: part 4 of 7, five fields and featured projects
 
 ## What changes for visitors
 
@@ -19,4 +20,6 @@
 - The first section has a new layout: the headline in blue, two buttons, and the three core functions as numbered diamonds. They change every four seconds. You can pause them, or choose one to stop the changing.
 - The video strip under the first section is gone, until a real video exists.
 - Choosing a space in the search now takes you to the right place on the landing page from every page.
+- The five fields are a list beside the drawing from each field's poster. Point at a field and its drawing takes over. On a phone each field has its own small symbol.
+- The three featured projects stand side by side as cards. The festival and the map of 128 spaces now have a picture, also on their own pages.
 - The rest of the landing page looks the same for now. The new sections arrive in the next parts.
