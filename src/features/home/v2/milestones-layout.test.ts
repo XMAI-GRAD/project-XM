@@ -1,37 +1,43 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
-import { ROW, milestoneSlots, windingPath } from "./milestones-layout.ts";
+import { test } from "node:test";
+import { badgeReach, milestoneBadges } from "./milestones-layout.ts";
 
-describe("milestoneSlots", () => {
-  it("makes one slot per milestone, one row apart, centred in its row", () => {
-    const slots = milestoneSlots(6);
-    assert.equal(slots.length, 6);
-    assert.deepEqual(
-      slots.map((s) => s.y),
-      [50, 150, 250, 350, 450, 550].map((y) => (y * ROW) / 100),
-    );
-  });
-  it("alternates the card side and sways the badge toward the opposite one", () => {
-    const [a, b, c] = milestoneSlots(3);
-    assert.deepEqual([a.side, b.side, c.side], ["right", "left", "right"]);
-    assert.ok(a.x < 50 && b.x > 50 && c.x === a.x);
-  });
-  it("returns no slots for no milestones", () => {
-    assert.deepEqual(milestoneSlots(0), []);
-  });
+const entry = (year: string) => ({ year, body: `Mốc ${year}` });
+const now = ["2019", "2021", "2022", "2023", "2024", "2025"].map(entry);
+
+test("six entries share the four printed badges", () => {
+  assert.deepEqual(
+    milestoneBadges(now).map((b) => [b.tone, b.first, b.last]),
+    [
+      ["red", "2019", undefined],
+      ["blue", "2021", "2023"],
+      ["green", "2024", undefined],
+      ["amber", "2025", undefined],
+    ],
+  );
 });
 
-describe("windingPath", () => {
-  it("starts at the first badge and ends at the last", () => {
-    const slots = milestoneSlots(6);
-    const d = windingPath(slots);
-    assert.ok(d.startsWith(`M${slots[0].x} ${slots[0].y}`));
-    assert.ok(d.endsWith(`${slots[5].x} ${slots[5].y}`));
-  });
-  it("has one curve between each pair of badges", () => {
-    assert.equal(windingPath(milestoneSlots(6)).match(/C/g)?.length, 5);
-  });
-  it("is empty for fewer than two badges", () => {
-    assert.equal(windingPath(milestoneSlots(1)), "");
-  });
+test("a 2026 entry joins the last badge, and no entry is lost", () => {
+  const badges = milestoneBadges([...now, entry("2026")]);
+  assert.equal(badges.length, 4);
+  assert.deepEqual([badges[3].first, badges[3].last], ["2025", "2026"]);
+  assert.equal(badges.flatMap((b) => b.items).length, 7);
+});
+
+test("a badge without entries is left out", () => {
+  assert.deepEqual(
+    milestoneBadges([entry("2024")]).map((b) => b.tone),
+    ["green"],
+  );
+});
+
+test("the line reaches the badges at their place along the printed path", () => {
+  // Path: M82.72 176.05 h76.69 v180.02 h585.54; badge centres x 159.02, 159.06, 392.43, 631.26.
+  const round = (n: number) => Math.round(n * 1000) / 1000;
+  assert.deepEqual(
+    (["red", "blue", "green", "amber"] as const).map((t) =>
+      round(badgeReach[t]),
+    ),
+    [0.091, 0.305, 0.581, 0.865],
+  );
 });
