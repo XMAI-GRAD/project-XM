@@ -109,7 +109,7 @@
   pointer-events: none;
 }
 @media (hover: hover) {
-  .art :global([data-layer="nodes"]) path:hover {
+  .art :global([data-layer="nodes"]) path:not([transform]):hover {
     scale: 1.25;
   }
 }
