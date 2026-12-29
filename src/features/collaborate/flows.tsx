@@ -27,7 +27,7 @@ const MAX: Partial<Record<FormField["type"], number>> = {
   tel: 20,
   textarea: 2000,
 };
-const TONES = ["frosted", "gold", "mauve"] as const;
+const TONES = ["cobalt", "amber", "vermilion"] as const;
 /** A step's fields come in from their foot, one after another. */
 const SHUT = "inset(100% 0% 0% 0%)";
 const OPEN = "inset(0% 0% 0% 0%)";

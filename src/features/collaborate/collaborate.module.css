@@ -1,19 +1,28 @@
 /* Hợp tác & Liên hệ (src/features/collaborate/collaborate-page.tsx). Layout from "The
    Dots" (a big call to action, long rows) and Fyrtel (cards with the wipe-up, numbered
-   line icons); colors and type from our system (SPEC Part 3): seashell with navy
-   type, each flow in a field accent, the process on a navy band. */
+   line icons). Colors, type weights and icons from the brand set (SPEC Part 3): ivory
+   with cobalt type, a light surface per flow, the process on a cobalt band. */
 
 .page {
   display: flex;
   flex-direction: column;
   gap: clamp(48px, 6vw, 112px);
+  color: var(--cobalt-700);
+}
+/* This page's ground, behind everything: the site frame around it is still seashell. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ivory);
 }
 
 /* ---------- The call to action ---------- */
 
 .intro {
   padding-bottom: clamp(24px, 2.4vw, 48px);
-  border-bottom: 1px solid var(--navy-500);
+  border-bottom: 1px solid var(--cobalt-500);
 }
 .kicker {
   margin: 0;
@@ -25,19 +34,20 @@
 .title {
   margin: 0.2em 0 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(48px, 8vw, 168px);
   line-height: 0.9;
   text-transform: uppercase;
+  color: var(--cobalt-500);
 }
 .lead {
   display: inline-block;
   margin: clamp(16px, 1.6vw, 32px) 0 0;
   padding: 0.25em 0.7em;
   border-radius: 999px;
-  background: var(--mauve);
+  background: var(--amber-100);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(20px, 2vw, 40px);
   line-height: 1.1;
   text-transform: uppercase;
@@ -53,22 +63,21 @@
   padding: 0;
   list-style: none;
 }
-.frosted {
-  --tone: var(--frosted-blue);
+.cobalt {
+  --tone: var(--cobalt-100);
 }
-.gold {
-  --tone: var(--sunflower-gold);
+.amber {
+  --tone: var(--amber-100);
 }
-.mauve {
-  --tone: var(--mauve);
+.vermilion {
+  --tone: var(--vermilion-100);
 }
 .flow {
-  border-radius: clamp(12px, 1.2vw, 24px);
-  box-shadow: inset 0 0 0 1px var(--navy-500);
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
   overflow: hidden;
 }
 .flow[data-open] {
-  background: color-mix(in srgb, var(--tone) 28%, var(--seashell));
+  background: color-mix(in srgb, var(--tone) 45%, var(--ivory));
 }
 .flowHead {
   margin: 0;
@@ -89,7 +98,7 @@
   padding: clamp(20px, 2vw, 40px);
   border: 0;
   background: transparent;
-  color: var(--navy-500);
+  color: var(--cobalt-700);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -110,13 +119,12 @@
   }
 }
 .flowButton:focus-visible {
-  outline: 2px solid var(--navy-500);
   outline-offset: -4px;
 }
 .flowCode {
   grid-area: code;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(44px, 5.4vw, 112px);
   line-height: 1;
 }
@@ -124,7 +132,7 @@
   grid-area: title;
   max-width: 28ch;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(22px, 2.4vw, 48px);
   line-height: 1;
   text-transform: uppercase;
@@ -139,8 +147,8 @@
   grid-area: action;
   padding: 0.8em 1.4em;
   border-radius: 999px;
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-700);
+  color: var(--ivory);
   font-size: clamp(14px, 0.95vw, 18px);
   font-weight: 600;
   white-space: nowrap;
@@ -168,7 +176,7 @@
   gap: 0.6em;
   padding: 0.35em 1em 0.35em 0.4em;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--navy-500);
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
   font-size: clamp(13px, 0.9vw, 16px);
   font-weight: 600;
 }
@@ -178,20 +186,20 @@
   width: 1.9em;
   height: 1.9em;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--navy-500);
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
 }
 .indicator li[data-state="now"] {
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-700);
+  color: var(--ivory);
 }
 .indicator li[data-state="now"] .indicatorNumber {
   background: var(--tone);
-  color: var(--navy-500);
+  color: var(--cobalt-700);
   box-shadow: none;
 }
 .indicator li[data-state="done"] .indicatorNumber {
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-700);
+  color: var(--ivory);
 }
 .stepCount {
   margin: 0;
@@ -222,24 +230,18 @@
 .field select,
 .field textarea {
   padding: 0.8em 0.95em;
-  border: 1px solid var(--navy-500);
-  border-radius: 10px;
-  background: var(--seashell);
-  color: var(--navy-500);
+  border: 1px solid var(--cobalt-500);
+  border-radius: 0;
+  background: var(--ivory);
+  color: var(--cobalt-700);
   font: inherit;
   font-weight: 400;
-}
-.field input:focus-visible,
-.field select:focus-visible,
-.field textarea:focus-visible {
-  outline: 2px solid var(--navy-500);
-  outline-offset: 2px;
 }
 .field input:user-invalid,
 .field select:user-invalid,
 .field textarea:user-invalid {
-  border-color: var(--brick-red);
-  box-shadow: 0 0 0 1px var(--brick-red);
+  border-color: var(--vermilion-700);
+  box-shadow: 0 0 0 1px var(--vermilion-700);
 }
 .wide {
   grid-column: 1 / -1;
@@ -263,21 +265,21 @@
   cursor: pointer;
 }
 .next {
-  background: var(--brick-red);
-  color: var(--seashell);
+  background: var(--vermilion-700);
+  color: var(--ivory);
 }
 .next:hover,
 .next:focus-visible {
-  background: var(--navy-500);
+  background: var(--cobalt-700);
 }
 .back {
   background: transparent;
-  color: var(--navy-500);
-  box-shadow: inset 0 0 0 1px var(--navy-500);
+  color: var(--cobalt-700);
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
 }
 .back:hover,
 .back:focus-visible {
-  background: var(--seashell);
+  background: var(--ivory);
 }
 
 /* ---------- The confirmation ---------- */
@@ -285,8 +287,7 @@
 .confirmation {
   margin: 0 clamp(20px, 2vw, 40px) clamp(20px, 2vw, 40px);
   padding: clamp(20px, 2vw, 36px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--lime);
+  background: var(--ivory);
   font-size: clamp(16px, 1.05vw, 20px);
 }
 .confirmation:focus {
@@ -298,7 +299,7 @@
 .confirmationTitle {
   margin-bottom: 0.4em !important;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(22px, 1.8vw, 34px);
   text-transform: uppercase;
 }
@@ -315,13 +316,13 @@
   flex-direction: column;
   gap: 0.4em;
   padding-top: 0.8em;
-  border-top: 1px solid var(--navy-500);
+  border-top: 1px solid var(--cobalt-500);
   font-size: clamp(14px, 0.95vw, 18px);
   line-height: 1.4;
 }
 .confirmationNumber {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(22px, 1.8vw, 34px);
 }
 
@@ -329,16 +330,15 @@
 
 .processBand {
   padding: clamp(24px, 3vw, 64px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
 .processTitle {
   margin: 0;
   padding-bottom: clamp(16px, 1.6vw, 32px);
-  border-bottom: 1px solid var(--seashell);
+  border-bottom: 1px solid var(--ivory);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(32px, 4vw, 80px);
   line-height: 0.95;
   text-transform: uppercase;
@@ -360,16 +360,23 @@
   width: clamp(88px, 9vw, 180px);
   height: auto;
   fill: none;
-  stroke: var(--seashell);
+  stroke: var(--ivory);
   stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+}
+/* The art is drawn in cobalt on 72 units, shown here on 56: ivory strokes as thick as
+   the ring's, and the diamond in the shade for cobalt (DESIGN.md 3.E). */
+.processIcon path[stroke] {
+  stroke: var(--ivory);
+  stroke-width: 3.1;
+}
+.processIcon path:not([stroke]) {
+  fill: var(--vermilion-300);
 }
 .processNumber {
   margin: 0.2em 0 0;
-  color: var(--sunflower-gold);
+  color: var(--amber-300);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(32px, 3.4vw, 68px);
   line-height: 1;
 }
