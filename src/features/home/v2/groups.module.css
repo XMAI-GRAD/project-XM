@@ -1,0 +1,160 @@
+/* Home section 5: the groups and figures on ivory (cobalt-700 type). Colours are tokens only. */
+
+.groups {
+  background: var(--ivory);
+  color: var(--cobalt-700);
+  padding-block: var(--section-y);
+}
+
+.grid {
+  row-gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+.head,
+.plot,
+.figures {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.head h2 {
+  margin: 0;
+}
+/* No single word alone on a last line. */
+.head h2,
+.name,
+.label {
+  text-wrap: balance;
+}
+
+/* ---------- The plot: diamonds over the links drawing (wide screens) ---------- */
+
+.plot {
+  position: relative;
+}
+.links {
+  display: none;
+}
+.links [data-layer^="group-"] {
+  visibility: hidden;
+}
+
+/* Phones: a 2-column grid of diamonds without the links. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cell {
+  position: relative;
+}
+.diamond {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cell [data-layer="links"] {
+  visibility: hidden;
+}
+.name {
+  position: absolute;
+  left: 0;
+  top: calc(50% + var(--dy));
+  width: 100%;
+  translate: 0 -50%;
+}
+
+@media (min-width: 768px) {
+  .links {
+    display: block;
+  }
+  .links svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .list {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .group {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 20.18%;
+  }
+  .name {
+    left: var(--dx);
+    width: max-content;
+    max-width: 130%;
+  }
+}
+
+/* ---------- The figures: a drawing with the three values set on it ---------- */
+
+.figures {
+  position: relative;
+  width: min(360px, 100%);
+  /* Each cap needs 270px (DESIGN.md 3); on a 320px screen this reaches into the margins. */
+  min-width: 304px;
+  justify-self: center;
+}
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.values {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+.figure {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--num);
+  height: calc(var(--label) - var(--num));
+}
+.label,
+.value {
+  position: absolute;
+  left: 49.7%;
+  margin: 0;
+  translate: -50% -50%;
+  text-align: center;
+}
+.value {
+  top: 0;
+  width: max-content;
+  color: var(--ivory);
+}
+.label {
+  top: 100%;
+  width: 56%;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cobalt-700);
+}
+
+@media (min-width: 1024px) {
+  .head,
+  .plot {
+    grid-column: 1 / 8;
+  }
+}
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-rows: auto 1fr;
+  }
+  .figures {
+    grid-column: 9 / -1;
+    grid-row: 1 / span 2;
+    width: 100%;
+  }
+}

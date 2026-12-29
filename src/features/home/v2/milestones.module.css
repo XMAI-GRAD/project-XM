@@ -1,215 +1,216 @@
-/* Home milestones (after the network): seashell ground, navy type; a winding mauve
-   line with the designer's year badges on it and a card for each year on the side the
-   badge leaves. Below 760px the line straightens to a spine at the left. */
+/* Home section 6: the milestones on the printed line (DESIGN.md 7.1). Colours are
+   tokens only. Below 80rem one vertical line with the badges stacked; from 80rem the
+   scene as printed, placed in the scene file's own units (--u). */
 
 .milestones {
-  --gutter: clamp(16px, 2.2vw, 42px);
-  --row: clamp(210px, 16vw, 330px);
   position: relative;
   z-index: 2;
-  padding: calc(var(--header-h) + clamp(24px, 3vw, 60px)) var(--gutter)
-    clamp(40px, 6vw, 120px);
-  background: var(--seashell);
-  color: var(--navy-500);
+  padding-block: var(--section-y);
+  background: var(--ivory);
+  color: var(--cobalt-700);
 }
-.title {
-  margin: 0 0 clamp(24px, 4vw, 80px);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(40px, 8vw, 170px);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+.inner {
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
 }
 
-.track {
+/* ---------- Head ---------- */
+
+.head {
   position: relative;
-  display: grid;
-  grid-auto-rows: var(--row);
+  padding-top: 12px;
+}
+.rule {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--cobalt-line);
+}
+.title {
+  margin: 0;
+}
+.scene {
+  margin-top: clamp(32px, 4vw, 64px);
+  container-type: inline-size;
+}
+
+/* ---------- Narrow: one line, badges stacked on it ---------- */
+
+.board {
+  --badge: 150px;
+  position: relative;
+}
+.art_line {
+  display: none;
+}
+.spine {
+  position: absolute;
+  top: 43px;
+  bottom: 0;
+  left: calc(var(--badge) / 2);
+  width: 1px;
+  background: var(--cobalt-300);
+}
+.list {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--mauve-600);
-  stroke-width: 4;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.line path {
-  vector-effect: non-scaling-stroke;
-}
-.spine {
-  display: none;
+.entry + .entry:has([data-badge]) {
+  margin-top: 32px;
 }
 
-.item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-}
+/* The ivory ground hides the line in the gap between the two halves, as printed. */
 .badge {
-  position: absolute;
-  top: 50%;
-  left: var(--x);
+  background: var(--ivory);
+  position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(72px, 7.2vw, 140px);
-  translate: -50% -50%;
+  display: block;
+  width: var(--badge);
 }
 .art {
   display: block;
   width: 100%;
   height: auto;
 }
-/* A year without the designer's badge: a plain arch in its tone. */
-.arch {
-  display: block;
-  width: 70%;
-  aspect-ratio: 5 / 3;
-  border-radius: 999px 999px 0 0;
-}
-
-.card {
-  position: relative;
-  padding: clamp(14px, 1.6vw, 32px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  outline-offset: 4px;
-}
-.item[data-side="right"] .card {
-  grid-column: 2;
-  margin-left: clamp(40px, 6vw, 120px);
-}
-.item[data-side="left"] .card {
-  grid-column: 1;
-  margin-right: clamp(40px, 6vw, 120px);
-  text-align: right;
-}
-
-/* Tones: the badge arch and the hover fill share an accent. */
-.mauve {
-  --tone: var(--mauve);
-}
-.sunflower {
-  --tone: var(--sunflower-gold);
-}
-.lime {
-  --tone: var(--lime);
-}
-.frosted {
-  --tone: var(--frosted-blue);
-}
-.mauve100 {
-  --tone: var(--mauve-100);
-}
-.arch.mauve,
-.arch.sunflower,
-.arch.lime,
-.arch.frosted,
-.arch.mauve100 {
-  background: var(--tone);
-}
-
-/* The Fyrtel wipe-up: an accent layer rises behind the card on hover or focus. */
-.fill {
+/* The two printed halves: roof 19.52 of 43.66 units high, base from 24.79 down. */
+.roof,
+.base {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--tone);
-  clip-path: inset(100% 0 0 0);
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
 }
-.card {
-  isolation: isolate;
+.roof {
+  top: 0;
+  height: 44.7%;
+  align-items: flex-end;
+  padding-bottom: 2px;
+  color: var(--ivory);
 }
-.card:focus-visible .fill,
-.card:focus-within .fill {
-  clip-path: inset(0);
+.base {
+  top: 56.8%;
+  bottom: 0;
+  align-items: center;
+  color: var(--cobalt-700);
 }
-@media (hover: hover) {
-  .card:hover .fill {
-    clip-path: inset(0);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .fill {
-    transition: clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+.badge[data-badge="amber"] .roof {
+  color: var(--cobalt-700);
 }
 
-/* The year rises from a clip. */
-.clip {
-  display: block;
-  overflow: clip;
-  padding-bottom: 0.1em;
-}
-.year {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(44px, 6.4vw, 130px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-.body {
-  max-width: 34ch;
-  margin: clamp(6px, 0.8vw, 16px) 0 0;
-  font-size: clamp(15px, 1.15vw, 24px);
-  line-height: 1.4;
+.text {
+  max-width: 22ch;
+  margin: 0 0 0 calc(var(--badge) / 2 + 16px);
+  padding-block: 8px;
   text-wrap: pretty;
 }
-.item[data-side="left"] .body {
-  margin-left: auto;
+.year {
+  font-weight: 600;
 }
 
-@media (max-width: 760px) {
-  .milestones {
-    --row: auto;
+/* ---------- From 1280px: the scene as printed ---------- */
+
+@media (min-width: 80rem) {
+  .board {
+    /* One unit of scenes/milestones.svg (viewBox 74.3 150.2 725.7 247.3). */
+    --u: calc(100cqw / 725.7);
   }
-  .line {
-    display: none;
+  .art_line {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .spine {
+    display: none;
+  }
+  /* The box is centred on the lower line (y 356.07) and ends at the scene's foot, so
+     the texts centre on the line and may run past it on both sides. Columns start at
+     the printed diamonds: x 224.15, 462.2 and 700.96. */
+  .list {
     position: absolute;
-    top: 28px;
-    bottom: 28px;
-    left: 28px;
-    display: block;
-    width: 4px;
-    margin-left: -2px;
-    border-radius: 2px;
-    background: var(--mauve-600);
-    transform-origin: top;
+    inset: calc(164.44 * var(--u)) 0 0;
+    display: grid;
+    grid-template-columns:
+      calc(149.85 * var(--u))
+      calc(238.05 * var(--u))
+      calc(238.76 * var(--u))
+      minmax(0, 1fr);
+    grid-template-rows: repeat(var(--rows), auto);
+    align-content: center;
   }
-  .item {
-    grid-template-columns: 56px 1fr;
-    align-items: start;
-    padding-bottom: 24px;
+  .entry {
+    grid-row: var(--row) / var(--end);
+    align-self: center;
   }
-  .badge {
-    position: relative;
-    top: auto;
-    left: auto;
+  .entry + .entry:has([data-badge]) {
+    margin-top: 0;
+  }
+  /* Texts that share a badge close up on each other, whatever height the rows of the
+     other columns give them. */
+  .entry[data-shared="first"] {
+    align-self: end;
+  }
+  .entry[data-shared="next"] {
+    align-self: start;
+  }
+  .entry[data-tone="red"] {
     grid-column: 1;
-    width: 48px;
-    margin-top: 12px;
-    translate: none;
-    justify-self: center;
-    background: var(--seashell);
   }
-  .item[data-side] .card {
+  .entry[data-tone="blue"] {
     grid-column: 2;
-    margin: 0;
-    text-align: left;
   }
-  .item[data-side="left"] .body {
-    margin-left: 0;
+  .entry[data-tone="green"] {
+    grid-column: 3;
+  }
+  .entry[data-tone="amber"] {
+    grid-column: 4;
+  }
+
+  /* Printed centres: 11.7%, 11.7%, 43.8% and 76.7% across; y 172.56 and 358.91. */
+  .badge {
+    position: absolute;
+    top: calc(44.27 * var(--u));
+    left: 11.7%;
+    translate: -50% -50%;
+  }
+  .badge[data-badge="red"] {
+    top: calc(-142.08 * var(--u));
+  }
+  .badge[data-badge="green"] {
+    left: 43.8%;
+  }
+  .badge[data-badge="amber"] {
+    left: 76.7%;
+  }
+
+  /* Each text starts past its diamond and stops before the next badge. The ivory
+     ground breaks the line behind it, as printed. */
+  .text {
+    margin: 0 0 0 calc(4 * var(--u));
+    padding: 4px 8px;
+    background: var(--ivory);
+  }
+  .entry[data-tone="blue"] .text,
+  .entry[data-tone="green"] .text {
+    max-width: min(22ch, calc(164.28 * var(--u) - var(--badge) / 2 - 8px));
+  }
+  .entry[data-tone="amber"] .text {
+    max-width: min(22ch, calc(95.04 * var(--u)));
+  }
+  /* 2019 sits under its badge, below its diamond, its first letter at the badge's left
+     edge as printed (the 8px is the text's own padding). It stops before 2021's column. */
+  .entry[data-tone="red"] .text {
+    position: absolute;
+    top: calc(-89.9 * var(--u));
+    left: calc(84.9 * var(--u) - var(--badge) / 2 - 8px);
+    box-sizing: border-box;
+    width: min(22ch, calc(68.95 * var(--u) + var(--badge) / 2));
+    margin: 0;
   }
 }

@@ -7,6 +7,7 @@
   - 2026-12-29 03:50: part 2 of 7, header, search, menu and footer
   - 2026-12-29 09:05: part 3 of 7, opening and hero
   - 2026-12-29 10:41: part 4 of 7, five fields and featured projects
+  - 2026-12-29 13:27: part 5 of 7, manifesto, groups, figures and milestones
   - 2026-12-29 13:36: part 6 of 7, network, talks and call to collaborate
 
 ## What changes for visitors
@@ -23,7 +24,10 @@
 - Choosing a space in the search now takes you to the right place on the landing page from every page.
 - The five fields are a list beside the drawing from each field's poster. Point at a field and its drawing takes over. On a phone each field has its own small symbol.
 - The three featured projects stand side by side as cards. The festival and the map of 128 spaces now have a picture, also on their own pages.
+- "Không chỉ là một danh hiệu." has its own blue band, with the ring of diamonds from the business card in the corner.
+- The six groups of the network are coloured diamonds joined by lines, as in the brand profile. The three figures sit on red, blue and green roofs, and their digits roll into place.
+- The milestones follow one line with four year badges. The line draws as you scroll, and each badge closes and opens when the line reaches it. On a phone the badges stand under each other.
 - The network section shows the printed network scene. A mandala opens into the network once, then it moves gently. You can pause it.
 - The talks are two printed tickets, one blue and one red. The video card is gone, until a real video exists.
 - The call to collaborate shows the drawing of people at a table beside three links. Each link opens its own form.
-- The rest of the landing page looks the same for now. The new sections arrive in the next parts.
+- All nine sections of the landing page now have the new design.

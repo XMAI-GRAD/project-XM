@@ -1,0 +1,57 @@
+/* Home section 4: the manifesto band (cobalt-500, ivory type). Colours are tokens only. */
+
+.manifesto {
+  background: var(--cobalt-500);
+  color: var(--ivory);
+}
+
+.text {
+  padding-block: var(--section-y) 32px;
+}
+.title,
+.body {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.title {
+  text-wrap: balance;
+}
+.body {
+  margin-top: 16px;
+  max-width: 38ch;
+}
+
+/* The mandala: its width is a share of the band, and it sits on the band's left edge. */
+.art {
+  width: max(31%, 180px);
+}
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .manifesto {
+    display: grid;
+  }
+  .text,
+  .art {
+    grid-area: 1 / 1;
+  }
+  .text {
+    align-self: start;
+    padding-bottom: var(--section-y);
+  }
+  .art {
+    align-self: end;
+    justify-self: start;
+    margin-top: var(--section-y);
+  }
+  .title {
+    grid-column: 5 / -1;
+  }
+  .body {
+    grid-column: 5 / 10;
+  }
+}

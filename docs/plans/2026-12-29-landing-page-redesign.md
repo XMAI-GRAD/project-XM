@@ -619,12 +619,12 @@ test("a project shows its photo, then its first field, then the mandala", () => 
 **Interfaces:**
 
 - Consumes: `MandalaCobaltArt`, `GroupsArt`, `FiguresArt`, `Odometer`, `SectionMotion`, `home.network`.
-- Produces: `Manifesto({ lang })` with `data-header="cobalt"`; `Groups({ lang })` with `data-header="ivory"`.
+- Produces: `Manifesto()` with `data-header="cobalt"` (it needs no `lang`: all its copy is content); `Groups({ lang })` with `data-header="ivory"`.
 
-- [ ] **Step 1: Build the manifesto** from DESIGN.md 7.1, section 4. The mandala sits flush in the lower left corner at about 31% of the width. **Output:** the diff.
-- [ ] **Step 2: Build the groups.** An `<ol>` in the content's order, each name placed over its diamond. Centers, as % of the drawing, with every diamond 20.2% × 23.3% of it: 1 `23.1 / 11.7` · 2 `89.7 / 11.7` · 3 `10.1 / 49.9` · 4 `76.5 / 49.9` · 5 `23.2 / 88.2` · 6 `89.9 / 88.3`. A name may be wider than its diamond, as in print. On a phone, use two columns of three diamonds without the links. **Output:** the diff.
-- [ ] **Step 3: Build the figures** as a `<dl>` over `FiguresArt`, at least `304px` wide so each cap reaches `270px`. All are centered at 49.7% across. Numbers on the roof halves at 22.4%, 52.5% and 82.5% down, in ivory; labels on the light halves at 35.0%, 65.0% and 95.1%, in `--cobalt-700`, `24px`. **Output:** the diff.
-- [ ] **Step 4: Finish.** Also check that `1.000+` rolls to the right value and a screen reader reads it once. There is no new unit test: `odometerParts` and the counts are covered by Tasks 2 and 3. Commit: `feat(home): rebuild the manifesto, groups and figures`
+- [x] **Step 1: Build the manifesto** from DESIGN.md 7.1, section 4. The mandala sits flush in the lower left corner at about 31% of the width. **Output:** the diff.
+- [x] **Step 2: Build the groups.** An `<ol>` in the content's order, each name placed over its diamond. Centers, as % of the drawing, with every diamond 20.2% × 23.3% of it: 1 `23.1 / 11.7` · 2 `89.7 / 11.7` · 3 `10.1 / 49.9` · 4 `76.5 / 49.9` · 5 `23.2 / 88.2` · 6 `89.9 / 88.3`. A name may be wider than its diamond, as in print. On a phone, use two columns of three diamonds without the links. **Output:** the diff.
+- [x] **Step 3: Build the figures** as a `<dl>` over `FiguresArt`, at least `304px` wide so each cap reaches `270px`. All are centered at 49.7% across. Numbers on the roof halves at 22.4%, 52.5% and 82.5% down, in ivory; labels on the light halves at 35.0%, 65.0% and 95.1%, in `--cobalt-700`, `24px`. **Output:** the diff.
+- [x] **Step 4: Finish.** Also check that `1.000+` rolls to the right value and a screen reader reads it once. There is no new unit test: `odometerParts` and the counts are covered by Tasks 2 and 3. Commit: `feat(home): rebuild the manifesto, groups and figures`
 
 ---
 
@@ -639,7 +639,7 @@ test("a project shows its photo, then its first field, then the mandala", () => 
 - Consumes: `MilestonesArt`, `YearBadge{Red,Blue,Green,Amber}Art`, `shutterTravel`, `Odometer`, `about.timeline.items`.
 - Produces: `Milestones({ lang })`; `milestoneBadges(items: { year: string; body: string }[]): { tone: "red" | "blue" | "green" | "amber"; first: string; last?: string; items: { year: string; body: string }[] }[]`.
 
-- [ ] **Step 1: Write the failing tests**, replacing the winding-line tests. **Output:** the test file.
+- [x] **Step 1: Write the failing tests**, replacing the winding-line tests. **Output:** the test file.
 
 ```ts
 const entry = (year: string) => ({ year, body: `Mốc ${year}` });
@@ -669,10 +669,10 @@ test("a badge without entries is left out", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`, implement it, run it again. The badges cover up to 2019, 2020–2023, 2024, and 2025 onward. **Output:** the failure, then the pass.
-- [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 6. From 1280 px: `MilestonesArt` across the content width, badges at a fixed `150px`, centered at 11.7%, 11.7%, 43.8% and 76.7% of it. First year on the roof half, second year, if any, on the light half. Below 1280 px: one vertical line with the badges stacked. One `<ol>` holds all entries in order. **Output:** the diff.
-- [ ] **Step 4: Motion.** The line draws with the scroll (DrawSVG, `scrub: true`); each badge opens once as the line reaches it; the years roll. **Output:** the diff.
-- [ ] **Step 5: Finish.** Also add a temporary 2026 entry to `about.yaml`, take a screenshot, and remove it. Commit: `feat(home): rebuild the milestones on the printed line`
+- [x] **Step 2: Run** `pnpm test`, implement it, run it again. The badges cover up to 2019, 2020–2023, 2024, and 2025 onward. **Output:** the failure, then the pass.
+- [x] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 6. From 1280 px: `MilestonesArt` across the content width, badges at a fixed `150px`, centered at 11.7%, 11.7%, 43.8% and 76.7% of it. First year on the roof half, second year, if any, on the light half. Below 1280 px: one vertical line with the badges stacked. One `<ol>` holds all entries in order. **Output:** the diff.
+- [x] **Step 4: Motion.** The line draws with the scroll (DrawSVG, `scrub: true`); each badge opens once as the line reaches it; the years roll. **Output:** the diff.
+- [x] **Step 5: Finish.** Also add a temporary 2026 entry to `about.yaml`, take a screenshot, and remove it. Commit: `feat(home): rebuild the milestones on the printed line`
 
 ---
 
