@@ -681,7 +681,7 @@ Which source goes with which section is our choice, except where the print page 
 **4. Manifesto** (cobalt)
 
 - **Content:** `home.network.manifesto`.
-- **Desktop:** as on the business card: `vector/mandala-cobalt.svg` flush in the lower left corner, about `31%` of the width, as printed. First sentence as an ivory headline in cols 5–12, second sentence as the paragraph in cols 5–9.
+- **Desktop:** as on the business card: `vector/mandala-cobalt.svg` flush in the lower left corner, about `31%` of the width, as printed, and never narrower than `180px`. First sentence as an ivory headline in cols 5–12, second sentence as the paragraph in cols 5–9.
 - **Phone:** text on top, mandala in the lower left corner below it.
 - **Motion:** 2 on the headline, 6 on the mandala.
 
@@ -689,17 +689,17 @@ Which source goes with which section is our choice, except where the print page 
 
 - **Content:** `home.network.title`, `groups`, `figures`.
 - **Desktop:** title in the upper left. `scenes/groups.svg` in cols 1–7 below it. `scenes/figures.svg` in cols 9–12, three caps stacked with their mandalas, as printed. Below `1280px` the figures go under the groups, `360px` wide at most.
-- **Groups:** order 1-3-5 in the left zigzag, 2-4-6 in the right. Colors as printed: Cơ quan Nhà nước `--vermilion-100` · Nghệ sĩ & Nhà thiết kế `--cobalt-100` · Nghệ nhân Làng nghề `--cobalt-100` · Doanh nghiệp `--amber-100` · Đại học & Viện NC `--jade-100` · Đối tác Quốc tế `--cyan-100`. Title in the subheading role over the diamond, `--cobalt-700`. Names only; the site has no text for them.
+- **Groups:** order 1-3-5 in the left zigzag, 2-4-6 in the right. Colors as printed: Cơ quan Nhà nước `--vermilion-100` · Nghệ sĩ & Nhà thiết kế `--cobalt-100` · Nghệ nhân Làng nghề `--cobalt-100` · Doanh nghiệp `--amber-100` · Đại học & Viện NC `--jade-100` · Đối tác Quốc tế `--cyan-100`. Name in the subheading role over the diamond, `--cobalt-700`, left-aligned where print puts it, not centered: its left edge at the diamond's left corner or up to `26%` of the diamond further left, its middle `2–12%` above the diamond's. Below `768px` every name starts at the corner. Names only; the site has no text for them.
 - **Figures:** `128` on the vermilion cap, `500+` on cobalt, `1.000+` on jade. The number sits on the roof half and the label on the base half, as printed (colors in Section 3.C). Print shows `128`, `05`, `500+`; the site keeps its own three figures and labels.
 - **Phone:** groups as two columns of three diamonds without links; then the figures.
-- **Motion:** 2 on the title; diamonds with 6 and links with 1; 5 on the figures.
+- **Motion:** 2 on the title; diamonds with 6 and links with 1; 5 on the figures. The section is taller than the screen, so each diamond, each figure, and the upper and lower half of the links start when they are reached.
 - **States:** the groups are not links, so they have no hover effect.
 
 **6. Milestones**
 
 - **Content:** `about.timeline.items` (six entries).
-- **Desktop (from `1280px`):** `scenes/milestones.svg` exactly as printed: **four badges**, 2019 at the upper left, down, then right through `2021 – 2023`, `2024` and `2025`. The three entries for 2021, 2022 and 2023 share one badge, as in print. Print also groups `2025 – 2026`; the site has no 2026 entry, so that badge says `2025`.
-- **Building it:** use the scene for the line and the small diamonds, across the full content width. Place the badges as separate elements at a fixed `150px` width, because the scene's own badges are narrower than the number needs. Centers, measured from the left edge of the scene: 2019 and `2021 – 2023` at `11.7%`, `2024` at `43.8%`, `2025` at `76.7%`.
+- **Desktop (from `1280px`):** `scenes/milestones.svg` exactly as printed: **four badges**, 2019 at the upper left, down, then right through `2021 – 2023`, `2024` and `2025`. The three entries for 2021, 2022 and 2023 share one badge, as in print. Print also groups `2025 – 2026`; the site has no 2026 entry, so that badge says `2025`. The section title uses the section headline role, like the groups' title: print sets both the same way.
+- **Building it:** use the scene for the line and the small diamonds, across the full content width. Place the badges as separate elements at a fixed `150px` width, because the scene's own badges are narrower than the number needs. Centers, measured from the left edge of the scene: 2019 and `2021 – 2023` at `11.7%`, `2024` at `43.8%`, `2025` at `76.7%`. Each badge has an ivory ground, so the line does not show in the gap between its two halves.
 - **Text:** under the 2019 badge and to the right of the other three, as printed, `22ch` at most. **The line breaks behind each text** `[print]`: the scene has these gaps in its `label-gaps` layer, and each text block also has an ivory background in case it is longer than the gap. In the shared badge's text, each entry starts with its year in `Inter` 600.
 - **Below `1280px`:** one vertical line on the left with the four badges stacked on it.
 - **Motion:** the line draws with scroll (scrub); each badge closes and opens once with 3 as the line reaches it; the year rolls with 5.
