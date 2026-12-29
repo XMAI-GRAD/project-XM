@@ -1,84 +1,83 @@
 import { getMedia, getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { TicketCobaltArt } from "@/components/brand/art/ticket-cobalt";
+import { TicketVermilionArt } from "@/components/brand/art/ticket-vermilion";
+import { SectionMotion } from "../motion/section-motion";
+import { TalksMotion } from "./talks-motion";
 import s from "./talks.module.css";
 
 /**
- * Home section 8 (plan: Home 8): the video and the talks as a horizontal row of cards
- * (the "The Dots" podcast row) on navy-500; the cards are navy-400, mauve and frosted
- * blue. On hover or keyboard focus a lime layer wipes up over the card (the Fyrtel
- * hover), in CSS so it works the same for pointer and keyboard and is instant under
- * reduced motion. A card without a photo or recording shows what is missing.
+ * Home section 8 (DESIGN.md 7.1): the talks as printed tickets on a cobalt band, cobalt
+ * and vermilion in turn. The drawing is the ticket's upper half; the lower half is HTML.
  */
 export function Talks({ lang }: { lang: Locale }) {
   const { media } = getPage("home");
-  const { video, talks } = getMedia();
+  const { talks } = getMedia();
   const { home } = getDictionary(lang);
-  const cards = [
-    {
-      key: "video",
-      tone: "navy",
-      kind: home.talkVideo,
-      title: video.title,
-      meta: video.duration,
-      href: video.src,
-    },
-    ...talks.map((talk, i) => ({
-      key: talk.title,
-      tone: i % 2 === 0 ? "mauve" : "frosted",
-      kind: talk.kind,
-      title: talk.title,
-      meta: talk.speakers,
-      href: talk.recording,
-    })),
-  ];
+
   return (
     <section
       className={s.talks}
       aria-labelledby="home-talks-title"
-      data-header="dark"
+      data-header="cobalt"
     >
-      <h2 id="home-talks-title" className={s.title}>
-        {media.title}
-      </h2>
-      <ul className={s.row} aria-label={home.talksRow}>
-        {cards.map((card) => {
-          const inner = (
-            <>
-              <span className={s.photo} aria-hidden="true">
-                {home.temporaryPhoto}
-              </span>
-              <span className={s.kind}>{card.kind}</span>
-              <span className={s.name}>{card.title}</span>
-              {card.meta && <span className={s.meta}>{card.meta}</span>}
-              <span className={s.wipe} aria-hidden="true">
-                {card.href ? home.watchRecording : home.comingSoon}{" "}
-                {card.href && "→"}
-              </span>
-            </>
-          );
-          return (
-            <li key={card.key} className={s.item}>
-              {card.href ? (
-                <a
-                  href={card.href}
-                  className={`${s.card} ${s[card.tone]}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {inner}
-                </a>
-              ) : (
-                // Not a link until the recording exists, but focusable so the wipe
-                // plays for keyboard users too.
-                <div className={`${s.card} ${s[card.tone]}`} tabIndex={0}>
-                  {inner}
-                </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div className={`columns ${s.grid}`}>
+        <SectionMotion as="div" className={s.head}>
+          <h2
+            id="home-talks-title"
+            className={`type-headline ${s.title}`}
+            data-unfold
+          >
+            {media.title}
+          </h2>
+        </SectionMotion>
+
+        <ul className={s.list} aria-labelledby="home-talks-title">
+          {talks.map((talk, i) => {
+            const Art = i % 2 === 0 ? TicketCobaltArt : TicketVermilionArt;
+            const titleId = `home-talk-${i}`;
+            return (
+              <li key={talk.title} className={s.ticket}>
+                <TalksMotion>
+                  <SectionMotion as="div">
+                    <Art className={s.art} data-shutter />
+                  </SectionMotion>
+                </TalksMotion>
+                <SectionMotion as="div" className={s.stub}>
+                  <p className={`type-kicker ${s.kind}`} data-text>
+                    {talk.kind}
+                  </p>
+                  <h3
+                    id={titleId}
+                    className={`type-subheading ${s.name}`}
+                    data-text
+                  >
+                    {talk.title}
+                  </h3>
+                  <span className={s.rule} data-rule aria-hidden="true" />
+                  {talk.recording ? (
+                    <a
+                      href={talk.recording}
+                      className={`type-body ${s.link}`}
+                      aria-describedby={titleId}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-text
+                    >
+                      {home.watchRecording}
+                    </a>
+                  ) : (
+                    <p className={`type-body ${s.soon}`} data-text>
+                      {home.comingSoon}
+                    </p>
+                  )}
+                </SectionMotion>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
