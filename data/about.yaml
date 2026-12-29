@@ -33,7 +33,8 @@ timeline:
       body: Ra mắt Quỹ Hỗ trợ và Giải thưởng Sáng tạo
 
 # Five roof shapes from 1049 to 2010, in the brief's order. Each pairs with a field
-# (data/fields.yaml, `roof`).
+# (data/fields.yaml, `roof`). No page shows them: the client had
+# the section removed (issue #163). The text is kept, and the build still checks it.
 roofs:
   title: Triết lý 5 Nếp Mái Hà Nội
   lead: Trình bày trực quan 5 dáng mái từ 1049 đến 2010, giải mã mối liên kết giữa lịch sử kiến trúc và 5 lĩnh vực đương đại.

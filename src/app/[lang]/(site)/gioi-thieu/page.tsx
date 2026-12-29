@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(lang, "/gioi-thieu", getDictionary(lang).nav.about);
 }
 
-/** 01 Giới thiệu: the Centre, its timeline, the five roofs, governance, operators. */
+/** 01 Giới thiệu: the Centre, its timeline, governance, operators. */
 export default async function Page() {
   return <AboutPage lang={await getLocale()} />;
 }

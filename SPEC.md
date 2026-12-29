@@ -33,7 +33,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
 - **Design:** the designer's final brand set (brand profile, office set, posters, official palette) replaces every older drawing, color and type size. [`DESIGN.md`](DESIGN.md) turns it into tokens, layouts, components and motion. There are no web comps. Use only the designer's material: if something has no source, leave it out and ask.
-- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Giới thiệu and Lĩnh vực & Dịch vụ use the new artwork, colors and type in their original sections, with the same content, layout and motion. Pages 03–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
+- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Giới thiệu and Lĩnh vực & Dịch vụ use the new artwork, colors and type in their original layout and motion. The client had the five roofs section removed from Giới thiệu and Home. Pages 03–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
@@ -71,7 +71,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
    - the four key events planned for 2027, marked "Dự kiến";
    - the archive of projects, one column per field. A field with no archived project has no column.
-7. **Profile:** the Giới thiệu page's heading and introduction, then five numbered blocks from `data/about.yaml` and `data/home.yaml`: the founding decision and its date; the five roofs with their fields; the operators; the **six participant groups** with **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**; the governance bodies and the publications ("Sắp có" until the file exists). It ends with a link to the Giới thiệu page.
+7. **Profile:** the Giới thiệu page's heading and introduction, then four numbered blocks from `data/about.yaml` and `data/home.yaml`: the founding decision and its date; the operators; the **six participant groups** with **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**; the governance bodies and the publications ("Sắp có" until the file exists). It ends with a link to the Giới thiệu page.
 8. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces land on this anchor.
 9. **Services:** the three service groups at Hanoi Museum with their full texts, under a photo as wide as the screen. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
 10. **Talks:** the talks "Giúp nhau làm nghề" and "Di sản tự sinh" as two printed tickets. A talk without a recording is not a link and shows "Sắp có".
@@ -83,14 +83,13 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 - **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
 - **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
-- **"Triết lý 5 Nếp Mái Hà Nội":** five roof shapes from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội), each tied to one of the five fields. Keep the numbered cards with their paired field glyphs and pending labels until the designer supplies all five roof drawings.
 - **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Catalogue, 36 pages, PDF; Brand Profile, 28 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
 - **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
 
 **Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
 
 - An editorial two-column page.
-  - **Left column (sticky):** an index 01–05 and the active field's poster with the name of its paired roof. The poster is hidden at 900px and below.
+  - **Left column (sticky):** an index 01–05 and the active field's poster. The poster is hidden at 900px and below.
   - **Right column:** the long content.
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
@@ -170,7 +169,7 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `data/site.yaml`        | Brand, full name, designation, quick-contact email, footer columns, social channels, credits, signature           |
 | `data/home.yaml`        | Home: hero, the three functions, section titles, manifesto, figures, the six groups, CTAs                         |
-| `data/about.yaml`       | Giới thiệu: heading, introduction, founding paragraph, timeline, the five roofs, governance, downloads, operators |
+| `data/about.yaml`       | Giới thiệu: heading, introduction, founding paragraph, timeline, governance, downloads, operators; the five roofs |
 | `data/fields.yaml`      | The five fields (shared by Home, Lĩnh vực & Dịch vụ, filters and search)                                          |
 | `data/services.yaml`    | The three service groups and the service CTA                                                                      |
 | `data/spaces.yaml`      | The member spaces of the network (sample entries until the roster arrives)                                        |

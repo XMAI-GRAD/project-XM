@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { Odometer } from "@/components/brand/odometer";
-import { getFields, getPage } from "@/content";
+import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SectionMotion } from "../motion/section-motion";
@@ -22,15 +22,14 @@ function Block({ n, children }: { n: number; children: ReactNode }) {
 }
 
 /**
- * Home section 7 (DESIGN.md 7.1): who the Centre is, as five numbered blocks. The founding
- * decision, the five roofs and their fields, the operators, the six groups with the two
- * other figures, then the governance and the publications.
+ * Home section 7 (DESIGN.md 7.1): who the Centre is, as four numbered blocks: the
+ * founding decision, the operators, the six groups with the two other figures, then the
+ * governance and the publications.
  */
 export function Profile({ lang }: { lang: Locale }) {
   const about = getPage("about");
   const { network } = getPage("home");
   const { about: labels, home, nav } = getDictionary(lang);
-  const fields = getFields();
   return (
     <section
       className={s.profile}
@@ -68,25 +67,6 @@ export function Profile({ lang }: { lang: Locale }) {
 
       <Block n={2}>
         <h3 className={`type-headline ${s.blockTitle}`} data-unfold>
-          {about.roofs.title}
-        </h3>
-        <p className={`type-body ${s.note}`} data-text>
-          {about.roofs.lead}
-        </p>
-        <ol className={s.cells}>
-          {about.roofs.items.map((roof) => (
-            <li key={roof.slug} data-text>
-              <span className="type-subheading">{roof.name}</span>
-              <span className="type-body">
-                {fields.find((field) => field.roof === roof.slug)?.name}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </Block>
-
-      <Block n={3}>
-        <h3 className={`type-headline ${s.blockTitle}`} data-unfold>
           {about.operators.title}
         </h3>
         <ul className={s.cells}>
@@ -98,7 +78,7 @@ export function Profile({ lang }: { lang: Locale }) {
         </ul>
       </Block>
 
-      <Block n={4}>
+      <Block n={3}>
         <SpreadHeading as="h3" parts={network.title} />
         <ul className={s.names} aria-label={home.networkGroups} data-text>
           {network.groups.map((name) => (
@@ -123,7 +103,7 @@ export function Profile({ lang }: { lang: Locale }) {
         </dl>
       </Block>
 
-      <Block n={5}>
+      <Block n={4}>
         <h3 className={`type-headline ${s.blockTitle}`} data-unfold>
           {about.governance.title}
         </h3>

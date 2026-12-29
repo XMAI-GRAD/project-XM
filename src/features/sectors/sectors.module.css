@@ -139,30 +139,17 @@
   inset: 0;
   display: none;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   background: var(--surface);
 }
 .roof[data-active] {
   display: flex;
 }
-/* The whole poster, as tall as the module; its roof's name stands in the free side. */
+/* The whole poster, centered, nearly as tall as the module. */
 .poster {
   width: auto;
   height: 94%;
-  margin-right: 5%;
 }
-.roofCaption {
-  position: absolute;
-  left: clamp(14px, 1.2vw, 24px);
-  bottom: clamp(12px, 1vw, 20px);
-  max-width: 32%;
-  margin: 0;
-  font-size: clamp(12px, 0.75vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 /* The five fields: each an anchor under the fixed header. */
 .fields {
   display: flex;

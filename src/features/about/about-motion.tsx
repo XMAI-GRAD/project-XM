@@ -22,16 +22,12 @@ const OPEN = "inset(0% 0% 0% 0%)";
 const REVEAL = 0.9;
 /** Where a block starts to show: its top this far up the window. */
 const REVEAL_AT = "top 85%";
-/** The roof strip, one icon after another: its frame draws, then its mark wipes up. */
-const FRAME_DRAW = 0.7;
-const MARK_WIPE = 0.6;
-const ROOF_STEP = 0.25;
 
 /**
  * Giới thiệu's motion. On arrival the heading's words rise out of their lines and the
  * petal grows in. As the page scrolls, the lead and the introduction, the year cards
- * (one after another) and the other sections open upwards from their foot; the roof
- * strip draws itself, icon by icon. Hovering a year card raises a fill from its foot.
+ * (one after another) and the other sections open upwards from their foot. Hovering a
+ * year card raises a fill from its foot.
  * Nothing fades but the petal. Under reduced motion everything is in place and the
  * cards fill at once (their CSS hover state).
  */
@@ -108,44 +104,6 @@ export function AboutMotion({
             },
           },
         );
-
-        // The roof strip draws itself, icon by icon.
-        const strip = page.querySelector<HTMLElement>("[data-roofs]");
-        if (strip) {
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: strip, start: REVEAL_AT, once: true },
-          });
-          strip
-            .querySelectorAll<HTMLElement>("[data-roof]")
-            .forEach((roof, i) => {
-              const frame = roof.querySelector("[data-frame]");
-              const mark = roof.querySelector("[data-mark]");
-              const at = i * ROOF_STEP;
-              if (frame)
-                tl.fromTo(
-                  frame,
-                  { drawSVG: "0% 0%" },
-                  {
-                    drawSVG: "0% 100%",
-                    duration: FRAME_DRAW,
-                    ease: "power2.inOut",
-                  },
-                  at,
-                );
-              if (mark)
-                tl.fromTo(
-                  mark,
-                  { clipPath: SHUT },
-                  {
-                    clipPath: OPEN,
-                    duration: MARK_WIPE,
-                    ease: "power3.out",
-                    clearProps: "clipPath",
-                  },
-                  at + FRAME_DRAW * 0.6,
-                );
-            });
-        }
         ScrollTrigger.refresh();
       });
 
