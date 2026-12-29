@@ -55,6 +55,17 @@
   aspect-ratio: 417.5 / 706.5;
   margin-inline: auto;
 }
+/* Print masks the second chair leg at the photo's lower right; the web photo still has it. */
+.art :global([data-layer="people"]) image {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 85.8%,
+    95.1% 85.8%,
+    95.1% 100%,
+    0% 100%
+  );
+}
 
 /* ---------- Breakpoints ---------- */
 

@@ -10,10 +10,10 @@ import {
 } from "../motion/gsap";
 
 /**
- * The drawing's people (`data-layer="people"`) open with the same timing as the shutter.
- * The roof and base start shut (`SectionMotion`'s `data-shutter`) with the people between
- * them, so the people stay hidden until the halves part. The hidden state is set here, in
- * script, so they show without JS and under reduced motion.
+ * What the drawing's roof and base hold between them, the people and the two matrices,
+ * opens with the same timing as the shutter (`SectionMotion`'s `data-shutter`) and stays
+ * hidden until the halves part. The hidden state is set here, in script, so everything
+ * shows without JS and under reduced motion.
  */
 export function CollaborateMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -21,7 +21,9 @@ export function CollaborateMotion({ children }: { children: ReactNode }) {
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
       const el = root.current!;
-      const people = el.querySelector('[data-layer="people"]');
+      const held = el.querySelectorAll(
+        '[data-layer="people"], [data-layer^="matrix-"]',
+      );
       const enter = homeEnter(el, 0.78);
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -34,7 +36,7 @@ export function CollaborateMotion({ children }: { children: ReactNode }) {
       // Four values on both ends: GSAP would read the browser's two-value shorthand and
       // open the bottom half at once.
       timeline.fromTo(
-        people,
+        held,
         { clipPath: "inset(50% 0% 50% 0%)" },
         {
           clipPath: "inset(0% 0% 0% 0%)",
