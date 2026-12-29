@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { fieldDrawings } from "@/components/brand/fields";
 import { getFields, getPage, getServices } from "@/content";
-import { fieldArt } from "@/features/home/v2/field-art";
+import { fieldTone } from "@/features/home/v2/field-tone";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SectorsMotion, ServicesMotion } from "./sectors-motion";
@@ -11,10 +12,9 @@ import s from "./sectors.module.css";
  *
  * Part A: a sticky left column with the index 01–05 and the active field's roof
  * module, beside the five fields, each an anchor (`#<field slug>`) that Home's field
- * rows open. The roof drawings are still to come, so each module shows the field's
- * mark with its roof's name until they arrive.
+ * rows open. Each module shows the field's poster with the name of its paired roof.
  *
- * Part B: the three service groups at Hanoi Museum, on a navy band, and the CTA into
+ * Part B: the three service groups at Hanoi Museum, on a cobalt band, and the CTA into
  * flow 02 of Hợp tác & Liên hệ.
  */
 export function SectorsPage({ lang }: { lang: Locale }) {
@@ -45,7 +45,7 @@ export function SectorsPage({ lang }: { lang: Locale }) {
                   <li key={field.slug}>
                     <a
                       href={`#${field.slug}`}
-                      className={`${s.indexLink} ${s[fieldArt[field.slug]?.tone ?? "gold"]}`}
+                      className={`${s.indexLink} ${s[fieldTone(field.slug)]}`}
                       data-index={field.slug}
                       aria-current={i === 0 ? "true" : undefined}
                     >
@@ -58,20 +58,17 @@ export function SectorsPage({ lang }: { lang: Locale }) {
             </nav>
             <div className={s.roofs} aria-hidden="true">
               {fields.map((field, i) => {
-                const art = fieldArt[field.slug];
+                const Poster = fieldDrawings[field.slug];
                 return (
                   <div
                     key={field.slug}
-                    className={`${s.roof} ${s[art?.tone ?? "gold"]}`}
+                    className={`${s.roof} ${s[fieldTone(field.slug)]}`}
                     data-roof={field.slug}
                     data-active={i === 0 ? "" : undefined}
                   >
-                    {art && <art.Art className={s.roofMark} />}
+                    {Poster && <Poster className={s.poster} />}
                     <p className={s.roofCaption}>
-                      <span>
-                        {t.roof} {roofName(field.roof)}
-                      </span>
-                      <span className={s.roofPending}>{t.roofPending}</span>
+                      {t.roof} {roofName(field.roof)}
                     </p>
                   </div>
                 );
@@ -85,7 +82,7 @@ export function SectorsPage({ lang }: { lang: Locale }) {
                 key={field.slug}
                 id={field.slug}
                 tabIndex={-1}
-                className={`${s.field} ${s[fieldArt[field.slug]?.tone ?? "gold"]}`}
+                className={`${s.field} ${s[fieldTone(field.slug)]}`}
                 data-field={field.slug}
                 aria-labelledby={`${field.slug}-name`}
               >
@@ -112,7 +109,7 @@ export function SectorsPage({ lang }: { lang: Locale }) {
 
       <section
         className={s.partB}
-        data-header="dark"
+        data-header="cobalt"
         aria-labelledby="sectors-part-b"
       >
         <div className={s.partBHead}>

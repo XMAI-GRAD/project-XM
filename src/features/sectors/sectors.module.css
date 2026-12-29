@@ -1,35 +1,55 @@
 /* Lĩnh vực & Dịch vụ (src/features/sectors/sectors-page.tsx). Layout from the "The
-   Dots" creator page: a sticky left column beside long content. Colors and type from
-   our system (SPEC Part 3): seashell with navy type, each field in the accent its row
-   carries on Home (src/features/home/v2/field-art.ts), Part B on a navy band. */
+   Dots" creator page: a sticky left column beside long content. Colors, posters and
+   type weights from the brand set (SPEC Part 3): ivory with cobalt type, each field in
+   its poster's color, Part B on a cobalt band. */
 
 .page {
   display: flex;
   flex-direction: column;
+  color: var(--cobalt-700);
+}
+/* This page's ground, behind everything: the site frame around it is still seashell. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ivory);
 }
 
-/* Each field's accent, as on Home's field rows. */
-.frosted {
-  --tone: var(--frosted-blue);
+/* Each field's color (src/features/home/v2/field-tone.ts): a light surface, a stronger
+   accent, and one for large type. */
+.cobalt {
+  --surface: var(--cobalt-100);
+  --accent: var(--cobalt-300);
+  --ink: var(--cobalt-700);
 }
-.gold {
-  --tone: var(--sunflower-gold);
+.jade {
+  --surface: var(--jade-100);
+  --accent: var(--jade-300);
+  --ink: var(--jade-700);
 }
-.mauve {
-  --tone: var(--mauve);
+.vermilion {
+  --surface: var(--vermilion-100);
+  --accent: var(--vermilion-300);
+  --ink: var(--vermilion-700);
 }
-.lime {
-  --tone: var(--lime);
+.amber {
+  --surface: var(--amber-100);
+  --accent: var(--amber-300);
+  --ink: var(--amber-700);
 }
-.red {
-  --tone: color-mix(in srgb, var(--brick-red) 22%, var(--seashell));
+.cyan {
+  --surface: var(--cyan-100);
+  --accent: var(--cyan-300);
+  --ink: var(--cyan-700);
 }
 
 /* ---------- The page's title ---------- */
 
 .intro {
   padding-bottom: clamp(24px, 2.4vw, 48px);
-  border-bottom: 1px solid var(--navy-500);
+  border-bottom: 1px solid var(--cobalt-500);
 }
 .kicker,
 .partTitle,
@@ -44,10 +64,11 @@
 .title {
   margin: 0.2em 0 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(56px, 8vw, 168px);
   line-height: 0.9;
   text-transform: uppercase;
+  color: var(--cobalt-500);
 }
 
 /* ---------- Part A: the index beside the five fields ---------- */
@@ -84,67 +105,62 @@
   align-items: baseline;
   padding: 0.55em 0.9em;
   border-radius: 999px;
-  color: var(--navy-500);
+  color: var(--cobalt-700);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(18px, 1.45vw, 28px);
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
 }
 .indexCode {
-  color: var(--navy-400);
+  color: var(--cobalt-500);
 }
 .indexLink:hover,
 .indexLink:focus-visible {
-  background: color-mix(in srgb, var(--tone) 45%, transparent);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 .indexLink[aria-current="true"] {
-  background: var(--tone);
+  background: var(--surface);
 }
 .indexLink[aria-current="true"] .indexCode {
-  color: var(--navy-500);
+  color: var(--cobalt-700);
 }
 
 /* The active field's roof module. One per field; the active one shows. */
 .roofs {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: clamp(12px, 1.2vw, 24px);
   overflow: hidden;
-  background: var(--navy-100);
+  background: var(--cobalt-100);
 }
 .roof {
   position: absolute;
   inset: 0;
   display: none;
   align-items: center;
-  justify-content: center;
-  background: var(--tone);
+  justify-content: flex-end;
+  background: var(--surface);
 }
 .roof[data-active] {
   display: flex;
 }
-.roofMark {
-  width: 56%;
-  height: auto;
+/* The whole poster, as tall as the module; its roof's name stands in the free side. */
+.poster {
+  width: auto;
+  height: 94%;
+  margin-right: 5%;
 }
 .roofCaption {
   position: absolute;
   left: clamp(14px, 1.2vw, 24px);
-  right: clamp(14px, 1.2vw, 24px);
   bottom: clamp(12px, 1vw, 20px);
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  max-width: 32%;
   margin: 0;
   font-size: clamp(12px, 0.75vw, 14px);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-.roofPending {
-  opacity: 0.7;
 }
 
 /* The five fields: each an anchor under the fixed header. */
@@ -154,7 +170,7 @@
 }
 .field {
   padding-block: clamp(32px, 4vw, 88px);
-  border-top: 1px solid var(--navy-500);
+  border-top: 1px solid var(--cobalt-500);
   scroll-margin-top: calc(var(--header-h) + 24px);
 }
 .field:first-child {
@@ -169,10 +185,9 @@
   display: inline-block;
   margin: 0;
   padding: 0.12em 0.4em;
-  border-radius: 0.2em;
-  background: var(--tone);
+  background: var(--accent);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(24px, 2vw, 40px);
   line-height: 1;
 }
@@ -180,10 +195,11 @@
   max-width: 16ch;
   margin: 0.45em 0 0.6em;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(36px, 4vw, 80px);
   line-height: 0.95;
   text-transform: uppercase;
+  color: var(--ink);
 }
 .fieldBody p {
   max-width: 62ch;
@@ -205,7 +221,7 @@
 .examples li {
   padding: 0.5em 1em;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--navy-500);
+  box-shadow: inset 0 0 0 1px var(--cobalt-500);
   font-size: clamp(14px, 0.9vw, 17px);
   font-weight: 500;
 }
@@ -215,9 +231,8 @@
 .partB {
   margin-top: clamp(56px, 7vw, 144px);
   padding: clamp(24px, 3vw, 64px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--navy-500);
-  color: var(--seashell);
+  background: var(--cobalt-500);
+  color: var(--ivory);
 }
 .partBHead {
   display: flex;
@@ -226,18 +241,18 @@
   justify-content: space-between;
   gap: 12px 32px;
   padding-bottom: clamp(16px, 1.6vw, 32px);
-  border-bottom: 1px solid var(--seashell);
+  border-bottom: 1px solid var(--cobalt-300);
 }
 .partBTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(32px, 4vw, 80px);
   line-height: 0.95;
   text-transform: uppercase;
 }
 .location {
-  opacity: 0.8;
+  color: var(--cobalt-100);
 }
 
 .services {
@@ -256,9 +271,8 @@
   flex-direction: column;
   gap: 0.6em;
   padding: clamp(20px, 2vw, 40px);
-  border-radius: clamp(12px, 1.2vw, 24px);
-  background: var(--seashell);
-  color: var(--navy-500);
+  background: var(--ivory);
+  color: var(--cobalt-700);
 }
 /* The fill a hover raises from the card's foot (sectors-motion.tsx). Without hover
    motion it simply shows on hover. */
@@ -266,7 +280,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--frosted-blue);
+  background: var(--cobalt-100);
   transform: translateY(101%);
 }
 @media (hover: hover) {
@@ -277,14 +291,15 @@
 .serviceCode {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 600;
   font-size: clamp(40px, 3.6vw, 72px);
   line-height: 1;
+  color: var(--cobalt-500);
 }
 .serviceName {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(22px, 1.7vw, 34px);
   line-height: 1;
   text-transform: uppercase;
@@ -295,7 +310,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--navy-300);
+  color: var(--cobalt-500);
 }
 .serviceBody {
   margin: 0.4em 0 0;
@@ -310,16 +325,15 @@
   margin-top: clamp(24px, 2.4vw, 48px);
   padding: 1em 1.8em;
   border-radius: 999px;
-  background: var(--brick-red);
-  color: var(--seashell);
+  background: var(--ivory);
+  color: var(--cobalt-700);
   font-weight: 600;
   font-size: clamp(15px, 1vw, 19px);
   text-decoration: none;
 }
 .cta:hover,
 .cta:focus-visible {
-  background: var(--seashell);
-  color: var(--navy-500);
+  background: var(--cobalt-100);
 }
 
 /* ---------- Narrow windows: one column ---------- */

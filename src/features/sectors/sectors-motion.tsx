@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { getLenis } from "@/components/smooth-scroll";
 import { wipeUp } from "@/components/wipe-up";
 import {
@@ -21,6 +21,8 @@ const interrupts = ["wheel", "touchstart", "keydown"] as const;
 const SHUT = "inset(100% 0% 0% 0%)";
 const OPEN = "inset(0% 0% 0% 0%)";
 const SWAP = 0.6;
+/** Where the roof modules show (sectors.module.css hides them below it). */
+const WIDE = "(min-width: 901px)";
 
 /**
  * Part A's behaviour on Lĩnh vực & Dịch vụ. The index follows the scroll: the field
@@ -39,6 +41,32 @@ export function SectorsMotion({
   children: ReactNode;
 }) {
   const root = useRef<HTMLDivElement>(null);
+
+  // The posters' photos: the one showing first, the others once it is in, so a swap
+  // never shows a poster without its photo. None on a phone, where no module shows.
+  useEffect(() => {
+    const media = window.matchMedia(WIDE);
+    const load = (photos: Iterable<Element>) => {
+      for (const photo of photos)
+        photo.setAttribute("href", photo.getAttribute("data-href")!);
+    };
+    const start = () => {
+      if (!media.matches) return;
+      media.removeEventListener("change", start);
+      const photos = [
+        ...root.current!.querySelectorAll("[data-roof] image[data-href]"),
+      ];
+      const first = photos.find((photo) => photo.closest("[data-active]"));
+      const rest = photos.filter((photo) => photo !== first);
+      if (!first) return load(rest);
+      first.addEventListener("load", () => load(rest), { once: true });
+      first.addEventListener("error", () => load(rest), { once: true });
+      load([first]);
+    };
+    start();
+    media.addEventListener("change", start);
+    return () => media.removeEventListener("change", start);
+  }, []);
 
   useGSAP(
     (_, contextSafe) => {

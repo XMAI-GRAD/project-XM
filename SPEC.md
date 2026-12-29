@@ -33,7 +33,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
 - **Design:** the designer's final brand set (brand profile, office set, posters, official palette) replaces every older drawing, color and type size. [`DESIGN.md`](DESIGN.md) turns it into tokens, layouts, components and motion. There are no web comps. Use only the designer's material: if something has no source, leave it out and ask.
-- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Giới thiệu uses the new artwork, colors and type in its original five sections, with the same content, layout and motion. Pages 02–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
+- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Giới thiệu and Lĩnh vực & Dịch vụ use the new artwork, colors and type in their original sections, with the same content, layout and motion. Pages 03–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
@@ -90,7 +90,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 **Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
 
 - An editorial two-column page.
-  - **Left column (sticky):** an index 01–05 and the active field's roof module and image.
+  - **Left column (sticky):** an index 01–05 and the active field's poster with the name of its paired roof. The poster is hidden at 900px and below.
   - **Right column:** the long content.
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
@@ -333,7 +333,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 #### Legacy tokens
 
-Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
+Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
 `navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
 
