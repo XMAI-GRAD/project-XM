@@ -581,7 +581,7 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 **Header** — from the letterhead, office set p. 26: logo first, then contact text beside it
 
 - **Content:** `site.brand`, `site.email`; labels from `vi.json`.
-- **Desktop:** `compact` logo in cols 1–2 · email as a text link in 3–4 · search pill in 5–8 · links `01`–`04` and the `Menu` pill in 9–12. Filled with the current section's ground, so page text never shows through, with a `1px` rule below. Below `1280px`, hide the email first, then collapse the four links into `Menu`.
+- **Desktop:** `compact` logo in cols 1–2 · email as a text link in 3–4 · search pill from column 5, at most `448px` wide · links `01`–`04` and the `Menu` pill at the right. Filled with the current section's ground, so page text never shows through, with a `1px` rule below. Below `1536px` the pill follows the email instead of the grid, so its placeholder is never cut. Link text is `15px`, or `13px` below `1600px`. Hide the email below `1280px` and fold the four links into `Menu` below `1100px`.
 - **Phone:** logo (`symbol` below `640px`), search button, `Menu` pill.
 - **States:** each section sets `data-header="ivory"` or `"cobalt"`; fill, text, logo and rule switch in `0.2s` when the section passes under. The current page's link has a `◆` before its number and `aria-current="page"`.
 - Every anchor target sets `scroll-margin-top` to the header height.
@@ -594,18 +594,19 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 
 **Menu** — from the contents page, brand profile p. 5: numbers and names on ivory
 
-- **Content:** four links, `site.contacts`, `site.channels`.
-- Full-screen ivory `<dialog>`. Links in the section headline style, each starting one column further right than the last. Contacts and channels in the last row.
+- **Content:** logo, four links, `site.email`, `site.contacts`, `site.channels`, `site.designation`. No search of its own; the header has it.
+- Full-screen ivory `<dialog>`. Links in the section headline style, each starting one column further right than the last. On a phone each step is `6vw`, so long names stay on one line. Contacts, channels and designation in the last row.
 - **Motion:** 1 on the grid lines, then 2 on the links. Closing takes `0.2s`.
 - Focus stays inside, `Escape` closes, focus returns to the pill. Channels without a URL are plain text.
 
 **Footer** — cobalt
 
 - **Content:** `site.headquarters`, `contacts`, `channels`, `legal`, `credits`, `madeBy`, `wordmark`.
-- **Desktop:** four cells of 3 columns divided by `1px` `--cobalt-300` rules (`moodboard/07`). Credits row. Then `HANOI CREATIVE CITY` on **one line** across the full content width in `Phudu` 600 ivory (`font-size: min(10.3vw, 198px)`, since the line is `9em` wide), `aria-hidden`. This follows the profile cover, which also sets the name in `Phudu` `[print]`. The three-line logo wordmark would be over `1200px` tall at this width.
+- **Desktop:** logo and `site.designation`, then four cells of 3 columns divided by `1px` `--cobalt-300` rules (`moodboard/07`). Email addresses may break after the `@`. Credits row. Then `HANOI CREATIVE CITY` on **one line** across the full content width in `Phudu` 600 ivory (`letter-spacing: 0.03em`; `font-size: min(10.3vw, 11.1cqw, 198px)`, since the line is `9em` wide and `11.1cqw` keeps it clear of a visible scrollbar), `aria-hidden`. This follows the profile cover, which also sets the name in `Phudu` `[print]`. The three-line logo wordmark would be over `1200px` tall at this width.
+- **Tablet, `768`–`1023px`:** two cells in a row.
 - **Phone:** cells stack; the name runs on three lines at `22.5vw`.
-- **Graphic:** `half-logo.svg` in `--cobalt-300` at the right edge behind the cells, as on the envelope and folder `[print]` (office set pp. 28 and 30).
-- **Motion:** 1 on the cell rules, 2 on the large name.
+- **Graphic:** `half-logo.svg` in `--cobalt-300` at the right edge behind the cells, as on the envelope and folder `[print]` (office set pp. 28 and 30). Shown at `40%` opacity because ivory text crosses it: `4.6:1`, against `2.9:1` when solid.
+- **Motion:** 1 on the cell rules, 2 on the large name. The name has its own trigger, so it unfolds when it comes into view.
 
 ### 7.1 Trang chủ (`/vi`)
 

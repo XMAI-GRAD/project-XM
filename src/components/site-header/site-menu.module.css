@@ -1,0 +1,256 @@
+/* The Menu pill and the full-screen menu it opens (DESIGN 7.0; the contents page of the
+   brand profile). Ivory ground, cobalt type. The menu can sit inside a cobalt header, so
+   its type roles and focus rings are pinned to cobalt here. */
+
+/* Pill: 44px tall, outline. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--cobalt-500);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cobalt-700);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: none;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trigger {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+}
+@media (hover: hover) {
+  .trigger:hover {
+    background: var(--cobalt-500);
+    color: var(--ivory);
+  }
+}
+:global([data-theme="cobalt"]) .trigger {
+  border-color: var(--ivory);
+  color: var(--ivory);
+}
+@media (hover: hover) {
+  :global([data-theme="cobalt"]) .trigger:hover {
+    background: var(--ivory);
+    color: var(--cobalt-700);
+  }
+}
+
+/* Dialog: the whole screen. Its own display is left to the browser so it stays hidden
+   while closed. */
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding-block: 0;
+  padding-inline: max(
+    var(--grid-margin),
+    calc((100% - 1920px) / 2 + var(--grid-margin))
+  );
+  background: var(--ivory);
+  color: var(--cobalt-700);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu.menu :focus-visible {
+  outline-color: var(--cobalt-700);
+}
+/* A cobalt header turns the type roles ivory; here they stay cobalt on ivory. */
+.menu.menu :global(.type-headline) {
+  color: var(--cobalt-500);
+}
+.menu.menu :global(.type-kicker) {
+  color: var(--cobalt-700);
+}
+
+/* Top row: logo at left, close at right. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+.logo {
+  display: block;
+  flex: none;
+  color: var(--cobalt-500);
+}
+.logoCompact,
+.logoSymbol {
+  display: block;
+  flex: none;
+}
+.logoCompact {
+  height: 40px;
+  width: calc(40px * 152.87 / 58.63);
+}
+.logoSymbol {
+  display: none;
+  height: 36px;
+  width: calc(36px * 44.41 / 41.87);
+}
+@media (max-width: 639.98px) {
+  .logoCompact {
+    display: none;
+  }
+  .logoSymbol {
+    display: block;
+  }
+}
+
+/* 44px round close, outlined in cobalt-500. */
+.close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--cobalt-500);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cobalt-700);
+  cursor: pointer;
+}
+.close svg {
+  width: 18px;
+  height: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .close {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+}
+@media (hover: hover) {
+  .close:hover {
+    background: var(--cobalt-500);
+    color: var(--ivory);
+  }
+}
+
+/* Links: one row each. The rule above a row is a grid line, drawn by the motion. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  position: relative;
+}
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--cobalt-line);
+  transform-origin: left center;
+}
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 44px;
+  /* Phone: each link steps 6vw in from the one above. */
+  padding-left: calc(var(--i, 0) * 6vw);
+  color: inherit;
+  text-decoration: none;
+}
+.link:hover .label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+.diamond {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  fill: var(--vermilion-500);
+}
+.label {
+  display: block;
+}
+
+/* Contacts and channels, in the last row. */
+.details {
+  display: grid;
+  gap: 24px;
+  padding-block: 48px 64px;
+}
+.address {
+  display: grid;
+  gap: 12px;
+  font-style: normal;
+}
+.contact {
+  display: grid;
+  justify-items: start;
+}
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+.channels {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.channels li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.plain {
+  color: inherit;
+}
+.designation {
+  margin: 0;
+  align-self: end;
+}
+
+/* Desktop: a 12-column grid. Each row's link starts one column further right. */
+@media (min-width: 768px) {
+  .row {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+  .row .rule {
+    grid-column: 1 / -1;
+  }
+  .link {
+    grid-column-end: -1;
+    padding-left: 0;
+  }
+  .details {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+  /* The longest address needs five or six of the columns below 1024px. */
+  .address {
+    grid-column: 1 / span 6;
+  }
+  .channels {
+    grid-column: 7 / span 3;
+  }
+  .designation {
+    grid-column: 10 / span 3;
+  }
+}

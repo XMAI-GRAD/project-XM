@@ -318,6 +318,10 @@ test("roof and base each travel half of the gap", () => {
 **For the tasks that use these parts:**
 
 - `SectionMotion`: the attributes work on any element inside it, or straight on a generated drawing. `data-roll` goes on a parent of `Odometer`. Never nest one `SectionMotion` in another.
+- `SectionMotion` starts when the **top** of its element is `78%` down the screen, and everything inside it plays then. In a section taller than the screen the lower parts would play before they are visible. Give such a section two or more `SectionMotion as="div"` side by side, each around the parts that are seen together (Tasks 8 to 14). The footer does this for its large name.
+- A `data-unfold` line starts below its own box, so near the end of the page it makes the page longer while it moves. Put `overflow: clip` on the section to stop that.
+- `smooth-scroll.tsx` recalculates every ScrollTrigger after a page change and whenever the page height changes. Sections don't need their own refresh.
+- Put `data-header="ivory"` or `"cobalt"` on the section itself. Any other value gets the ivory header, except the old `"dark"`, which gets cobalt.
 - `unfold` and `data-unfold`: static text only, with no link or client component inside, because undoing the split rewrites the heading's HTML. A timeline plays once; make a new one to play it again (Task 4's menu), inside a `gsap.context` that can be reverted.
 - `data-shutter`, `data-open`, `data-wave` and `data-roll` act on a whole drawing. To move one layer of a drawing (Tasks 10 and 13), select `[data-layer="…"]` in the section's own motion code.
 - `data-shutter` moves only the roof and base. If the drawing has something between them (`people` in Task 14), hide that layer in the section's motion code until the halves part. In Task 13 the wave already does this, because the matrix and mandala start at scale 0.
@@ -343,7 +347,7 @@ test("roof and base each travel half of the gap", () => {
   - The logo stays inside `[data-header-logo]` and keeps its size while the page scrolls. Task 6 measures the `[data-letter]` and `[data-tier]` paths of the logo that is on screen; the other one is hidden with `display: none`.
   - `--header-h` keeps its name and value, because every page clears the header with it.
 
-- [ ] **Step 1: Write the failing tests.** **Output:** the test files.
+- [x] **Step 1: Write the failing tests.** **Output:** the test files.
 
 ```ts
 test("the header takes the ground of the section under it", () => {
@@ -371,12 +375,12 @@ test("a group keeps its total when only five rows show", () => {
 });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`. **Output:** "Cannot find module" and `undefined !== 8`.
-- [ ] **Step 3: Implement both**, then run the tests. **Output:** all passing.
-- [ ] **Step 4: Rebuild the header** from DESIGN.md 7.0. Filled with the section's ground, `1px` rule below, colors switch in `0.2s`. A `◆` drawn as SVG before the current page's number. Below 1280 px the email goes first, then the links; below 640 px the logo is `LogoSymbolArt`, with a search button and the Menu pill. The logo link's accessible name is `nav.logo`. **Output:** the diff.
-- [ ] **Step 5: Rebuild the search panel.** Keep the combobox behavior. Add the total in each group's kicker, "Xem tất cả" to show the rest of the group in place, the five fields as shortcuts before typing and with no result, and full screen on a phone. **Output:** the diff.
-- [ ] **Step 6: Rebuild the menu** as an ivory `<dialog>`: links in `type-headline`, each starting one column further right, then contacts and channels. Primitives 1 and 2 to open, `0.2s` to close. Keep the focus and Lenis handling. **Output:** the diff.
-- [ ] **Step 7: Finish.** Also scroll all four legacy pages from top to bottom and confirm the header is readable everywhere. Commit: `feat(shell): rebuild the header, search and menu`
+- [x] **Step 2: Run** `pnpm test`. **Output:** "Cannot find module" and `undefined !== 8`.
+- [x] **Step 3: Implement both**, then run the tests. **Output:** all passing.
+- [x] **Step 4: Rebuild the header** from DESIGN.md 7.0. Filled with the section's ground, `1px` rule below, colors switch in `0.2s`. A `◆` drawn as SVG before the current page's number. Below 1280 px the email goes first, then the links; below 640 px the logo is `LogoSymbolArt`, with a search button and the Menu pill. The logo link's accessible name is `nav.logo`. **Output:** the diff.
+- [x] **Step 5: Rebuild the search panel.** Keep the combobox behavior. Add the total in each group's kicker, "Xem tất cả" to show the rest of the group in place, the five fields as shortcuts before typing and with no result, and full screen on a phone. **Output:** the diff.
+- [x] **Step 6: Rebuild the menu** as an ivory `<dialog>`: links in `type-headline`, each starting one column further right, then contacts and channels. Primitives 1 and 2 to open, `0.2s` to close. Keep the focus and Lenis handling. **Output:** the diff.
+- [x] **Step 7: Finish.** Also scroll all four legacy pages from top to bottom and confirm the header is readable everywhere. Commit: `feat(shell): rebuild the header, search and menu`
 
 ---
 
@@ -393,12 +397,14 @@ test("a group keeps its total when only five rows show", () => {
 - Consumes: `SectionMotion` (`as="footer"`), `LogoCompactArt`, `HalfLogoArt`.
 - Produces: `SiteFooter({ lang })`, unchanged for its callers, marked `data-header="cobalt"`.
 
-- [ ] **Step 1: Rebuild the footer** from DESIGN.md 7.0: four cells divided by `--cobalt-300` rules, credits, `HalfLogoArt` flush with the **right** edge behind the cells, then the name in Phudu 600 at `min(10.3vw, 198px)` on one line, `aria-hidden`, and on three lines at `22.5vw` on a phone. The logo is all ivory: set `fill` on its paths in CSS. Channels without a URL are plain text. "UNESCO City of Design" is live text beside the logo. **Output:** the diff.
-- [ ] **Step 2: Finish.** Check the footer on Home and on one legacy page. This is the first real use of `SectionMotion`: on Home, check that it plays once after the opening, with Lenis on, and that it also plays after a jump to the footer by keyboard. There is no unit test: this task has no logic. Commit: `feat(shell): rebuild the footer`
+- [x] **Step 1: Rebuild the footer** from DESIGN.md 7.0: four cells divided by `--cobalt-300` rules, credits, `HalfLogoArt` flush with the **right** edge behind the cells, then the name in Phudu 600 at `min(10.3vw, 198px)` on one line, `aria-hidden`, and on three lines at `22.5vw` on a phone. The logo is all ivory: set `fill` on its paths in CSS. Channels without a URL are plain text. "UNESCO City of Design" is live text beside the logo. **Output:** the diff.
+- [x] **Step 2: Finish.** Check the footer on Home and on one legacy page. This is the first real use of `SectionMotion`: on Home, check that it plays once after the opening, with Lenis on, and that it also plays after a jump to the footer by keyboard. There is no unit test: this task has no logic. Commit: `feat(shell): rebuild the footer`
 
 ---
 
 ### Task 6: Opening
+
+> Since Task 4, the old opening stands still: it looks for `data-brand-letter` in the header, and the new logo has `data-letter`. It also leaves `data-opening-phase` unset, and the logo link from another page stops at the opening instead of going past it. This task brings all three back. Check them with the page change code in `smooth-scroll.tsx`, which has not run with a moving opening and the new header together: compare a fresh load with arriving from another page, and go back to Home from another page.
 
 **Files:**
 

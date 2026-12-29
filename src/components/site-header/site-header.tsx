@@ -1,89 +1,68 @@
-import Link from "next/link";
 import { getPage } from "@/content";
-import { Logo } from "@/features/home/art";
+import { LogoCompactArt } from "@/components/brand/art/logo-compact";
+import { LogoSymbolArt } from "@/components/brand/art/logo-symbol";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { BrandLink } from "./brand-link";
+import { HeaderNav } from "./header-nav";
 import { HeaderShell } from "./header-shell";
-import { navItems, type NavKey } from "./nav";
+import { navItems } from "./nav";
 import { searchIndex } from "./search-index";
-import { SearchPill, type SearchLabels } from "./search-pill";
+import { SearchPill } from "./search-pill";
 import { SiteMenu } from "./site-menu";
 import s from "./site-header.module.css";
 
 /**
- * The fixed v2 header (SPEC Part 1, Sitemap): logo and quick-contact email, the search
- * pill, the five numbered links and the Menu pill. The logo sits absolutely in the bar
- * so the Home opening can measure where its wordmark lands (opening-motion.tsx).
- * Narrow screens fold the email, then the links, then search into the menu.
+ * The fixed v2 header (DESIGN 7.0): the logo first, then the email beside it, the search,
+ * the four numbered links, and the Menu. The logo is the compact mark, or the symbol
+ * below 640px. The email folds away below 1280px, the links below 1100px, and below 768px
+ * the search is a button. The Home opening measures the logo (opening-motion.tsx).
  */
-export function SiteHeader({
-  lang,
-  id,
-  current,
-}: {
-  lang: Locale;
-  /** Home gives it `home-entry-<lang>`, the target of the logo's "back to the page". */
-  id?: string;
-  current?: NavKey;
-}) {
-  const { nav, search, home } = getDictionary(lang);
+export function SiteHeader({ lang, id }: { lang: Locale; id?: string }) {
+  const { nav, search } = getDictionary(lang);
   const site = getPage("site");
   const items = navItems(lang, nav);
-  const entries = searchIndex(lang);
-  const searchLabels: SearchLabels = {
-    label: search.label,
-    placeholder: search.placeholder,
-    results: search.results,
-    none: search.none,
-    count: search.count,
-    sample: search.sample,
-    groups: {
-      space: search.space,
-      field: search.field,
-      project: search.project,
-    },
-  };
 
   return (
     <HeaderShell id={id} className={s.header}>
       <BrandLink
         href={`/${lang}#home-entry-${lang}`}
         className={s.logo}
-        aria-label={`${site.brand} — ${home.backToHeader}`}
+        aria-label={nav.logo}
         data-header-logo
       >
-        <Logo />
+        <LogoCompactArt className={s.logoCompact} />
+        <LogoSymbolArt className={s.logoSymbol} />
       </BrandLink>
-      <div className={s.bar}>
-        <a
-          href={`mailto:${site.email}`}
-          className={s.email}
-          aria-label={`${nav.contactEmail}: ${site.email}`}
-        >
-          {site.email}
-        </a>
-        <SearchPill
-          labels={searchLabels}
-          entries={entries}
-          className={s.headerSearch}
-        />
-        <nav aria-label={nav.label} className={s.nav}>
-          <ol>
-            {items.map((item) => (
-              <li key={item.key}>
-                <Link
-                  href={item.href}
-                  className={s.navLink}
-                  aria-current={item.key === current ? "page" : undefined}
-                >
-                  <span className={s.navNumber}>{item.number}</span>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <a
+        href={`mailto:${site.email}`}
+        className={s.email}
+        aria-label={`${nav.contactEmail}: ${site.email}`}
+      >
+        {site.email}
+      </a>
+      <SearchPill
+        labels={{
+          label: search.label,
+          placeholder: search.placeholder,
+          results: search.results,
+          none: search.none,
+          count: search.count,
+          sample: search.sample,
+          open: search.open,
+          close: search.close,
+          seeAll: search.seeAll,
+          groups: {
+            space: search.space,
+            field: search.field,
+            project: search.project,
+          },
+        }}
+        entries={searchIndex(lang)}
+        className={s.search}
+      />
+      <HeaderNav items={items} label={nav.label} />
+      <div className={s.menuSlot}>
         <SiteMenu
           items={items}
           labels={{
@@ -91,36 +70,13 @@ export function SiteHeader({
             open: nav.openMenu,
             close: nav.closeMenu,
             title: nav.menuLabel,
+            logo: nav.logo,
           }}
-          aside={
-            <>
-              <SearchPill
-                labels={searchLabels}
-                entries={entries}
-                className={s.menuSearch}
-              />
-              <address className={s.menuContacts}>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-                {site.contacts.items.map((unit) => (
-                  <p key={unit.email}>
-                    <span>{unit.name}</span>
-                    <a href={`mailto:${unit.email}`}>{unit.email}</a>
-                  </p>
-                ))}
-              </address>
-              <ul className={s.menuChannels}>
-                {site.channels.items.map((channel) => (
-                  <li key={channel.name}>
-                    {channel.url ? (
-                      <a href={channel.url}>{channel.name}</a>
-                    ) : (
-                      channel.name
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </>
-          }
+          homeHref={`/${lang}#home-entry-${lang}`}
+          email={site.email}
+          designation={site.designation}
+          contacts={site.contacts.items}
+          channels={site.channels.items}
         />
       </div>
     </HeaderShell>

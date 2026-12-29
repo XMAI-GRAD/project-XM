@@ -47,8 +47,8 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email goes first, then the links fold into Menu. On a phone: logo, search button, Menu.
-- **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email hides, and below 1100 px the links fold into Menu. On a phone: logo, search button, Menu.
+- **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails, the social channels and the UNESCO designation. It has no search; the header has it. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and **HANOI CREATIVE CITY** across the full width (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
 - **Removed from v1:** `/[lang]/explore/*`, `/maps`, `/events`, `/join` and `/about`, with no redirects. `/en/*` no longer exists. Accounts and login are not yet specified for v2 (Open below).
