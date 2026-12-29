@@ -890,6 +890,8 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.3 Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)
 
+The page now has the brand artwork, colors and type weights in its original layout and motion (issue #161). The layout below is an alternative that is not built.
+
 **Opener** — ivory. Title from `fields.yaml`. Below it, `scenes/fields-row.svg` in field order `01`–`05`. Each roof is a link to its field. The `people-scenes` photo closes the opener. Phone: five rows with roof and name.
 
 **Part A, five fields** — ivory, L5
@@ -986,7 +988,7 @@ Copy never goes in a component, so these keys must exist before the page that us
 
 ## 9. Legacy pages
 
-Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
+Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
 
 - the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
 - Phudu at 800 and 900, down to subheadings;
