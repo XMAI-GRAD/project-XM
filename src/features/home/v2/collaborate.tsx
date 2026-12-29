@@ -1,50 +1,62 @@
 import Link from "next/link";
+import { CollaborateArt } from "@/components/brand/art/collaborate";
+import w from "@/components/brand/wipe.module.css";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { SectionMotion } from "../motion/section-motion";
 import { CollaborateMotion } from "./collaborate-motion";
 import s from "./collaborate.module.css";
 
 /**
- * Home section 9 (plan: Home 9): the closing call (the "The Dots" LET'S WORK TOGETHER)
- * on a mauve panel, the title in Phudu 900 with each line rising from a clip, and the
- * three collaboration flows as links in place of the email field. Each link opens its
- * flow on Hợp tác & Liên hệ (`?luong=1|2|3`).
+ * Home section 9 (DESIGN.md 7.1, section 9; print: QC p. 4): the closing call. The title
+ * and the three collaboration flows sit beside the drawing on ivory. Each flow opens
+ * its form on Hợp tác & Liên hệ (`?luong=1|2|3`).
  */
 export function Collaborate({ lang }: { lang: Locale }) {
   const { collaborate: copy } = getPage("home");
   const { flows } = getPage("collaborate");
   const { home } = getDictionary(lang);
   return (
-    <CollaborateMotion className={s.collaborate}>
-      <div className={s.panel}>
-        <p className={s.lead}>{copy.lead}</p>
-        <h2 className={s.title}>
-          {copy.title.split(" ").map((word, i) => (
-            <span key={i} className={s.clip}>
-              <span className={s.line} data-line>
-                {word}
-              </span>
-            </span>
-          ))}
-        </h2>
-        <ul className={s.flows} aria-label={home.collaborateFlows}>
-          {flows.map((flow) => (
-            <li key={flow.slug}>
-              <Link
-                href={`/${lang}/hop-tac-lien-he?luong=${Number(flow.code)}`}
-                className={s.flow}
-              >
-                <span className={s.code}>{flow.code}</span>
-                <span className={s.flowTitle}>{flow.title}</span>
-                <span className={s.arrow} aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <section className={s.collaborate} data-header="ivory">
+      <div className={`columns ${s.grid}`}>
+        <SectionMotion as="div" className={s.text}>
+          <span className={s.rule} data-rule aria-hidden="true" />
+          <p className={`type-kicker ${s.lead}`} data-text>
+            {copy.lead}
+          </p>
+          <h2 className={`type-headline ${s.title}`} data-unfold>
+            {copy.title}
+          </h2>
+          <ul className={s.flows} aria-label={home.collaborateFlows}>
+            {flows.map((flow) => (
+              <li key={flow.slug}>
+                <span className={s.rule} data-rule aria-hidden="true" />
+                <Link
+                  href={`/${lang}/hop-tac-lien-he?luong=${Number(flow.code)}`}
+                  className={`${w.wipe} ${s.flow}`}
+                >
+                  <span className={w.fill} />
+                  <span className={`type-kicker ${s.code}`} data-text>
+                    {flow.code}
+                  </span>
+                  <span
+                    className={`type-subheading ${s.flowTitle}`}
+                    data-unfold
+                  >
+                    {flow.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </SectionMotion>
+        <SectionMotion as="div" className={s.picture}>
+          <CollaborateMotion>
+            <CollaborateArt className={s.art} data-shutter />
+          </CollaborateMotion>
+        </SectionMotion>
       </div>
-    </CollaborateMotion>
+    </section>
   );
 }
