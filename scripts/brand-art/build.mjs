@@ -75,6 +75,17 @@ function dropLayers(svg, prefix) {
   }
 }
 
+// Moves one layer behind all others, where the set's file stacks it differently from print.
+function sendToBack(svg, layer) {
+  const group = new RegExp(`<g\\b[^>]*data-layer="${layer}"[^>]*>.*?</g>`, "s");
+  const hit = group.exec(svg);
+  if (!hit || /<g\b/.test(hit[0].slice(2)))
+    throw new Error(`no flat layer ${layer}`);
+  return svg
+    .replace(hit[0], "")
+    .replace(/<svg\b[^>]*>/, (root) => root + hit[0]);
+}
+
 // Logo paths carry data-tagline or data-letter/data-tier so the header and
 // wordmark can animate single letters. Indices are checked by path count.
 function logoAttrs(name, i) {
@@ -148,7 +159,11 @@ function convert(entry) {
   const viewBox = root && /viewBox="([^"]+)"/.exec(root[1]);
   if (!viewBox) throw new Error(`${file}: no viewBox`);
 
-  let body = svg.slice(root.index + root[0].length, svg.lastIndexOf("</svg>"));
+  const stacked = entry.back ? sendToBack(svg, entry.back) : svg;
+  let body = stacked.slice(
+    root.index + root[0].length,
+    stacked.lastIndexOf("</svg>"),
+  );
   body = body.replace(/\sid="[^"]*"/g, "").replace(/\sxmlns="[^"]*"/g, "");
   if (/<!--|<\?|<!\[CDATA|<style|<text|<defs/.test(body))
     throw new Error(`${file}: unsupported markup`);

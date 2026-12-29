@@ -11,7 +11,8 @@ export const entries = [
   { src: "scenes/figures.svg", name: "figures" },
   { src: "scenes/milestones.svg", name: "milestones", dropLayers: "badge-" },
   { src: "scenes/network-wide.svg", name: "network-wide" },
-  { src: "scenes/network-tall.svg", name: "network-tall" },
+  // Print (QC p. 1) has the lower matrix behind the base.
+  { src: "scenes/network-tall.svg", name: "network-tall", back: "matrix-2" },
   { src: "scenes/ticket-cobalt.svg", name: "ticket-cobalt" },
   { src: "scenes/ticket-vermilion.svg", name: "ticket-vermilion" },
   { src: "scenes/collaborate.svg", name: "collaborate" },
