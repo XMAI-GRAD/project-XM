@@ -22,7 +22,7 @@ export function ProjectsPage({ lang }: { lang: Locale }) {
 
   return (
     <article className={s.page} data-brand-page="">
-      <Opener lang={lang} className={s.opener} />
+      <Opener />
 
       <Suspense
         fallback={<ProjectsView {...view} field={null} status={null} />}
