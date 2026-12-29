@@ -45,5 +45,5 @@ legal:
     - Thành viên Mạng lưới Thành phố Sáng tạo UNESCO – Lĩnh vực Thiết kế (từ 2019)
 
 credits: © 2026 Hanoi Creative City.
-# The team's signature beside the credits, kept from v1.
+# The team's signature, kept from v1. In the HTML but hidden (display: none).
 madeBy: Made with sacrifice by Minh, Son, Tu

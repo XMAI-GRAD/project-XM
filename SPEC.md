@@ -123,7 +123,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Column 2, specialist contacts:** Ban Điều phối Mạng lưới (`mangluoi@`), Ban Dịch vụ Không gian (`khonggian@`), Hợp tác Quốc tế (`hoptac@`), all at `hanoicreativecity.com`.
 - **Column 3, official channels:** Facebook · Instagram · YouTube · LinkedIn. A channel without a URL yet shows as plain text.
 - **Column 4, legal:** the supervisory body, Sở Văn hóa và Thể thao TP. Hà Nội · Member of the UNESCO Creative Cities Network, Design (since 2019).
-- **Credits:** "© 2026 Hanoi Creative City." and the team's signature line, kept from v1.
+- **Credits:** "© 2026 Hanoi Creative City." The team's signature line, kept from v1, is in the HTML but hidden (`display: none`).
 - **HANOI CREATIVE CITY** across the full width (decorative, hidden from assistive technology).
 
 Supporting routes: a Vietnamese 404 for unknown paths and slugs.

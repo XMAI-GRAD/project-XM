@@ -120,7 +120,8 @@ export function SiteFooter({ lang }: { lang: Locale }) {
           <span className={s.rule} data-rule aria-hidden="true" />
           <div className={s.credits}>
             <p className="type-body">{site.credits}</p>
-            <p className="type-body">{site.madeBy}</p>
+            {/* Kept in the HTML, not shown: the client's brief has no signature. */}
+            <p className="type-body hidden">{site.madeBy}</p>
           </div>
         </div>
       </SectionMotion>
