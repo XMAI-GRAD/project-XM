@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const dirs = [
+  "src/features/about/",
   "src/features/home/",
   "src/features/home/v2/",
   "src/components/brand/",
@@ -57,12 +58,13 @@ const offendersIn = (file: string) => {
   return found;
 };
 
-test("Home and the shell use nothing from the old design", () => {
+test("Home, Giới thiệu and the shell use nothing from the old design", () => {
   const offenders = scanned.flatMap(offendersIn);
   assert.deepEqual(offenders, []);
 });
 
 test("the scan reads the files it should", () => {
+  assert.ok(scanned.includes("src/features/about/about-page.tsx"));
   assert.ok(scanned.includes("src/features/home/home.module.css"));
   assert.ok(scanned.includes("src/features/home/v2/hero.tsx"));
   assert.ok(scanned.includes("src/components/site-header/site-header.tsx"));

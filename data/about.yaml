@@ -1,6 +1,9 @@
 # Giới thiệu (SPEC Part 1, Screens → Giới thiệu). Source: the brief, page 3.
 
-heading: Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO
+heading: |-
+  Hà Nội gia nhập hệ thống
+  Thành phố Sáng tạo
+  của UNESCO
 
 # The brief asks for the article at hanoicreativecity.com/gioi-thieu-2. Until its final
 # text is supplied, these are v1's paragraphs condensed from that same article.
@@ -9,7 +12,7 @@ intro:
   - Năm 1999, UNESCO vinh danh Hà Nội là Thành phố vì Hòa bình. Hai mươi năm sau, thành phố chọn đặt thiết kế sáng tạo vào trung tâm của phát triển bền vững, với mục tiêu trở thành một trung tâm sáng tạo hàng đầu Đông Nam Á.
   - Là thành viên Mạng lưới Thành phố Sáng tạo UNESCO, Hà Nội hợp tác với Berlin, Seoul, Kobe, Singapore và nhiều thành phố khác, dùng thiết kế để gìn giữ di sản, giải các bài toán đô thị và khuyến khích người trẻ theo đuổi thiết kế, đổi mới.
 
-founding: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội thành lập theo Quyết định số 5067/QĐ-UBND ngày 27/9/2024 của Ủy ban nhân dân Thành phố Hà Nội, chính thức hoạt động từ tháng 12/2024, đặt trong khuôn viên Bảo tàng Hà Nội.
+founding: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội thành lập theo Quyết định số {b:5067/QĐ-UBND} ngày {b:27/9/2024} của Ủy ban nhân dân Thành phố Hà Nội, chính thức hoạt động từ tháng 12/2024, đặt trong khuôn viên Bảo tàng Hà Nội.
 
 timeline:
   title: Mốc thời gian

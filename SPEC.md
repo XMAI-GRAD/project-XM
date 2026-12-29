@@ -33,7 +33,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
 - **Design:** the designer's final brand set (brand profile, office set, posters, official palette) replaces every older drawing, color and type size. [`DESIGN.md`](DESIGN.md) turns it into tokens, layouts, components and motion. There are no web comps. Use only the designer's material: if something has no source, leave it out and ask.
-- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Pages 02–04 and Giới thiệu keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
+- **Rollout:** the shell (header, search, menu, footer), Home and Giới thiệu use the final brand set. Pages 02–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
@@ -55,7 +55,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 ### Screens
 
-Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The layouts for the other screens are in Sections 7.2–7.6, not built yet; those screens follow the v2 plan until they are rebuilt.
+Each screen lists its sections in order. Home and Giới thiệu follow `DESIGN.md`, Sections 7.1–7.2. Sections 7.3–7.6 describe the remaining layouts. Those screens follow the v2 plan until they are rebuilt.
 
 **Home (`/vi`)**
 
@@ -76,9 +76,10 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 
-- **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
-- **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
-- **"Triết lý 5 Nếp Mái Hà Nội":** five roof shapes from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội), each tied to one of the five fields. Decided 2026-12-29, not yet built: a text list with no drawings until the designer supplies all five.
+- **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO" beside the pastel mandala. The first paragraph is visible. A native "Xem thêm" disclosure holds the rest of the introduction (the hanoicreativecity.com/gioi-thieu-2 article, final text pending).
+- **Founding:** the full statement beside the Hanoi Museum halftone on cobalt, with the decision number and date emphasized.
+- **Timeline:** six ruled rows with rolling years, 2019–2025. The 2022 entry includes "Nghị quyết 09-NQ/TU".
+- **"Triết lý 5 Nếp Mái Hà Nội":** five roofs from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội). Each row shows its paired field's name and glyph. From 768px, pointing at, focusing or choosing a row changes the field poster. Phones show the list alone. The five individual roof drawings await the complete set.
 - **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Catalogue, 36 pages, PDF; Brand Profile, 28 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
 - **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
 
@@ -273,7 +274,7 @@ network.figures: … // exactly three, one per cap
 **Build check.** `src/content/` validates all YAML when it loads, so **a bad edit fails the build on the Vercel preview, not on prod.** The build fails when any of these happens:
 
 - a slug is duplicated within its file, or a field `code` isn't unique;
-- a `fields` entry isn't a field slug;
+- a `fields` entry isn't a field slug, or the five roofs and fields do not pair one to one;
 - `featured` positions aren't exactly 1, 2 and 3;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - any text is empty (an optional field is left out, not left blank);
@@ -327,7 +328,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 #### Legacy tokens
 
-Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
+Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
 `navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
 

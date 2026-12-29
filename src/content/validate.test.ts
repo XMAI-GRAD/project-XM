@@ -152,6 +152,21 @@ test("unknown status, kind and roof fail", () => {
   );
 });
 
+test("each roof needs a distinct field even when the lists are reordered", () => {
+  assert.deepEqual(
+    errorsAfter((c) => c.fields.items.reverse()),
+    [],
+  );
+  caught(
+    errorsAfter((c) => c.fields.items.pop()),
+    /fields\.items: needs exactly 5 fields/,
+  );
+  caught(
+    errorsAfter((c) => (c.fields.items[1].roof = c.fields.items[0].roof)),
+    /fields: duplicate roof/,
+  );
+});
+
 test("missing files fail when files are checked", () => {
   const c = load();
   c.about.downloads[0].file = "/downloads/brand-catalogue.pdf";

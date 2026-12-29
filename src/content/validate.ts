@@ -174,6 +174,10 @@ export function validateContent(
   exactly("home.network.figures", network.figures, 3, "figures");
   exactly("home.functions.items", functions.items, 3, "functions");
 
+  // Unique, known roof keys on both sides give every row exactly one poster.
+  exactly("about.roofs.items", c.about.roofs.items, roofs.length, "roofs");
+  exactly("fields.items", fields, roofs.length, "fields");
+
   // Media
   file("media.video", c.media.video.src);
   photo("media.video poster", c.media.video.poster);
