@@ -678,6 +678,8 @@ test("a badge without entries is left out", () => {
 
 ### Task 12: Network
 
+> **As built:** the entrance starts when the middle of the scene reaches 78% of the screen, because on a phone the flight would otherwise run off it. On the phone drawing the lower matrix sits behind the base, as in print; `build.mjs` moves it there, and `art.test.ts` checks it.
+
 **Files:**
 
 - Modify: `src/features/home/v2/teaser.tsx`, `teaser-motion.tsx`, `teaser.module.css`
@@ -689,7 +691,7 @@ test("a badge without entries is left out", () => {
 - Consumes: `NetworkWideArt`, `NetworkTallArt`, `MandalaVividArt`, `unfold`, `home.pauseMotion`.
 - Produces: `Teaser({ lang })` with `id="mang-luoi"`; `interface Dot { x: number; y: number; size: number; color: string }`; `mandalaFlight(targets: readonly Dot[], mandala: readonly Dot[]): { starts: number[]; rest: number[] }`. `starts[i]` is the mandala diamond that becomes target `i`; `rest` are the ones left over.
 
-- [ ] **Step 1: Write the failing test.** **Output:** `mandala-flight.test.ts`.
+- [x] **Step 1: Write the failing test.** **Output:** `mandala-flight.test.ts`.
 
 ```ts
 const colors = ["cobalt", "jade", "cyan", "amber", "vermilion"];
@@ -719,15 +721,17 @@ for (const [name, targets, left] of [
   });
 ```
 
-- [ ] **Step 2: Run** `pnpm test`, implement it, run it again. For each target, take the nearest unused mandala diamond of its color. **Output:** the failure, then the pass.
-- [ ] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 7: headline in columns 1–4, the wide drawing in 5–12; the tall one on a phone. Both are in the HTML and CSS shows one; a hidden drawing never loads its photo. `scroll-margin-top` is the header height. **Output:** the diff.
-- [ ] **Step 4: Build the entrance.** The printed drawing is the real content. Its nodes and matrix diamonds are tweened **from** the mandala's positions, so it always ends exactly on the print. The leftover mandala diamonds shrink to nothing. Then the links draw and the people fade in, `1.2s` in total, once. `MandalaVividArt` is hidden until the script needs it, so without script only the printed drawing shows. **Output:** the diff.
-- [ ] **Step 5: Build the drift.** One shared movement of up to `6px` for the `nodes` and `links` layers together, so a link never comes loose; `6–9s`. Stops on hover, off screen, in a hidden tab and with the pause button. A node grows to `1.25×` on hover. **Output:** the diff.
-- [ ] **Step 6: Finish.** Also check: open `/vi#mang-luoi` directly, and follow the hero button; both land with the headline below the header. Compare the end state with the print at 1920. Commit: `feat(home): rebuild the network with the printed scene`
+- [x] **Step 2: Run** `pnpm test`, implement it, run it again. For each target, take the nearest unused mandala diamond of its color. **Output:** the failure, then the pass.
+- [x] **Step 3: Rebuild the section** from DESIGN.md 7.1, section 7: headline in columns 1–4, the wide drawing in 5–12; the tall one on a phone. Both are in the HTML and CSS shows one; a hidden drawing never loads its photo. `scroll-margin-top` is the header height. **Output:** the diff.
+- [x] **Step 4: Build the entrance.** The printed drawing is the real content. Its nodes and matrix diamonds are tweened **from** the mandala's positions, so it always ends exactly on the print. The leftover mandala diamonds shrink to nothing. Then the links draw and the people fade in, `1.2s` in total, once. `MandalaVividArt` is hidden until the script needs it, so without script only the printed drawing shows. **Output:** the diff.
+- [x] **Step 5: Build the drift.** One shared movement of up to `6px` for the `nodes` and `links` layers together, so a link never comes loose; `6–9s`. Stops on hover, off screen, in a hidden tab and with the pause button. A node grows to `1.25×` on hover. **Output:** the diff.
+- [x] **Step 6: Finish.** Also check: open `/vi#mang-luoi` directly, and follow the hero button; both land with the headline below the header. Compare the end state with the print at 1920. Commit: `feat(home): rebuild the network with the printed scene`
 
 ---
 
 ### Task 13: Talks
+
+> **As built:** `talks-motion.tsx` is new. It waves the matrix and scales the mandala as one shape, which `data-wave` cannot do.
 
 **Files:**
 
@@ -738,13 +742,15 @@ for (const [name, targets, left] of [
 - Consumes: `TicketCobaltArt`, `TicketVermilionArt`, `SectionMotion`, `getMedia().talks`.
 - Produces: `Talks({ lang })` with `data-header="cobalt"`.
 
-- [ ] **Step 1: Rebuild the section** from DESIGN.md 7.1, section 8. Tickets alternate cobalt and vermilion by index. The drawing is the upper half; the lower half is HTML on ivory: kind, title, a rule, then `Sắp có`, or a link "Xem bản ghi" when `recording` exists. Leave the video out. No number, date, gate, price or barcode: the site has none. **Output:** the diff.
-- [ ] **Step 2: Motion.** Each ticket opens once. The matrix uses the diamond wave; the mandala scales in as one shape, to stay under 120 moving diamonds. **Output:** the diff.
-- [ ] **Step 3: Finish.** Also add a temporary third talk with a recording to `media.yaml`, take a screenshot, and remove it: the row must wrap and the link must have an ivory focus ring only where it sits on cobalt. No unit test: there is no logic. Commit: `feat(home): rebuild the talks as printed tickets`
+- [x] **Step 1: Rebuild the section** from DESIGN.md 7.1, section 8. Tickets alternate cobalt and vermilion by index. The drawing is the upper half; the lower half is HTML on ivory: kind, title, a rule, then `Sắp có`, or a link "Xem bản ghi" when `recording` exists. Leave the video out. No number, date, gate, price or barcode: the site has none. **Output:** the diff.
+- [x] **Step 2: Motion.** Each ticket opens once. The matrix uses the diamond wave; the mandala scales in as one shape, to stay under 120 moving diamonds. **Output:** the diff.
+- [x] **Step 3: Finish.** Also add a temporary third talk with a recording to `media.yaml`, take a screenshot, and remove it: the row must wrap and the link must have an ivory focus ring only where it sits on cobalt. No unit test: there is no logic. Commit: `feat(home): rebuild the talks as printed tickets`
 
 ---
 
 ### Task 14: Collaborate
+
+> **As built:** `collaborate-motion.tsx` stays, with new content. It keeps the people and the matrices hidden until the halves part, which `data-shutter` cannot do.
 
 **Files:**
 
@@ -756,8 +762,8 @@ for (const [name, targets, left] of [
 - Consumes: `CollaborateArt`, `SectionMotion`, `wipe.module.css`, `home.collaborate`, `collaborate.flows`.
 - Produces: `Collaborate({ lang })` with `data-header="ivory"`.
 
-- [ ] **Step 1: Rebuild the section** from DESIGN.md 7.1, section 9: the drawing in columns 1–5, `90svh` tall at most; the headline and three rows in 7–12, linking to `?luong=1`, `2` and `3`. On a phone: headline, rows, drawing. **Output:** the diff.
-- [ ] **Step 2: Finish.** Follow each row: the matching form opens. No unit test: there is no logic. Commit: `feat(home): rebuild the call to collaborate`
+- [x] **Step 1: Rebuild the section** from DESIGN.md 7.1, section 9: the drawing in columns 1–5, `90svh` tall at most; the headline and three rows in 7–12, linking to `?luong=1`, `2` and `3`. On a phone: headline, rows, drawing. **Output:** the diff.
+- [x] **Step 2: Finish.** Follow each row: the matching form opens. No unit test: there is no logic. Commit: `feat(home): rebuild the call to collaborate`
 
 ---
 
@@ -768,6 +774,7 @@ for (const [name, targets, left] of [
 > - With JavaScript off, a drawing's photo never loads (`lazy-photos.tsx` sets its `href`), so a field drawing shows only its roof and base. Decide on a `<noscript>` copy or accept it.
 > - The browser warns that Home preloads the CSS of three other pages without using it. It was there before part 4.
 > - `home.viewProject` in `vi.json` has no users left.
+> - Part 6: `home.talkVideo` and `home.talksRow` in `vi.json` and the `MapMark` drawing have no users left either.
 > - A `gsap.timeline` with `scrollTrigger: { once: true }` can crash the page when a visitor arrives far down (link, reload, back): several such triggers remove themselves during one refresh. `SectionMotion` no longer uses `once`. Tasks 10 to 14 leave it out of every timeline they add, and check a reload at the end of Home.
 
 **Files:**

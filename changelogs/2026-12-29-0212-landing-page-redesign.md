@@ -7,6 +7,7 @@
   - 2026-12-29 03:50: part 2 of 7, header, search, menu and footer
   - 2026-12-29 09:05: part 3 of 7, opening and hero
   - 2026-12-29 10:41: part 4 of 7, five fields and featured projects
+  - 2026-12-29 13:36: part 6 of 7, network, talks and call to collaborate
 
 ## What changes for visitors
 
@@ -22,4 +23,7 @@
 - Choosing a space in the search now takes you to the right place on the landing page from every page.
 - The five fields are a list beside the drawing from each field's poster. Point at a field and its drawing takes over. On a phone each field has its own small symbol.
 - The three featured projects stand side by side as cards. The festival and the map of 128 spaces now have a picture, also on their own pages.
+- The network section shows the printed network scene. A mandala opens into the network once, then it moves gently. You can pause it.
+- The talks are two printed tickets, one blue and one red. The video card is gone, until a real video exists.
+- The call to collaborate shows the drawing of people at a table beside three links. Each link opens its own form.
 - The rest of the landing page looks the same for now. The new sections arrive in the next parts.
