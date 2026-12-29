@@ -114,7 +114,7 @@ components:
 2. **Designer material only. Invent nothing.** Every graphic, pattern, photo and printed composition comes from the brand set. If something has no source, leave it out and ask. Never redraw the logo, frames, symbols, mandalas or icons. Plain controls (buttons, inputs, focus outlines) have no print source: build them from the tokens, without decoration.
 3. **The TVC gives direction only.** Never take a frame, clip, color, shape or text from it.
 4. **Silent.** No audio. Rhythm comes from hairlines first, fast snaps, staggered beats and still holds.
-5. **Stack.** GSAP, ScrollTrigger and Lenis through `useGSAP` and `gsap.matchMedia`. No WebGL, no other animation library, no dark mode.
+5. **Stack.** GSAP, ScrollTrigger and Lenis through `useGSAP` and `gsap.matchMedia`. No WebGL (except the map on Home's featured card, `SPEC.md` Part 1), no other animation library, no dark mode.
 
 ---
 

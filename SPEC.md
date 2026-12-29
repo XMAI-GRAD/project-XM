@@ -69,6 +69,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. On a desktop the section is pinned and the scroll steps through the five fields; pointing or focus still wins until the next step. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
+   - the "Công bố Bản đồ 128 Không gian Sáng tạo" card shows an **interactive map** in place of its picture: 81 points copied from the public map of Cửa Ô Sáng Tạo, credited with a link below the map. It zooms (buttons, Ctrl/⌘ + wheel, two fingers) and pans; a plain wheel still scrolls the page. Hovering or tapping a dot shows its name. Closer in, names show by themselves, and a dot whose name is written has no hover. The picture stays until the map is ready, and if it fails to load. The text below the map links to the detail page; the map doesn't;
    - the four key events planned for 2027, marked "Dự kiến";
    - the archive of projects, one column per field. A field with no archived project has no column.
 7. **Profile:** the Giới thiệu page's heading and introduction, then four numbered blocks from `data/about.yaml` and `data/home.yaml`: the founding decision and its date; the operators; the **six participant groups** with **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**; the governance bodies and the publications ("Sắp có" until the file exists). It ends with a link to the Giới thiệu page.
@@ -94,7 +95,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 8 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
+**Mạng lưới Không gian** has no page or nav tab of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 8 (`#mang-luoi`). There is no list of the member spaces. The map in Home's featured projects (section 6) shows another site's points, not this network's roster, and is not linked to search. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -150,8 +151,8 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 ### Out of scope
 
 - English or any other language; runtime machine translation
-- A map of the member spaces, map APIs, tile services, API keys, routing or directions
-- 3D/WebGL rendering
+- A map page or a map of the member roster, map services that need an API key, routing or directions. The one map is the card in Home's featured projects
+- 3D/WebGL rendering, except that map
 - CMS or admin dashboard
 - Offline mode, push notifications
 - Dark/light mode (one designed theme only)
@@ -174,6 +175,7 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 | `data/fields.yaml`      | The five fields (shared by Home, Lĩnh vực & Dịch vụ, filters and search)                                          |
 | `data/services.yaml`    | The three service groups and the service CTA                                                                      |
 | `data/spaces.yaml`      | The member spaces of the network (sample entries until the roster arrives)                                        |
+| `data/map.yaml`         | The points of the map in Home's featured projects, and the credited source                                        |
 | `data/projects.yaml`    | Projects and events (detail pages, filters, Home's featured three)                                                |
 | `data/media.yaml`       | The motion-identity video, the talks and press photos                                                             |
 | `data/collaborate.yaml` | Hợp tác & Liên hệ: intro, the three flows (labels, audiences, fields), the four steps                             |
@@ -190,6 +192,7 @@ getFields(): Field[]                   // in file order (01–05)
 getField(slug: string): Field | undefined
 getServices(): Service[]
 getSpaces(): Space[]
+getMap(): { source; items: MapPoint[] } // the points on Home's map; `at` is [latitude, longitude]
 getProjects(filter?: { field?: string; status?: Status }): Project[]   // newest start date first; undated ones after, in file order
 getProject(slug: string): Project | undefined
 getFeaturedProjects(): Project[]       // Home's three, in `featured` order
@@ -282,6 +285,7 @@ network.figures: … // exactly three; the first stands beside the core function
 - a `fields` entry isn't a field slug;
 - `featured` positions aren't exactly 1, 2 and 3;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
+- a map point isn't in or around Hà Nội (this also catches a swapped latitude and longitude), or the map's source has no `https://` link;
 - any text is empty (an optional field is left out, not left blank);
 - Home doesn't have exactly three title lines, three functions, six groups and three figures, because each has its own place in the layout;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
@@ -345,6 +349,7 @@ The project detail pages and Hợp tác & Liên hệ still use the first v2 pale
 ### Motion
 
 - **One stack for everyone: GSAP + ScrollTrigger + Lenis** (smooth scroll), through `@gsap/react` (`useGSAP`). Don't mix in Framer Motion or other animation libraries, and no 3D/WebGL.
+- **Exception, the map on Home:** MapLibre GL draws it with WebGL, over OpenFreeMap tiles (OpenStreetMap data, no API key) recolored with the brand tokens. The library and the tiles load only when the card is near the screen. The OpenFreeMap, OpenMapTiles and OpenStreetMap attribution must stay visible.
 - **Reduced motion:** every animation respects `prefers-reduced-motion` (`gsap.matchMedia`). Content appears with no tween, auto-advancing switchers stop, and there's no smooth scroll.
 - **Opening (Home):** scrolling moves the logo's wordmark into the header logo, letter by letter, and the three tiers of the mark arrive last. On a phone the header has only the mark, so the letters fade out instead. It is scrubbed 1:1 with no auto-snap (Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). It is skipped under reduced motion and when the URL has an anchor.
 - **Depth (Home):** the parts of a section move at different rates with the scroll and stand exactly as printed when the section is centered. The five fields are the one pinned stage. Both are for desktop only (`DESIGN.md`, Section 5.E); phones, reduced motion and no JavaScript keep the plain layout. One exception: the frame in the call to collaborate opens with the scroll on phones too.

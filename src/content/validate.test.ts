@@ -39,6 +39,17 @@ test("no map leftovers: spaces carry no mapPosition, no network page", () => {
   assert.ok(!existsSync(join(process.cwd(), "data", "map-calibration.yaml")));
 });
 
+test("a map point outside Hà Nội or with swapped coordinates fails", () => {
+  caught(
+    errorsAfter((c) => c.map.items[0].at.reverse()),
+    /^map ".+": at must be/,
+  );
+  caught(
+    errorsAfter((c) => (c.map.items[0].at = [0, 0])),
+    /^map ".+": at must be/,
+  );
+});
+
 test("isDate accepts real days only", () => {
   assert.ok(isDate("2027-01-31"));
   assert.ok(!isDate("2027-02-31"));

@@ -44,7 +44,16 @@
     "networkFigures": "Chỉ số của Mạng lưới",
     "milestonesList": "Các mốc thời gian",
     "watchRecording": "Xem bản ghi",
-    "collaborateFlows": "Ba luồng hợp tác"
+    "collaborateFlows": "Ba luồng hợp tác",
+    "map": {
+      "label": "Bản đồ các không gian sáng tạo",
+      "zoomIn": "Phóng to",
+      "zoomOut": "Thu nhỏ",
+      "ctrlZoom": "Giữ Ctrl và cuộn để phóng to, thu nhỏ",
+      "cmdZoom": "Giữ ⌘ và cuộn để phóng to, thu nhỏ",
+      "twoFingers": "Dùng hai ngón tay để di chuyển bản đồ",
+      "source": "Dữ liệu bản đồ:"
+    }
   },
   "footer": {
     "label": "Chân trang",

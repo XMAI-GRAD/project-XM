@@ -1,0 +1,121 @@
+# The spaces on Home's map: names and coordinates only, copied on
+# 2026-12-30 from the public map of Cửa Ô Sáng Tạo, credited on the map. The source lists
+# 83; two are left out because their coordinates are wrong there (no position, and
+# "LÀNG - Sơn mài Đường Lâm", about 30 km off). `at` is [latitude, longitude].
+
+source:
+  name: Cửa Ô Sáng Tạo
+  url: https://cuaosangtao.com/?view=map
+
+items:
+  - { name: "Sân khấu rối TồLô", at: [21.0077594, 105.7946261] }
+  - { name: "Bảo tàng Phụ nữ Việt Nam", at: [21.0233734, 105.848979] }
+  - { name: "Bát Tràng Museum", at: [20.9747377, 105.9129745] }
+  - { name: "Chuyện của Hà Nội", at: [21.0193916, 105.789487] }
+  - { name: "Hội Nội thất Việt Nam", at: [21.0031234, 105.8162958] }
+  - { name: "Lamphong Studio", at: [21.0298408, 105.8234837] }
+  - { name: "Trung tâm tinh hoa làng nghề Việt", at: [20.9730558, 105.9137446] }
+  - { name: "Trường Đại học Mỹ thuật Việt Nam", at: [21.0221479, 105.8427698] }
+  - { name: "CA' × COMPLEX 01", at: [21.0106683, 105.826481] }
+  - { name: "CA' KIẾN TRÚC × AGOhub", at: [21.003225, 105.81132] }
+  - { name: "CA' × BOX DESIGN HUB", at: [20.9821575, 105.7868422] }
+  - { name: "CA' × Trạm Trà", at: [20.986771, 105.7881324] }
+  - { name: "Think Playgrounds", at: [21.0740482, 105.826973] }
+  - { name: "COMPLEX 01", at: [21.0105641, 105.8267223] }
+  - { name: "Nghề Nghệ Art Fair", at: [21.0105641, 105.8267223] }
+  - { name: "ĐOÀI CREATIVE", at: [21.1578595, 105.4667635] }
+  - { name: "Bảo tàng Lịch sử Quốc gia", at: [21.0247173, 105.857149] }
+  - { name: "Bảo tàng Lịch sử Quốc gia", at: [21.0243979, 105.8566152] }
+  - { name: "Heritage Art Space", at: [21.0106044, 105.8241445] }
+  - { name: "Nhau Studio", at: [21.0378275, 105.8120634] }
+  - { name: "Di tích Nhà tù Hoả Lò", at: [21.0253297, 105.8439032] }
+  - { name: "Nhà hát Múa rối Thăng Long", at: [21.0316826, 105.8507717] }
+  - { name: "Văn Miếu - Quốc Tử Giám", at: [21.0281174, 105.8307983] }
+  - {
+      name: "Trung tâm Nghệ thuật đương đại Vincom (VCCA)",
+      at: [21.003146, 105.8122363],
+    }
+  - { name: "Cool Vietnam", at: [21.0294481, 105.8364706] }
+  - {
+      name: "Cộng đồng Thiết kế Nội thất trẻ Việt Nam",
+      at: [21.0161129, 105.8047618],
+    }
+  - { name: "Hanoi Grapevine", at: [21.0134833, 105.831105] }
+  - { name: "LIXIL Hub", at: [21.0272021, 105.8294488] }
+  - {
+      name: "Trường Khoa học liên ngành và Nghệ thuật, ĐHQGHN (CS1)",
+      at: [21.0348724, 105.7614773],
+    }
+  - { name: "Hanoi Studio Gallery", at: [21.0463804, 105.8379947] }
+  - { name: "The Muse Art Space", at: [21.0455568, 105.8637534] }
+  - { name: "Cung Thiếu Nhi Hà Nội", at: [21.0250717, 105.7758485] }
+  - { name: "Cộng Xưởng", at: [21.0171472, 105.8561351] }
+  - { name: "Chau & Co Gallery", at: [21.0706449, 105.8070371] }
+  - { name: "So A Music", at: [21.0203274, 105.8062672] }
+  - { name: "Đại học Mỹ thuật Công nghiệp", at: [21.0233155, 105.8212316] }
+  - { name: "Đại học Kiến trúc Hà Nội", at: [20.9799757, 105.7863825] }
+  - {
+      name: "Đại học Khoa học xã hội và Nhân văn",
+      at: [20.9950503, 105.8052058],
+    }
+  - { name: "Chie Dù Pù Dù Pà", at: [21.0302128, 105.8472114] }
+  - { name: "Chula Fashion House", at: [21.0704383, 105.8106651] }
+  - { name: "Lên Ngàn", at: [21.030297, 105.820848] }
+  - { name: "Craft Link", at: [21.0278139, 105.833591] }
+  - { name: "Đại học Văn hoá Hà Nội", at: [21.0234501, 105.819992] }
+  - { name: "Bảo tàng Mỹ thuật Việt Nam", at: [21.0307843, 105.8322131] }
+  - { name: "Hanoi Blues Note", at: [21.0080499, 105.8230226] }
+  - { name: "LaToa Garden", at: [20.9626405, 105.8872319] }
+  - { name: "Góc Lắng", at: [20.9747659, 105.759821] }
+  - { name: "VỤN art", at: [20.9799539, 105.7716565] }
+  - { name: "Café Phố Hàng", at: [21.0391762, 105.8472137] }
+  - { name: "The Olympia Schools", at: [20.9913522, 105.7879787] }
+  - { name: "Ashui House Hanoi", at: [21.0216605, 105.819224] }
+  - { name: "TPD Centre", at: [21.0274481, 105.8350596] }
+  - { name: "Direction Agency", at: [21.0168117, 105.7914688] }
+  - { name: "XPlusX Studio", at: [21.0191581, 105.8346666] }
+  - { name: "Viện iSEE", at: [21.0275382, 105.8211343] }
+  - { name: "Viet Furniture", at: [21.0021365, 105.8128138] }
+  - { name: "Vietnam Youth Music Institute", at: [21.011045, 105.8582491] }
+  - {
+      name: "Không gian văn hóa Nguyễn Huy Thiệp",
+      at: [20.9897295, 105.8169883],
+    }
+  - { name: "CLB Hoạ sỹ màu nước Hà Nội", at: [21.0222351, 105.813722] }
+  - { name: "Xưởng Nghệ Thuật Tí Toáy Atelier", at: [21.0133697, 105.8134829] }
+  - {
+      name: "Học viện Thiết kế và Thời trang London",
+      at: [21.067239, 105.8185714],
+    }
+  - { name: "Trường Đại học RMIT (Hà Nội)", at: [21.0295093, 105.8088935] }
+  - { name: "Đại học VinUni", at: [20.9883667, 105.9419092] }
+  - { name: "Viện Hà Nội học và đào tạo quốc tế", at: [21.044873, 105.7986821] }
+  - {
+      name: "Đại học văn hoá nghệ thuật quân đội",
+      at: [21.0172708, 105.8047512],
+    }
+  - { name: "Đại học Mở Hà Nội", at: [21.0011212, 105.8453093] }
+  - { name: "Đại học Phương Đông", at: [21.0158941, 105.7177646] }
+  - { name: "Tượng đài vua Lý Thái Tổ", at: [21.027465, 105.851925] }
+  - { name: "Đền Ngọc Sơn", at: [21.0306933, 105.8498058] }
+  - {
+      name: "Di tích Nhà Chủ tịch Hồ Chí Minh ở và làm việc 12/1946",
+      at: [20.976621, 105.742611],
+    }
+  - { name: "Di tích ngôi nhà số 48 Hàng Ngang", at: [21.0344516, 105.8477896] }
+  - { name: "Di tích ngôi nhà 5D phố Hàm Long", at: [21.0185321, 105.8546769] }
+  - { name: "Di tích 90 Thợ Nhuộm", at: [21.0226611, 105.8461042] }
+  - { name: "Tượng đài Vua Lê Thái Tổ", at: [21.0290707, 105.8487391] }
+  - { name: "Hoàng Thành Thăng Long", at: [21.0359233, 105.8371998] }
+  - { name: "39 Concept", at: [21.0295457, 105.849489] }
+  - { name: "Something Gallery", at: [21.0006619, 105.8486795] }
+  - { name: "Rocky Hill Park", at: [21.1520745, 106.3632246] }
+  - { name: "Thư viện Quốc gia Việt Nam", at: [21.0260486, 105.8467136] }
+  - {
+      name: "KHÔNG GIAN NGHỆ THUẬT THỦ CÔNG ĐƯƠNG ĐẠI THƠ HERITAGE HOUSE",
+      at: [21.025107, 105.8510644],
+    }
+  - {
+      name: "Trung tâm Thông tin Văn hóa, Đại sứ quán Nhật Bản tại Việt Nam",
+      at: [21.0330711, 105.8134538],
+    }

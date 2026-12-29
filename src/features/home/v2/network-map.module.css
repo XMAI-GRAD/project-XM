@@ -1,0 +1,79 @@
+/* Home's map of the spaces (network-map.tsx), in the frame of the picture it replaces. */
+
+.root {
+  line-height: 1.4;
+}
+.frame {
+  position: relative;
+}
+.picture {
+  line-height: 0;
+}
+.map {
+  visibility: hidden;
+}
+.frame .map {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+}
+.frame[data-ready] .map {
+  visibility: visible;
+}
+.credit {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  color: var(--cobalt-700);
+}
+
+.credit a {
+  text-decoration: underline;
+}
+
+/* The name on a dot. */
+.name {
+  pointer-events: none;
+}
+.name :global(.maplibregl-popup-content) {
+  padding: 8px 12px;
+  border-radius: 0;
+  background: var(--cobalt-700);
+  color: var(--ivory);
+  box-shadow: none;
+  font:
+    600 0.875rem/1.4 var(--font-body),
+    system-ui,
+    sans-serif;
+}
+.name :global(.maplibregl-popup-content) p {
+  margin: 0;
+}
+.name :global(.maplibregl-popup-content) p + p {
+  margin-top: 4px;
+}
+.name :global(.maplibregl-popup-tip) {
+  display: none;
+}
+
+/* The zoom buttons: large enough to tap, square and flat as the rest of the brand. */
+.map :global(.maplibregl-ctrl-group) {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid var(--cobalt-500);
+  background: var(--ivory);
+}
+.map :global(.maplibregl-ctrl-group button) {
+  width: 44px;
+  height: 44px;
+}
+.map :global(.maplibregl-ctrl-attrib) {
+  background: color-mix(in srgb, var(--ivory) 85%, transparent);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.map :global(.maplibregl-cooperative-gesture-screen) {
+  background: color-mix(in srgb, var(--cobalt-700) 70%, transparent);
+  color: var(--ivory);
+  font-size: 1.125rem;
+}

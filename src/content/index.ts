@@ -89,6 +89,9 @@ export const getServices = () => serviceItems;
 
 export const getSpaces = (): Space[] => content.spaces.items;
 
+/** The points on Home's map, and the site they are credited to. */
+export const getMap = () => content.map;
+
 /** Newest first by start date; undated items follow, in file order. */
 const byDate = [...projectItems].sort((a, b) =>
   a.date && b.date
