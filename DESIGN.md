@@ -934,6 +934,16 @@ Built in the page's original layout, with the brand artwork, colors and type (ow
 
 ### 7.5 Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)
 
+Built in the page's original layout and motion, with the brand colors, type weights and icons (owner's choice, 2026-12-30, issue #166). Sizes and spacing are the page's own, not the type roles of Section 2.C.
+
+- **Opener:** `subtitle`, the title across the page, and the `lead` in a pill on `--amber-100`. A rule closes it.
+- **Three flows** — ivory. One row per flow: number, title, audience, and a pill that opens the form. The row wipes to its own `-100` surface (cobalt, amber, vermilion) and keeps a light tint of it while open. The form opens inside the row, one at a time. `?luong=1`, `2` or `3` opens one directly.
+- **Form:** the steps as pills, "Bước 1/3", fields in two columns, `Quay lại` and `Tiếp theo`. Native validation with the browser's own message.
+- **Four steps** — a cobalt panel inside the page's margins, with ivory between it and the footer. Four across: an icon (`ticket`, `talk`, `centre`, `gallery`) in a ring, the number in `--amber-300`, the text. The ring and lines draw in `0.9s`, one step `0.35s` after the other.
+- **Phone:** the pill goes under the audience; fields and steps in one column.
+
+The layout below is an alternative that is not built. Its rule that nothing is sent, with the contact address in place of the confirmation, is decided and still to do.
+
 - **Opener** — ivory, L2. `collaborate.title`, `lead`. The `collaborate-hands` photo with a pastel mandala behind it in cols 7–12.
 - **Three flows** — ivory, L7. `collaborate.flows`: three cards of 4 columns with number, title, audience and round arrow. Choosing one opens its form **below the card row at full width**; the other two cards stay visible and turn muted. `?luong=1`, `2` or `3` opens one directly, scrolls to it and focuses its title.
 - **Form:** step rail on top (`01 / 03`), one step at a time in cols 4–9, fields from the YAML. `Quay lại` and `Tiếp tục`; the last step shows the contact address where a submit button would be. Answers survive moving between steps and closing the form. Native validation, with errors as in Section 6.
@@ -987,7 +997,7 @@ Copy never goes in a component, so these keys must exist before the page that us
 
 ## 9. Legacy pages
 
-The project detail pages (`/vi/du-an-su-kien/[slug]`) and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
+The project detail pages (`/vi/du-an-su-kien/[slug]`) still use the first v2 look inside the new header and footer:
 
 - the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
 - Phudu at 800 and 900, down to subheadings;

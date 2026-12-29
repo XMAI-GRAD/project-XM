@@ -1,3 +1,7 @@
+import { IconCentreArt } from "@/components/brand/art/icon-centre";
+import { IconGalleryArt } from "@/components/brand/art/icon-gallery";
+import { IconTalkArt } from "@/components/brand/art/icon-talk";
+import { IconTicketArt } from "@/components/brand/art/icon-ticket";
 import { getFields, getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -5,10 +9,13 @@ import { Flows } from "./flows";
 import { Process } from "./process";
 import s from "./collaborate.module.css";
 
+/** Receipt, consultation, coordination by the Centre, delivery to the public. */
+const stepIcons = [IconTicketArt, IconTalkArt, IconCentreArt, IconGalleryArt];
+
 /**
  * Hợp tác & Liên hệ (SPEC Part 1, Screens; plan: "The Dots" call to action, Fyrtel
  * cards). The three flow cards with their multi-step forms, then the four-step process
- * on a navy band. `initial` is the flow `?luong=` opens, if any.
+ * on a cobalt band. `initial` is the flow `?luong=` opens, if any.
  */
 export function CollaboratePage({
   lang,
@@ -40,13 +47,20 @@ export function CollaboratePage({
 
       <section
         className={s.processBand}
-        data-header="dark"
+        data-header="cobalt"
         aria-labelledby="collaborate-process"
       >
         <h2 id="collaborate-process" className={s.processTitle}>
           {page.process.title}
         </h2>
-        <Process steps={page.process.steps} label={t.processLabel} />
+        <Process
+          steps={page.process.steps}
+          icons={stepIcons.map((Icon, i) => (
+            // The ring around it is 100 units wide (process.tsx).
+            <Icon key={i} x={22} y={22} width={56} height={56} />
+          ))}
+          label={t.processLabel}
+        />
       </section>
     </article>
   );

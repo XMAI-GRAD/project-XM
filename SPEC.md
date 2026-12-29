@@ -33,7 +33,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
 - **Design:** the designer's final brand set (brand profile, office set, posters, official palette) replaces every older drawing, color and type size. [`DESIGN.md`](DESIGN.md) turns it into tokens, layouts, components and motion. There are no web comps. Use only the designer's material: if something has no source, leave it out and ask.
-- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Giới thiệu and Lĩnh vực & Dịch vụ use the new artwork, colors and type in their original layout and motion. The client had the five roofs section removed from Giới thiệu and Home. Pages 03–04 keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
+- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. The four numbered pages use the new artwork, colors and type in their original layout. The client had the five roofs section removed from Giới thiệu and Home. The project detail pages keep their first v2 look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
@@ -112,7 +112,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
 
-- **Three flow cards**, each opening a **multi-step form**. `?luong=1|2|3` opens one directly.
+- **Three flow cards**, one per row, each opening a **multi-step form** in place, one at a time. `?luong=1|2|3` opens one directly.
   - **Luồng 01, join the 128-space network** (creative hubs, galleries, craft workshops, university spaces): unit name · field · address · activity profile.
   - **Luồng 02, book space and co-organise at Hanoi Museum** (artists, curators, cultural organisations): indoor or outdoor zone · expected dates · proposal summary.
   - **Luồng 03, business, international and press partnerships** (sponsors, UCCN partners, cultural institutes, media): organisation · contact · partnership type · message.
@@ -139,7 +139,7 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
   - native validation (`required`, `type="email"`, `maxlength`);
   - moving between steps keeps the answers;
   - after submitting, a confirmation explains the four steps.
-  - Decided 2026-12-29, not yet built: nothing is sent. The last step shows the matching address ("Gửi đề xuất tới:") instead of a confirmation. It lands when the Hợp tác & Liên hệ page is rebuilt.
+  - Decided 2026-12-29, not yet built: nothing is sent. The last step shows the matching address ("Gửi đề xuất tới:") instead of a confirmation. It is a change of its own: the page's move to the final brand (issue #166) kept its behavior and texts.
 - **Downloads:** a plain link to the PDF in `public/downloads/`.
 
 ### Open (not yet specified)
@@ -333,7 +333,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 #### Legacy tokens
 
-The project detail pages and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
+The project detail pages still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
 `navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
 
