@@ -2,54 +2,30 @@
 
 /* ---------- The page's opening ---------- */
 
+/* The layout and type of Lĩnh vực & Dịch vụ and Hợp tác & Liên hệ. The insets are the
+   site frame's own (src/app/[lang]/(site)/layout.module.css). */
 .opener {
   overflow: clip;
-  padding-top: calc(var(--header-h) + clamp(32px, 5vw, 88px));
+  padding: var(--inset-top) var(--inset-x) clamp(40px, 5vw, 96px);
 }
-.openerGrid {
-  row-gap: 24px;
-  align-items: end;
+.intro {
+  padding-bottom: clamp(24px, 2.4vw, 48px);
+  border-bottom: 1px solid var(--cobalt-500);
 }
-.titles {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-.title,
 .subtitle {
   margin: 0;
+  font-size: clamp(12px, 0.8vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.subtitle + .title {
-  margin-top: 12px;
-}
-/* The chevron bar points right, as in the brand profile. Its number stands beside it. */
-.chapter {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.chapter svg {
-  flex: none;
-  width: clamp(120px, 14vw, 240px);
-  height: auto;
-  transform: scaleX(-1);
-}
-@media (min-width: 768px) {
-  .titles {
-    grid-column: 1 / -3;
-  }
-  .chapter {
-    grid-column: -3 / -1;
-    justify-content: flex-end;
-  }
-}
-@media (min-width: 1024px) {
-  .titles {
-    grid-column: 1 / 9;
-  }
-  .chapter {
-    grid-column: 9 / -1;
-  }
+/* The other two pages have a line height of 0.9. This one stays 1.15, because the unfold
+   clips each line to its box and would cut the accents. The margins take the extra
+   0.125em back above and below. */
+.title {
+  margin: 0.075em 0 -0.125em;
+  font-size: clamp(56px, 8vw, 168px);
+  letter-spacing: normal;
 }
 
 /* ---------- A group's heading ---------- */

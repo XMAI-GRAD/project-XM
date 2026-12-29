@@ -914,7 +914,7 @@ The page now has the brand artwork, colors and type weights in its original layo
 Built in the page's original layout, with the brand artwork, colors and type (owner's choice, 2026-12-29, issue #160).
 
 - **Content:** `projects.yaml`: `title`, `subtitle`, `statuses`, `groups`, `items`; `media.yaml` for group 3. Missing dates, venues, video and recordings show their `sắp có` text; this page is the exception to the empty rows in Section 3.D.
-- **Opener:** `subtitle` above the page title, `chevron-bar` with `03` at the lower right.
+- **Opener:** the layout and type of 7.3 and 7.5, not the roles of Section 2.C: `subtitle` in capitals at `clamp(12px, 0.8vw, 15px)`, the title at `clamp(56px, 8vw, 168px)`, and a rule. No `chevron-bar`. Only the title moves. The whole page has the side margins of the other inner pages (`--inset-x`) and no maximum width.
 - **Filters:** two rows of filter pills (fields; statuses), in the page's flow. Filters live in `?linh-vuc=&trang-thai=`.
 - **Group 1, four events of 2027:** four equal cards in a row, two from `640px`, one on phones. The drawing on top (first field's composition, or `mandala-vivid`), then labels, title, subtitle, date and venue, round arrow. Every drawing box is `722 / 948`, the compositions' own proportions, so the texts of all four start on one line.
 - **Group 2, archive 2024–2026:** ruled rows: number, field glyph, title, field name, status, round arrow. The whole row is a link and wipes to cobalt.

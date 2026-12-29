@@ -1,11 +1,13 @@
 /* Dự án & Sự kiện, the list page (DESIGN.md 7.4). Colours are tokens only. */
 
+/* The side margins of the other inner pages, which have no maximum width. */
 .page {
+  --grid-margin: var(--inset-x);
   background: var(--ivory);
   color: var(--cobalt-700);
 }
-.opener {
-  padding-bottom: clamp(32px, 4vw, 64px);
+.page :global(.columns) {
+  max-width: none;
 }
 .view {
   display: grid;
