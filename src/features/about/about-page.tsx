@@ -1,35 +1,33 @@
-import { Fragment } from "react";
+import { Fragment, type ComponentType } from "react";
+import type { ArtProps } from "@/components/brand/art-props";
+import { LogoCompactArt } from "@/components/brand/art/logo-compact";
+import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
+import { YearBadgeAmberArt } from "@/components/brand/art/year-badge-amber";
+import { YearBadgeBlueArt } from "@/components/brand/art/year-badge-blue";
+import { YearBadgeGreenArt } from "@/components/brand/art/year-badge-green";
+import { YearBadgeRedArt } from "@/components/brand/art/year-badge-red";
+import { fieldGlyphs } from "@/components/brand/fields";
 import { UnitLockup } from "@/components/site-footer/unit-lockup";
 import { getFields, getPage } from "@/content";
-import {
-  AboutPetal,
-  AboutYear2019,
-  AboutYear2022,
-  AboutYear2023,
-  AboutYear2025,
-  FooterLogo,
-  type ArtComponent,
-} from "@/features/home/art";
-import { fieldArt } from "@/features/home/v2/field-art";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { AboutMotion } from "./about-motion";
 import s from "./about.module.css";
 
-/** The designer's year shapes, for the years they drew (About comp, v1). */
-const yearArt: Record<string, ArtComponent> = {
-  "2019": AboutYear2019,
-  "2022": AboutYear2022,
-  "2023": AboutYear2023,
-  "2025": AboutYear2025,
+/** Keep the four decorated years from the original Giới thiệu timeline. */
+const yearArt: Record<string, ComponentType<ArtProps>> = {
+  "2019": YearBadgeRedArt,
+  "2022": YearBadgeBlueArt,
+  "2023": YearBadgeGreenArt,
+  "2025": YearBadgeAmberArt,
 };
 
 /**
  * Giới thiệu (SPEC Part 1, Screens). Each section takes its layout from the reference
  * that suits it (plan: Giới thiệu):
- * - the opening, after "The Dots" detail typography: a big heading beside the petal,
+ * - the opening, after "The Dots" detail typography: a big heading beside the mandala,
  *   the founding paragraph as the lead, then the introduction;
- * - the timeline as Fyrtel year cards: an open box, a big light year, its text, and the
+ * - the timeline as Fyrtel year cards: an open box, a big year, its text, and the
  *   wipe-up on hover;
  * - "5 Nếp Mái" as a Fyrtel numbered icon strip that draws itself in turn. The roof
  *   drawings are still to come: each shows the mark of the field it pairs with;
@@ -56,7 +54,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
             </Fragment>
           ))}
         </h1>
-        <AboutPetal className={s.petal} data-petal />
+        <MandalaVividArt className={s.petal} data-petal />
         <p className={s.lead} data-reveal>
           {page.founding}
         </p>
@@ -88,7 +86,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
 
       <section
         className={s.roofsPanel}
-        data-header="mauve"
+        data-header="ivory"
         aria-labelledby="about-roofs"
       >
         <div className={s.roofsHead}>
@@ -100,7 +98,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
         <ol className={s.roofs} data-roofs>
           {page.roofs.items.map((roof, i) => {
             const field = pairedField(roof.slug);
-            const art = field && fieldArt[field.slug];
+            const Glyph = field && fieldGlyphs[field.slug];
             return (
               <li key={roof.slug} className={s.roof} data-roof>
                 <span className={s.roofNumber}>
@@ -117,7 +115,7 @@ export function AboutPage({ lang }: { lang: Locale }) {
                       data-frame
                     />
                   </svg>
-                  {art && <art.Art className={s.roofMark} data-mark />}
+                  {Glyph && <Glyph className={s.roofMark} data-mark />}
                   <span className={s.roofPending}>{t.roofPending}</span>
                 </div>
                 <h3 className={s.roofName}>{roof.name}</h3>
@@ -175,14 +173,14 @@ export function AboutPage({ lang }: { lang: Locale }) {
 
       <section
         className={s.operators}
-        data-header="dark"
+        data-header="cobalt"
         aria-labelledby="about-operators"
       >
         <h2 id="about-operators" className={s.sectionTitle}>
           {page.operators.title}
         </h2>
         <div className={s.lockup}>
-          <FooterLogo className={s.lockupLogo} />
+          <LogoCompactArt className={s.lockupLogo} />
           <span className={s.slash} aria-hidden="true">
             /
           </span>

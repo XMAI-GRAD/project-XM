@@ -869,6 +869,8 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.2 Giới thiệu (`/vi/gioi-thieu`)
 
+**Current page.** Keep the original five sections, full introduction, year cards, numbered roof strip, governance rows and rotating operator names. Use the vivid mandala, four year badges, five field glyphs and compact logo in the original artwork positions. The six-section layout below remains a proposal.
+
 | #   | Section                 | Ground | Layout     |
 | :-- | :---------------------- | :----- | :--------- |
 | 1   | Opening                 | Ivory  | L2         |
@@ -984,7 +986,7 @@ Copy never goes in a component, so these keys must exist before the page that us
 
 ## 9. Legacy pages
 
-Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
+Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 look inside the new header and footer:
 
 - the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
 - Phudu at 800 and 900, down to subheadings;

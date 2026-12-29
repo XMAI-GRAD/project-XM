@@ -31,7 +31,8 @@ export function UnitLockup({
           root.current,
         );
         if (names.length < 2) return;
-        gsap.set(names.slice(1), { yPercent: 110 });
+        // Clear any pixel offset from a previous mount and show the first name immediately.
+        gsap.set(names, { y: 0, yPercent: (i) => (i === 0 ? 0 : 110) });
         const tl = gsap.timeline({ repeat: -1 });
         names.forEach((name, i) => {
           const next = names[(i + 1) % names.length];
@@ -42,7 +43,12 @@ export function UnitLockup({
           ).fromTo(
             next,
             { yPercent: 110 },
-            { yPercent: 0, duration: 0.6, ease: "power3.inOut" },
+            {
+              yPercent: 0,
+              duration: 0.6,
+              ease: "power3.inOut",
+              immediateRender: false,
+            },
             "<",
           );
         });
