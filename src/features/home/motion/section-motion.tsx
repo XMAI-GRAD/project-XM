@@ -156,7 +156,9 @@ export function SectionMotion({ as = "section", ...props }: Props) {
           trigger: section,
           // A short last section may never reach 78%; start at the page's end instead.
           start: () => Math.min(enter(), ScrollTrigger.maxScroll(window) - 1),
-          once: true,
+          // No `once` here: it removes the trigger as soon as it is passed. When a page
+          // opens far down, several go during one refresh and GSAP reads past the end of
+          // its list, which crashes the page. The entrance only ever plays forward anyway.
         },
       });
       entrance(section, timeline);

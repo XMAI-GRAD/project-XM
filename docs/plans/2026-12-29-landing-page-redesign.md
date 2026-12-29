@@ -768,6 +768,7 @@ for (const [name, targets, left] of [
 > - With JavaScript off, a drawing's photo never loads (`lazy-photos.tsx` sets its `href`), so a field drawing shows only its roof and base. Decide on a `<noscript>` copy or accept it.
 > - The browser warns that Home preloads the CSS of three other pages without using it. It was there before part 4.
 > - `home.viewProject` in `vi.json` has no users left.
+> - A `gsap.timeline` with `scrollTrigger: { once: true }` can crash the page when a visitor arrives far down (link, reload, back): several such triggers remove themselves during one refresh. `SectionMotion` no longer uses `once`. Tasks 10 to 14 leave it out of every timeline they add, and check a reload at the end of Home.
 
 **Files:**
 
