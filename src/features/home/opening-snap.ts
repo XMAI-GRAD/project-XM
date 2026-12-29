@@ -2,16 +2,20 @@
 export const OPENING_SCROLL_VH = 0.7;
 
 /**
- * Opening reveal choreography timings (normalized 0..1 scroll progress).
- * - Symbol details reach full opacity by `wordmarkEnd` so no mid-scroll frame shows a
- *   faded symbol beside full-dark letters.
- * - Header controls slide only `headerSlideY` (-18 px), staying clear of the 33-44 px
- *   gap between the landed logo bottom and the nav band top.
+ * Opening reveal choreography timings (all values are scroll progress 0..1).
+ * - The UNESCO line is gone by `taglineFadeEnd`.
+ * - The three tiers of the mark arrive between `tiersStart` and `tiersEnd`.
+ * - The letters stand on their places by `crossfadeStart` and are cross-faded to
+ *   the real header logo by `crossfadeEnd`, which is `wordmarkEnd`.
+ * - Header controls slide only `headerSlideY`.
  */
 export const OPENING_REVEAL_TIMING = {
+  taglineFadeEnd: 0.3,
+  tiersStart: 0.5,
+  tiersEnd: 0.72,
+  crossfadeStart: 0.66,
+  crossfadeEnd: 0.72,
   wordmarkEnd: 0.72,
-  detailFadeStart: 0.56,
-  detailFadeEnd: 0.72,
   boardFadeStart: 0.62,
   boardFadeEnd: 0.86,
   headerEnterStart: 0.72,
@@ -19,40 +23,20 @@ export const OPENING_REVEAL_TIMING = {
   headerSlideY: -18,
 } as const;
 
-/** Shared document-Y end of the opening transition (0.7*vh under motion, 1.0*vh under reduce). */
+/** Progress at which the tiers start. With no partner letter on screen (a phone) they follow the fade, so the screen is never empty. */
+export function tiersStartFor(partneredLetters: number): number {
+  const T = OPENING_REVEAL_TIMING;
+  return partneredLetters ? T.tiersStart : T.taglineFadeEnd;
+}
+
+/**
+ * Shared document-Y end of the opening transition (0.7*vh under motion).
+ * Under reduced motion the opening is hidden (display: none), so the content starts at the top.
+ */
 export function openingTransitionEnd(
   openingBottom: number,
   scrollY: number,
+  hidden = false,
 ): number {
-  return Math.max(0, Math.ceil(openingBottom + scrollY));
-}
-
-/** Pure opening distance and offset geometry decoupled from the 100svh visual opening. */
-export function computeOpeningGeometry({
-  viewportHeight,
-  scrollVh,
-  wordmarkEnd,
-  progress,
-}: {
-  viewportHeight: number;
-  scrollVh: number;
-  wordmarkEnd: number;
-  progress: number;
-}) {
-  const visualHeight = viewportHeight;
-  const distance = viewportHeight * scrollVh;
-  const p = Math.max(0, Math.min(1, progress));
-  const remainingScroll = distance * (1 - wordmarkEnd);
-  const movingLettersY =
-    p <= wordmarkEnd
-      ? -(p / wordmarkEnd) * remainingScroll
-      : -remainingScroll * (1 - (p - wordmarkEnd) / (1 - wordmarkEnd));
-
-  return {
-    visualHeight,
-    distance,
-    boardY: -distance * (1 - p) + 0,
-    backdropY: distance * p + 0,
-    movingLettersY: movingLettersY + 0,
-  };
+  return hidden ? 0 : Math.max(0, Math.ceil(openingBottom + scrollY));
 }

@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { OPENING_REVEAL_TIMING } from "../opening-snap";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin);
 
@@ -30,7 +31,10 @@ export function restingTop(target: Element) {
   return top;
 }
 
-/** Keep dev's entrance thresholds in the visible scene, after the opening/hold. */
+/**
+ * Keep dev's entrance thresholds in the visible scene: from when the board is fully
+ * visible, which can be before the opening ends.
+ */
 export function homeEnter(
   target: Element | null,
   viewport = 0.7,
@@ -50,9 +54,13 @@ export function homeEnter(
           ) || 0;
       const openingEnd =
         opening.getBoundingClientRect().bottom + window.scrollY;
-      // Native anchor entry can land exactly on the boundary. Start one pixel
-      // before it so the hero also plays after click/keyboard entry without a wheel.
-      return Math.max(openingEnd - 1, top - window.innerHeight * viewport);
+      // The board is held still on screen and fully visible from here, so the hero
+      // can play before the opening ends. The logo link and keyboard entry land past
+      // it, so it plays there too without a wheel.
+      return Math.max(
+        openingEnd * OPENING_REVEAL_TIMING.boardFadeEnd,
+        top - window.innerHeight * viewport,
+      );
     }
     return top - window.innerHeight * viewport;
   };
