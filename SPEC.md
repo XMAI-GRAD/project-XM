@@ -55,7 +55,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 ### Screens
 
-Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The other screens follow the v2 plan until they are rebuilt.
+Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The layouts for the other screens are in Sections 7.2–7.6, not built yet; those screens follow the v2 plan until they are rebuilt.
 
 **Home (`/vi`)**
 

@@ -96,7 +96,7 @@ components:
 
 **Where this comes from.** The designer's final brand set and the design handoff written from it (29 December 2026). The raw files are kept outside the repo, which is public. This file is the copy that travels with the code.
 
-**Status.** The shell and Home are being rebuilt with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). Until the other pages get their turn, they keep the first v2 look: see Section 9.
+**Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
 **Which document wins**
 
@@ -285,7 +285,17 @@ Designer's note: there is too much text and it is too big. The posters are the m
 
 The manifesto is 22 words. Split the client's own sentence pair without rewriting it: the first sentence is the headline, the second is the paragraph.
 
-The five field bodies, the three service bodies and the introduction are over these limits. They are shortened when their pages are rebuilt.
+The five field bodies, the three service bodies and the introduction are over these limits. They are shortened when their pages are rebuilt. The founding paragraph (44 words) is a legal statement and stays as it is.
+
+**The five fields already have short copy, printed on the posters** `[print]` (`bo-qc-final.pdf` pp. 7–11). Use it word for word. It goes in `data/fields.yaml` (Section 7.7), never in a component:
+
+| Field                         | Tagline                                       | Paragraph                                                                                                                                                                         |
+| :---------------------------- | :-------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `01` · `thiet-ke-ung-dung`    | Thiết kế dẫn dắt. Đổi mới Đô thị              | Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội thúc đẩy thiết kế như công cụ giải quyết bài toán công cộng, nâng tầm thương hiệu văn hóa và kết nối nguồn lực sáng tạo Thủ đô. |
+| `02` · `kien-truc-do-thi`     | Kết nối Không gian. Kiến thiết Đô thị         | Quy tụ và vận hành Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội, phối hợp chuyển đổi công năng các công trình kiến trúc thành điểm hẹn cộng đồng giàu sức sống.                   |
+| `03` · `thu-cong-my-nghe`     | Kết nối Làng nghề với tư duy Thiết kế mới     | Đồng hành cùng nghệ nhân Thủ đô đổi mới mẫu mã, ứng dụng khoa học vật liệu và mở rộng thị trường xuất khẩu cho sản phẩm thủ công mỹ nghệ đương đại.                               |
+| `04` · `nghe-thuat-bieu-dien` | Đưa Nghệ thuật Biểu diễn vào nhịp sống Đô thị | Kết nối nghệ sĩ biểu diễn độc lập và đoàn nghệ thuật quốc tế với hệ thống sân khấu công cộng, mang âm nhạc, múa và kịch nghệ đương đại tới rộng rãi khán giả.                     |
+| `05` · `my-thuat-thi-giac`    | Không gian mở cho Nghệ thuật Thị giác         | Cung cấp hạ tầng trưng bày tiêu chuẩn, đồng tổ chức triển lãm đa chất liệu và mở rộng cầu nối giám tuyển đưa tác phẩm đương đại đến gần công chúng Thủ đô.                        |
 
 ---
 
@@ -460,6 +470,24 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 - There is no custom cursor: the system cursor is used on every page.
 - A halftone inside a drawing loads only when the drawing comes near the screen (`src/components/brand/lazy-photos.tsx`).
 - The halftone WebP files are lossless. Do not resize them: smaller versions come out larger, because resizing adds gray dot edges.
+
+### G. Color conversion for raw files
+
+Only when a shape is missing from the designer's `picked/` folder and has to come from the raw exports (`svg/`, `vectors/`), which use print-converted colors. The hex values that `picked/` uses are mapped in `scripts/brand-art/manifest.mjs`.
+
+| Raw hex                                    | Token             | Raw hex                      | Token                                 |
+| :----------------------------------------- | :---------------- | :--------------------------- | :------------------------------------ |
+| `#295cb3`, `#295db3`, `#2c5eb4`, `#2d5eb4` | `--cobalt-500`    | `#5495d6`                    | `--cobalt-300`                        |
+| `#31a071`                                  | `--jade-500`      | `#63c99d`                    | `--jade-300`                          |
+| `#36adbe`                                  | `--cyan-500`      | `#6ecfd6`                    | `--cyan-300`                          |
+| `#ec9013`, `#f68428`                       | `--amber-500`     | `#f9a93a`                    | `--amber-300`                         |
+| `#e63646`                                  | `--vermilion-500` | `#f25770`                    | `--vermilion-300`                     |
+| `#c1d7f1`                                  | `--cobalt-100`    | `#26479a` (small print text) | `--cobalt-700`                        |
+| `#bfe9d8`                                  | `--jade-100`      | `#227752` (small print text) | `--jade-700`                          |
+| `#c6ecf3`                                  | `--cyan-100`      | `#267e97` (small print text) | `--cyan-700`                          |
+| `#feed8a`                                  | `--amber-100`     | `#a65f1c` (small print text) | `--amber-700`                         |
+| `#f9b2bf`                                  | `--vermilion-100` | `#c61e25` (small print text) | `--vermilion-700`                     |
+| `#feefe9`, `#fdeae2`, `#fef4f1`            | `--ivory`         | `#231f20`, `#050606`         | Labels on the source sheet; leave out |
 
 ---
 
@@ -739,7 +767,97 @@ Which source goes with which section is our choice, except where the print page 
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
 - **Motion:** 3 opens the frame once. The people open with the halves. Both matrices follow `0.14s` later, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
-The other pages get their blueprint here when their turn comes.
+**Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
+
+Most of their drawings, icons and halftones are not in the repo yet. Add a drawing to `scripts/brand-art/manifest.mjs` and rerun the build (Section 3.F); copy a halftone's `.webp` unchanged to `public/media/halftone/`.
+
+### 7.2 Giới thiệu (`/vi/gioi-thieu`)
+
+| #   | Section                 | Ground | Layout     |
+| :-- | :---------------------- | :----- | :--------- |
+| 1   | Opening                 | Ivory  | L2         |
+| 2   | Founding                | Cobalt | L1         |
+| 3   | Timeline                | Ivory  | L6         |
+| 4   | Five roofs              | Ivory  | L5         |
+| 5   | Structure and downloads | Ivory  | L1         |
+| 6   | Operators               | Cobalt | Four cells |
+
+- **1. Opening.** `about.heading`, `about.intro`. Headline in cols 1–8. First paragraph visible in cols 1–4; the other two behind `Xem thêm`. Pastel mandala in cols 9–12, half off the edge. The introduction text is still pending from the client.
+- **2. Founding.** `about.founding` in cols 7–11, `hanoi-museum` photo recolored `--cobalt-100` in cols 1–6. This is a legal statement, so it keeps its full text. Decision number and date in `Inter` 600.
+- **3. Timeline.** Same six entries as Home, drawn differently: ruled rows, year in cols 1–3 as a big number, text in cols 5–12. Primitive 5 on the years, 1 on the rules. An ordered list.
+- **4. Five roofs (`Triết lý 5 Nếp Mái Hà Nội`).** Five rows from `about.roofs.items` in their existing order, roof name in the section headline style in cols 7–12. Its paired field (the `roof` key in `data/fields.yaml`) is a small glyph and field name at the end of the row. The active row shows `fields/<slug>.svg` in cols 1–6 with primitive 3. On phones: name, glyph and field name only.
+  - **No roof drawings for now.** Final art exists only for Khuê Văn Các and Bảo tàng Hà Nội, and drawing the others ourselves is not allowed. Leave a `96px` slot at the start of each row so the designer's five drawings can be added later without moving the text.
+- **5. Structure and downloads.** `about.governance`, `about.downloads`. Two rows: Ban Điều phối, Hội đồng Tư vấn chuyên môn. Then two download cards (L7) with the page count and `half-logo` at the right edge. **Both stay disabled with `Sắp có`:** the Brand Catalogue does not exist yet, and the Brand Profile PDF is not final.
+- **6. Operators.** `about.operators`. Four cells with names in the subheading role. No partner logos: none were supplied.
+
+### 7.3 Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)
+
+**Opener** — ivory. Title from `fields.yaml`. Below it, `scenes/fields-row.svg` in field order `01`–`05`. Each roof is a link to its field. The `people-scenes` photo closes the opener. Phone: five rows with roof and name.
+
+**Part A, five fields** — ivory, L5
+
+- **Content:** `fields.items`: `code`, `longName`, poster tagline and paragraph (Section 2.D), `examples`, `roof`; the full `body` behind `Xem thêm`.
+- **Desktop:** cols 1–6 sticky, one screen tall: the composition, the `01 — 05` index under it. Cols 7–12 scroll: for each field, code in the kicker role, name as headline in the field's `-700`, tagline, rule, paragraph, examples as a plain list, paired roof name. At least one screen tall per field.
+- **Phone:** no sticky column. Each field shows its own composition at full width, then the text.
+- **Motion:** 3 when a new field crosses the middle of the screen; 2 on its headline.
+- **States:** each field is an anchor (`#<slug>`). Clicking the index scrolls there; scrolling updates the index with `aria-current="true"`. Opening the page on an anchor shows that field at once, with no shutter.
+
+**Part B, services at the museum** — cobalt, L1 with accordion rows
+
+- **Content:** `services.title`, `location`, `items`, `cta`.
+- **Desktop:** accordion rows in cols 1–6: code, name, `subtitle`; each opens to a short text, then `Xem thêm`. `museum-floor-plan.svg` in cols 7–12 on an ivory panel, with its five floor names as text `[print]` (5 Khu trưng bày chuyên đề trong nhà · 4 Hệ thống phòng tọa đàm & hội thảo chuyên môn · 3 Khu vực làm việc chung và tiếp đón đối tác · 2 Quảng trường · 1 Khu vườn Âm thanh Đa phương tiện ngoài trời).
+- A row of visitor icons under the plan, each with a text label.
+- **Button:** `Đăng ký Sử dụng Dịch vụ`, ivory, to `/vi/hop-tac-lien-he?luong=2`.
+- **Phone:** plan, then rows.
+- **Motion:** 1 on the rows, 4 on the icons.
+
+### 7.4 Dự án & Sự kiện (`/vi/du-an-su-kien`)
+
+**List page** — ivory
+
+- **Content:** `projects.yaml`: `title`, `statuses`, `groups`, `items`; `media.yaml` for group 3.
+- **Filters:** two rows of filter pills (fields; statuses). They stick under the header. Filters live in `?linh-vuc=&trang-thai=`. Result count beside them in the kicker role, announced politely.
+- **Group 1, four events of 2027:** L7 cards, `3` columns each, alternating heights. Title, subtitle, `Dự kiến`. No date until one exists.
+- **Group 2, archive 2024–2026:** L3. 12 projects, three cards per row, pictures alternating `3:4` and `1:1`, with title, field and status. All are shown; no pagination.
+- **Group 3, library:** cobalt band, L5. The two talks as tickets, as on the landing page. No video and no press photos until real ones exist.
+- **Phone:** filter rows scroll sideways; one card per row.
+- **States:** filters apply to groups 1 and 2. A group with no match disappears. Nothing at all: "Không có dự án phù hợp" and a `Xóa bộ lọc` button. No loading state, since the content is static. Selected filters survive the back button.
+- **Motion:** 1 on group rules, 2 on group headlines. Filtering changes the list at once, without animation.
+
+**Detail page (`[slug]`)** — ivory
+
+- **Opener:** title in cols 1–6 (up to 3 lines), subtitle, status, `Dự kiến` when `proposed`. Photo, or the field composition, in cols 7–12.
+- **Facts row:** date, venue (`map-pin`), partners, field. Only those that exist.
+- **Body:** `summary` as the tagline, `body` in cols 5–10. Nothing to show today beyond the title and field, so the page ends with the field's poster paragraph and a link to that field.
+- **Events:** schedule table (time in cols 1–3, title in 5–12) and `Đăng ký tham gia` with the `ticket` icon. It opens a panel in place below the facts row, on the gabled card shape, with "Đăng ký qua email:" and the address in `site.email` as an email link. The panel has no fields, because nothing is sent.
+- **Gallery:** only with two photos or more. Natural color, alternating ratios.
+- **End:** previous and next project as two half-width links.
+
+### 7.5 Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)
+
+- **Opener** — ivory, L2. `collaborate.title`, `lead`. The `collaborate-hands` photo with a pastel mandala behind it in cols 7–12.
+- **Three flows** — ivory, L7. `collaborate.flows`: three cards of 4 columns with number, title, audience and round arrow. Choosing one opens its form **below the card row at full width**; the other two cards stay visible and turn muted. `?luong=1`, `2` or `3` opens one directly, scrolls to it and focuses its title.
+- **Form:** step rail on top (`01 / 03`), one step at a time in cols 4–9, fields from the YAML. `Quay lại` and `Tiếp tục`; the last step shows the contact address where a submit button would be. Answers survive moving between steps and closing the form. Native validation, with errors as in Section 6.
+- **Nothing is sent** (decided by the project owner). There is no submit button and no confirmation. The matching address is an email link: `mangluoi@` for flow 1, `khonggian@` for flow 2, `hoptac@` for flow 3. Show it above the first step too, with the label "Gửi đề xuất tới:", so nobody fills in the form expecting it to be sent. No text may say that anything was sent or received.
+- **Four steps** — ivory. `collaborate.process`. Numbers `01`–`04` in the big number role, `3` columns each, with a diamond arrow between them; text below. The `process-team` photo and two pastel mandalas underneath. No icons: print has none here. Motion: 5 on the numbers, 6 on the arrows, left to right. Phone: a vertical list with arrows turned down.
+- **Contacts** — cobalt. The three addresses, the headquarters, hours and hotline from `site.yaml`, with `direction` and `map-pin` icons.
+
+### 7.6 404
+
+Ivory. `half-logo.svg` flush with the right edge, a short headline, search and the four main links.
+
+### 7.7 Data these pages need
+
+Copy never goes in a component, so these keys must exist before the page that uses them. Update the shapes in `SPEC.md` Part 2 and the validation in `src/content/` in the same PR.
+
+| File · key                                         | Change                                         | Text comes from                                                                                |
+| :------------------------------------------------- | :--------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| `fields.yaml` · `items[].tagline`, `items[].short` | New text                                       | Poster copy, Section 2.D                                                                       |
+| `services.yaml` · `items[].short`                  | New text, optional                             | The client. Until it exists, a row opens to its `subtitle` and the full text behind `Xem thêm` |
+| `services.yaml` · `floors`                         | New list of `number` and `name`                | The five museum floors in Section 7.3                                                          |
+| `collaborate.yaml` · `flows[].email`               | New: the address for each flow                 | The matching entry in `site.yaml` · `contacts`                                                 |
+| `about.yaml` · `founding`                          | Mark the decision number and date with `{b:…}` | Same words                                                                                     |
+| `src/i18n/dictionaries/vi.json`                    | New interface text                             | Every quoted interface text in Sections 7.2–7.6                                                |
 
 ---
 
