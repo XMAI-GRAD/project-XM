@@ -340,7 +340,7 @@ Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác
 
 - **One stack for everyone: GSAP + ScrollTrigger + Lenis** (smooth scroll), through `@gsap/react` (`useGSAP`). Don't mix in Framer Motion or other animation libraries, and no 3D/WebGL.
 - **Reduced motion:** every animation respects `prefers-reduced-motion` (`gsap.matchMedia`). Content appears with no tween, auto-advancing switchers stop, and there's no smooth scroll.
-- **Opening (Home):** scrolling moves the logo's wordmark into the header logo, letter by letter, and the three tiers of the mark arrive last. It is scrubbed 1:1 with no auto-snap (Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). It is skipped under reduced motion and when the URL has an anchor.
+- **Opening (Home):** scrolling moves the logo's wordmark into the header logo, letter by letter, and the three tiers of the mark arrive last. On a phone the header has only the mark, so the letters fade out instead. It is scrubbed 1:1 with no auto-snap (Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). It is skipped under reduced motion and when the URL has an anchor.
 - **Header:** fixed. Each section declares the header it needs with `data-header="ivory"` or `"cobalt"`; the header switches as the section passes under it.
 - **Primitives:** hairline, headline unfold, roof shutter, icon draw, odometer, diamond wave and card wipe, with their timings in `DESIGN.md`, Section 5. No bounce, no path morphing.
 - Hover-only effects also play on keyboard focus. Auto-advancing motion pauses while hovered or focused, stops off screen, and has a visible pause control.

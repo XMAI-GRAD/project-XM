@@ -5,6 +5,7 @@
 - Updated:
   - 2026-12-29 02:12: part 1 of 7, groundwork
   - 2026-12-29 03:50: part 2 of 7, header, search, menu and footer
+  - 2026-12-29 09:05: part 3 of 7, opening and hero
 
 ## What changes for visitors
 
@@ -14,5 +15,8 @@
 - Search shows how many results each group has, and "Xem tất cả" shows the rest of a group. Before you type, it offers the five fields. On a phone it opens full screen.
 - The menu is a new full-screen page with large links, the contact emails and the official channels.
 - Every page has a new blue footer with the address, contacts and channels in columns, and the name HANOI CREATIVE CITY in large letters.
-- The opening animation on the landing page stands still for now, and the logo link takes you to it. The animation returns with the new logo in part 3.
+- The landing page opens with the new logo on cream. As you scroll, its letters move into the header and the coloured mark joins them. On a phone the letters fade and the mark appears in the header.
+- The first section has a new layout: the headline in blue, two buttons, and the three core functions as numbered diamonds. They change every four seconds. You can pause them, or choose one to stop the changing.
+- The video strip under the first section is gone, until a real video exists.
+- Choosing a space in the search now takes you to the right place on the landing page from every page.
 - The rest of the landing page looks the same for now. The new sections arrive in the next parts.
