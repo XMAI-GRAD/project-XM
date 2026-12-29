@@ -1,0 +1,35 @@
+.face {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  /* Copying the figure takes the plain text, not the ten digits of each strip. */
+  user-select: none;
+}
+
+/* One digit wide and one line high. `clip-path`, not `overflow`, so the baseline stays.
+   Inter's baseline is 0.136em above the bottom of a 1em line; cutting just under it keeps
+   the overshoot of the round digits. */
+.cell {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 -0.1em 0.125em);
+}
+
+/* Holds the width and the baseline; the strip paints the digit. */
+.ghost {
+  visibility: hidden;
+}
+
+/* The resting place is layout (`top`), so motion only ever moves it with a transform. */
+.strip {
+  position: absolute;
+  left: 0;
+  top: calc(var(--digit) * -1em);
+  display: flex;
+  flex-direction: column;
+}
+
+.strip > span {
+  height: 1em;
+}

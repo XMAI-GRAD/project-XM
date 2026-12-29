@@ -32,7 +32,7 @@ export function Hero({ lang }: { lang: Locale }) {
           <span>{hero.designation}</span>
         </p>
         <h1 className={s.title} data-hero-title>
-          <RichText text={hero.title} split />
+          <RichText text={hero.title.join(" ")} split />
         </h1>
         <p className={s.lead} data-hero-reveal>
           {hero.lead}

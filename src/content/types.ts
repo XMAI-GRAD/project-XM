@@ -147,7 +147,7 @@ export interface Content {
     hero: {
       label: string;
       designation: string;
-      title: string;
+      title: string[]; // three lines, placed by hand
       lead: string;
       ctas: { network: string; collaborate: string };
     };
@@ -159,7 +159,7 @@ export interface Content {
     projects: { title: string; featuredLabel: string };
     network: {
       title: string;
-      manifesto: string;
+      manifesto: { headline: string; body: string };
       groups: string[];
       figures: { value: string; label: string }[];
     };

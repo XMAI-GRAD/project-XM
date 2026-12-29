@@ -6,7 +6,7 @@ Short context, written to paste into AI prompts. It has three parts:
 2. Data & API contract
 3. Assets, color & motion
 
-If a change alters behavior described here, update this file in the same PR. Coding rules for AI live in [`AGENTS.md`](AGENTS.md). The v2 build plan is [`docs/plans/2026-12-11-v2-content-and-layout.md`](docs/plans/2026-12-11-v2-content-and-layout.md).
+If a change alters behavior described here, update this file in the same PR. Coding rules for AI live in [`AGENTS.md`](AGENTS.md). The visual system is in [`DESIGN.md`](DESIGN.md). Build plans: [v2 content and layout](docs/plans/2026-12-11-v2-content-and-layout.md) (built) and [landing page redesign](docs/plans/2026-12-29-landing-page-redesign.md) (current).
 
 - **Repo:** https://github.com/XMAI-GRAD/project-XM (public)
 - **Board:** https://github.com/orgs/XMAI-GRAD/projects/2
@@ -32,7 +32,8 @@ v2 is the Centre's public front door. A visitor should be able to:
 **Motion and design are the focus; code is secondary.**
 
 - **Audience:** the defense committee (desktop or projector) and public visitors.
-- **Design:** our existing design system stays: palette, ratio, Phudu + Inter, the designer's drawn glyphs, marks, logo and cursor (Part 3). v2 adopts new **layouts** and **animations** from two references (Part 3, References). There are no new comps from the designer; where a screen has no comp, it follows the references with our tokens.
+- **Design:** the designer's final brand set (brand profile, office set, posters, official palette) replaces every older drawing, color and type size. [`DESIGN.md`](DESIGN.md) turns it into tokens, layouts, components and motion. There are no web comps. Use only the designer's material: if something has no source, leave it out and ask.
+- **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. Pages 02–04 and Giới thiệu keep their current look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
 ### Sitemap
@@ -46,36 +47,38 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed and switches its colors to suit the section under it.
+- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email goes first, then the links fold into Menu. On a phone: logo, search button, Menu.
 - **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails and the social channels. Escape and the close button close it; focus returns to the pill.
-- **Footer:** four columns, the credits, and a full-width **HANOI CREATIVE CITY** wordmark (Part 1, Screens).
+- **Footer:** four columns, the credits, and **HANOI CREATIVE CITY** across the full width (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
 - **Removed from v1:** `/[lang]/explore/*`, `/maps`, `/events`, `/join` and `/about`, with no redirects. `/en/*` no longer exists. Accounts and login are not yet specified for v2 (Open below).
 
 ### Screens
 
-Each screen lists its sections in order. The layout source for each is in the plan.
+Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The other screens follow the v2 plan until they are rebuilt.
 
 **Home (`/vi`)**
 
 1. **Hero:**
-   - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI · UNESCO City of Design";
-   - the headline "ĐIỀU PHỐI NGUỒN LỰC. KẾT NỐI SÁNG TẠO HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
-   - the **three core functions** as a switcher, "01 / 03 Điều phối · 02 / 03 Kết nối · 03 / 03 Cung cấp Dịch vụ". It advances automatically with a progress line and shows the selected function's text.
-2. **Media reel:** the 20-second motion-identity video in a card that grows to full width on scroll. It shows a placeholder until the video exists.
-3. **Five fields:** a list of the five fields with big rows. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link.
-4. **Featured projects:** the section title as a giant word that holds while a strip of the five fields' marks passes over it, then the **three featured projects** as stacked cards (01/03–03/03), each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên.
-5. **Network:** the manifesto "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở.", the **six participant groups** as cards, and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
-6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A winding line with the designer's year badges, and a card for each year.
-7. **Network graph (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" over an animated graph of our `map-mark` nodes linked by thin lines, drifting slowly. A node grows into a circle on hover (a temporary stand-in until the photos exist). The graph is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces all land on this anchor.
-8. **Talks & media:** a horizontal row of cards for the talks "Giúp nhau làm nghề" and "Di sản tự sinh" and the video.
-9. **Collaborate CTA:** a big call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
+   - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
+   - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
+   - the **three core functions** as a switcher over the three printed diamonds, "01 / 03 Điều phối · 02 / 03 Kết nối · 03 / 03 Cung cấp Dịch vụ". The functions are real tabs. It advances every 4 s with a progress rail and shows the selected function's text. Choosing one stops the auto-advance for good.
+2. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
+3. **Featured projects:** the **three featured projects** as cards of different heights, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition.
+4. **Manifesto:** "Không chỉ là một danh hiệu." as the headline and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as the text, on a cobalt band.
+5. **Groups and figures:** the **six participant groups** as linked diamonds (not links; they have no text of their own), and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**.
+6. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). The printed line with **four badges**: 2019, 2021–2023 (three entries), 2024 and 2025. Every entry stays, in one ordered list. A later entry (2026) joins the last badge.
+7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces land on this anchor.
+8. **Talks:** the talks "Giúp nhau làm nghề" and "Di sản tự sinh" as two printed tickets. A talk without a recording is not a link and shows "Sắp có".
+9. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`.
+
+There is no media reel: no video for the website exists yet. When the designer supplies one, the section returns between the hero and the fields.
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 
 - **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
 - **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
-- **"Triết lý 5 Nếp Mái Hà Nội":** five roof shapes from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội), each tied to one of the five fields.
+- **"Triết lý 5 Nếp Mái Hà Nội":** five roof shapes from 1049 to 2010 (Chùa Một Cột · Đình Mông Phụ · Khuê Văn Các · Bảo tàng Lịch sử · Bảo tàng Hà Nội), each tied to one of the five fields. Decided 2026-12-29, not yet built: a text list with no drawings until the designer supplies all five.
 - **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Catalogue, 36 pages, PDF; Brand Profile, 28 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
 - **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
 
@@ -87,7 +90,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the node graph in section 7 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
+**Mạng lưới Không gian** has no page, nav tab or map of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 7 (`#mang-luoi`). There is no map artwork and no list of the member spaces. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -99,7 +102,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 **Project or event detail (`/vi/du-an-su-kien/[slug]`)**
 
 - A header with the title, subtitle, field mark, dates, venue and partners.
-- For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form.
+- For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form. Decided 2026-12-29, not yet built: the button opens a panel with the contact address instead ("Đăng ký qua email:").
 - The body and an image gallery.
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
@@ -117,7 +120,7 @@ Each screen lists its sections in order. The layout source for each is in the pl
 - **Column 3, official channels:** Facebook · Instagram · YouTube · LinkedIn. A channel without a URL yet shows as plain text.
 - **Column 4, legal:** the supervisory body, Sở Văn hóa và Thể thao TP. Hà Nội · Member of the UNESCO Creative Cities Network, Design (since 2019).
 - **Credits:** "© 2026 Hanoi Creative City." and the team's signature line, kept from v1.
-- The full-width **HANOI CREATIVE CITY** wordmark.
+- **HANOI CREATIVE CITY** across the full width (decorative, hidden from assistive technology).
 
 Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 
@@ -125,19 +128,19 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
 
 - **Browse:** every page is readable without logging in.
 - **Search (header):** matches spaces (name, address), fields (short and long names) and projects/events (title), ignoring case and diacritics. Results are grouped by type and link to the network section on Home, the field's anchor, or the detail page.
+  - Each group shows its total and at most five rows. "Xem tất cả" shows the rest of that group in place, since there is no list page for spaces.
+  - Before typing, and when nothing matches, the panel offers the five fields as shortcuts.
 - **Forms:**
   - native validation (`required`, `type="email"`, `maxlength`);
   - moving between steps keeps the answers;
-  - after submitting, a confirmation explains the four steps;
-  - where submissions go is open (below).
+  - after submitting, a confirmation explains the four steps.
+  - Decided 2026-12-29, not yet built: nothing is sent. The last step shows the matching address ("Gửi đề xuất tới:") instead of a confirmation. It lands when the Hợp tác & Liên hệ page is rebuilt.
 - **Downloads:** a plain link to the PDF in `public/downloads/`.
 
 ### Open (not yet specified)
 
-These are decided after the new UI is reviewed, and this spec gets updated then. Until that review, the plan's UI phase builds without them.
-
-- Accounts and login for v2, and what (if anything) people can save or comment on.
-- Where the collaboration forms and event registration submit, and who receives them.
+- Accounts and login for v2, and what (if anything) people can save or comment on. The existing sign-in code and tables stay; no page shows an account button.
+- A real video for the website (Home's media reel, the media library).
 
 ### Out of scope
 
@@ -255,7 +258,17 @@ interface Project {
 }
 ```
 
-Text marks (`RichText`): `{glyph-…:x}` swaps `x` for a designer-drawn glyph (`x` is what screen readers hear), and `{b:…}` renders `<strong>`.
+Text marks (`RichText`): `{b:…}` renders `<strong>`. The drawn letters (`{glyph-…:x}`) and colored words (`{gold:…}`) are retired.
+
+Home copy that is tied to a drawing:
+
+```ts
+hero.title: string[]; // exactly three lines, placed by hand
+functions.items: … // exactly three, one per diamond
+network.manifesto: { headline: string; body: string };
+network.groups: string[]; // exactly six, one per diamond
+network.figures: … // exactly three, one per cap
+```
 
 **Build check.** `src/content/` validates all YAML when it loads, so **a bad edit fails the build on the Vercel preview, not on prod.** The build fails when any of these happens:
 
@@ -264,6 +277,7 @@ Text marks (`RichText`): `{glyph-…:x}` swaps `x` for a designer-drawn glyph (`
 - `featured` positions aren't exactly 1, 2 and 3;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - any text is empty (an optional field is left out, not left blank);
+- Home doesn't have exactly three title lines, three functions, six groups and three figures, because each has its own place in a drawing;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
 - an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
 
@@ -281,64 +295,62 @@ Content comes from `src/content/` at build time. Server Actions and queries for 
 
 ## Part 3 — Assets, color & motion
 
-### References
+### Sources
 
-v2 takes layout and motion from two references. It does **not** take their colors, fonts, images or text. Notes and frames are kept outside the repo, in `D:\XMAI GRAD\research\`.
+1. **The designer's brand set** is the source for every color, shape, picture and printed composition: the brand profile, the office set, the poster set, the palette sheet and the vision deck. The raw files stay outside the repo (it's public). The drawings the site uses are in `src/components/brand/art/`, and the photos are in `public/`.
+2. **The moodboard** sets layout proportion and pacing. It never sets color.
+3. **The TVC** sets the direction of movement only. No frame, clip, color or shape comes from it.
 
-- **"The Dots" video** (`the-dots-video/README.md`): the page skeleton. That covers the fixed header with email, search and Menu; the hero with a three-step switcher; the media reel that grows to full width; the big-row list with hover preview; the giant word over an image strip; the stacked cards; the manifesto band with the card grid; the statement with a node graph; the horizontal card row; the big CTA; the four-column footer with a giant wordmark; and the sticky-index detail page.
-- **"Fyrtel Główna" Behance case study** (`fyrtel-glowna-reference/README.md`): the components and motion. That covers line icons that draw themselves; the icon-morph loader; the district map with hover fill; year and news cards with a wipe-up hover; the logo lockup with a sliding sub-unit name; and the event announcement layout.
+"The Dots" and "Fyrtel Główna", the references of the first v2 build, still explain the pages that are not rebuilt yet (v2 plan, References).
 
 ### Color (source of truth)
 
-This section is the source of truth for color. `DESIGN.md`, `globals.css` and every component follow it. Token names are plain (`navy-500`, `seashell`); don't name them by meaning.
+This section is the source of truth for color. `DESIGN.md`, `globals.css` and every component follow it. Token names are plain (`cobalt-500`, `ivory`); don't name them by meaning.
 
-| Token            | Hex       | Share | Role                                     |
-| ---------------- | --------- | ----- | ---------------------------------------- |
-| `navy-500`       | `#0d1855` | ~12%  | Primary (deep navy)                      |
-| `navy-400`       | `#273991` | ~4%   | Navy ramp                                |
-| `navy-300`       | `#394fa0` | ~2%   | Navy ramp                                |
-| `navy-200`       | `#5c76ba` | ~2%   | Navy ramp                                |
-| `seashell`       | `#fff6f1` | ~40%  | The "white": background of most surfaces |
-| `frosted-blue`   | `#9ceaff` | ~10%  | Accent                                   |
-| `dark-cyan`      | `#008b86` | ~10%  | Accent                                   |
-| `brick-red`      | `#b7262a` | ~5%   | Accent                                   |
-| `sunflower-gold` | `#fec35a` | ~5%   | Accent                                   |
-| `lime`           | `#cbdb2b` | ~5%   | Accent                                   |
-| `mauve`          | `#dbb8ff` | ~5%   | Accent                                   |
-| `mauve-100`      | `#e6cdff` | —     | Light mauve surface                      |
+| Color · field                     | `-700`    | `-500`    | `-300`    | `-100`    |
+| --------------------------------- | --------- | --------- | --------- | --------- |
+| `cobalt` · 01 Thiết kế ứng dụng   | `#1D3E8B` | `#0058A5` | `#4A96D2` | `#CADCF3` |
+| `jade` · 02 Kiến trúc & Đô thị    | `#00744D` | `#00966D` | `#66BEA2` | `#CBE6E1` |
+| `vermilion` · 03 Thủ công mỹ nghệ | `#C41718` | `#E14243` | `#ED6F75` | `#F8C7CA` |
+| `amber` · 04 Nghệ thuật biểu diễn | `#B06916` | `#ED9A00` | `#F9B549` | `#FFEEA4` |
+| `cyan` · 05 Mỹ thuật thị giác     | `#007B93` | `#00A3BC` | `#6EC6D8` | `#D0EAF6` |
 
-**Ratio: 20% navy ramp · 40% seashell · 40% accents** (palette confirmed by the designer, 2026-11-07). Keep it in mind when building from a reference.
+Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure white), and `cobalt-line`, `rgba(0, 88, 165, 0.22)`, for decorative rules on ivory.
 
-- The reference's black areas become **seashell with navy type** or **navy bands**, staying within the ratio.
-- Its lavender, yellow and blue panels become **mauve**, **lime or sunflower gold**, and **navy-400 or frosted blue**.
-- The plan holds the per-section mapping. The designer can override it.
+**Balance: about 50% ivory · 30% cobalt · 20% accents** over a whole page (owner, 2026-12-29). It's a guide for judging a finished page, not a quota.
 
-**Text on color:**
+**Text on color:** `DESIGN.md`, Section 2.A, lists every allowed pair. In short:
 
-- Seashell text on navy (any step) and on brick red.
-- Navy (`navy-500`) text on seashell and on every other accent.
-- Dark cyan with any text, and seashell on `navy-200`, reach only about 4:1. Use them for large or bold text only.
+- on ivory, body text is `cobalt-700`; headlines are `cobalt-500`;
+- on a cobalt band, text is ivory or `cobalt-100`;
+- `-300` and `-100` shades are never text on ivory.
+
+#### Legacy tokens
+
+Giới thiệu, Lĩnh vực & Dịch vụ, Dự án & Sự kiện and Hợp tác & Liên hệ still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
+
+`navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `dark-cyan` `#008b86` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`, and the `-600` steps of frosted blue, gold, lime and mauve.
 
 ### Theme
 
-- One designed theme on a seashell background. No dark/light mode.
+- One designed theme on an ivory background. No dark/light mode.
 - Ignore the OS dark setting: set a fixed `color-scheme: light`.
 
 ### Motion
 
 - **One stack for everyone: GSAP + ScrollTrigger + Lenis** (smooth scroll), through `@gsap/react` (`useGSAP`). Don't mix in Framer Motion or other animation libraries, and no 3D/WebGL.
 - **Reduced motion:** every animation respects `prefers-reduced-motion` (`gsap.matchMedia`). Content appears with no tween, auto-advancing switchers stop, and there's no smooth scroll.
-- **Opening:** the existing opening wordmark morph into the header logo stays (scrubbed 1:1 by scroll, no auto-snap, Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). The v1 rail and its logo docking are retired with the rail.
-- **Header:** fixed. Each section declares the header colors it needs; the header switches as the section passes under it.
-- **Reference motions** (the plan says where each is used):
-  - **The Dots:** the switcher with a progress line, about 4 s per step, pausing on hover and focus; the media card growing to full width, scrubbed; the row hover fill with a round preview; the giant word holding while images scroll under it; stacked sticky cards; the node graph drifting.
-  - **Fyrtel:** line icons drawing themselves stroke by stroke; the wipe-up hover fill on cards; the sliding sub-unit lockup.
-- Hover-only effects also play on keyboard focus. Auto-advancing motion pauses while hovered or focused, and has a visible pause control.
+- **Opening (Home):** scrolling moves the logo's wordmark into the header logo, letter by letter, and the three tiers of the mark arrive last. It is scrubbed 1:1 with no auto-snap (Lenis `wheelMultiplier: 1.0`, `lerp: 0.1`). It is skipped under reduced motion and when the URL has an anchor.
+- **Header:** fixed. Each section declares the header it needs with `data-header="ivory"` or `"cobalt"`; the header switches as the section passes under it.
+- **Primitives:** hairline, headline unfold, roof shutter, icon draw, odometer, diamond wave and card wipe, with their timings in `DESIGN.md`, Section 5. No bounce, no path morphing.
+- Hover-only effects also play on keyboard focus. Auto-advancing motion pauses while hovered or focused, stops off screen, and has a visible pause control.
+- Content is readable with JavaScript off: hidden start states are set by script, never in CSS.
 
 ### Images and video
 
-- Export JPG or PNG at **2400 px on the long edge**, under ~1 MB each. `next/image` resizes and serves AVIF/WebP automatically.
-- Folders: `public/fields/`, `public/spaces/`, `public/projects/<slug>/`, `public/media/`, `public/downloads/`. Use kebab-case names, and record `width`, `height` and `alt` in the YAML.
+- Photos: JPG or PNG at **2400 px on the long edge**, under ~1 MB each. `next/image` resizes and serves AVIF/WebP automatically.
+- The designer's halftone and brand-profile pictures ship as the supplied lossless WebP. Don't resize a halftone: it comes out larger and gains gray dot edges.
+- Folders: `public/fields/`, `public/spaces/`, `public/projects/<slug>/`, `public/media/` (halftones in `public/media/halftone/`), `public/downloads/`. Use kebab-case names, and record `width`, `height` and `alt` in the YAML.
 - Video: MP4 (H.264), under ~15 MB, with a poster image. It plays muted, inline and looped in the reel, and has controls on the media page.
 - Total: under 200 images, under 300 MB.
 - Figma files and raw exports never go in the repo (it's public).
@@ -347,13 +359,12 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 
 Fonts must include full Vietnamese glyphs. Load them via `next/font/google` with the `vietnamese` subset.
 
-| Use                     | Font  | CSS variable     |
-| ----------------------- | ----- | ---------------- |
-| Heading, display        | Phudu | `--font-display` |
-| Subheading              | Phudu | `--font-display` |
-| Body text, labels, meta | Inter | `--font-body`    |
+| Use                                                                 | Font  | Weight  | CSS variable     |
+| ------------------------------------------------------------------- | ----- | ------- | ---------------- |
+| Page titles and section headlines                                   | Phudu | 600     | `--font-display` |
+| Everything else: subheadings, card titles, numbers, buttons, labels | Inter | 400–600 | `--font-body`    |
 
-Phudu has capitals only. The reference's condensed display type maps to Phudu 800–900, and its text face to Inter.
+Phudu has capitals only, and its accents overhang the text box: never clip it tightly (`DESIGN.md`, Section 2.C). Pages that are not rebuilt yet still use Phudu 800–900, so keep those weights loaded until then.
 
 ### Language
 
