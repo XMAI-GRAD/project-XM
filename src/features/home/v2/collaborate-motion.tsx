@@ -10,10 +10,10 @@ import {
 } from "../motion/gsap";
 
 /**
- * What the drawing's roof and base hold between them, the people and the two matrices,
- * opens with the same timing as the shutter (`SectionMotion`'s `data-shutter`) and stays
- * hidden until the halves part. The hidden state is set here, in script, so everything
- * shows without JS and under reduced motion.
+ * What the drawing's roof and base hold between them stays hidden until the halves part
+ * (`SectionMotion`'s `data-shutter`). The people open with the halves. The two matrices
+ * open once the halves are out of their way, so they never lie on them. The hidden state is
+ * set here, in script, so everything shows without JS and under reduced motion.
  */
 export function CollaborateMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -21,9 +21,8 @@ export function CollaborateMotion({ children }: { children: ReactNode }) {
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
       const el = root.current!;
-      const held = el.querySelectorAll(
-        '[data-layer="people"], [data-layer^="matrix-"]',
-      );
+      const people = el.querySelector('[data-layer="people"]');
+      const matrices = el.querySelectorAll('[data-layer^="matrix-"]');
       const enter = homeEnter(el, 0.78);
       const timeline = gsap.timeline({
         scrollTrigger: {
@@ -35,17 +34,16 @@ export function CollaborateMotion({ children }: { children: ReactNode }) {
       });
       // Four values on both ends: GSAP would read the browser's two-value shorthand and
       // open the bottom half at once.
-      timeline.fromTo(
-        held,
-        { clipPath: "inset(50% 0% 50% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 0.28,
-          ease: "expo.out",
-          clearProps: "clipPath",
-        },
-        0.2,
-      );
+      const shut = { clipPath: "inset(50% 0% 50% 0%)" };
+      const open = {
+        clipPath: "inset(0% 0% 0% 0%)",
+        duration: 0.28,
+        ease: "expo.out",
+        clearProps: "clipPath",
+      };
+      timeline
+        .fromTo(people, shut, { ...open }, 0.2)
+        .fromTo(matrices, shut, { ...open }, 0.34);
       // As in SectionMotion, though nothing in the drawing takes focus today.
       const play = () => timeline.play();
       el.addEventListener("focusin", play);

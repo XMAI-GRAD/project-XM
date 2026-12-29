@@ -750,7 +750,7 @@ for (const [name, targets, left] of [
 
 ### Task 14: Collaborate
 
-> **As built:** `collaborate-motion.tsx` stays, with new content. It keeps the people and the matrices hidden until the halves part, which `data-shutter` cannot do.
+> **As built:** `collaborate-motion.tsx` stays, with new content. It keeps the people and the matrices hidden until the halves part, and opens the matrices last, which `data-shutter` cannot do.
 
 **Files:**
 

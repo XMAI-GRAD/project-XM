@@ -732,7 +732,7 @@ Which source goes with which section is our choice, except where the print page 
 - **From `768px` to `1023px`:** the scene, then headline and rows.
 - **Phone:** headline, rows, scene.
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
-- **Motion:** 3 opens the frame once. The people and both matrices stay hidden until the halves part, then open with them. 1 and 2 on the rows; 8 on hover.
+- **Motion:** 3 opens the frame once. The people open with the halves. Both matrices follow `0.14s` later, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
 The other pages get their blueprint here when their turn comes.
 
