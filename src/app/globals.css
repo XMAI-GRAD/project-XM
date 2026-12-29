@@ -16,6 +16,10 @@
   --navy-100: #cce0f4;
   /* Brand palette (DESIGN.md 2.A): ivory ground, five field colours in 700 / 500 / 300 / 100. */
   --ivory: #fef0ea;
+  /* Only for the museum floor plan drawing; not part of the palette. */
+  --gray-100: #e9e9e6;
+  --gray-200: #dedfdd;
+  --gray-400: #adb0ae;
   --cobalt-700: #1d3e8b;
   --cobalt-500: #0058a5;
   --cobalt-300: #4a96d2;

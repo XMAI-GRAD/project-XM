@@ -55,7 +55,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 
 ### Screens
 
-Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The other screens follow the v2 plan until they are rebuilt.
+Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Section 7.1. The layouts for the other screens are in Sections 7.2–7.6, not built yet; those screens follow the v2 plan until they are rebuilt.
 
 **Home (`/vi`)**
 
@@ -315,7 +315,7 @@ This section is the source of truth for color. `DESIGN.md`, `globals.css` and ev
 | `amber` · 04 Nghệ thuật biểu diễn | `#B06916` | `#ED9A00` | `#F9B549` | `#FFEEA4` |
 | `cyan` · 05 Mỹ thuật thị giác     | `#007B93` | `#00A3BC` | `#6EC6D8` | `#D0EAF6` |
 
-Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure white), and `cobalt-line`, `rgba(0, 88, 165, 0.22)`, for decorative rules on ivory.
+Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure white), and `cobalt-line`, `rgba(0, 88, 165, 0.22)`, for decorative rules on ivory. `gray-100` `#E9E9E6`, `gray-200` `#DEDFDD` and `gray-400` `#ADB0AE` exist only for the printed museum floor plan.
 
 **Balance: about 50% ivory · 30% cobalt · 20% accents** over a whole page (owner, 2026-12-29). It's a guide for judging a finished page, not a quota.
 
