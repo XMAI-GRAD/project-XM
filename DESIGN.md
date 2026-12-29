@@ -816,13 +816,12 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 **7. Profile**
 
-- **Content:** `about.heading`, `intro`, `founded`, `founding`, `roofs`, `operators`, `governance`, `downloads`; `home.network.title`, `groups` and the last two `figures`.
-- **Desktop:** the heading in cols 1–9; the introduction in three columns that step down. Then five blocks, each with a rule, its number in cols 1–3 and its content in cols 4–12:
+- **Content:** `about.heading`, `intro`, `founded`, `founding`, `operators`, `governance`, `downloads`; `home.network.title`, `groups` and the last two `figures`.
+- **Desktop:** the heading in cols 1–9; the introduction in three columns that step down. Then four blocks, each with a rule, its number in cols 1–3 and its content in cols 4–12:
   1. the decision at the left and its date at the right edge, at display size, then the founding paragraph;
-  2. the five roofs with their fields, as ruled cells in two columns;
-  3. the operators, the same way;
-  4. the heading spread, the six group names as one centered text at display size with a vermilion diamond between them, then the two figures;
-  5. the governance bodies and the publications as ruled cells, and the link to Giới thiệu.
+  2. the operators, as ruled cells in two columns;
+  3. the heading spread, the six group names as one centered text at display size with a vermilion diamond between them, then the two figures;
+  4. the governance bodies and the publications as ruled cells, and the link to Giới thiệu.
 - **Phone:** the number above its block; cells in one column.
 - **Motion:** 1 on the rules, 2 on the headings, 5 on the figures.
 - **States:** a publication without a file is not a link and says `Sắp có`. The groups are not links.
@@ -869,24 +868,21 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.2 Giới thiệu (`/vi/gioi-thieu`)
 
-**Current page.** Keep the original five sections, full introduction, year cards, numbered roof strip, governance rows and rotating operator names. Use the vivid mandala, four year badges, five field glyphs and compact logo in the original artwork positions. The six-section layout below remains a proposal.
+**Current page.** Four sections in the original layout: full introduction, year cards, governance rows and rotating operator names. Use the vivid mandala, four year badges and compact logo in the original artwork positions. The client had the five roofs section removed (issue #163). The layout below remains a proposal.
 
 | #   | Section                 | Ground | Layout     |
 | :-- | :---------------------- | :----- | :--------- |
 | 1   | Opening                 | Ivory  | L2         |
 | 2   | Founding                | Cobalt | L1         |
 | 3   | Timeline                | Ivory  | L6         |
-| 4   | Five roofs              | Ivory  | L5         |
-| 5   | Structure and downloads | Ivory  | L1         |
-| 6   | Operators               | Cobalt | Four cells |
+| 4   | Structure and downloads | Ivory  | L1         |
+| 5   | Operators               | Cobalt | Four cells |
 
 - **1. Opening.** `about.heading`, `about.intro`. Headline in cols 1–8. First paragraph visible in cols 1–4; the other two behind `Xem thêm`. Pastel mandala in cols 9–12, half off the edge. The introduction text is still pending from the client.
 - **2. Founding.** `about.founding` in cols 7–11, `hanoi-museum` photo recolored `--cobalt-100` in cols 1–6. This is a legal statement, so it keeps its full text. Decision number and date in `Inter` 600.
 - **3. Timeline.** Same six entries as Home, drawn differently: ruled rows, year in cols 1–3 as a big number, text in cols 5–12. Primitive 5 on the years, 1 on the rules. An ordered list.
-- **4. Five roofs (`Triết lý 5 Nếp Mái Hà Nội`).** Five rows from `about.roofs.items` in their existing order, roof name in the section headline style in cols 7–12. Its paired field (the `roof` key in `data/fields.yaml`) is a small glyph and field name at the end of the row. The active row shows `fields/<slug>.svg` in cols 1–6 with primitive 3. On phones: name, glyph and field name only.
-  - **No roof drawings for now.** Final art exists only for Khuê Văn Các and Bảo tàng Hà Nội, and drawing the others ourselves is not allowed. Leave a `96px` slot at the start of each row so the designer's five drawings can be added later without moving the text.
-- **5. Structure and downloads.** `about.governance`, `about.downloads`. Two rows: Ban Điều phối, Hội đồng Tư vấn chuyên môn. Then two download cards (L7) with the page count and `half-logo` at the right edge. **Both stay disabled with `Sắp có`:** the Brand Catalogue does not exist yet, and the Brand Profile PDF is not final.
-- **6. Operators.** `about.operators`. Four cells with names in the subheading role. No partner logos: none were supplied.
+- **4. Structure and downloads.** `about.governance`, `about.downloads`. Two rows: Ban Điều phối, Hội đồng Tư vấn chuyên môn. Then two download cards (L7) with the page count and `half-logo` at the right edge. **Both stay disabled with `Sắp có`:** the Brand Catalogue does not exist yet, and the Brand Profile PDF is not final.
+- **5. Operators.** `about.operators`. Four cells with names in the subheading role. No partner logos: none were supplied.
 
 ### 7.3 Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)
 

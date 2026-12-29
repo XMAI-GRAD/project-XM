@@ -12,19 +12,16 @@ import s from "./sectors.module.css";
  *
  * Part A: a sticky left column with the index 01–05 and the active field's roof
  * module, beside the five fields, each an anchor (`#<field slug>`) that Home's field
- * rows open. Each module shows the field's poster with the name of its paired roof.
+ * rows open. Each module shows the field's poster.
  *
  * Part B: the three service groups at Hanoi Museum, on a cobalt band, and the CTA into
  * flow 02 of Hợp tác & Liên hệ.
  */
 export function SectorsPage({ lang }: { lang: Locale }) {
   const page = getPage("sectors");
-  const roofs = getPage("about").roofs.items;
   const fields = getFields();
   const services = getServices();
   const { sectors: t } = getDictionary(lang);
-  const roofName = (slug: string) =>
-    roofs.find((roof) => roof.slug === slug)?.name ?? slug;
 
   return (
     <article className={s.page}>
@@ -67,9 +64,6 @@ export function SectorsPage({ lang }: { lang: Locale }) {
                     data-active={i === 0 ? "" : undefined}
                   >
                     {Poster && <Poster className={s.poster} />}
-                    <p className={s.roofCaption}>
-                      {t.roof} {roofName(field.roof)}
-                    </p>
                   </div>
                 );
               })}

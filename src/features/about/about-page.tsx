@@ -6,9 +6,8 @@ import { YearBadgeAmberArt } from "@/components/brand/art/year-badge-amber";
 import { YearBadgeBlueArt } from "@/components/brand/art/year-badge-blue";
 import { YearBadgeGreenArt } from "@/components/brand/art/year-badge-green";
 import { YearBadgeRedArt } from "@/components/brand/art/year-badge-red";
-import { fieldGlyphs } from "@/components/brand/fields";
 import { UnitLockup } from "@/components/site-footer/unit-lockup";
-import { getFields, getPage } from "@/content";
+import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { AboutMotion } from "./about-motion";
@@ -29,17 +28,13 @@ const yearArt: Record<string, ComponentType<ArtProps>> = {
  *   the founding paragraph as the lead, then the introduction;
  * - the timeline as Fyrtel year cards: an open box, a big year, its text, and the
  *   wipe-up on hover;
- * - "5 Nếp Mái" as a Fyrtel numbered icon strip that draws itself in turn. The roof
- *   drawings are still to come: each shows the mark of the field it pairs with;
  * - the operating structure and the downloads as "The Dots" two-column rows. A download
  *   without its file shows "Sắp có", disabled;
  * - the operators as the Fyrtel lockup: the logo, then the units sliding after the slash.
  */
 export function AboutPage({ lang }: { lang: Locale }) {
   const page = getPage("about");
-  const fields = getFields();
   const { about: t } = getDictionary(lang);
-  const pairedField = (roof: string) => fields.find((f) => f.roof === roof);
 
   return (
     <AboutMotion className={s.page}>
@@ -78,52 +73,6 @@ export function AboutPage({ lang }: { lang: Locale }) {
                 <p className={s.year}>{item.year}</p>
                 {Shape && <Shape className={s.yearShape} />}
                 <p className={s.yearBody}>{item.body}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      <section
-        className={s.roofsPanel}
-        data-header="ivory"
-        aria-labelledby="about-roofs"
-      >
-        <div className={s.roofsHead}>
-          <h2 id="about-roofs" className={s.sectionTitle}>
-            {page.roofs.title}
-          </h2>
-          <p className={s.roofsLead}>{page.roofs.lead}</p>
-        </div>
-        <ol className={s.roofs} data-roofs>
-          {page.roofs.items.map((roof, i) => {
-            const field = pairedField(roof.slug);
-            const Glyph = field && fieldGlyphs[field.slug];
-            return (
-              <li key={roof.slug} className={s.roof} data-roof>
-                <span className={s.roofNumber}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className={s.roofIcon} aria-hidden="true">
-                  <svg className={s.roofFrame} viewBox="0 0 100 100">
-                    <rect
-                      x="1"
-                      y="1"
-                      width="98"
-                      height="98"
-                      rx="6"
-                      data-frame
-                    />
-                  </svg>
-                  {Glyph && <Glyph className={s.roofMark} data-mark />}
-                  <span className={s.roofPending}>{t.roofPending}</span>
-                </div>
-                <h3 className={s.roofName}>{roof.name}</h3>
-                {field && (
-                  <p className={s.roofField}>
-                    {t.pairedField} {field.code} · {field.name}
-                  </p>
-                )}
               </li>
             );
           })}
