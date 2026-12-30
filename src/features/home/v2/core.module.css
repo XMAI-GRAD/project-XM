@@ -1,5 +1,4 @@
-/* Home section 2: the three functions beside a tall photo, and the first figure
-   (DESIGN.md 7.1). Colours are tokens only. */
+/* Home section 2: the three functions beside a tall photo (DESIGN.md 7.1). Colours are tokens only. */
 
 .core {
   position: relative;
@@ -13,56 +12,15 @@
   row-gap: clamp(32px, 4vw, 64px);
 }
 .head,
-.figure,
 .photo,
 .functions {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-/* ---------- The figure over its mandala ---------- */
-
-.figure {
-  position: relative;
-}
-/* Its middle is the middle of the number. It reaches behind the photo. */
-.mandala {
-  position: absolute;
-  left: -12%;
-  top: clamp(48px, 4.5vw, 86px);
-  width: min(124%, 520px);
-  margin-top: max(-62%, -260px);
-}
-.mandala svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.count {
-  position: relative;
-  margin: 0;
-}
-.value,
-.label {
-  display: block;
-}
-.value {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: clamp(6rem, 9vw, 10.75rem);
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--cobalt-500);
-}
-.label {
-  margin-top: 8px;
-}
-
 /* ---------- The photo ---------- */
 
 .photo {
-  position: relative;
-  z-index: 1;
   align-self: start;
   background: var(--cobalt-100);
 }
@@ -82,13 +40,9 @@
   padding: 0;
   list-style: none;
 }
-.code,
 .name,
 .body {
   margin: 0;
-}
-.name {
-  margin-top: 12px;
 }
 .body {
   max-width: 38ch;
@@ -97,30 +51,18 @@
 
 /* ---------- Breakpoints ---------- */
 
-/* Phones: the mandala stands behind the number only. */
-@media (max-width: 767px) {
-  .figure {
-    padding-block: 72px 40px;
-  }
-  .mandala {
-    top: 120px;
-    left: -48px;
-    width: 280px;
-    margin-top: -140px;
-  }
-}
 @media (min-width: 768px) {
-  .figure {
-    grid-column: 1 / 4;
-    align-self: center;
-  }
   .photo {
-    grid-column: 4 / -1;
+    grid-column: 1 / 5;
+  }
+  .functions {
+    grid-column: 5 / -1;
   }
 }
+/* On the page's second line, with a free column on both sides of the photo. */
 @media (min-width: 1024px) {
   .photo {
-    grid-column: 4 / 8;
+    grid-column: 3 / 7;
   }
   .functions {
     grid-column: 9 / -1;

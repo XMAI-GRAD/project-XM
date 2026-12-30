@@ -13,7 +13,6 @@ import { Core } from "@/features/home/v2/core";
 import { Hero } from "@/features/home/v2/hero";
 import { Manifesto } from "@/features/home/v2/manifesto";
 import { Milestones } from "@/features/home/v2/milestones";
-import { Profile } from "@/features/home/v2/profile";
 import { Services } from "@/features/home/v2/services";
 import { Talks } from "@/features/home/v2/talks";
 import { Teaser } from "@/features/home/v2/teaser";
@@ -57,7 +56,6 @@ export default async function HomePage() {
               <Manifesto />
               <FieldsList lang={lang} />
               <FeaturedProjects lang={lang} />
-              <Profile lang={lang} />
               <Teaser lang={lang} />
               <Services lang={lang} />
               <Talks lang={lang} />

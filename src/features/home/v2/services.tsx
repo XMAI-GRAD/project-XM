@@ -2,13 +2,12 @@ import Link from "next/link";
 import { getPage, getServices } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { SectionMotion } from "../motion/section-motion";
-import { Running, SpreadHeading } from "./editorial";
 import s from "./services.module.css";
 
 /**
- * Home section 9 (DESIGN.md 7.1): the services at Hanoi Museum. A ruled line of running
- * words and a photo, both as wide as the screen, then the three services in full. The link
- * opens the space-booking form on Hợp tác & Liên hệ (`?luong=2`).
+ * Home section 8 (DESIGN.md 7.1): the services at Hanoi Museum. The heading, a photo as
+ * wide as the screen, then the three services in one line each; Lĩnh vực & Dịch vụ has the full texts.
+ * The link opens the space-booking form on Hợp tác & Liên hệ (`?luong=2`).
  */
 export function Services({ lang }: { lang: Locale }) {
   const { title, location, cta } = getPage("sectors").services;
@@ -19,10 +18,17 @@ export function Services({ lang }: { lang: Locale }) {
       aria-labelledby="home-services-title"
       data-header="ivory"
     >
-      <Running
-        items={services.flatMap((service) => service.subtitle ?? [])}
-        className={s.ticker}
-      />
+      <div className="columns">
+        <SectionMotion as="div" className={s.head}>
+          <h2
+            id="home-services-title"
+            className={`type-headline ${s.title}`}
+            data-unfold
+          >
+            {title} {location}
+          </h2>
+        </SectionMotion>
+      </div>
       <SectionMotion as="div" className={s.photo}>
         <div data-open>
           {/* A halftone: next/image would resize it (DESIGN.md 3.F). */}
@@ -37,28 +43,16 @@ export function Services({ lang }: { lang: Locale }) {
         </div>
       </SectionMotion>
       <div className={`columns ${s.grid}`}>
-        <SectionMotion as="div" className={s.head}>
-          <SpreadHeading id="home-services-title" parts={[title, location]} />
-        </SectionMotion>
         <ol className={s.list}>
           {services.map((service) => (
             <li key={service.code}>
               <SectionMotion as="div">
                 <span className={s.rule} data-rule aria-hidden="true" />
-                <p className={`type-kicker ${s.code}`} data-text>
-                  {service.code}
-                  {service.subtitle && (
-                    <>
-                      {" · "}
-                      <span lang="en">{service.subtitle}</span>
-                    </>
-                  )}
-                </p>
                 <h3 className={`type-subheading ${s.name}`} data-text>
                   {service.name}
                 </h3>
                 <p className={`type-body ${s.body}`} data-text>
-                  {service.body}
+                  {service.summary}
                 </p>
               </SectionMotion>
             </li>

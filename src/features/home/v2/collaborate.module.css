@@ -1,5 +1,5 @@
-/* Home section 11: the closing call (DESIGN.md 7.1; print: QC p. 4). A running title, then
-   the flows beside the drawing and the process, on ivory. Colours are tokens only. */
+/* Home section 9: the closing call (DESIGN.md 7.1; print: QC p. 4). The flows beside the
+   drawing, on ivory. Colours are tokens only. */
 
 .collaborate {
   position: relative;
@@ -12,13 +12,8 @@
 .grid {
   row-gap: clamp(32px, 4vw, 64px);
 }
-.running {
-  margin-bottom: clamp(32px, 4vw, 64px);
-  font-size: clamp(3.5rem, 11vw, 13rem);
-}
 .text,
-.picture,
-.process {
+.picture {
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -58,23 +53,6 @@
   margin-top: 4px;
 }
 
-/* ---------- The process ---------- */
-
-.process h3 {
-  margin: 0;
-}
-.steps {
-  display: grid;
-  gap: 32px var(--grid-gutter);
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.stepNumber {
-  display: block;
-  margin-block: 16px 12px;
-}
-
 /* ---------- The drawing ---------- */
 
 .art {
@@ -105,9 +83,6 @@
   .picture {
     order: -1;
   }
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* 1024 and up: the drawing left, the text right, both in one row. */
@@ -123,21 +98,5 @@
     grid-row: 1;
     align-self: center;
     order: 0;
-  }
-  .process {
-    order: 1;
-  }
-  /* Each step stands lower than the one before. */
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .steps > li:nth-child(2) {
-    margin-top: 32px;
-  }
-  .steps > li:nth-child(3) {
-    margin-top: 64px;
-  }
-  .steps > li:nth-child(4) {
-    margin-top: 96px;
   }
 }

@@ -15,6 +15,8 @@ const GRAPHIC = 0.2;
 
 type Props = ComponentPropsWithoutRef<"section"> & {
   as?: "section" | "footer" | "div";
+  /** Enter with the whole `<section>` around it, not when its own top arrives. */
+  withSection?: boolean;
 };
 
 function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
@@ -84,19 +86,6 @@ function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
     GRAPHIC,
   );
 
-  for (const wave of all<Element>("[data-wave]"))
-    reveal(
-      all<Element>("path", wave),
-      { scale: 0, transformOrigin: "50% 50%" },
-      {
-        scale: 1,
-        duration: 0.5,
-        ease: "sine.inOut",
-        stagger: { grid: [5, 5], from: "center", amount: 0.45 },
-      },
-      GRAPHIC,
-    );
-
   for (const figure of all("[data-roll] [data-odometer]")) {
     reveal(
       all("[data-strip]", figure),
@@ -137,23 +126,27 @@ function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
  * - `data-unfold`: the headline unfolds by line (static markup only, see `unfold`)
  * - `data-shutter`: the drawing's `roof` and `base` layers start shut and open once
  * - `data-open`: the picture opens from the bottom
- * - `data-wave`: its `path`s scale in from the center
  * - `data-roll`: the `Odometer`s inside it roll
  * - `data-text`: fades in last
  *
  * Without script, and under reduced motion, everything is simply there.
  */
-export function SectionMotion({ as = "section", ...props }: Props) {
+export function SectionMotion({
+  as = "section",
+  withSection = false,
+  ...props
+}: Props) {
   const root = useRef<HTMLElement>(null);
   const Tag = as as "section";
 
   useGSAP(() => {
     const section = root.current!;
     gsap.matchMedia().add(MOTION, () => {
-      const enter = homeEnter(section, 0.78);
+      const trigger = withSection ? section.closest("section")! : section;
+      const enter = homeEnter(trigger, 0.78);
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: section,
+          trigger,
           // A short last section may never reach 78%; start at the page's end instead.
           start: () => Math.min(enter(), ScrollTrigger.maxScroll(window) - 1),
           // No `once` here: it removes the trigger as soon as it is passed. When a page

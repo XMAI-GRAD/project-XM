@@ -9,13 +9,14 @@ import { TalksMotion } from "./talks-motion";
 import s from "./talks.module.css";
 
 /**
- * Home section 10 (DESIGN.md 7.1): the talks as printed tickets on a cobalt band, cobalt
- * and vermilion in turn. The drawing is the ticket's upper half; the lower half is HTML.
+ * The talks (DESIGN.md 7.1), shown once one has a recording: printed tickets on a
+ * cobalt band, cobalt and vermilion in turn. The drawing is the ticket's upper half; the lower half is HTML.
  */
 export function Talks({ lang }: { lang: Locale }) {
   const { media } = getPage("home");
-  const { talks } = getMedia();
+  const talks = getMedia().talks.filter((talk) => talk.recording);
   const { home } = getDictionary(lang);
+  if (!talks.length) return null;
 
   return (
     <section
@@ -62,22 +63,16 @@ export function Talks({ lang }: { lang: Locale }) {
                     {talk.title}
                   </h3>
                   <span className={s.rule} data-rule aria-hidden="true" />
-                  {talk.recording ? (
-                    <a
-                      href={talk.recording}
-                      className={`type-body ${s.link}`}
-                      aria-describedby={titleId}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-text
-                    >
-                      {home.watchRecording}
-                    </a>
-                  ) : (
-                    <p className={`type-body ${s.soon}`} data-text>
-                      {home.comingSoon}
-                    </p>
-                  )}
+                  <a
+                    href={talk.recording}
+                    className={`type-body ${s.link}`}
+                    aria-describedby={titleId}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-text
+                  >
+                    {home.watchRecording}
+                  </a>
                 </SectionMotion>
               </Drift>
             );

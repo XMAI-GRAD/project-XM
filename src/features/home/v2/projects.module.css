@@ -17,8 +17,7 @@
 
 .head,
 .list,
-.events,
-.archive {
+.events {
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -52,6 +51,9 @@
   list-style: none;
 }
 
+.list > li {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
 .card {
   display: block;
   text-decoration: none;
@@ -72,12 +74,8 @@
   position: relative;
   padding: 16px;
 }
-.number,
 .name {
   margin: 0;
-}
-.name {
-  margin-top: 8px;
 }
 
 .meta {
@@ -117,10 +115,9 @@
   color: var(--cobalt-700);
 }
 
-/* ---------- The events and the archive: ruled rows ---------- */
+/* ---------- The events: ruled rows ---------- */
 
-.groupTitle,
-.field {
+.groupTitle {
   margin: 0;
 }
 .rows {
@@ -148,63 +145,67 @@
   display: block;
   font-weight: 400;
 }
-.row .label {
-  flex: none;
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.row .label.proposed {
-  background: var(--amber-100);
-  border-color: transparent;
-  color: var(--cobalt-700);
-}
-.steps {
-  display: grid;
-  gap: 40px var(--grid-gutter);
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
+.seeAll:hover,
+.seeAll:focus-visible {
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- Breakpoints ---------- */
 
-@media (min-width: 768px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* The cards and the events share the page's own grid: a tall one at the left, a wide one
-   lower at the right, a small one under them beside the events. */
+/* One staggered row on the page's own grid: the first card at the top, the map lower at the
+   right, the small one lowest at the left, so top to bottom is still the reading order.
+   The events run under them, their heading at the left. */
 @media (min-width: 1024px) {
   .list {
     display: contents;
   }
   .list > li {
+    grid-row: 2;
     min-width: 0;
   }
   .list > li:nth-child(1) {
-    grid-column: 1 / 6;
+    grid-column: 4 / 8;
   }
   .list > li:nth-child(2) {
-    grid-column: 7 / -1;
-    margin-top: clamp(96px, 13vw, 240px);
+    grid-column: 8 / -1;
+    margin-top: clamp(64px, 7vw, 136px);
   }
   .list > li:nth-child(3) {
-    grid-column: 2 / 6;
-  }
-  .events {
-    grid-column: 7 / -1;
+    grid-column: 1 / 4;
     align-self: end;
   }
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .events {
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-top: clamp(24px, 3vw, 56px);
   }
-  .steps > li:nth-child(4n + 2) {
-    margin-top: 48px;
+  .groupTitle {
+    grid-column: 1 / 4;
   }
-  .steps > li:nth-child(4n + 3) {
-    margin-top: 96px;
+  .rows,
+  .seeAll {
+    grid-column: 4 / -1;
   }
-  .steps > li:nth-child(4n + 4) {
-    margin-top: 144px;
+  .rows {
+    margin-top: 0;
+  }
+  .seeAll {
+    justify-self: start;
+  }
+}
+
+/* The small card is as narrow as its status label here: no inset, so it stays on one line. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .list > li:nth-child(3) .text {
+    padding-inline: 0;
   }
 }
