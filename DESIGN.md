@@ -916,7 +916,7 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 - **1. Opening.** `about.heading`, `about.intro`. Headline in cols 1–8. First paragraph visible in cols 1–4; the other two behind `Xem thêm`. Pastel mandala in cols 9–12, half off the edge. The introduction text is still pending from the client.
 - **2. Founding.** `about.founding` in cols 7–11, `hanoi-museum` photo recolored `--cobalt-100` in cols 1–6. This is a legal statement, so it keeps its full text. Decision number and date in `Inter` 600.
 - **3. Timeline.** Same six entries as Home, drawn differently: ruled rows, year in cols 1–3 as a big number, text in cols 5–12. Primitive 5 on the years, 1 on the rules. An ordered list.
-- **4. Structure and downloads.** `about.governance`, `about.downloads`. Two rows for Ban Điều phối and Hội đồng Tư vấn chuyên môn. Then two download cards (L7) with a short summary and `half-logo` at the right edge. Brand Profile and Brand Guideline each show `Sắp có` until a public link or local file is supplied.
+- **4. Structure and downloads.** `about.governance`, `about.downloads`. Two rows for Ban Điều phối and Hội đồng Tư vấn chuyên môn. Then two publication cards (L7) with a short summary and `half-logo` at the right edge. `Xem Brand Profile` opens the PDF in a new tab. Brand Guideline shows `Sắp có` until its file is available.
 - **5. Operators.** `about.operators`. Four cells with names in the subheading role. No partner logos: none were supplied.
 
 ### 7.3 Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)

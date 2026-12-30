@@ -96,9 +96,11 @@ function Publication({
     <a
       className={s.download}
       href={href}
-      download={item.file ? true : undefined}
+      target="_blank"
+      rel="noopener noreferrer"
     >
       {details}
+      <span className="sr-only">{t.newTab}</span>
     </a>
   ) : (
     <span className={s.download} aria-disabled="true">

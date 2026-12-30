@@ -145,7 +145,7 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
   - moving between steps keeps the answers;
   - after submitting, a confirmation explains the four steps.
   - Decided 2026-12-29, not yet built: nothing is sent. The last step shows the matching address ("Gửi đề xuất tới:") instead of a confirmation. It is a change of its own: the page's move to the final brand (issue #166) kept its behavior and texts.
-- **Downloads:** use a public HTTPS Google Drive file link or a local PDF in `public/downloads/`. Only local PDFs use the download attribute.
+- **Publications:** Brand Profile opens the site's own `/downloads/brand-profile.pdf` in a new tab. Use the browser's PDF viewer without forcing a download. Serve publication copies from `public/downloads/` without a language prefix. Other publications can use a public HTTPS Google Drive file link.
 
 ### Open (not yet specified)
 

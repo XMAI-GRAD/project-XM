@@ -6,7 +6,7 @@
 
 1. **M1** Keep the full introduction and founding paragraph beside the vivid mandala. Set the two title phrases in `data/about.yaml`, use the shared type roles and keep Vietnamese compounds in `src/content/no-break.ts`.
 2. **M2** Render the six milestones in one ordered list. Connect adjacent roof badges horizontally on wide screens and vertically on smaller screens. Draw the line with GSAP and pause at each year. Show the whole list and line with reduced motion or JavaScript disabled.
-3. **M3** Give each publication a short summary and PDF label. Omit page counts. Validate a local file or a Google Drive file URL. Show “Sắp có” until a destination is provided.
+3. **M3** Give each publication a short summary and PDF label. Omit page counts. Open the site's Brand Profile PDF directly in a new tab. Show “Sắp có” for Brand Guideline until it is available.
 4. **M4** Retain the rotating operator names. Pair each operator with its monochrome building image and record the source, credit and applicable license in the page data.
 5. **M5–M6** Add a red diamond to the process ticket and remove the outline around all four diamonds. Keep the shared SVGs and form behavior unchanged.
 

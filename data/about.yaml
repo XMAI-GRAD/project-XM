@@ -57,11 +57,11 @@ governance:
     - Ban Điều phối
     - Hội đồng Tư vấn chuyên môn
 
-# Add a public driveUrl or a local file under /downloads/ when each PDF is ready.
+# Put publication copies in public/downloads/ and omit the file until ready.
 downloads:
-  - label: Tải Brand Profile
+  - label: Xem Brand Profile
     description: Hồ sơ giới thiệu năm lĩnh vực hoạt động của Trung tâm, mạng lưới 128 không gian sáng tạo, các dự án tiêu biểu và quy trình hợp tác.
-    driveUrl: https://drive.google.com/file/d/1_-XhZ1qdO9o04NyKHBKkbBqEhyO1ASr6/view
+    file: /downloads/brand-profile.pdf
   - label: Tải Brand Guideline
     description: Hướng dẫn sử dụng biểu trưng, màu sắc và kiểu chữ của Hanoi Creative City.
 
