@@ -9,10 +9,10 @@ import s from "./site-footer.module.css";
 
 /**
  * The v2 footer (DESIGN.md 7.0, Footer; the cobalt band): the logo lockup with the
- * designation, four cells divided by hairlines (headquarters, specialist contacts,
+ * designation, four cells (headquarters, specialist contacts,
  * official channels, legal), the credits, and the full-width HANOI CREATIVE CITY
  * name. The half logo sits at the right edge behind the cells. Two separate entrances:
- * the cells (with their hairlines) and the large name, each playing when its own top
+ * the cells and the large name, each playing when its own top
  * is reached (SectionMotion). A cobalt section for the header (data-header="cobalt").
  */
 export function SiteFooter({ lang }: { lang: Locale }) {
@@ -34,8 +34,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
 
           <div className={s.cells}>
             <section className={s.cell} aria-labelledby="footer-hq">
-              <span className={s.ruleTop} data-rule aria-hidden="true" />
-              <span className={s.ruleSide} data-rule="y" aria-hidden="true" />
               <h2 id="footer-hq" className="type-kicker">
                 {headquarters.title}
               </h2>
@@ -56,8 +54,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
             </section>
 
             <section className={s.cell} aria-labelledby="footer-units">
-              <span className={s.ruleTop} data-rule aria-hidden="true" />
-              <span className={s.ruleSide} data-rule="y" aria-hidden="true" />
               <h2 id="footer-units" className="type-kicker">
                 {contacts.title}
               </h2>
@@ -85,8 +81,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
             </section>
 
             <section className={s.cell} aria-labelledby="footer-channels">
-              <span className={s.ruleTop} data-rule aria-hidden="true" />
-              <span className={s.ruleSide} data-rule="y" aria-hidden="true" />
               <h2 id="footer-channels" className="type-kicker">
                 {channels.title}
               </h2>
@@ -104,8 +98,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
             </section>
 
             <section className={s.cell} aria-labelledby="footer-legal">
-              <span className={s.ruleTop} data-rule aria-hidden="true" />
-              <span className={s.ruleSide} data-rule="y" aria-hidden="true" />
               <h2 id="footer-legal" className="type-kicker">
                 {legal.title}
               </h2>
@@ -117,7 +109,6 @@ export function SiteFooter({ lang }: { lang: Locale }) {
             </section>
           </div>
 
-          <span className={s.rule} data-rule aria-hidden="true" />
           <div className={s.credits}>
             <p className="type-body">{site.credits}</p>
             {/* Kept in the HTML, not shown: the client's brief has no signature. */}

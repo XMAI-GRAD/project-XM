@@ -1,29 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  getFeaturedProjects,
-  getField,
-  getMap,
-  getPage,
-  getProjects,
-} from "@/content";
+import { getFeaturedProjects, getField, getPage, getProjects } from "@/content";
 import type { Project } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fieldDrawings } from "@/components/brand/fields";
 import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
 import w from "@/components/brand/wipe.module.css";
-import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import { featuredPicture } from "./featured-picture";
-import { NetworkMap } from "./network-map";
+import { fieldTone } from "./field-tone";
 import s from "./projects.module.css";
-
-/** The cards stand at three depths, the middle one nearest. */
-const DEPTHS = [0.05, 0.16, 0.1];
-
-/** Proof of concept: this project's picture is a live map of the spaces. */
-const MAP_PROJECT = "ban-do-128-khong-gian-sang-tao";
 
 function Picture({ project }: { project: Project }) {
   const pick = featuredPicture(project);
@@ -35,14 +22,14 @@ function Picture({ project }: { project: Project }) {
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
-        sizes="(min-width: 768px) 33vw, 100vw"
+        sizes="(min-width: 768px) 30vw, 100vw"
         className={s.art}
       />
     );
   }
   const Drawing = pick.kind === "field" ? fieldDrawings[pick.slug] : undefined;
-  if (Drawing) return <Drawing className={s.art} />;
-  return <MandalaVividArt className={s.art} />;
+  if (Drawing) return <Drawing className={s.drawing} />;
+  return <MandalaVividArt className={s.drawing} />;
 }
 
 /** An event as one ruled line that links to its page. The heading says it is proposed. */
@@ -66,8 +53,8 @@ function Row({ project, lang }: { project: Project; lang: Locale }) {
 }
 
 /**
- * Home section 6 (DESIGN.md 7.1): the three featured projects at three sizes in one
- * staggered row, then the key events of the coming year and a link to Dự án & Sự kiện,
+ * Home section 6 (DESIGN.md 7.1): the three featured projects as equal framed
+ * cards in one row, then the key events of the coming year and a link to Dự án & Sự kiện,
  * which has the archive.
  */
 export function FeaturedProjects({ lang }: { lang: Locale }) {
@@ -104,76 +91,54 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
           {featured.map((project, i) => {
             const titleId = `featured-${project.slug}`;
             const metaId = `featured-${project.slug}-meta`;
-            const isMap = project.slug === MAP_PROJECT;
-            const { items: points, source } = getMap();
             return (
-              // The hero's main button lands on the map (`#ban-do`).
-              <li key={project.slug} id={isMap ? "ban-do" : undefined}>
-                <Drift by={DEPTHS[i % DEPTHS.length]}>
-                  <SectionMotion as="div">
-                    {/* The map takes the pointer, so it stands outside the link. */}
-                    {isMap && (
-                      <div className={s.picture} data-open>
-                        <NetworkMap
-                          points={points}
-                          source={source}
-                          t={home.map}
-                        >
-                          <Picture project={project} />
-                        </NetworkMap>
-                      </div>
-                    )}
-                    <Link
-                      href={`/${lang}/du-an-su-kien/${project.slug}`}
-                      className={`${w.wipe} ${s.card}`}
-                      aria-labelledby={titleId}
-                      aria-describedby={metaId}
-                    >
-                      {/* SectionMotion staggers `data-open` by 0.08s within one section; these
+              <li key={project.slug}>
+                <SectionMotion as="div" className={s.frame}>
+                  <Link
+                    href={`/${lang}/du-an-su-kien/${project.slug}`}
+                    className={`${w.wipe} ${s.card} ${s[fieldTone(project.fields[0] ?? "")]}`}
+                    aria-labelledby={titleId}
+                    aria-describedby={metaId}
+                  >
+                    {/* SectionMotion staggers `data-open` by 0.08s within one section; these
                         empty targets give card 2 and 3 their place in that sequence
                         (DESIGN.md 7.1: pictures open 0.08s apart). */}
-                      {Array.from({ length: i }, (_, k) => (
-                        <span key={k} data-open hidden aria-hidden="true" />
-                      ))}
-                      {!isMap && (
-                        <div className={s.picture} data-open>
-                          <Picture project={project} />
-                        </div>
-                      )}
-                      <div className={s.text} data-text>
-                        <span className={w.fill} />
-                        <h3
-                          id={titleId}
-                          className={`type-subheading ${s.name}`}
-                        >
-                          {project.title}
-                        </h3>
-                        <p id={metaId} className={s.meta}>
-                          {project.fields.length > 0 && (
-                            <span className="type-kicker">
-                              {project.fields
-                                .map((slug) => getField(slug)?.name)
-                                .join(" · ")}
-                            </span>
-                          )}
-                          <span
-                            className={`type-kicker ${s.label}`}
-                            data-status={project.status}
-                          >
-                            {statuses[project.status]}
+                    {Array.from({ length: i }, (_, k) => (
+                      <span key={k} data-open hidden aria-hidden="true" />
+                    ))}
+                    <div className={s.picture} data-open>
+                      <Picture project={project} />
+                    </div>
+                    <div className={s.text} data-text>
+                      <span className={w.fill} />
+                      <h3 id={titleId} className={`type-subheading ${s.name}`}>
+                        {project.title}
+                      </h3>
+                      <p id={metaId} className={s.meta}>
+                        {project.fields.length > 0 && (
+                          <span className={`type-kicker ${s.field}`}>
+                            {project.fields
+                              .map((slug) => getField(slug)?.name)
+                              .join(" · ")}
                           </span>
-                          {project.proposed && (
-                            <span
-                              className={`type-kicker ${s.label} ${s.proposed}`}
-                            >
-                              {home.proposed}
-                            </span>
-                          )}
-                        </p>
-                      </div>
-                    </Link>
-                  </SectionMotion>
-                </Drift>
+                        )}
+                        <span
+                          className={`type-kicker ${s.label}`}
+                          data-status={project.status}
+                        >
+                          {statuses[project.status]}
+                        </span>
+                        {project.proposed && (
+                          <span
+                            className={`type-kicker ${s.label} ${s.proposed}`}
+                          >
+                            {home.proposed}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                  </Link>
+                </SectionMotion>
               </li>
             );
           })}

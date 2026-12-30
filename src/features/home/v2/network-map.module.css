@@ -1,4 +1,4 @@
-/* Home's map of the spaces (network-map.tsx), in the frame of the picture it replaces. */
+/* Home's map of the spaces (network-map.tsx). The frame takes the size of the picture inside it. */
 
 .root {
   line-height: 1.4;
@@ -22,7 +22,7 @@
 }
 .credit {
   margin: 0;
-  padding: 8px 16px;
+  padding: 8px 0;
   font-size: 0.875rem;
   color: var(--cobalt-700);
 }

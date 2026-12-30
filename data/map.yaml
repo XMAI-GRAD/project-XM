@@ -7,6 +7,13 @@ source:
   name: Cửa Ô Sáng Tạo
   url: https://cuaosangtao.com/?view=map
 
+# Shown until the map is ready, and if it can't load.
+picture:
+  src: /projects/ban-do-128-khong-gian-sang-tao/map-128.webp
+  width: 1484
+  height: 1337
+  alt: "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm"
+
 items:
   - { name: "Sân khấu rối TồLô", at: [21.0077594, 105.7946261] }
   - { name: "Bảo tàng Phụ nữ Việt Nam", at: [21.0233734, 105.848979] }

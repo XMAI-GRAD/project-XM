@@ -23,7 +23,12 @@ export const entries = [
     src: "fields/nghe-thuat-bieu-dien.svg",
     name: "field-nghe-thuat-bieu-dien",
   },
-  { src: "fields/my-thuat-thi-giac.svg", name: "field-my-thuat-thi-giac" },
+  // The owner had the ivory disc behind the ring removed (2026-12-30).
+  {
+    src: "fields/my-thuat-thi-giac.svg",
+    name: "field-my-thuat-thi-giac",
+    dropLayers: "backing",
+  },
   {
     src: "vector/glyph-thiet-ke-ung-dung.svg",
     name: "glyph-thiet-ke-ung-dung",

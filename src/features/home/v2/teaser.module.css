@@ -1,5 +1,5 @@
-/* Home section 7: the network. A drawing of our network beside its groups and
-   figures; on entrance a mandala of diamonds flies into the drawing. Colours are tokens only. */
+/* Home section 7: the network. The groups beside the map, the figures in one row.
+   Colours are tokens only. */
 
 .network {
   scroll-margin-top: var(--header-h);
@@ -11,10 +11,11 @@
   color: var(--cobalt-700);
 }
 .grid {
-  row-gap: clamp(16px, 2.4vw, 48px);
+  row-gap: clamp(32px, 3vw, 48px);
   align-items: start;
 }
 .text,
+.numbers,
 .stage {
   grid-column: 1 / -1;
   min-width: 0;
@@ -39,49 +40,45 @@
   padding-block: 10px;
   border-top: 1px solid var(--cobalt-line);
 }
+/* One row at every width: three equal columns, the numbers on one line (DESIGN.md 2.C). */
 .figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 40px;
-  margin: clamp(24px, 3vw, 48px) 0 0;
-}
-/* The spaces first, on a line of their own. */
-.figures div:first-child {
-  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px var(--grid-gutter);
+  margin: 0;
 }
 .figures div {
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   gap: 8px;
 }
 .figure {
+  order: -1;
   margin: 0;
 }
+@media (max-width: 767.98px) {
+  .figure {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+}
 
-/* ---------- Stage: the drawing and its pause button ---------- */
+/* ---------- The map ---------- */
 
 .stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
-.scene {
+.picture {
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 @media (min-width: 768px) {
-  /* The whole wide drawing fits on a short screen when a link lands here: the height left
-     under the header and the section's top padding, never below 360px wide. */
-  .scene {
-    width: min(
-      100%,
-      max(
-        360px,
-        calc((100svh - var(--header-h) - var(--section-y) - 16px) * 635 / 487)
-      )
-    );
-    margin-inline-start: auto;
+  /* The whole map and its credit fit on a short screen under the header. */
+  .picture {
+    aspect-ratio: auto;
+    height: clamp(360px, calc(100svh - var(--header-h) - 96px), 620px);
   }
 }
 @media (min-width: 1024px) {
@@ -89,92 +86,6 @@
     grid-column: 1 / 5;
   }
   .stage {
-    grid-column: 5 / -1;
-  }
-}
-
-.wide,
-.tall {
-  position: relative;
-}
-.tall {
-  display: none;
-}
-@media (max-width: 767.98px) {
-  .wide {
-    display: none;
-  }
-  .tall {
-    display: block;
-  }
-}
-
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-/* The mandala sits over the drawing's centre until the entrance; it is hidden until then. */
-.mandala {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  display: block;
-  width: 32%;
-  height: auto;
-  overflow: visible;
-  visibility: hidden;
-  pointer-events: none;
-}
-.tall .mandala {
-  width: 56%;
-}
-
-/* A node grows to 1.25 on hover, about its own centre, so its links still meet it there.
-   While the entrance moves a node it carries a transform attribute, and the origin is left
-   alone until that is cleared. The halftone people lie on top, so they let the pointer by. */
-.art :global([data-layer="nodes"]) path:not([transform]) {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.art :global([data-layer="people"]) {
-  pointer-events: none;
-}
-@media (hover: hover) {
-  .art :global([data-layer="nodes"]) path:not([transform]):hover {
-    scale: 1.25;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .art :global([data-layer="nodes"]) path {
-    transition: scale 0.2s;
-  }
-}
-
-/* Above the drawing: its base moves down past the edge as the section leaves. */
-.pause {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--cobalt-500);
-  border-radius: 999px;
-  background: var(--ivory);
-  color: var(--cobalt-700);
-}
-.pause:hover {
-  background: var(--cobalt-500);
-  color: var(--ivory);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .pause {
-    transition:
-      background-color 0.2s,
-      color 0.2s;
+    grid-area: 1 / 5 / auto / -1;
   }
 }

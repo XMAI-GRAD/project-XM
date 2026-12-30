@@ -1,4 +1,4 @@
-/* Home section 6: the featured projects, staggered on ivory (DESIGN.md 7.1).
+/* Home section 6: the featured projects as equal cards on ivory (DESIGN.md 7.1).
    Colours are tokens only. Each card is one link that wipes on hover and focus. */
 
 .projects {
@@ -38,52 +38,87 @@
   margin: 16px 0 0;
 }
 
-/* ---------- The cards ---------- */
+/* ---------- The cards: equal frames, pictures and texts on shared lines ---------- */
 
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 48px;
-  column-gap: var(--grid-gutter);
-  align-items: start;
+  gap: 24px var(--grid-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .list > li {
-  scroll-margin-top: calc(var(--header-h) + 24px);
+  min-width: 0;
 }
+.frame {
+  height: 100%;
+}
+/* The first field's colour, on the field name and the hover fill (DESIGN.md 2.A). */
 .card {
-  display: block;
+  --field: var(--cobalt-700);
+  --wipe-fill: var(--field);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--cobalt-line);
   text-decoration: none;
   color: var(--cobalt-700);
 }
+.jade {
+  --field: var(--jade-700);
+}
+.vermilion {
+  --field: var(--vermilion-700);
+}
+.amber {
+  --field: var(--amber-700);
+}
+.cyan {
+  --field: var(--cyan-700);
+}
 
 .picture {
-  display: block;
-  line-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cobalt-line);
 }
-.art {
+.art,
+.drawing {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+}
+.art {
+  object-fit: cover;
+}
+/* A drawing is never cut. */
+.drawing {
+  padding: 16px;
 }
 
 .text {
   position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: 16px;
 }
 .name {
   margin: 0;
 }
 
+/* The labels stand on the card's foot, level across the row. */
 .meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin: 12px 0 0;
+  margin: auto 0 0;
+}
+.field {
+  color: var(--field);
 }
 
 /* The status and the proposed mark: outlined in the status tone. On hover or focus the
@@ -161,51 +196,30 @@
 
 /* ---------- Breakpoints ---------- */
 
-/* One staggered row on the page's own grid: the first card at the top, the map lower at the
-   right, the small one lowest at the left, so top to bottom is still the reading order.
-   The events run under them, their heading at the left. */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .list {
-    display: contents;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .list > li {
-    grid-row: 2;
-    min-width: 0;
-  }
-  .list > li:nth-child(1) {
-    grid-column: 4 / 8;
-  }
-  .list > li:nth-child(2) {
-    grid-column: 8 / -1;
-    margin-top: clamp(64px, 7vw, 136px);
-  }
-  .list > li:nth-child(3) {
-    grid-column: 1 / 4;
-    align-self: end;
-  }
+}
+
+/* The events: their heading at the left, the rows beside it. */
+@media (min-width: 1024px) {
   .events {
     display: grid;
     grid-template-columns: subgrid;
     margin-top: clamp(24px, 3vw, 56px);
   }
   .groupTitle {
-    grid-column: 1 / 4;
+    grid-column: 1 / 5;
   }
   .rows,
   .seeAll {
-    grid-column: 4 / -1;
+    grid-column: 5 / -1;
   }
   .rows {
     margin-top: 0;
   }
   .seeAll {
     justify-self: start;
-  }
-}
-
-/* The small card is as narrow as its status label here: no inset, so it stays on one line. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .list > li:nth-child(3) .text {
-    padding-inline: 0;
   }
 }

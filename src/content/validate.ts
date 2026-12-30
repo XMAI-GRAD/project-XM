@@ -130,6 +130,7 @@ export function validateContent(
   // Home's map: [latitude, longitude], in or around Hà Nội
   if (!c.map.source.url.startsWith("https://"))
     fail("map.source: url must start with https://");
+  photo("map.picture", c.map.picture);
   for (const { name, at } of c.map.items) {
     const [lat, lng] = Array.isArray(at) ? at : [NaN, NaN];
     if (!(lat > 20.5 && lat < 21.5 && lng > 105.2 && lng < 106.5))

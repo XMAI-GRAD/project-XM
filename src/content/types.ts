@@ -120,7 +120,11 @@ export interface MapPoint {
 
 /** The parsed data/ files, one key per file. */
 export interface Content {
-  map: { source: { name: string; url: string }; items: MapPoint[] };
+  map: {
+    source: { name: string; url: string };
+    picture: Photo;
+    items: MapPoint[];
+  };
   site: {
     brand: string;
     designation: string;
