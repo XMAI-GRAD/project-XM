@@ -4,6 +4,7 @@
 - Created: 2026-12-31 00:09
 - Updated:
   - 2026-12-31 00:09: first version
+  - 2026-12-31 00:28: links centered and further apart, round search field, larger drawing
 
 ## What changes for visitors
 

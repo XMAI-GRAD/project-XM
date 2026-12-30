@@ -352,17 +352,17 @@ The five field bodies, the three service bodies and the introduction are over th
 
 The brand profile is built on 12 columns and 9 rows, with a side margin of `3.4%` and a gutter of `1.35%` of the page width `[print]` (guides on pp. 8, 9, 10 and 34).
 
-| Token           | Value                                                                        | Source                          |
-| :-------------- | :--------------------------------------------------------------------------- | :------------------------------ |
-| `--grid-margin` | `clamp(20px, 3.4vw, 64px)`                                                   | `[print]` ratio                 |
-| `--grid-gutter` | `clamp(12px, 1.35vw, 26px)`                                                  | `[print]` ratio                 |
-| Columns         | `4` below `768px` · `8` from `768px` · `12` from `1024px`                    |                                 |
-| Content width   | `100%` up to `1920px`, then centered. Color bands stay full width            |                                 |
-| `--section-y`   | `clamp(72px, 9vw, 160px)` top and bottom                                     |                                 |
-| Gaps            | `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96px`                                 |                                 |
-| Rules           | `1px`, never thicker                                                         | `[print]`                       |
-| Corners         | `0` for images, cards, inputs and bands; `999px` for pills and round buttons | `[print]` square corners; pills |
-| Shadows         | None                                                                         |                                 |
+| Token           | Value                                                                                           | Source                          |
+| :-------------- | :---------------------------------------------------------------------------------------------- | :------------------------------ |
+| `--grid-margin` | `clamp(20px, 3.4vw, 64px)`                                                                      | `[print]` ratio                 |
+| `--grid-gutter` | `clamp(12px, 1.35vw, 26px)`                                                                     | `[print]` ratio                 |
+| Columns         | `4` below `768px` · `8` from `768px` · `12` from `1024px`                                       |                                 |
+| Content width   | `100%` up to `1920px`, then centered. Color bands stay full width                               |                                 |
+| `--section-y`   | `clamp(72px, 9vw, 160px)` top and bottom                                                        |                                 |
+| Gaps            | `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96px`                                                    |                                 |
+| Rules           | `1px`, never thicker                                                                            | `[print]`                       |
+| Corners         | `0` for images, cards, inputs and bands; `999px` for pills, round buttons and the header search | `[print]` square corners; pills |
+| Shadows         | None                                                                                            |                                 |
 
 **Everything stands on the grid** (owner's rule, 2026-12-30). This is the invisible layout grid of the table above, not a suggestion:
 
@@ -631,7 +631,7 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 | **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                              |
 | **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                 |
 | **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                             |
-| **L9**  | Title and drawing   | Owner      | Title over two lines, lead and buttons as one block in 1–7, a drawing in 8–12, both centered on the height                 |
+| **L9**  | Title and drawing   | Owner      | Title over two lines, lead and buttons as one block in 1–6, a drawing in 7–12, both centered on the height                 |
 | **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one |
 | **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                   |
 | **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                          |
@@ -761,9 +761,9 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 **Header** — from the letterhead, office set p. 26: logo first
 
 - **Content:** `site.brand`; labels from `vi.json`. The email is in the footer and the menu (owner, 2026-12-31).
-- **Desktop:** `compact` logo at the left · links `01`–`04` in the middle · search at the right, `256px` wide. No `Menu` beside the links (owner, 2026-12-31). Filled with the current section's ground, so page text never shows through, with a `1px` rule below; no section draws a second rule under it. Link text is `15px`, or `13px` below `1280px`. Below `1100px` the four links fold into `Menu`, which shows only there.
+- **Desktop:** `compact` logo at the left · links `01`–`04` on the exact center of the screen, between two equal columns, `36px` apart (`32px` below `1440px`, `20px` below `1280px`), each number on the baseline of its label · search at the right, at most `256px` wide. No `Menu` beside the links (owner, 2026-12-31). Filled with the current section's ground, so page text never shows through, with a `1px` rule below; no section draws a second rule under it. Link text is `15px`, or `13px` below `1280px`. Below `1100px` the four links fold into `Menu`, which shows only there.
 - **Phone:** logo (`symbol` below `640px`), search button, `Menu` pill.
-- **Search field:** a field, never a button: square corners, a `7%` tint of the text color as its fill and a `16%` line around it.
+- **Search field:** a pill like the buttons (owner, 2026-12-31), told apart by its fill, a `7%` tint of the text color, and its faint `10%` line.
 - **Without JavaScript:** the four links show at every width; search and `Menu` hide. Below `768px` the links wrap under the logo and the header scrolls away with the page.
 - **States:** each section sets `data-header="ivory"` or `"cobalt"`; fill, text, logo and rule switch in `0.2s` when the section passes under. The current page's link has a `◆` before its number and `aria-current="page"`.
 - Every anchor target sets `scroll-margin-top` to the header height.
@@ -817,7 +817,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **1. Hero**
 
 - **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks. The lead never repeats the name of the center, which is in the label.
-- **Desktop:** at least one screen tall, header included. Two columns, both centered on the height (owner, 2026-12-31). **Text in cols 1–7, as one block:** `hero.label` and `hero.designation` in one row in the kicker role, a cobalt `◆` before the second; the title in the page title role, `16px` below; the lead, `24px` below, `16–18px` with a line height of `1.6` and at most `48ch`; the buttons, `32px` below. **The network drawing in cols 8–12**, both its edges on the grid, never taller than the screen under the header; the title does not touch it. No rule of its own: the header has one.
+- **Desktop:** at least one screen tall, header included. Two columns, both centered on the height (owner, 2026-12-31). **Text in cols 1–6, as one block:** `hero.label` and `hero.designation` in one row in the kicker role, a cobalt `◆` before the second; the title in the page title role, `16px` below; the lead, `24px` below, `16–18px` with a line height of `1.6` and at most `48ch`; the buttons, `32px` below. **The network drawing in cols 7–12**, both its edges on the grid, never taller than the screen under the header; the title does not touch it. No rule of its own: the header has one.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
 - **Below `1024px`:** one column: the text block, then the drawing, `48px` apart. From `768px` to `1023px` the drawing stands in cols 2–7 of 8.
 - **Drawing on screen:** the links are `1.25` units thick and in the `-500` tones, and the people are at `65%` brightness, so people, diamonds and links stay apart. The print's `0.5` line in `-300` vanishes on a screen.

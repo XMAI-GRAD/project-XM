@@ -168,10 +168,10 @@
 }
 @media (min-width: 1024px) {
   .text {
-    grid-column: 1 / 8;
+    grid-column: 1 / 7;
   }
   .picture {
-    grid-column: 8 / -1;
+    grid-column: 7 / -1;
   }
 }
 
