@@ -577,12 +577,12 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 | **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                          |
 | **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                                      |
 | **L9**  | Title and drawing   | Owner      | Title over three lines at display size; a drawing at the right edge in 8–12, from under the first line; lead and buttons low in 1–6 |
-| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark                                       |
+| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one          |
 | **L11** | Staggered pictures  | Owner      | Pictures at three sizes in 1–5, 7–12 and 1–4, each lower than the last; ruled rows fill the free side                               |
 | **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                                   |
 
 - L9–L11 and L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
-- Mandalas, stepped columns and `01`–`0n` numbers stay only where they carry meaning: a mandala becomes the network, a number is a field's or a form's own code.
+- Mandalas, stepped columns and `01`–`0n` numbers stay only where they carry meaning: a mandala marks the year or becomes the network, a number is a field's or a form's own code.
 - Two neighboring sections never use the same layout.
 - `moodboard/07` is the source for the footer cells.
 - Text and graphic swap sides from one section to the next where the page allows it.
@@ -742,7 +742,7 @@ The layout follows the page the owner chose as reference (2026-12-29, issue #156
 | —   | Opening                | Ivory  | —                                  | `logo/logo-wordmark.svg` (logo sheet)                                                 |
 | 1   | Hero                   | Ivory  | L9                                 | `fields/nghe-thuat-bieu-dien.svg` (QC p. 10)                                          |
 | 2   | Core functions         | Ivory  | L6, turned                         | `halftone/collaborate-hands`                                                          |
-| 3   | Milestones             | Ivory  | L10                                | None: type and rules only                                                             |
+| 3   | Milestones             | Ivory  | L10                                | `vector/mandala-pastel.svg`                                                           |
 | 4   | Manifesto              | Cobalt | L1                                 | `halftone/process-team`                                                               |
 | 5   | Five fields            | Ivory  | L5                                 | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                          |
 | 6   | Projects and events    | Ivory  | L11                                | `photos/festival-pavilion.webp`, `photos/map-128.webp`, `fields/thu-cong-my-nghe.svg` |
@@ -775,9 +775,10 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **3. Milestones**
 
 - **Content:** `about.timeline`.
-- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text.
-- **Below `1024px`:** the line runs down at the left with a diamond per year.
-- **A11y:** one ordered list with every entry.
+- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text. The pastel mandala stands on the line at the active year, behind the text, and that year's diamond is `--vermilion-500`.
+- **Below `1024px`:** the line runs down at the left with a diamond per year; no mandala.
+- **Motion:** while the line goes from `60%` to `10%` of the screen, the mandala moves from the first year to the last, 1:1 with the scroll, and turns `180°`.
+- **A11y:** one ordered list with every entry; the mandala is `aria-hidden`. Under reduced motion and without JavaScript it rests on the first year.
 
 **4. Manifesto** (cobalt)
 
@@ -818,7 +819,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **8. Services**
 
 - **Content:** `data/services.yaml`: `name` and `summary`.
-- **Desktop:** the title and the place as one heading. The photo as wide as the screen, cut to `4.6 / 1`. The three services in three even columns, a rule above each, then the outline button to `?luong=2`.
+- **Desktop:** the title and the place as one heading. The whole photo as wide as the screen, never cut (owner's decision, 2026-12-30). The three services in three even columns, a rule above each, then the outline button to `?luong=2`.
 - **Phone:** one column.
 - **Motion:** the photo opens from the bottom.
 
