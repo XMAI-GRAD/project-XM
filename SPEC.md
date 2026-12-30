@@ -71,7 +71,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band that the page fades into from ivory.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
-   - the **three featured projects**, as equal framed cards in one row, each linking to its detail page: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế; Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo. A project without a photo shows its first field's composition;
+   - the **three featured projects**, as equal framed cards in one row, each linking to its detail page: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế; Lễ hội Thiết kế Sáng tạo Hà Nội; Chuỗi triển lãm Mỹ thuật & Thủ công tại Bảo tàng Hà Nội. A project without a photo shows its first field's composition;
    - the four key events planned for 2027; the list's heading says "Dự kiến", so the rows don't;
    - a link to `/vi/du-an-su-kien`, which has the archive of projects.
 7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo** in one row, beside an **interactive map**. The header search results for spaces land on this anchor. The section has no CTA and no list of spaces.
@@ -115,7 +115,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 - A header with the title, subtitle, field mark, dates, venue and partners.
 - For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form. Decided 2026-12-29, not yet built: the button opens a panel with the contact address instead ("Đăng ký qua email:").
-- The body and an image gallery. A picture with a `source` shows its credit under it: title and author; for a photo from the web also its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
+- The body, then its titled sections (Bối cảnh & Mục tiêu, Vai trò điều phối của Trung tâm, Tác động & Kết quả in the brand profile), and an image gallery. A picture with a `source` shows a line under it: what the photo shows; for a photo from the web also its author, its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
 
@@ -217,7 +217,7 @@ interface Photo {
   alt: string;
   source?: {
     title: string;
-    author: string; // or the document it comes from
+    author?: string;
     url?: string;
     license?: { name: string; url: string }; // required with a url
   };
@@ -273,6 +273,7 @@ interface Project {
   schedule?: { time: string; title: string }[]; // events
   summary?: string;
   body?: string[];
+  sections?: { title: string; body: string }[]; // titled paragraphs, after the body
   featured?: number; // 1–3: position among Home's featured projects
   proposed?: boolean; // shown with "Dự kiến"
   images: Photo[];

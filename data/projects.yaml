@@ -37,9 +37,8 @@ items:
         width: 1600
         height: 2105
         alt: "Sân lễ hội nhìn từ trên cao: các vách hoa văn xếp vòng quanh một bục tròn có cây ở giữa"
-        source:
-          title: "Lễ hội Thiết kế Sáng tạo Hà Nội"
-          author: Brand Profile, tr. 25
+        source: # brand profile, printed p. 22
+          title: "Pavilion Nghệ thuật Art Hanoi 2026"
 
   - slug: nhac-hoi-am-vang-kinh-ky
     kind: event
@@ -111,28 +110,45 @@ items:
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
     featured: 2
+    # Text and picture: brand profile, PDF p. 25 (printed 22).
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: Là chương trình thường niên quy mô lớn nhất nhằm thực thi cam kết của Thủ đô trong Mạng lưới Thành phố Sáng tạo UNESCO, đặt mục tiêu đưa thiết kế và kiến trúc trực tiếp phục vụ đời sống công cộng.
+      - title: Vai trò điều phối của Trung tâm
+        body: "Đảm nhiệm đầu mối liên sở ngành, mở cửa chuỗi công trình kiến trúc lịch sử lần đầu đón công chúng tại mùa 2024 (Giao lộ Sáng tạo: Đại học Tổng hợp cũ, Bắc Bộ Phủ, Cung Thiếu nhi Hà Nội); đồng thời tiên phong tích hợp trải nghiệm số qua nền tảng HanoiGo tại mùa 2026."
+      - title: Tác động & Kết quả
+        body: Quy tụ hơn 500 đơn vị, doanh nghiệp cùng 1.000+ nghệ sĩ, nhà thiết kế và kiến trúc sư đồng hành, khẳng định năng lực tổ chức sự kiện văn hóa – thiết kế tầm vóc quốc tế của Hà Nội.
     images:
       - src: /projects/le-hoi-thiet-ke-sang-tao-ha-noi/festival-pavilion.webp
         width: 735
         height: 904
         alt: "Sân lát đá nhìn từ trên cao: các vách gỗ hoa văn xếp vòng quanh một bục tròn có cây ở giữa, hai người đang ngồi nghỉ"
+        source: # brand profile, printed p. 22
+          title: "Pavilion Nghệ thuật Art Hanoi 2026"
 
-  - slug: ban-do-128-khong-gian-sang-tao
+  # Title, text and picture: brand profile, p. 31. The profile prints the same text for the
+  # map project (pp. 26–27). The fields are read from the title.
+  - slug: trien-lam-my-thuat-thu-cong-bao-tang-ha-noi
     kind: project
-    title: Công bố Bản đồ 128 Không gian Sáng tạo
-    fields: [kien-truc-do-thi]
-    status: dang-dien-ra
+    title: Chuỗi triển lãm Mỹ thuật & Thủ công tại Bảo tàng Hà Nội
+    fields: [my-thuat-thi-giac, thu-cong-my-nghe]
+    status: da-thuc-hien
+    venue: Bảo tàng Hà Nội
     featured: 3
-    # Text: brand profile, pp. 26–27. Picture: p. 31. The map itself is on Home (data/map.yaml).
-    body:
-      - Khắc phục tình trạng hoạt động rời rạc, thiếu liên thông thông tin giữa hệ thống bảo tàng công lập và các tổ hợp sáng tạo tư nhân, làng nghề trên địa bàn Thành phố.
-      - Trực tiếp khảo sát thực địa, xây dựng bộ tiêu chí thành viên, chuẩn hóa cơ sở dữ liệu số và chính thức công bố Bản đồ Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội vào tháng 05/2026.
-      - Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: Khắc phục tình trạng hoạt động rời rạc, thiếu liên thông thông tin giữa hệ thống bảo tàng công lập và các tổ hợp sáng tạo tư nhân, làng nghề trên địa bàn Thành phố.
+      - title: Vai trò điều phối của Trung tâm
+        body: Trực tiếp khảo sát thực địa, xây dựng bộ tiêu chí thành viên, chuẩn hóa cơ sở dữ liệu số và chính thức công bố Bản đồ Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội vào tháng 05/2026.
+      - title: Tác động & Kết quả
+        body: Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
     images:
-      - src: /projects/ban-do-128-khong-gian-sang-tao/gallery-wall.webp
+      - src: /projects/trien-lam-my-thuat-thu-cong-bao-tang-ha-noi/exhibition-wall.webp
         width: 1400
         height: 1259
         alt: "Góc phòng trưng bày tường xanh dương với các bức phác họa đóng khung, bức lớn nhất vẽ một đoàn tàu hơi nước"
+        source: # brand profile, printed p. 27–28
+          title: "Chuỗi triển lãm Mỹ thuật & Thủ công tại Bảo tàng Hà Nội"
 
   # Text and picture: brand profile, p. 32. The field is provisional.
   - slug: sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te
@@ -141,17 +157,37 @@ items:
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
     featured: 1
-    body:
-      - Mở rộng biên độ sáng tạo thông qua ứng dụng công nghệ số trong bảo tồn – trưng bày, đồng thời tăng cường đối thoại học thuật và đồng sáng tạo nghệ thuật song phương.
-      - Phối hợp với các viện nghiên cứu, trường đại học, đại sứ quán và tổ chức quốc tế thiết kế chuỗi chương trình kết hợp giữa nghiên cứu khoa học và trình diễn thực nghiệm.
-      - Triển khai thành công Workshop số hóa 3D Cổ vật chuyển động, Tọa đàm Di sản tự sinh, chương trình múa đương đại Việt – Nhật Sắc Mưa và Hội thảo khoa học về kết nối không gian số quy tụ 124 tham luận chuyên sâu.
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: Mở rộng biên độ sáng tạo thông qua ứng dụng công nghệ số trong bảo tồn – trưng bày, đồng thời tăng cường đối thoại học thuật và đồng sáng tạo nghệ thuật song phương.
+      - title: Vai trò điều phối của Trung tâm
+        body: Phối hợp với các viện nghiên cứu, trường đại học, đại sứ quán và tổ chức quốc tế thiết kế chuỗi chương trình kết hợp giữa nghiên cứu khoa học và trình diễn thực nghiệm.
+      - title: Tác động & Kết quả
+        body: Triển khai thành công Workshop số hóa 3D Cổ vật chuyển động, Tọa đàm Di sản tự sinh, chương trình múa đương đại Việt – Nhật Sắc Mưa và Hội thảo khoa học về kết nối không gian số quy tụ 124 tham luận chuyên sâu.
     images:
       - src: /projects/sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te/light-installation.webp
         width: 1401
         height: 1427
         alt: "Tác phẩm sắp đặt với những bó sợi sáng tỏa ra trong phòng tối, vài người đứng xem, tại triển lãm nghệ thuật đương đại và khoa học “Tỏa V – Điểm chạm khoa học”"
+        source: # brand profile, printed p. 29
+          title: "Triển lãm nghệ thuật đương đại và khoa học “Tỏa V – Điểm chạm khoa học”"
 
   # The archive: projects the brief names under the five fields.
+  - slug: ban-do-128-khong-gian-sang-tao
+    kind: project
+    title: Công bố Bản đồ 128 Không gian Sáng tạo
+    fields: [kien-truc-do-thi]
+    status: dang-dien-ra
+    # Text: brand profile, pp. 26–27. The map itself is on Home (data/map.yaml).
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: Khắc phục tình trạng hoạt động rời rạc, thiếu liên thông thông tin giữa hệ thống bảo tàng công lập và các tổ hợp sáng tạo tư nhân, làng nghề trên địa bàn Thành phố.
+      - title: Vai trò điều phối của Trung tâm
+        body: Trực tiếp khảo sát thực địa, xây dựng bộ tiêu chí thành viên, chuẩn hóa cơ sở dữ liệu số và chính thức công bố Bản đồ Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội vào tháng 05/2026.
+      - title: Tác động & Kết quả
+        body: Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
+    images: []
+
   - slug: sang-tao-tre-lang-nghe-phu-xuyen
     kind: project
     title: Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên

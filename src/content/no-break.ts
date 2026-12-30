@@ -43,7 +43,9 @@ const words = `
   công nghệ số, giao lưu, bảo tồn, học thuật, song phương, nghiên cứu, khoa học, thực nghiệm,
   hội thảo, tham luận, chuyên sâu, rời rạc, liên thông, tình trạng, khắc phục, tư nhân, công lập,
   địa bàn, khảo sát, thực địa, tiêu chí, chuẩn hóa, cơ sở dữ liệu, tăng cường, phối hợp, kết hợp,
-  biên độ, thống nhất, số hóa, trường đại học, đồng thời, thông qua, trực tiếp, quy tụ, hình thành
+  biên độ, thống nhất, số hóa, trường đại học, đồng thời, thông qua, trực tiếp, quy tụ, hình thành,
+  tích hợp, trải nghiệm, nền tảng, phục vụ, đời sống, thực thi, cam kết, tiên phong, đảm nhiệm,
+  kiến trúc sư, nhà thiết kế, khẳng định, năng lực, tầm vóc
 `
   .split(",")
   .map((word) => word.trim())
@@ -64,7 +66,7 @@ export const noBreak = (text: string) =>
     .replace(/ (?=[–—])/g, "\u00a0")
     // "128 Không gian", "tháng 12/2024", "lần 6"
     .replace(/(?<![\p{L}\d/])(\d(?:[\d.,]*\d)?\+?) (?=\p{L})/gu, "$1\u00a0")
-    .replace(/(?<!\p{L})(ngày|tháng|năm|số|lần) (?=\d)/giu, "$1\u00a0");
+    .replace(/(?<!\p{L})(ngày|tháng|năm|số|lần|mùa) (?=\d)/giu, "$1\u00a0");
 
 /** `noBreak` on every text in a content file or dictionary. */
 export const noBreakAll = <T>(value: T): T =>

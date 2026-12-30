@@ -15,6 +15,7 @@ test("a number keeps its noun and & starts a line", () => {
   assert.equal(shown("Mạng lưới 128 Không gian"), "Mạng_lưới 128_Không_gian");
   assert.equal(shown("Kiến trúc & Đô thị"), "Kiến_trúc &_Đô_thị");
   assert.equal(shown("từ tháng 12/2024, lần 6"), "từ tháng_12/2024, lần_6");
+  assert.equal(shown("tại mùa 2024"), "tại mùa_2024");
 });
 
 test("other values pass through", () => {

@@ -70,6 +70,8 @@ export function validateContent(
         fail(`${where}: source links must be https URLs`);
     if (source.url && !source.license)
       fail(`${where}: a photo from the web needs its license`);
+    if (source.url && !source.author)
+      fail(`${where}: a photo from the web needs its author`);
   };
   const unique = (where: string, values: string[], what: string) => {
     const seen = new Set<string>();
@@ -166,6 +168,10 @@ export function validateContent(
       fail(`${where}: endDate must be YYYY-MM-DD, after a date`);
     p.images.forEach((img, i) => photo(`${where} images[${i}]`, img));
     texts(`${where} body`, p.body);
+    texts(
+      `${where} sections`,
+      p.sections?.flatMap(({ title, body }) => [title, body]),
+    );
     texts(`${where} partners`, p.partners);
   }
   const featured = projects
