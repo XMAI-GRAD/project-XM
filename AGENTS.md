@@ -35,6 +35,14 @@ Read `SPEC.md` first. It is the source of truth. If your change alters behavior 
   - Use GSAP + ScrollTrigger + Lenis only, via `useGSAP`.
   - Every animation respects `prefers-reduced-motion`.
 - **Theme.** There is no dark mode.
+- **Design rules.** They apply to every page and component (`DESIGN.md`, Section 2):
+  - Type is small and light, in the type roles of Section 2.C. No display sizes.
+  - A headline has no full stop at the end. Its lines break only between complete phrases, placed by hand in `data/`.
+  - A Vietnamese compound word (`điểm hẹn`, `đồng hành`, `Hà Nội`) never splits over two lines, in any text.
+  - Text is solid, never outlined.
+  - The figures of one group stand in one row, never stacked.
+  - Every component's left and right edges stand on the layout grid (`.columns`), with no one-off offsets.
+  - Color matches meaning: everything about a field uses that field's color, through `fieldTone()`. Everything else is cobalt and ivory, apart from the exceptions in Section 2.A.
 - **Workflow:** every feature or behavior change goes spec → issue → branch → PR → review → merge into `dev`.
   - The issue body is the spec: **Goal**, **Done when** (a checklist), **Depends on**, **Spec** (pointers into `SPEC.md`). See #4–#6.
   - A large or multi-agent task also gets a plan in `docs/plans/YYYY-MM-DD-<topic>.md`. It never contradicts `SPEC.md`.
