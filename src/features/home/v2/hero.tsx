@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
-import { FieldNgheThuatBieuDienArt } from "@/components/brand/art/field-nghe-thuat-bieu-dien";
+import { NetworkWideArt } from "@/components/brand/art/network-wide";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { RichText } from "../rich-text";
@@ -9,10 +9,9 @@ import { SectionMotion } from "../motion/section-motion";
 import s from "./hero.module.css";
 
 /**
- * Home section 1: the hero (DESIGN.md 7.1, section 1). The title is set as large as the
- * page allows; its first line runs over a printed drawing at the right edge. The lead and
- * the two buttons stand low at the left and enter with the title, so the first full view
- * has an action. The headline unfolds by line, so its markup is static.
+ * Home section 1: the hero (DESIGN.md 7.1, section 1). A small title on two lines at the
+ * left and the printed network drawing at the right. The lead and the two buttons stand
+ * low at the left and enter with the title, so the first full view has an action. The headline unfolds by line, so its markup is static.
  */
 export function Hero({ lang }: { lang: Locale }) {
   const { hero } = getPage("home");
@@ -44,7 +43,7 @@ export function Hero({ lang }: { lang: Locale }) {
         </Drift>
         <Drift exit by={-0.14} className={s.picture}>
           <SectionMotion as="div">
-            <FieldNgheThuatBieuDienArt className={s.art} data-shutter eager />
+            <NetworkWideArt className={s.art} data-shutter eager />
           </SectionMotion>
         </Drift>
         <SectionMotion as="div" className={s.foot} withSection>

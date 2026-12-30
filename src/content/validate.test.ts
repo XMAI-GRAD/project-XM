@@ -67,7 +67,7 @@ test("empty text fails", () => {
 test("Home copy must fit the drawings it sits on", () => {
   caught(
     errorsAfter((c) => c.home.hero.title.pop()),
-    /home\.hero\.title: needs exactly 3 lines \(found 2\)/,
+    /home\.hero\.title: needs exactly 2 lines \(found 1\)/,
   );
   caught(
     errorsAfter((c) => c.home.network.groups.push("Nhóm thứ bảy")),

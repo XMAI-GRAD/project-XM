@@ -181,7 +181,7 @@ export function validateContent(
   texts("home.functions.title", functions.title);
   texts("home.projects.title", c.home.projects.title);
   texts("home.network.title", network.title);
-  exactly("home.hero.title", hero.title, 3, "lines");
+  exactly("home.hero.title", hero.title, 2, "lines");
   exactly("home.network.groups", network.groups, 6, "groups");
   exactly("home.network.figures", network.figures, 3, "figures");
   exactly("home.functions.items", functions.items, 3, "functions");

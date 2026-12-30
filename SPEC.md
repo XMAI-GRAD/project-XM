@@ -67,7 +67,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
    - the title is small and stands clear of the printed drawing at its right.
 2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo. Nothing advances by itself. No English labels.
 3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it, and the year it reaches is larger than the others.
-4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band.
+4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band that the page fades into from ivory.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
@@ -276,7 +276,7 @@ Text marks (`RichText`): `{b:…}` renders `<strong>`. The drawn letters (`{glyp
 Home copy that is tied to a drawing:
 
 ```ts
-hero.title: string[]; // exactly two lines, placed by hand (three until the design rules are applied)
+hero.title: string[]; // exactly two lines, placed by hand
 functions.title, projects.title, network.title: string[]; // read as one line
 functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
@@ -292,7 +292,7 @@ network.figures: … // exactly three
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - a map point isn't in or around Hà Nội (this also catches a swapped latitude and longitude), or the map's source has no `https://` link;
 - any text is empty (an optional field is left out, not left blank);
-- Home doesn't have exactly two title lines (three until the design rules are applied), three functions, six groups and three figures, because each has its own place in the layout;
+- Home doesn't have exactly two title lines, three functions, six groups and three figures, because each has its own place in the layout;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
 - an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
 
