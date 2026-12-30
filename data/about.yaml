@@ -68,7 +68,7 @@ downloads:
 operators:
   title: Đơn vị vận hành
   items:
-    # The three vector façades use the museum's diamond halftone grid.
+    # All four façades use the same 3:2 frame and diamond halftone grid.
     - name: UBND Thành phố Hà Nội
       image:
         src: /media/operators/ubnd-ha-noi.svg
@@ -88,12 +88,12 @@ operators:
       source: https://media-cdn-v2.laodong.vn/storage/newsportal/2025/3/24/1481373/47Hangdau.jpg
     - name: Bảo tàng Hà Nội
       image:
-        src: /media/halftone/hanoi-museum.webp
+        src: /media/operators/bao-tang-ha-noi.svg
         width: 3702
-        height: 1616
-        alt: Mặt tiền Bảo tàng Hà Nội trên đường Phạm Hùng
-      credit: Hanoi Creative City
-      source: /media/halftone/hanoi-museum.webp
+        height: 2468
+        alt: Mặt tiền Bảo tàng Hà Nội hình kim tự tháp ngược
+      credit: Daaé · Wikimedia Commons
+      source: https://commons.wikimedia.org/wiki/File:Hanoi_Museum_02.JPG
     - name: Tạp chí Kiến trúc
       image:
         src: /media/operators/tap-chi-kien-truc.svg
