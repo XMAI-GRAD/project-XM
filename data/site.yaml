@@ -1,10 +1,10 @@
-# Site-wide copy (SPEC Part 2): brand, the header's quick contact and the footer.
+# Site-wide copy (SPEC Part 2): brand, the contact email and the footer.
 # Source: "NỘI DUNG WEB HANOI CREATIVE CITY · bản 10/12/2026", pages 1 and 7. Address,
 # hours and hotline keep v1's wording, which the brief repeats.
 brand: Hanoi Creative City
 designation: UNESCO City of Design
 fullName: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội
-# The header's quick-contact email.
+# The contact email, in the footer and the menu.
 email: lienhe@hanoicreativecity.com
 # The full-width wordmark at the foot of every page.
 wordmark: HANOI CREATIVE CITY
