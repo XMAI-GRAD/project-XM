@@ -1,0 +1,41 @@
+/* A halftone and the canvas that has its dots while they move under the mouse (dots-photo.tsx). */
+
+.photo {
+  position: relative;
+  --dot: var(--cobalt-700);
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A photo higher than its proportions keeps its right side; the script expects this. */
+  object-fit: cover;
+  object-position: right;
+}
+.photo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* The top of a risen dot. More of --cobalt-100 makes it paler. */
+  color: color-mix(in srgb, var(--cobalt-300) 70%, var(--cobalt-100));
+  /* Its sides. No outline shows: the script reads the color here. */
+  outline-color: var(--cobalt-500);
+  visibility: hidden;
+}
+.photo[data-live] canvas {
+  visibility: visible;
+}
+.photo[data-live] img {
+  visibility: hidden;
+}
+
+/* White dots on the manifesto's cobalt band. A risen one turns pale blue, between the dots
+   and the ground, as on the hands. */
+.photo[data-photo="team"] {
+  --dot: #fff;
+}
+.photo[data-photo="team"] canvas {
+  color: color-mix(in srgb, var(--cobalt-300) 35%, var(--cobalt-100));
+  outline-color: color-mix(in srgb, var(--cobalt-300), var(--cobalt-500));
+}

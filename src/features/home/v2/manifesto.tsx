@@ -1,5 +1,6 @@
 import { getPage } from "@/content";
 import { SectionMotion } from "../motion/section-motion";
+import { DotsPhoto } from "./dots-photo";
 import s from "./manifesto.module.css";
 
 /** The fade, in px. Every other row stands half a `STEP` to the side, as in the photo. */
@@ -76,8 +77,8 @@ function DiamondFade({ end = false }: { end?: boolean }) {
 
 /**
  * Home section 4 (DESIGN.md 7.1): the manifesto on a cobalt band. Below stands a
- * photo, flush with the right edge. All the copy is content, so it needs no
- * `lang`.
+ * photo in white dots on the same band, flush with the right edge. All the copy is
+ * content, so it needs no `lang`.
  */
 export function Manifesto() {
   const { network } = getPage("home");
@@ -103,17 +104,7 @@ export function Manifesto() {
       </SectionMotion>
       <div className="columns">
         <SectionMotion as="div" className={s.photo}>
-          <div data-open>
-            {/* A halftone: next/image would resize it (DESIGN.md 3.F). */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/media/halftone/process-team.webp"
-              width={1835}
-              height={811}
-              alt=""
-              loading="lazy"
-            />
-          </div>
+          <DotsPhoto name="team" />
         </SectionMotion>
       </div>
       <DiamondFade end />
