@@ -163,7 +163,7 @@ export function HandsPhoto() {
           canvas.height = Math.round(box.height * density);
           const style = getComputedStyle(photo);
           ink = style.getPropertyValue("--cobalt-700");
-          lit = style.getPropertyValue("--cobalt-300");
+          lit = getComputedStyle(canvas).color;
           draw();
           show(true);
         }

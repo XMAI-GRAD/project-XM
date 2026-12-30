@@ -831,7 +831,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 - **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
 - **Phone:** heading, photo, functions.
 - **Motion:** the photo opens from the bottom, 2 on the names.
-- **Pointer:** under a mouse the dots within `12.5%` of the photo's width stand up from the page like pins, each on its own place, the nearest ones highest (`3%` of the width). The sides are `--cobalt-700` and the top turns to `--cobalt-300`, flat, without a shadow. A dot rises in about `0.1s` and sinks in about `0.35s`, so a trail follows the pointer. No magnifying: the dots never move apart (owner, 2026-12-31). At rest the photo is the supplied file. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
+- **Pointer:** under a mouse the dots within `12.5%` of the photo's width stand up from the page like pins, each on its own place, the nearest ones highest (`3%` of the width). The sides are `--cobalt-700` and the top turns to `--cobalt-300` with `30%` of `--cobalt-100` (owner, 2026-12-31), flat, without a shadow. A dot rises in about `0.1s` and sinks in about `0.35s`, so a trail follows the pointer. No magnifying: the dots never move apart (owner, 2026-12-31). At rest the photo is the supplied file. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
 
 **3. Milestones**
 
