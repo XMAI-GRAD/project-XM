@@ -30,6 +30,7 @@
 /* ---------- Opening ---------- */
 
 .opening {
+  --wordmark: min(34vw, 28svh);
   position: relative;
   height: 100svh;
   min-height: calc(540 * var(--u));
@@ -45,13 +46,13 @@
   z-index: 11;
   top: 50%;
   left: 50%;
-  width: min(34vw, 28svh);
+  width: var(--wordmark);
   height: auto;
   translate: -50% -50%;
 }
 @media (max-width: 767.98px) {
-  .wordmark {
-    width: min(56vw, 28svh);
+  .opening {
+    --wordmark: min(56vw, 28svh);
   }
 }
 .wordmark a,
@@ -68,6 +69,32 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+/* The printed roof and base, as wide as the grid. The gap is 2.6 times the wordmark's
+   height, less on a low screen, so on a phone they stay near the wordmark. 0.2233 is the
+   height of both drawings over their width. */
+.frame {
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(100svh, calc(540 * var(--u)));
+  pointer-events: none;
+}
+.frameGrid {
+  height: 100%;
+  align-content: center;
+  row-gap: clamp(
+    0px,
+    90svh - 0.2233 * (min(100cqw, 1920px) - 2 * var(--grid-margin)),
+    1.86 * var(--wordmark)
+  );
+}
+.frameGrid > * {
+  grid-column: 1 / -1;
+}
+.frameGrid svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .skipLink {
   position: absolute;

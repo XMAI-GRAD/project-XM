@@ -37,6 +37,15 @@ test("the header controls and the board follow without a gap", () => {
   assert.ok(t.headerEnterStart < t.headerEnterEnd && t.headerEnterEnd <= 1);
 });
 
+test("the roof and base are shut before the hero shows the same shape, and leave under it", () => {
+  const t = OPENING_REVEAL_TIMING;
+  assert.ok(t.frameShutStart < t.frameMoveEnd);
+  assert.ok(t.frameMoveEnd < t.frameShutEnd);
+  assert.ok(t.frameShutEnd <= t.boardFadeStart);
+  assert.ok(t.frameFadeStart > t.boardFadeStart);
+  assert.ok(t.frameFadeStart < t.boardFadeEnd);
+});
+
 test("with no letter to land on, the tiers start as soon as the letters are gone", () => {
   assert.equal(tiersStartFor(17), OPENING_REVEAL_TIMING.tiersStart);
   assert.equal(tiersStartFor(0), OPENING_REVEAL_TIMING.taglineFadeEnd);

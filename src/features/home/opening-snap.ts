@@ -7,6 +7,9 @@ export const OPENING_SCROLL_VH = 0.7;
  * - The three tiers of the mark arrive between `tiersStart` and `tiersEnd`.
  * - The letters stand on their places by `crossfadeStart` and are cross-faded to
  *   the real header logo by `crossfadeEnd`, which is `wordmarkEnd`.
+ * - The roof and base reach the hero drawing by `frameMoveEnd`, and shut there between
+ *   `frameShutStart` and `frameShutEnd`, before the board shows the same shape. They fade
+ *   into it from `frameFadeStart` to `boardFadeEnd`.
  * - Header controls slide only `headerSlideY`.
  */
 export const OPENING_REVEAL_TIMING = {
@@ -18,10 +21,17 @@ export const OPENING_REVEAL_TIMING = {
   wordmarkEnd: 0.72,
   boardFadeStart: 0.62,
   boardFadeEnd: 0.86,
+  frameMoveEnd: 0.42,
+  frameShutStart: 0.22,
+  frameShutEnd: 0.6,
+  frameFadeStart: 0.74,
   headerEnterStart: 0.72,
   headerEnterEnd: 0.94,
   headerSlideY: -18,
 } as const;
+
+/** Entrance of the opening's roof and base, in seconds: they shut, stay shut, then open. */
+export const OPENING_ENTRANCE = { shut: 0.25, hold: 0.15, open: 0.6 } as const;
 
 /** Progress at which the tiers start. With no partner letter on screen (a phone) they follow the fade, so the screen is never empty. */
 export function tiersStartFor(partneredLetters: number): number {

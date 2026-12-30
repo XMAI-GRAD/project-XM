@@ -19,9 +19,10 @@ const PLANES = [
   { layers: ["links", "nodes", "people"], x: -4, y: -3 },
   { layers: ["matrix-1", "matrix-2"], x: 4, y: 3 },
 ];
-/** The roof and base stay shut for this long, so the closed shape is seen, then open. */
-const HOLD = 0.45;
-const OPEN = 0.5;
+/** The roof and base stay shut for this long, then open. Short, because the opening has just
+ *  brought them here shut. */
+const HOLD = 0.1;
+const OPEN = 1;
 /** The pointer picks the nearest diamond within this distance, in the drawing's units. */
 const REACH = 48;
 
@@ -122,12 +123,17 @@ export function HeroScene({
               ScrollTrigger.maxScroll(window) - 1,
             ),
           toggleActions: "play none none reverse",
+          onEnter: () => timeline.timeScale(1),
+          // Faster on the way back; the opening's roof and base copy it (opening-motion.tsx).
+          // Negative: a positive scale would play it forward again.
+          onLeaveBack: () => timeline.timeScale(-4),
         },
         onComplete: print,
       });
       timeline.to(
         [roof, base],
-        { y: 0, duration: OPEN, ease: "expo.out" },
+        // Starts slowly: they travel far, and an ease-out jumped 90px in its first frame.
+        { y: 0, duration: OPEN, ease: "power3.inOut" },
         HOLD,
       );
       matrices.forEach((dots) =>
@@ -139,7 +145,7 @@ export function HeroScene({
             ease: "sine.inOut",
             stagger: { grid: [5, 5], from: "center", amount: 0.45 },
           },
-          HOLD + 0.05,
+          HOLD + 0.25,
         ),
       );
       timeline
@@ -151,7 +157,7 @@ export function HeroScene({
             ease: "expo.out",
             stagger: { amount: 0.25 },
           },
-          HOLD + 0.15,
+          HOLD + 0.4,
         )
         .to(
           links,
@@ -161,9 +167,9 @@ export function HeroScene({
             ease: "expo.out",
             stagger: { amount: 0.2 },
           },
-          HOLD + 0.45,
+          HOLD + 0.7,
         )
-        .to(people, { opacity: 1, duration: 0.3 }, HOLD + 0.7);
+        .to(people, { opacity: 1, duration: 0.3 }, HOLD + 0.9);
       return print;
     });
 
@@ -237,6 +243,7 @@ export function HeroScene({
     <div
       ref={root}
       className={className}
+      data-hero-scene
       onPointerDown={seek}
       onPointerMove={(e) => e.pointerType === "mouse" && seek(e)}
       onPointerLeave={(e) => e.pointerType === "mouse" && pick()}
