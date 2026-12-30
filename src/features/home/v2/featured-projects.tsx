@@ -10,7 +10,6 @@ import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
 import w from "@/components/brand/wipe.module.css";
 import { SectionMotion } from "../motion/section-motion";
 import { featuredPicture } from "./featured-picture";
-import { fieldTone } from "./field-tone";
 import s from "./projects.module.css";
 
 function Picture({ project }: { project: Project }) {
@@ -96,7 +95,7 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
                 <SectionMotion as="div" className={s.frame}>
                   <Link
                     href={`/${lang}/du-an-su-kien/${project.slug}`}
-                    className={`${w.wipe} ${s.card} ${s[fieldTone(project.fields[0] ?? "")]}`}
+                    className={`${w.wipe} ${s.card}`}
                     aria-labelledby={titleId}
                     aria-describedby={metaId}
                   >
@@ -123,7 +122,7 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
                       </h3>
                       <p id={metaId} className={s.meta}>
                         {project.fields.length > 0 && (
-                          <span className={`type-kicker ${s.field}`}>
+                          <span className="type-kicker">
                             {project.fields
                               .map((slug) => getField(slug)?.name)
                               .join(" · ")}
