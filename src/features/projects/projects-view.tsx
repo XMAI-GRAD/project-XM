@@ -9,6 +9,7 @@ import {
   pad,
   projectHref,
   RoundArrow,
+  shownDate,
   type ProjectsViewProps,
 } from "./shared";
 import s from "./projects-list.module.css";
@@ -65,7 +66,9 @@ export function ProjectsView(props: ProjectsViewProps) {
                       )}
                       <div className={s.eventFoot}>
                         <p className={`type-body ${s.eventMeta}`}>
-                          <span>{project.date ?? t.dateTbd}</span>{" "}
+                          <span>
+                            {project.date ? shownDate(project.date) : t.dateTbd}
+                          </span>{" "}
                           <span>{project.venue ?? t.venueTbd}</span>
                         </p>
                         <RoundArrow />

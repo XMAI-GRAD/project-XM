@@ -46,7 +46,18 @@ const words = `
   địa bàn, khảo sát, thực địa, tiêu chí, chuẩn hóa, cơ sở dữ liệu, tăng cường, phối hợp, kết hợp,
   biên độ, thống nhất, số hóa, trường đại học, đồng thời, thông qua, trực tiếp, quy tụ, hình thành,
   tích hợp, trải nghiệm, nền tảng, phục vụ, đời sống, thực thi, cam kết, tiên phong, đảm nhiệm,
-  kiến trúc sư, nhà thiết kế, khẳng định, năng lực, tầm vóc
+  kiến trúc sư, nhà thiết kế, khẳng định, năng lực, tầm vóc,
+  Đỗ Trịnh Hoài Nam, Mai Phượng Anh, Vũ Trịnh Hồng Đức, Phạm Ngọc Trâm, Ngô Xuân Bính,
+  Trần Ngọc Linh, Trịnh Minh Tiến, Quách Phan Tuấn Anh, Thái Lan, Nhật Bản, Hội đồng Anh, Tràng Tiền,
+  Craft Toolkit, Vàng Son Đất Việt, Liên hoa, Hơi thở thời đại, Sở Công Thương, Công nghiệp,
+  truyền thống, góp phần, sinh viên, cựu sinh viên, giảng viên, giáo sư, sơn mài, đồ họa, nội thất,
+  cảm hứng, vật liệu, thử nghiệm, thể nghiệm, tái chế, tự nhiên, kế thừa, kỹ thuật, chủ đề, thu hút,
+  mẫu mã, bài dự thi, trao giải, cấu trúc, bề mặt, hiện vật, gợi mở, vệ tinh, khuôn khổ, hướng dẫn,
+  mô hình, ba chiều, phần mềm, kế hoạch, kinh nghiệm, bộ công cụ, tập huấn, thương hiệu, khách hàng,
+  quản lý, tài chính, thực hành, trao đổi, vũ đoàn, vũ công, ứng viên, ý tưởng, đạo diễn, biên đạo,
+  cố vấn, khán giả, miễn phí, tập luyện, kỷ niệm, áo dài, bộ sưu tập, ban tổ chức, bằng khen, xuất sắc,
+  tác giả, bình hút lộc, góc nhìn, cảnh sắc, cơ hội, họa sĩ, sân vườn, men gốm, danh tính, hình học,
+  hội họa, phòng triển lãm, người xem, người tham gia, đa ngành, trưởng khoa, nhà hát
 `
   .split(",")
   .map((word) => word.trim())

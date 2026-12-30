@@ -9,7 +9,9 @@
 #   proposed  true while the brief lists it as "dự kiến" (shown as such)
 #   date, endDate  YYYY-MM-DD, once known
 # The brief names these items without dates, venues or descriptions. Their fields and
-# statuses below are read from its field descriptions; confirm them with the Centre.
+# statuses below are read from its field descriptions. The archive's texts, dates and venues
+# come from the brand profile or the public pages named at each item. Confirm all of them
+# with the Centre.
 
 title: Dự án & Sự kiện
 subtitle: Projects & Events
@@ -25,7 +27,8 @@ groups:
 items:
   # The four proposed key events of 2027. The first picture is the card's: a diamond halftone
   # in the field's -700 color (cobalt without a field). `source` credits the photo behind it.
-  # The last three photos are on theme; they don't show these events.
+  # The last three photos are on theme; they don't show these events. The brief says nothing
+  # else about the events, so each summary is what it says of the event's field.
   - slug: le-hoi-thiet-ke-sang-tao-2027
     kind: event
     title: Lễ hội Thiết kế Sáng tạo 2027
@@ -33,6 +36,8 @@ items:
     fields: [thiet-ke-ung-dung]
     status: sap-toi
     proposed: true
+    summary: >-
+      Một trong bốn sự kiện trọng điểm dự kiến năm 2027, thuộc lĩnh vực Thiết kế Ứng dụng, nơi Trung tâm kết nối nhà thiết kế và trường đại học với doanh nghiệp và làng nghề.
     images:
       - src: /projects/le-hoi-thiet-ke-sang-tao-2027/festival-courtyard.webp
         width: 1600
@@ -47,6 +52,8 @@ items:
     fields: [nghe-thuat-bieu-dien]
     status: sap-toi
     proposed: true
+    summary: >-
+      Một trong bốn sự kiện trọng điểm dự kiến năm 2027, thuộc lĩnh vực Nghệ thuật Biểu diễn, nơi Trung tâm đồng hành làm mới diễn xướng kinh kỳ như Ca trù, Múa rối nước, Tuồng – Chèo và nhạc cụ dân tộc bằng ngôn ngữ dàn dựng, âm thanh và ánh sáng đương đại.
     images:
       - src: /projects/nhac-hoi-am-vang-kinh-ky/ca-tru-trio.webp
         width: 1600
@@ -68,6 +75,8 @@ items:
     fields: []
     status: sap-toi
     proposed: true
+    summary: >-
+      Một trong bốn sự kiện trọng điểm dự kiến năm 2027 của Trung tâm.
     images:
       - src: /projects/tet-sang-tao-ha-noi/tet-lanterns.webp
         width: 1600
@@ -89,6 +98,8 @@ items:
     fields: [nghe-thuat-bieu-dien]
     status: sap-toi
     proposed: true
+    summary: >-
+      Một trong bốn sự kiện trọng điểm dự kiến năm 2027, thuộc lĩnh vực Nghệ thuật Biểu diễn, nơi Trung tâm hỗ trợ địa điểm và kết nối đoàn nghệ thuật, đại sứ quán, viện văn hóa quốc tế đồng sáng tạo cùng nghệ sĩ độc lập Hà Nội.
     images:
       - src: /projects/tuan-le-san-khau-mo-ha-noi/water-puppet-stage.webp
         width: 1600
@@ -179,7 +190,8 @@ items:
         source: # brand profile, printed p. 29
           title: "Triển lãm nghệ thuật đương đại và khoa học “Tỏa V – Điểm chạm khoa học”"
 
-  # The archive: projects the brief names under the five fields.
+  # The archive: projects the brief names under the five fields. The halftones with a license
+  # are on theme only, made with scripts/halftone.mjs.
   - slug: ban-do-128-khong-gian-sang-tao
     kind: project
     title: Công bố Bản đồ 128 Không gian Sáng tạo
@@ -193,14 +205,48 @@ items:
         body: Trực tiếp khảo sát thực địa, xây dựng bộ tiêu chí thành viên, chuẩn hóa cơ sở dữ liệu số và chính thức công bố Bản đồ Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội vào tháng 05/2026.
       - title: Tác động & Kết quả
         body: Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
-    images: []
+    images:
+      - src: /projects/ban-do-128-khong-gian-sang-tao/map-128-jade.webp
+        width: 1484
+        height: 1337
+        alt: "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm"
+        source: # brand profile, printed pp. 23–24
+          title: "Bản đồ Số “Cửa ô sáng tạo”"
 
   - slug: sang-tao-tre-lang-nghe-phu-xuyen
     kind: project
     title: Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên
     fields: [thu-cong-my-nghe]
     status: da-thuc-hien
-    images: []
+    # Source: https://baotanghanoi.com.vn/trien-lam-sang-tao-tre-tren-chat-lieu-cac-lang-nghe-phu-xuyen/
+    date: 2025-01-14
+    endDate: 2025-01-19
+    venue: Bảo tàng Hà Nội
+    partners:
+      - Bảo tàng Hà Nội
+      - Trường Đại học Mỹ thuật Công nghiệp
+      - Ủy ban nhân dân huyện Phú Xuyên
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Đưa chất liệu của các làng nghề truyền thống Phú Xuyên vào mỹ thuật ứng dụng, góp phần gìn giữ và quảng bá nghề thủ công Hà Nội, đồng thời kết nối các nhà thiết kế trẻ theo cam kết của Thủ đô trong Mạng lưới các Thành phố Sáng tạo UNESCO.
+      - title: Nội dung chương trình
+        body: >-
+          Gần 20 tác phẩm của sinh viên năm thứ ba và năm thứ tư Trường Đại học Mỹ thuật Công nghiệp, thuộc bốn ngành sơn mài, thiết kế đồ họa, thiết kế thời trang và thiết kế nội thất. Các tác phẩm lấy cảm hứng từ câu chuyện và vật liệu của làng nghề.
+    images:
+      - src: /projects/sang-tao-tre-lang-nghe-phu-xuyen/inlaid-box.webp
+        width: 1600
+        height: 2105
+        alt: "Hộp tròn bằng gỗ khảm trai hình hoa lá và chim"
+        source:
+          title: "Betel-nut box, shell inlaid, view 1"
+          author: Daderot
+          url: https://commons.wikimedia.org/wiki/File:Betel-nut_box,_shell_inlaid,_view_1_-_Vietnam_Museum_of_Ethnology_-_Hanoi,_Vietnam_-_DSC02489.JPG
+          license:
+            {
+              name: CC0 1.0,
+              url: https://creativecommons.org/publicdomain/zero/1.0/,
+            }
 
   - slug: cuoc-thi-thiet-ke-mau
     kind: project
@@ -208,60 +254,299 @@ items:
     subtitle: 90 sản phẩm năm 2026
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
-    images: []
+    # Sources: https://hanoicreativecity.com/90-san-pham-thu-cong-my-nghe-ha-noi-duoc-cong-nhan-tai-cuoc-thi-thiet-ke-2026/
+    # and https://nongnghiepmoitruong.vn/ha-noi-vinh-danh-90-san-pham-thu-cong-my-nghe-mang-hoi-tho-thoi-dai-d846161.html
+    # The contest ran from April to October: no exact days, so no date. They don't name the Centre.
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Cuộc thi thiết kế mẫu sản phẩm thủ công mỹ nghệ mới năm 2026 có chủ đề “Nghệ thuật thủ công – Hơi thở thời đại”. Thành phố đặt mục tiêu thu hút 100–150 tổ chức, cá nhân tham gia, tạo ra 300–400 mẫu sản phẩm mới.
+      - title: Nội dung chương trình
+        body: >-
+          Cuộc thi diễn ra từ tháng 4 đến tháng 10/2026. Nhiều bài dự thi kế thừa kỹ thuật truyền thống, đồng thời thử nghiệm vật liệu tái chế và vật liệu tự nhiên. Sở Công Thương Hà Nội trao giải vào tối 18/12/2026.
+      - title: Tác động & Kết quả
+        body: >-
+          90 sản phẩm và bộ sản phẩm được vinh danh, gồm 6 giải Nhất, 18 giải Nhì, 24 giải Ba và 42 giải Khuyến khích.
+    images:
+      - src: /projects/cuoc-thi-thiet-ke-mau/bat-trang-lime-pot.webp
+        width: 1600
+        height: 2105
+        alt: "Bình gốm thân tròn, quai cong đắp nổi hình cành lá"
+        source:
+          title: "Bình vôi (lime container) 1"
+          author: Hungda
+          url: https://commons.wikimedia.org/wiki/File:B%C3%ACnh_v%C3%B4i_(lime_container)_1.JPG
+          license:
+            {
+              name: CC BY-SA 3.0,
+              url: https://creativecommons.org/licenses/by-sa/3.0/,
+            }
 
   - slug: co-vat-chuyen-dong
     kind: project
     title: Workshop 3D “Cổ vật chuyển động”
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
-    images: []
+    # Source: https://hanoicreativecity.com/co-vat-chuyen-dong-nguoi-tre-kham-pha-dau-an-nghe-nhan-xua-qua-cong-nghe-3d/
+    date: 2026-11-22
+    venue: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội, Bảo tàng Hà Nội
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Giới thiệu cách dùng công nghệ 3D để tìm hiểu hình dáng, cấu trúc và chi tiết bề mặt của hiện vật, từ đó gợi mở việc đưa di sản vào thiết kế và nghệ thuật số. Workshop là hoạt động vệ tinh của concert nghe nhìn “Trôi”, trong khuôn khổ Lễ hội Thiết kế Sáng tạo Hà Nội 2026.
+      - title: Nội dung chương trình
+        body: >-
+          Nghệ sĩ đa ngành Vũ Trịnh Hồng Đức (Head of Noodles) hướng dẫn người tham gia chụp hiện vật từ nhiều góc, rồi dựng lại thành mô hình ba chiều bằng hai phần mềm RealityScan và Blender.
+    images:
+      - src: /projects/co-vat-chuyen-dong/bronze-drum.webp
+        width: 1600
+        height: 2105
+        alt: "Chiếc trống đồng thân thắt eo, hai bên có quai"
+        source:
+          title: "MET 2001 433 100 O1"
+          author: Metropolitan Museum of Art
+          url: https://commons.wikimedia.org/wiki/File:MET_2001_433_100_O1.jpg
+          license:
+            {
+              name: CC0 1.0,
+              url: https://creativecommons.org/publicdomain/zero/1.0/,
+            }
 
   - slug: giup-nhau-lam-nghe
     kind: project
     title: Chuỗi tọa đàm “Giúp nhau làm nghề”
     fields: [thu-cong-my-nghe]
     status: da-thuc-hien
-    images: []
+    # Source: https://hanoicreativecity.com/mo-xuong-giup-nhau-lam-nghe-tu-sang-tao-thu-cong-den-cong-dong-cung-phat-trien/
+    # The owner confirmed on 2026-12-31 that the brief's talks are this programme.
+    # The dates are the open studio's; no page names the training's venue.
+    date: 2026-11-15
+    endDate: 2026-11-28
+    venue: 47 Tràng Tiền, Hà Nội
+    partners:
+      - Hội đồng Anh
+      - Meo Meo Atelier
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          “Giúp nhau làm nghề – Craft Toolkit Hà Nội 2026” giúp người làm thủ công và thiết kế xây dựng kế hoạch phát triển nghề, chia sẻ kinh nghiệm và hỗ trợ nhau. Chương trình dựa trên bộ công cụ do Hội đồng Anh xây dựng cùng Applied Arts Scotland.
+      - title: Nội dung chương trình
+        body: >-
+          Từ ngày 8 đến 12/11/2026, 10 nhà sáng tạo tham gia năm buổi tập huấn về phát triển sản phẩm, xây dựng thương hiệu, tiếp cận khách hàng và quản lý tài chính. Từ ngày 15 đến 28/11/2026, họ cùng “Mở Xưởng” tại 47 Tràng Tiền để trưng bày, thực hành và trao đổi với công chúng. Nghệ sĩ thêu Phạm Ngọc Trâm (Meo Meo Atelier) tổ chức và điều phối, phối hợp cùng Lễ hội Thiết kế Sáng tạo Hà Nội 2026.
+    images:
+      - src: /projects/giup-nhau-lam-nghe/potter.webp
+        width: 1600
+        height: 2105
+        alt: "Một người thợ đội mũ lưỡi trai cúi người gọt sửa phôi gốm trên bàn xoay"
+        source:
+          title: "Bat-Trang-Ceramic-Village13"
+          author: Steven C. Price
+          url: https://commons.wikimedia.org/wiki/File:Bat-Trang-Ceramic-Village13.jpg
+          license:
+            {
+              name: CC BY-SA 4.0,
+              url: https://creativecommons.org/licenses/by-sa/4.0/,
+            }
 
   - slug: sac-mua
     kind: project
     title: Múa đương đại Việt – Nhật “Sắc Mưa”
     fields: [nghe-thuat-bieu-dien]
     status: da-thuc-hien
-    images: []
+    # Source: https://hanoicreativecity.com/20-vu-cong-viet-nhat-cung-tao-nen-sac-mua-tai-ha-noi/
+    date: 2026-11-13
+    endDate: 2026-11-14
+    venue: Nhà hát Tuổi trẻ, 11 Ngô Thì Nhậm, Hà Nội
+    partners:
+      - Trung tâm Giao lưu Văn hóa Nhật Bản tại Việt Nam
+      - Nhà hát Tuổi trẻ
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          “Sắc Mưa – Chromatic Rain” là chương trình múa hợp tác Việt – Nhật trong Lễ hội Thiết kế Sáng tạo Hà Nội 2026, nơi nghệ sĩ hai nước cùng tập luyện, dàn dựng và biểu diễn.
+      - title: Nội dung chương trình
+        body: >-
+          9 thành viên vũ đoàn KAORIalive fam (Nhật Bản) cùng 11 vũ công Việt Nam, được chọn từ 30 ứng viên, biểu diễn hai buổi tại Nhà hát Tuổi trẻ. Naoki đảm nhận ý tưởng, đạo diễn và biên đạo chính, KAORIalive cố vấn nghệ thuật. Khán giả vào cửa miễn phí sau khi đăng ký.
+    images:
+      - src: /projects/sac-mua/dance-duet.webp
+        width: 1600
+        height: 2105
+        alt: "Hai diễn viên múa hạ thấp người, đan động tác vào nhau trên sân khấu"
+        source:
+          title: '"Céu na Boca" Quasar Cia de Dança'
+          author: Gerardo Lazzari
+          url: https://commons.wikimedia.org/wiki/File:%22C%C3%A9u_na_Boca%22_Quasar_Cia_de_Dan%C3%A7a_(6928683628).jpg
+          license:
+            {
+              name: CC BY 2.0,
+              url: https://creativecommons.org/licenses/by/2.0/,
+            }
 
   - slug: coi-nguon-tinh-hoa-hoi-tu
     kind: project
     title: Trình diễn thời trang “Cội nguồn tinh hoa hội tụ”
     fields: [nghe-thuat-bieu-dien]
     status: da-thuc-hien
-    images: []
+    # Sources: https://baotanghanoi.com.vn/trinh-dien-thoi-trang-coi-nguon-tinh-hoa-hoi-tu/
+    # and https://hanoicreativecity.com/fashion-show-coi-nguon-tinh-hoa-hoi-tugop-phan-thuc-day-hoat-dong-sang-tao-ha-noi/
+    date: 2024-11-12
+    venue: Bảo tàng Hà Nội
+    partners:
+      - Sở Văn hóa và Thể thao Hà Nội
+      - Bảo tàng Hà Nội
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Chương trình thuộc Lễ hội Thiết kế Sáng tạo 2024 và nhân dịp kỷ niệm 75 năm thành lập Trường Đại học Mỹ thuật Công nghiệp, góp phần hình thành mạng lưới các không gian sáng tạo của Hà Nội.
+      - title: Nội dung chương trình
+        body: >-
+          Các nhà thiết kế là cựu sinh viên cùng sinh viên đang học của trường giới thiệu những bộ sưu tập mới. Nhà thiết kế Đỗ Trịnh Hoài Nam trình diễn bộ áo dài nghệ thuật “Tinh hoa hội tụ”, vẽ tay và thêu trên lụa Việt Nam. Nhà thiết kế Mai Phượng Anh giới thiệu bộ sưu tập “Fantasy”.
+      - title: Tác động & Kết quả
+        body: >-
+          Ban tổ chức trao bằng khen cho 30 sinh viên xuất sắc của trường.
+    images:
+      - src: /projects/coi-nguon-tinh-hoa-hoi-tu/traditional-dress.webp
+        width: 1600
+        height: 2105
+        alt: "Hai bộ trang phục truyền thống trên ma-nơ-canh, đứng dưới một chiếc lọng có tua rủ"
+        source:
+          title: "Trang phục Kinh"
+          author: Hoangkid
+          url: https://commons.wikimedia.org/wiki/File:Trang_ph%E1%BB%A5c_Kinh.jpg
+          license:
+            {
+              name: CC BY 3.0,
+              url: https://creativecommons.org/licenses/by/3.0/,
+            }
 
   - slug: trien-lam-my-thuat-ung-dung-lan-6
     kind: project
     title: Triển lãm Mỹ thuật Ứng dụng toàn quốc lần 6
     fields: [my-thuat-thi-giac]
     status: da-thuc-hien
-    images: []
+    # Sources: https://baotanghanoi.com.vn/khai-mac-cuoc-thi-va-trien-lam-my-thuat-ung-dung-toan-quoc-lan-thu-6-nam-2026-tai-bao-tang-ha-noi/
+    # and https://hanoicreativecity.com/nhung-chat-lieu-cu-dien-mao-moi-cua-my-thuat-ung-dung-viet-nam/
+    date: 2026-11-24
+    endDate: 2026-12-10
+    venue: Bảo tàng Hà Nội
+    partners:
+      - Bộ Văn hóa, Thể thao và Du lịch
+      - Ủy ban nhân dân thành phố Hà Nội
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Cuộc thi và Triển lãm Mỹ thuật Ứng dụng toàn quốc diễn ra ba năm một lần, là dịp giới thiệu những sáng tạo tiêu biểu của lĩnh vực này.
+      - title: Nội dung chương trình
+        body: >-
+          Triển lãm trưng bày 154 tác phẩm của 123 tác giả đến từ 12 tỉnh, thành phố, gồm 50 tác phẩm Thiết kế sáng tạo và 104 tác phẩm Sản phẩm ứng dụng.
+      - title: Tác động & Kết quả
+        body: >-
+          Cuộc thi tiếp nhận 684 tác phẩm của 367 tác giả từ 17 tỉnh, thành phố và trao 22 giải thưởng. Hai giải Nhất thuộc về bộ tác phẩm sơn mài “Vàng Son Đất Việt” của LAMPHONG Studio và tác phẩm bạc “Bình hút lộc Liên hoa” của Quách Phan Tuấn Anh.
+    images:
+      - src: /projects/trien-lam-my-thuat-ung-dung-lan-6/blue-white-jar.webp
+        width: 1600
+        height: 2105
+        alt: "Chum gốm thân phình vẽ hoa lá, vai có quai nhỏ"
+        source:
+          title: "Storage Jar: Blue-and-White Ware, 14th century"
+          author: Cleveland Museum of Art
+          url: https://commons.wikimedia.org/wiki/File:Vietnam_(Annam),_14th_century_-_Storage_Jar-_Blue-and-White_Ware_-_1972.40_-_Cleveland_Museum_of_Art.tif
+          license:
+            {
+              name: CC0 1.0,
+              url: https://creativecommons.org/publicdomain/zero/1.0/,
+            }
 
   - slug: mau-nuoc-ha-noi-sapa
     kind: project
     title: Triển lãm tranh màu nước Hà Nội – Sapa
     fields: [my-thuat-thi-giac]
     status: da-thuc-hien
-    images: []
+    # Source: https://baotanghanoi.com.vn/trien-lam-tranh-mau-nuoc-di-san-ha-noi-sapa/
+    date: 2025-01-23
+    endDate: 2025-03-31
+    venue: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội, Bảo tàng Hà Nội
+    partners:
+      - Bảo tàng Hà Nội
+      - Hội đồng các Trưởng khoa của các trường Kiến trúc Thái Lan
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Giới thiệu góc nhìn của giảng viên và sinh viên kiến trúc Thái Lan về cảnh sắc, công trình của Hà Nội và Sapa, đồng thời mở ra cơ hội giao lưu, hợp tác về thiết kế và sáng tạo giữa hai nước.
+      - title: Nội dung chương trình
+        body: >-
+          24 bức tranh màu nước theo hai chủ đề Hà Nội và Sapa, được chọn từ hơn 100 tác phẩm của giáo sư và sinh viên các trường kiến trúc Thái Lan.
+    images:
+      - src: /projects/mau-nuoc-ha-noi-sapa/paint-box.webp
+        width: 1600
+        height: 2105
+        alt: "Hộp màu nước đã dùng nhiều, các ô màu xếp hàng và một cây cọ dẹt đặt trên khay pha"
+        source:
+          title: "Aquarellkasten Pinsel"
+          author: "100wass"
+          url: https://commons.wikimedia.org/wiki/File:Aquarellkasten_Pinsel.jpg
+          license:
+            {
+              name: CC BY-SA 4.0,
+              url: https://creativecommons.org/licenses/by-sa/4.0/,
+            }
 
   - slug: hien-linh
     kind: project
     title: Triển lãm gốm nghệ thuật “Hiện linh”
     fields: [my-thuat-thi-giac]
     status: da-thuc-hien
-    images: []
+    # Sources: https://baotanghanoi.com.vn/khai-mac-trien-lam-gom-nghe-thuat-doc-dao-hien-linh-tai-bao-tang-ha-no/
+    # and https://hanoicreativecity.com/tuong-phong-cach-nghe-thuat-ngo-xuan-binh-tai-trien-lam-gom-hien-linh/
+    date: 2024-11-10
+    endDate: 2025-12-31
+    venue: Bảo tàng Hà Nội
+    partners:
+      - Bảo tàng Hà Nội
+      - Tạp chí Mỹ thuật
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Triển lãm gốm nghệ thuật của họa sĩ Ngô Xuân Bính, một sự kiện của Lễ hội Thiết kế Sáng tạo Hà Nội 2024, gắn truyền thống gốm Việt với sáng tạo đương đại.
+      - title: Nội dung chương trình
+        body: >-
+          Gần 200 tác phẩm gốm điêu khắc lần đầu ra mắt công chúng tại khu vực sân vườn Bảo tàng Hà Nội. Đây là kết quả của 18 tháng thể nghiệm kỹ thuật và men gốm, nhiều tác phẩm nặng hàng tấn. Mỗi tác phẩm có một danh tính số riêng trên nền tảng blockchain.
+    images:
+      - src: /projects/hien-linh/dragon-ewer.webp
+        width: 1600
+        height: 2105
+        alt: "Ấm gốm tạo hình con rồng ngẩng đầu, thân vẽ kín vảy và hoa văn"
+        source:
+          title: "Ewer in the Shape of a Dragon, 15th century"
+          author: Cleveland Museum of Art
+          url: https://commons.wikimedia.org/wiki/File:Vietnam_(Annam),_15th_century_-_Ewer_in_the_Shape_of_a_Dragon_-_1989.359_-_Cleveland_Museum_of_Art.tif
+          license:
+            {
+              name: CC0 1.0,
+              url: https://creativecommons.org/publicdomain/zero/1.0/,
+            }
 
   - slug: art-hanoi-2026
     kind: project
     title: Dự án sắp đặt “Art Hanoi 2026”
     fields: [my-thuat-thi-giac]
     status: da-thuc-hien
-    images: []
+    # Sources: https://hanoicreativecity.com/art-hanoi-2026-dung-mot-khu-rung-nghe-thuat-ben-ho-hoan-kiem/
+    # and https://tienphong.vn/khu-rung-nghe-thuat-duong-dai-ben-ho-hoan-kiem-post1894864.tpo
+    date: 2026-11-14
+    endDate: 2026-11-28
+    venue: Quảng trường Sáng tạo, phía Đông hồ Hoàn Kiếm
+    sections:
+      - title: Bối cảnh & Mục tiêu
+        body: >-
+          Pavilion Nghệ thuật Art Hanoi 2026 là cuộc đối thoại giữa kiến trúc và nghệ thuật đương đại trong Lễ hội Thiết kế Sáng tạo Hà Nội 2026, đưa tác phẩm ra khỏi phòng triển lãm để đến với đời sống đô thị.
+      - title: Nội dung chương trình
+        body: >-
+          10 nghệ sĩ giới thiệu tác phẩm hội họa, điêu khắc và sắp đặt trong một “khu rừng” hình học, nơi người xem đi xuyên qua và ngắm tác phẩm từ nhiều phía. Kiến trúc sư Trần Ngọc Linh thiết kế không gian, họa sĩ Trịnh Minh Tiến giám tuyển. Triển lãm mở cửa miễn phí.
+    images:
+      - src: /projects/art-hanoi-2026/pavilion.webp
+        width: 1600
+        height: 2105
+        alt: "Pavilion nhìn từ trên cao: các vách hoa văn xếp vòng quanh một bục tròn có cây ở giữa"
+        source: # brand profile, printed p. 22
+          title: "Pavilion Nghệ thuật Art Hanoi 2026"
