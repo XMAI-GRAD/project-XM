@@ -18,11 +18,22 @@ hero:
     collaborate: Đề xuất Hợp tác
 
 # `subtitle` is the brief's own label; Home does not show it.
-# The three core functions, beside the photo.
+# The three core functions, beside the video.
 functions:
   title:
     - 03 Tính chất
     - Cốt lõi
+  # The TVC up to 18.0 s. It loops. Its sound is at 30% in the file itself (ffmpeg
+  # `volume=0.3`), because an iPhone ignores a volume set by the page.
+  video:
+    src: /media/tvc-core.mp4
+    poster:
+      {
+        src: /media/tvc-core.webp,
+        width: 1920,
+        height: 1080,
+        alt: Video giới thiệu bộ nhận diện của Hanoi Creative City,
+      }
   items:
     - name: Điều phối
       subtitle: Coordinate

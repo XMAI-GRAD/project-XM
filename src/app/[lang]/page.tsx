@@ -51,7 +51,7 @@ export default async function HomePage() {
           <div className={s.board} data-home-design="web-02">
             <main id={`home-content-${lang}`} tabIndex={-1} className={s.main}>
               <Hero lang={lang} />
-              <Core />
+              <Core lang={lang} />
               <Milestones lang={lang} />
               <Manifesto />
               <FieldsList lang={lang} />

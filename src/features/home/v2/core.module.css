@@ -1,36 +1,39 @@
-/* Home section 2: the three functions beside a tall photo (DESIGN.md 7.1). Colours are tokens only. */
+/* Home section 2: the three functions beside the video, which grows to the width of the
+   screen below them (DESIGN.md 7.1). Colours are tokens only. */
 
 .core {
+  --gap: clamp(32px, 4vw, 64px);
   position: relative;
   z-index: 2;
+  /* `clip`, not `hidden`: the video hangs on a sticky point. */
   overflow: clip;
   padding-block: var(--section-y);
   background: var(--ivory);
   color: var(--cobalt-700);
 }
-.grid {
-  row-gap: clamp(32px, 4vw, 64px);
-}
-.head,
-.photo,
-.functions {
+.head {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-/* ---------- The photo ---------- */
-
-.photo {
-  align-self: start;
-  background: var(--cobalt-100);
-}
-
 /* ---------- The functions ---------- */
 
+.track {
+  position: relative;
+  margin-top: var(--gap);
+}
+.slot {
+  display: none;
+}
+.text {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 .functions {
   display: grid;
   align-content: space-between;
-  gap: clamp(40px, 5vw, 88px);
+  gap: clamp(40px, 5vw, 88px) var(--grid-gutter);
+  height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -44,22 +47,88 @@
   margin-top: 16px;
 }
 
-/* ---------- Breakpoints ---------- */
+/* ---------- The video ---------- */
 
-@media (min-width: 768px) {
-  .photo {
-    grid-column: 1 / 5;
-  }
-  .functions {
-    grid-column: 5 / -1;
+/* The video's last place, which keeps its room on the page. */
+.end {
+  aspect-ratio: 16 / 9;
+  margin-top: var(--gap);
+}
+/* The way of the video's middle. Without the script it is only the last place's middle. */
+.rail {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 28.125vw;
+  pointer-events: none;
+}
+.point {
+  position: sticky;
+  top: 50vh;
+  height: 0;
+}
+.video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  /* Half of its height, so its middle is on the point. */
+  margin-top: -28.125%;
+  background: var(--cobalt-100);
+  object-fit: cover;
+}
+.buttons {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  border: 1px solid var(--cobalt-500);
+  background: var(--ivory);
+  pointer-events: auto;
+}
+.buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--cobalt-700);
+  cursor: pointer;
+}
+.buttons svg {
+  width: 20px;
+  height: 20px;
+}
+@media (scripting: none) {
+  .buttons {
+    display: none;
   }
 }
-/* On the page's second line, with a free column on both sides of the photo. */
+
+/* ---------- Breakpoints ---------- */
+
 @media (min-width: 1024px) {
-  .photo {
+  .functions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* The video starts on the page's second line, with two free columns before the text. The
+   script reads the slot: where it is not displayed, the video stays in its last place. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .slot {
+    display: block;
     grid-column: 3 / 7;
+    align-self: start;
+    aspect-ratio: 2 / 3;
+  }
+  .text {
+    grid-column: 9 / -1;
   }
   .functions {
-    grid-column: 9 / -1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The scroll on which the video goes from beside the text to the whole width. */
+  .end {
+    margin-top: 50vh;
   }
 }
