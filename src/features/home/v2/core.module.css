@@ -30,6 +30,24 @@
   height: auto;
 }
 
+/* The canvas has the picture's dots while they move under the mouse (hands-photo.tsx). */
+.hands {
+  position: relative;
+}
+.hands canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+.hands[data-live] canvas {
+  visibility: visible;
+}
+.hands[data-live] img {
+  visibility: hidden;
+}
+
 /* ---------- The functions ---------- */
 
 .functions {

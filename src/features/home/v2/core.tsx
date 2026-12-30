@@ -1,5 +1,6 @@
 import { getPage } from "@/content";
 import { SectionMotion } from "../motion/section-motion";
+import { HandsPhoto } from "./hands-photo";
 import { SplitTitle } from "./split-title";
 import s from "./core.module.css";
 
@@ -20,17 +21,7 @@ export function Core() {
         </SectionMotion>
 
         <SectionMotion as="div" className={s.photo}>
-          <div data-open>
-            {/* A halftone: next/image would resize it (DESIGN.md 3.F). */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/media/halftone/collaborate-hands.webp"
-              width={2000}
-              height={3000}
-              alt=""
-              loading="lazy"
-            />
-          </div>
+          <HandsPhoto />
         </SectionMotion>
 
         <ol className={s.functions}>
