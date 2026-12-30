@@ -50,6 +50,20 @@ test("a map point outside Hà Nội or with swapped coordinates fails", () => {
   );
 });
 
+test("a photo from the web without a license or an https link fails", () => {
+  const source = (c: Content) =>
+    c.projects.items.find((p) => p.images[0]?.source?.license)!.images[0]
+      .source!;
+  caught(
+    errorsAfter((c) => delete source(c).license),
+    /needs its license/,
+  );
+  caught(
+    errorsAfter((c) => (source(c).url = "http://example.com")),
+    /must be https/,
+  );
+});
+
 test("isDate accepts real days only", () => {
   assert.ok(isDate("2027-01-31"));
   assert.ok(!isDate("2027-02-31"));

@@ -483,16 +483,16 @@ The brand deck allows three treatments `[print]` (deck pp. 69–70):
 
 Use one treatment per section. New project photos default to cobalt monotone in lists and natural color on the detail page.
 
-**Only one project has a picture:** the festival (`photos/festival-pavilion.webp`). The 128-space map (`photos/map-128.webp`) stands in for the interactive map while it loads. Both are from the brand profile with their blue set to `--cobalt-500`. The owner confirmed on 2026-12-29 that both may be published. All others have none, and events have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
+**Three projects have a picture,** all from the brand profile: the festival (`photos/festival-pavilion.webp`, p. 25), the 128-space map project (`gallery-wall.webp`, p. 31) and the digital initiatives (`light-installation.webp`, p. 32). The 128-space map (`photos/map-128.webp`) stands in for the interactive map while it loads. The blue of the duotones is set to `--cobalt-500`; `gallery-wall` keeps its printed colors. The owner confirmed the festival and the map on 2026-12-29, and the team chose the other two in the meeting of 2026-12-30. The other projects have none. The four events have a halftone each, `public/projects/<slug>/`, from the festival photo above and three openly licensed photos on theme (sources in `data/projects.yaml`); they have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
 
-| Situation                                   | Show                                                                                                                             |
-| :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
-| Project with one or more fields, no photo   | `fields/<slug>.svg` of its first field, whole and uncropped                                                                      |
-| Project with no field (Tết Sáng Tạo Hà Nội) | `mandala-vivid.svg` on ivory                                                                                                     |
-| Detail page, no photo                       | `fields/<slug>.svg` of its first field in place of the hero photo (the vivid mandala if it has no field), and no gallery section |
-| No date                                     | Leave the date row out. Only items with `proposed: true` show `Dự kiến`                                                          |
-| No venue, partners or schedule              | Leave that row or section out. Never show an empty heading                                                                       |
-| Talk without a recording                    | A printed ticket, Section 7.1                                                                                                    |
+| Situation                                 | Show                                                                                                                             |
+| :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| Project with one or more fields, no photo | `fields/<slug>.svg` of its first field, whole and uncropped                                                                      |
+| Project with no field and no photo        | `mandala-vivid.svg` on ivory, all in `--cobalt-500` (color rule, Section 2.A)                                                    |
+| Detail page, no photo                     | `fields/<slug>.svg` of its first field in place of the hero photo (the vivid mandala if it has no field), and no gallery section |
+| No date                                   | Leave the date row out. Only items with `proposed: true` show `Dự kiến`                                                          |
+| No venue, partners or schedule            | Leave that row or section out. Never show an empty heading                                                                       |
+| Talk without a recording                  | A printed ticket, Section 7.1                                                                                                    |
 
 When a photo arrives, it replaces the graphic in the same box, so the layout does not move.
 
@@ -530,7 +530,7 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 | Icons (16)                            | `art/icon-<name>.tsx`                          | Names in Section 3.E                                                                                                                                                                                                                                                                                    |
 | Field halftones (5)                   | `public/fields/<slug>.webp`                    | Already inside the field compositions                                                                                                                                                                                                                                                                   |
 | Other halftones (8)                   | `public/media/halftone/<name>.webp`            | Table below                                                                                                                                                                                                                                                                                             |
-| Project photos (2)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`; size and `alt` in `data/projects.yaml` and `data/map.yaml`                                                                                                                                                                                                              |
+| Project photos (4)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`, `gallery-wall`, `light-installation`; size and `alt` in `data/projects.yaml` and `data/map.yaml`                                                                                                                                                                        |
 
 **File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`, `icons/…`) are the names in the designer's set. The component has the same name in PascalCase plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`. Fields and icons get a prefix: `fields/<slug>.svg` is in `art/field-<slug>.tsx`, and `icons/map-pin.svg` is `IconMapPinArt` in `art/icon-map-pin.tsx`.
 
@@ -583,7 +583,7 @@ Never edit a file in `art/` by hand. The script swaps hex values for tokens, kee
 
 **Not in the repo on purpose**
 
-- **The photos on brand profile pp. 28–32** (framed openings, drawings on a blue wall, a light installation) are stand-ins, not confirmed pictures of real events. Don't use them for a project or event.
+- **The photos on brand profile pp. 28–29** (framed openings) are stand-ins, not confirmed pictures of real events. Don't use them for a project or event. Those on pp. 31 and 32 stand for the two projects above by the team's decision of 2026-12-30.
 - **The photo of two children** (brand profile p. 25) needs a parent's consent.
 - **Staff portraits, partner logos and product mockups**, and anything from the TVC.
 
@@ -794,21 +794,21 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 
 The layout follows the page the owner chose as reference (2026-12-29, issue #156). **Every graphic still comes from a designer's page.** Open that page next to your work: the graphic, its colors and the way its parts sit together must match. Do not add a shape, pattern or picture that is not in the source.
 
-| #   | Section                | Ground | Layout                                   | Graphic and source                                                                             |
-| :-- | :--------------------- | :----- | :--------------------------------------- | :--------------------------------------------------------------------------------------------- |
-| —   | Header                 | —      | —                                        | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)                 |
-| —   | Opening                | Ivory  | —                                        | `logo/logo-wordmark.svg` (logo sheet)                                                          |
-| 1   | Hero                   | Ivory  | L9                                       | `scenes/network-wide.svg` (QC p. 3)                                                            |
-| 2   | Core functions         | Ivory  | L6, turned                               | `halftone/collaborate-hands`                                                                   |
-| 3   | Milestones             | Ivory  | L10                                      | `vector/mandala-pastel.svg`                                                                    |
-| 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team`                                                                        |
-| 5   | Five fields            | Ivory  | L5                                       | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                                   |
-| 6   | Projects and events    | Ivory  | L11                                      | `photos/festival-pavilion.webp`, `fields/kien-truc-do-thi.svg`, `fields/thiet-ke-ung-dung.svg` |
-| 7   | Network (`#mang-luoi`) | Ivory  | Text left, map right, figures in one row | The interactive map (`SPEC.md` Part 1)                                                         |
-| 8   | Services               | Ivory  | L13                                      | `halftone/gallery-room`                                                                        |
-| 9   | Collaborate            | Ivory  | L5                                       | `scenes/collaborate.svg` (QC p. 4)                                                             |
-| —   | Talks (hidden for now) | Cobalt | Two tickets                              | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg` (office set pp. 12 and 14)           |
-| —   | Footer                 | Cobalt | —                                        | `logo/logo-compact.svg`, `vector/half-logo.svg` (office set pp. 28 and 30)                     |
+| #   | Section                | Ground | Layout                                   | Graphic and source                                                                   |
+| :-- | :--------------------- | :----- | :--------------------------------------- | :----------------------------------------------------------------------------------- |
+| —   | Header                 | —      | —                                        | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)       |
+| —   | Opening                | Ivory  | —                                        | `logo/logo-wordmark.svg` (logo sheet)                                                |
+| 1   | Hero                   | Ivory  | L9                                       | `scenes/network-wide.svg` (QC p. 3)                                                  |
+| 2   | Core functions         | Ivory  | L6, turned                               | `halftone/collaborate-hands`                                                         |
+| 3   | Milestones             | Ivory  | L10                                      | `vector/mandala-pastel.svg`                                                          |
+| 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team`                                                              |
+| 5   | Five fields            | Ivory  | L5                                       | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                         |
+| 6   | Projects and events    | Ivory  | L11                                      | `light-installation.webp`, `photos/festival-pavilion.webp`, `gallery-wall.webp`      |
+| 7   | Network (`#mang-luoi`) | Ivory  | Text left, map right, figures in one row | The interactive map (`SPEC.md` Part 1)                                               |
+| 8   | Services               | Ivory  | L13                                      | `halftone/gallery-room`                                                              |
+| 9   | Collaborate            | Ivory  | L5                                       | `scenes/collaborate.svg` (QC p. 4)                                                   |
+| —   | Talks (hidden for now) | Cobalt | Two tickets                              | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg` (office set pp. 12 and 14) |
+| —   | Footer                 | Cobalt | —                                        | `logo/logo-compact.svg`, `vector/half-logo.svg` (office set pp. 28 and 30)           |
 
 The printed scenes for the functions, groups, figures and milestones are not on Home any more. Their drawings stay in the repo.
 
@@ -861,7 +861,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 - **Content:** `getFeaturedProjects()`, `home.projects`; the events of `data/projects.yaml` with `projects.groups.events`.
 - **Desktop:** three equal cards in one row, in cols 1–4, 5–8 and 9–12 (owner's decision, 2026-12-30). Each is a `1px` `--cobalt-line` frame: the picture at `4:3` on top, then the title in the subheading role, and the field name and status label on the card's foot, level across the row. A photo fills its frame and may be cut; a drawing is shown whole. The field name and the hover fill use the field's own `-700`. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–4 and ruled rows in cols 5–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
-- Pictures: `photos/festival-pavilion.webp`; `fields/kien-truc-do-thi.svg` and `fields/thiet-ke-ung-dung.svg` for the other two until their photos arrive from the brand profile.
+- Pictures: the three of Section 3.D, in the order digital initiatives, festival, map project.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
 - **Phone:** one column. From `768px` the three cards share the row.
 - **Motion:** 1 on the top rule, 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
@@ -954,7 +954,7 @@ Built in the page's original layout, with the brand artwork, colors and type (ow
 - **Content:** `projects.yaml`: `title`, `subtitle`, `statuses`, `groups`, `items`; `media.yaml` for group 3. Missing dates, venues, video and recordings show their `sắp có` text; this page is the exception to the empty rows in Section 3.D.
 - **Opener:** the layout of 7.3 and 7.5: `subtitle` in the kicker role, the title in the page title role, and a rule. No `chevron-bar`. Only the title moves. The page stands on the shared grid.
 - **Filters:** two rows of filter pills (fields; statuses), in the page's flow. Filters live in `?linh-vuc=&trang-thai=`.
-- **Group 1, four events of 2027:** four equal cards in a row, two from `640px`, one on phones. The drawing on top (first field's composition, or `mandala-vivid`), then labels, title, subtitle, date and venue, round arrow. Every drawing box is `722 / 948`, the compositions' own proportions, so the texts of all four start on one line.
+- **Group 1, four events of 2027:** four equal cards in a row, two from `640px`, one on phones. Its own halftone on top (first field's composition, or `mandala-vivid`, for an event without a picture), then labels, title, subtitle, date and venue, round arrow. Every drawing box is `722 / 948`, the compositions' own proportions, so the texts of all four start on one line.
 - **Group 2, archive 2024–2026:** ruled rows: number, field glyph, title, field name, status, round arrow. The whole row is a link and wipes to cobalt.
 - **Group 3, library:** cobalt band, three printed tickets: the video on `ticket-jade`, the talks on `ticket-cobalt` and `ticket-vermilion`. They scroll sideways below `1024px`.
 - **Phone:** filter rows scroll sideways; one card per row.

@@ -46,7 +46,7 @@ export function ProjectsView(props: ProjectsViewProps) {
                     className={`${w.wipe} ${s.event}`}
                   >
                     <div className={s.poster} data-open>
-                      {posters[project.fields[0] ?? "none"]}
+                      {posters[project.slug]}
                     </div>
                     <div className={s.eventText}>
                       <span className={w.fill} />

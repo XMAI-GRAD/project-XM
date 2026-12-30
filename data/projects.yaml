@@ -22,7 +22,9 @@ groups:
   media: Thư viện Media & Đối thoại
 
 items:
-  # The four proposed key events of 2027.
+  # The four proposed key events of 2027. The first picture is the card's: a diamond halftone
+  # in the field's -700 color (cobalt without a field). `source` credits the photo behind it.
+  # The last three photos are on theme; they don't show these events.
   - slug: le-hoi-thiet-ke-sang-tao-2027
     kind: event
     title: Lễ hội Thiết kế Sáng tạo 2027
@@ -30,7 +32,14 @@ items:
     fields: [thiet-ke-ung-dung]
     status: sap-toi
     proposed: true
-    images: []
+    images:
+      - src: /projects/le-hoi-thiet-ke-sang-tao-2027/festival-courtyard.webp
+        width: 1600
+        height: 2105
+        alt: "Sân lễ hội nhìn từ trên cao: các vách hoa văn xếp vòng quanh một bục tròn có cây ở giữa"
+        source:
+          title: "Lễ hội Thiết kế Sáng tạo Hà Nội"
+          author: Brand Profile, tr. 25
 
   - slug: nhac-hoi-am-vang-kinh-ky
     kind: event
@@ -38,7 +47,20 @@ items:
     fields: [nghe-thuat-bieu-dien]
     status: sap-toi
     proposed: true
-    images: []
+    images:
+      - src: /projects/nhac-hoi-am-vang-kinh-ky/ca-tru-trio.webp
+        width: 1600
+        height: 2105
+        alt: "Ca nương và kép đàn đáy ngồi trên sập trong một buổi hát ca trù ở Hà Nội"
+        source:
+          title: "Ca Tru Trio"
+          author: mikecogh
+          url: https://www.flickr.com/photos/89165847@N00/18473533380
+          license:
+            {
+              name: CC BY-SA 2.0,
+              url: https://creativecommons.org/licenses/by-sa/2.0/,
+            }
 
   - slug: tet-sang-tao-ha-noi
     kind: event
@@ -46,7 +68,20 @@ items:
     fields: []
     status: sap-toi
     proposed: true
-    images: []
+    images:
+      - src: /projects/tet-sang-tao-ha-noi/tet-lanterns.webp
+        width: 1600
+        height: 2105
+        alt: "Dây đèn lồng Tết treo trước mặt tiền một khách sạn ở Hà Nội"
+        source:
+          title: "Sofitel Legend Metropole Hanoi tet decorations in 2016"
+          author: Vuong Tri Binh
+          url: https://commons.wikimedia.org/wiki/File:Sofitel_Legend_Metropole_Hanoi_tet_decorations_in_2016.jpg
+          license:
+            {
+              name: CC BY-SA 4.0,
+              url: https://creativecommons.org/licenses/by-sa/4.0/,
+            }
 
   - slug: tuan-le-san-khau-mo-ha-noi
     kind: event
@@ -54,7 +89,20 @@ items:
     fields: [nghe-thuat-bieu-dien]
     status: sap-toi
     proposed: true
-    images: []
+    images:
+      - src: /projects/tuan-le-san-khau-mo-ha-noi/water-puppet-stage.webp
+        width: 1600
+        height: 2105
+        alt: "Sân khấu rối nước ở Hà Nội với thủy đình hai tầng mái ngói"
+        source:
+          title: "Hanoi - Water puppet show"
+          author: cyrildoussin
+          url: https://www.flickr.com/photos/91347030@N00/9680369165
+          license:
+            {
+              name: CC BY-SA 2.0,
+              url: https://creativecommons.org/licenses/by-sa/2.0/,
+            }
 
   # Home's three featured projects.
   - slug: le-hoi-thiet-ke-sang-tao-ha-noi
@@ -75,17 +123,33 @@ items:
     fields: [kien-truc-do-thi]
     status: dang-dien-ra
     featured: 3
-    # Placeholder: a photo from the brand profile comes here. The map is on Home (data/map.yaml).
-    images: []
+    # Text: brand profile, pp. 26–27. Picture: p. 31. The map itself is on Home (data/map.yaml).
+    body:
+      - Khắc phục tình trạng hoạt động rời rạc, thiếu liên thông thông tin giữa hệ thống bảo tàng công lập và các tổ hợp sáng tạo tư nhân, làng nghề trên địa bàn Thành phố.
+      - Trực tiếp khảo sát thực địa, xây dựng bộ tiêu chí thành viên, chuẩn hóa cơ sở dữ liệu số và chính thức công bố Bản đồ Mạng lưới Không gian Văn hóa Sáng tạo Hà Nội vào tháng 05/2026.
+      - Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
+    images:
+      - src: /projects/ban-do-128-khong-gian-sang-tao/gallery-wall.webp
+        width: 1400
+        height: 1259
+        alt: "Góc phòng trưng bày tường xanh dương với các bức phác họa đóng khung, bức lớn nhất vẽ một đoàn tàu hơi nước"
 
-  # Placeholder: the text and the photo come from the brand profile. The field is provisional.
+  # Text and picture: brand profile, p. 32. The field is provisional.
   - slug: sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te
     kind: project
     title: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
     featured: 1
-    images: []
+    body:
+      - Mở rộng biên độ sáng tạo thông qua ứng dụng công nghệ số trong bảo tồn – trưng bày, đồng thời tăng cường đối thoại học thuật và đồng sáng tạo nghệ thuật song phương.
+      - Phối hợp với các viện nghiên cứu, trường đại học, đại sứ quán và tổ chức quốc tế thiết kế chuỗi chương trình kết hợp giữa nghiên cứu khoa học và trình diễn thực nghiệm.
+      - Triển khai thành công Workshop số hóa 3D Cổ vật chuyển động, Tọa đàm Di sản tự sinh, chương trình múa đương đại Việt – Nhật Sắc Mưa và Hội thảo khoa học về kết nối không gian số quy tụ 124 tham luận chuyên sâu.
+    images:
+      - src: /projects/sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te/light-installation.webp
+        width: 1401
+        height: 1427
+        alt: "Tác phẩm sắp đặt với những bó sợi sáng tỏa ra trong phòng tối, vài người đứng xem, tại triển lãm nghệ thuật đương đại và khoa học “Tỏa V – Điểm chạm khoa học”"
 
   # The archive: projects the brief names under the five fields.
   - slug: sang-tao-tre-lang-nghe-phu-xuyen

@@ -40,7 +40,10 @@ const words = `
   tất cả, hình ảnh, chi tiết, biểu mẫu, họ và tên, điện thoại, bắt buộc, ghi chú, chương trình,
   quan tâm, bản ghi, sắp có, sắp tới, diễn ra, thực hiện, nổi bật, tiếp theo, quay lại,
   làm nghề, treo lắp, đồng sáng tạo, ven sông, Art Hanoi 2026,
-  công nghệ số, giao lưu
+  công nghệ số, giao lưu, bảo tồn, học thuật, song phương, nghiên cứu, khoa học, thực nghiệm,
+  hội thảo, tham luận, chuyên sâu, rời rạc, liên thông, tình trạng, khắc phục, tư nhân, công lập,
+  địa bàn, khảo sát, thực địa, tiêu chí, chuẩn hóa, cơ sở dữ liệu, tăng cường, phối hợp, kết hợp,
+  biên độ, thống nhất, số hóa, trường đại học, đồng thời, thông qua, trực tiếp, quy tụ, hình thành
 `
   .split(",")
   .map((word) => word.trim())

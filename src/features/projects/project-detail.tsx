@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getField, getPage, type Project } from "@/content";
+import { getField, getPage, type PhotoSource, type Project } from "@/content";
 import { FieldStar, type ArtComponent } from "@/features/home/art";
 import { fieldArt } from "@/features/home/v2/field-art";
 import type { Locale } from "@/i18n/config";
@@ -15,6 +15,28 @@ function projectArt(project: Pick<Project, "fields">): {
 } {
   const art = fieldArt[project.fields[0] ?? ""];
   return art ?? { Art: FieldStar, tone: "frosted" };
+}
+
+/** Who made the photo behind a halftone. A licensed one, from the web, is on theme only,
+    and its license asks us to say that we changed it. */
+function Credit({
+  source: { title, author, url, license },
+  t,
+}: {
+  source: PhotoSource;
+  t: { photoCredit: string; photoOnTheme: string; photoChanged: string };
+}) {
+  return (
+    <p className={s.credit}>
+      {license ? t.photoOnTheme : t.photoCredit}{" "}
+      {url ? <a href={url}>{title}</a> : title}, {author}
+      {license && (
+        <>
+          , <a href={license.url}>{license.name}</a> {t.photoChanged}
+        </>
+      )}
+    </p>
+  );
 }
 
 /**
@@ -139,7 +161,9 @@ export function ProjectDetail({
                   height={photo.height}
                   alt={photo.alt}
                   sizes="(max-width: 900px) 100vw, 33vw"
+                  unoptimized={project.kind === "event"} // halftones: never resized
                 />
+                {photo.source && <Credit source={photo.source} t={t} />}
               </li>
             ))}
           </ul>
