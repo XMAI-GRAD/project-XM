@@ -831,7 +831,12 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 - **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
 - **Phone:** heading, photo, functions.
 - **Motion:** the photo opens from the bottom, 2 on the names.
-- **Pointer:** under a mouse the dots within `12.5%` of the photo's width stand up from the page like pins, each on its own place, the nearest ones highest (`3%` of the width). The sides are `--cobalt-700` and the top turns to `--cobalt-300` with `30%` of `--cobalt-100` (owner, 2026-12-31), flat, without a shadow. A dot rises in about `0.1s` and sinks in about `0.35s`, so a trail follows the pointer. No magnifying: the dots never move apart (owner, 2026-12-31). At rest the photo is the supplied file. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
+- **Pointer:** under a mouse the dots within about `12.5%` of the photo's width stand up from the page like pins, each on its own place. No magnifying: the dots never move apart (owner, 2026-12-31).
+  - **Height:** at most `3%` of the photo's width (owner, 2026-12-31), in proportion to the printed dot, so pale skin stays pale. Full height while the mouse moves, about a third of it when it stops.
+  - **Color:** the sides are `--cobalt-500`, the top is `--cobalt-300` with `30%` of `--cobalt-100` (owner, 2026-12-31), flat, without a shadow. Under a still mouse the raised part is at most about `5%` darker than the picture at rest.
+  - **Time:** a dot is up in about `0.3s` and flat again within `1s`, so a short trail follows the pointer.
+  - Over the empty ground the nearest edge of a hand rises, at half the height. When the page scrolls, the raised dots stay under the pointer.
+  - The photo is the supplied file until the first hover; from then on a canvas shows the same dots. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
 
 **3. Milestones**
 
