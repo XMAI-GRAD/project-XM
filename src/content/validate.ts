@@ -196,9 +196,47 @@ export function validateContent(
   });
   c.media.pressPhotos.forEach((p, i) => photo(`media.pressPhotos[${i}]`, p));
 
-  // About downloads
+  // About copy and artwork
+  texts("about.heading", c.about.heading);
+  exactly("about.heading", c.about.heading, 2, "lines");
+  exactly("about.timeline.items", c.about.timeline.items, 6, "milestones");
+  texts("about.governance.title", c.about.governance.title);
+  exactly("about.governance.title", c.about.governance.title, 2, "lines");
+  exactly("about.operators.items", c.about.operators.items, 4, "operators");
+  c.about.operators.items.forEach((operator, i) => {
+    const where = `about.operators.items[${i}]`;
+    if (!operator.image?.src || !operator.image.alt)
+      fail(`${where}: missing image or alt text`);
+    photo(where, operator.image);
+    const isLocalCredit = operator.source === operator.image?.src;
+    if (
+      !operator.credit ||
+      !operator.source ||
+      (!isLocalCredit && !operator.source.startsWith("https://"))
+    )
+      fail(`${where}: needs an image source and credit`);
+    if (
+      operator.license &&
+      operator.license !== "https://creativecommons.org/licenses/by/2.0/"
+    )
+      fail(`${where}: license must match the CC BY 2.0 credit`);
+  });
+
+  // Published files have one destination. Omit both until a link is public.
   c.about.downloads.forEach((d, i) => {
-    file(`about.downloads[${i}]`, d.file);
+    const where = `about.downloads[${i}]`;
+    if (!d.description) fail(`${where}: missing description`);
+    if (d.file && d.driveUrl) fail(`${where}: choose file or driveUrl`);
+    if (d.file && !/^\/downloads\/[\w-]+\.pdf$/i.test(d.file))
+      fail(`${where}: file must be a PDF in /downloads/`);
+    if (
+      d.driveUrl &&
+      !/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+(?:\/view)?(?:\?[^\s#]*)?$/.test(
+        d.driveUrl,
+      )
+    )
+      fail(`${where}: expected a Google Drive file link`);
+    file(where, d.file);
     if (!(Number.isInteger(d.pages) && d.pages > 0))
       fail(`about.downloads[${i}]: pages must be a positive whole number`);
   });

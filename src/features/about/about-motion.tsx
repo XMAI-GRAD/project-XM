@@ -1,36 +1,14 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { wipeUp } from "@/components/wipe-up";
-import {
-  gsap,
-  HOVER,
-  MOTION,
-  ScrollTrigger,
-  useGSAP,
-} from "@/features/home/motion/gsap";
+import { gsap, MOTION, useGSAP } from "@/features/home/motion/gsap";
 
-/** The heading's words rising out of their line, one after another. */
-const RISE = 0.9;
-const RISE_STAGGER = 0.06;
-/** The petal beside it fades in as it grows to its size, as on v1's About. */
-const PETAL_FROM = 0.8;
-const PETAL_GROW = 1.4;
-/** Blocks of text and cards show by a mask opening upwards from their foot. */
-const SHUT = "inset(100% 0% 0% 0%)";
-const OPEN = "inset(0% 0% 0% 0%)";
-const REVEAL = 0.9;
-/** Where a block starts to show: its top this far up the window. */
-const REVEAL_AT = "top 85%";
+/** The v1 line eases into a short hold at each year. Each connector ends exactly
+ * at the next badge, so we don't have to sample a fixed-size drawing on resize. */
+const HOLD = 0.2;
+const TRAVEL = 0.65;
+const START = "top 85%";
 
-/**
- * Giới thiệu's motion. On arrival the heading's words rise out of their lines and the
- * petal grows in. As the page scrolls, the lead and the introduction, the year cards
- * (one after another) and the other sections open upwards from their foot. Hovering a
- * year card raises a fill from its foot.
- * Nothing fades but the petal. Under reduced motion everything is in place and the
- * cards fill at once (their CSS hover state).
- */
 export function AboutMotion({
   className,
   children,
@@ -44,77 +22,92 @@ export function AboutMotion({
     () => {
       const page = root.current!;
       const media = gsap.matchMedia();
-
       media.add(MOTION, () => {
-        const words = page.querySelectorAll<HTMLElement>("[data-word]");
-        const petal = page.querySelector<SVGElement>("[data-petal]");
-        // y: 0 too: a transform already on a word (a run cut short, as React's
-        // dev double mount does) reads back as pixels, which yPercent wouldn't undo.
-        gsap.set(words, { y: 0, yPercent: 110 });
-        if (petal)
-          gsap.set(petal, {
-            scale: PETAL_FROM,
-            opacity: 0,
-            transformOrigin: "50% 50%",
-          });
-        gsap.set([...words, petal], { visibility: "visible" });
-        gsap
-          .timeline({ defaults: { ease: "power3.out" } })
-          .to(words, { yPercent: 0, duration: RISE, stagger: RISE_STAGGER }, 0)
-          .to(
-            petal,
-            { scale: 1, opacity: 1, duration: PETAL_GROW, ease: "power2.out" },
-            0.2,
-          );
-
-        // Text blocks and section heads open from their foot as they come up.
-        page
-          .querySelectorAll<HTMLElement>("[data-reveal], h2")
-          .forEach((block) =>
-            gsap.fromTo(
-              block,
-              { clipPath: SHUT, y: 24 },
-              {
-                clipPath: OPEN,
-                y: 0,
-                duration: REVEAL,
-                ease: "power3.out",
-                clearProps: "clipPath,transform",
-                scrollTrigger: { trigger: block, start: REVEAL_AT, once: true },
-              },
-            ),
-          );
-
-        // The year cards, one after another.
-        const cards = page.querySelectorAll<HTMLElement>("[data-card]");
+        const lines = page.querySelectorAll("[data-line]");
+        const art = page.querySelector("[data-mandala]");
         gsap.fromTo(
-          cards,
-          { clipPath: SHUT, y: 32 },
+          lines,
+          { yPercent: 110 },
           {
-            clipPath: OPEN,
-            y: 0,
-            duration: REVEAL,
-            stagger: 0.1,
+            yPercent: 0,
+            duration: 0.9,
+            stagger: 0.12,
             ease: "power3.out",
-            clearProps: "clipPath,transform",
-            scrollTrigger: {
-              trigger: cards[0]?.parentElement,
-              start: REVEAL_AT,
-              once: true,
-            },
+            clearProps: "transform",
           },
         );
-        ScrollTrigger.refresh();
+        gsap.fromTo(
+          art,
+          { scale: 0.8, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            transformOrigin: "50% 50%",
+            duration: 1.4,
+            ease: "power2.out",
+          },
+        );
+
+        page.querySelectorAll("[data-reveal], h2").forEach((block) =>
+          gsap.fromTo(
+            block,
+            { clipPath: "inset(100% 0 0 0)", y: 24 },
+            {
+              clipPath: "inset(-10% 0)",
+              y: 0,
+              duration: 0.9,
+              ease: "power3.out",
+              clearProps: "clipPath,transform",
+              scrollTrigger: { trigger: block, start: START, once: true },
+            },
+          ),
+        );
       });
 
-      // A year card's fill rises from its foot on hover or focus.
-      media.add(HOVER, () => wipeUp(page));
+      // Only measure visible paths. Changing orientation reverts the previous
+      // timeline before drawing the appropriate horizontal or vertical route.
+      media.add({ motion: MOTION, wide: "(min-width: 1280px)" }, (ctx) => {
+        if (!ctx.conditions?.motion) return;
+        const list = page.querySelector<HTMLOListElement>("[data-years]")!;
+        const play = gsap.timeline({
+          scrollTrigger: {
+            trigger: list,
+            start: START,
+            once: true,
+            fastScrollEnd: true,
+          },
+        });
+        list.querySelectorAll("[data-stop]").forEach((stop, i) => {
+          const at = i * (HOLD + TRAVEL);
+          play.fromTo(
+            stop.querySelector("[data-badge]"),
+            { scaleY: 0, transformOrigin: "50% 50%" },
+            { scaleY: 1, duration: 0.5, ease: "power3.out" },
+            at,
+          );
+          play.fromTo(
+            stop.querySelector("p"),
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+            at + 0.1,
+          );
+          const line = stop.querySelector(
+            ctx.conditions?.wide ? "[data-bend]" : "[data-down]",
+          );
+          if (line)
+            play.fromTo(
+              line,
+              { drawSVG: "0% 0%" },
+              { drawSVG: "0% 100%", duration: TRAVEL, ease: "power3.inOut" },
+              at + HOLD,
+            );
+        });
+      });
     },
     { scope: root },
   );
-
   return (
-    <article ref={root} className={className}>
+    <article ref={root} className={className} data-brand-page="">
       {children}
     </article>
   );

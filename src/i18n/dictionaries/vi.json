@@ -80,7 +80,10 @@
     "membersPending": "Danh sách thành viên sắp có",
     "pages": "trang · PDF",
     "comingSoon": "Sắp có",
-    "downloads": "Ấn phẩm"
+    "downloads": "Ấn phẩm",
+    "credits": "Nguồn ảnh và minh họa",
+    "adapted": "Minh họa đơn sắc phỏng theo ảnh của",
+    "license": "CC BY 2.0"
   },
   "projects": {
     "filters": "Bộ lọc",

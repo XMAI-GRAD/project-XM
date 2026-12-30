@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { IconCentreArt } from "@/components/brand/art/icon-centre";
 import { IconGalleryArt } from "@/components/brand/art/icon-gallery";
 import { IconTalkArt } from "@/components/brand/art/icon-talk";
@@ -56,8 +57,11 @@ export function CollaboratePage({
         <Process
           steps={page.process.steps}
           icons={stepIcons.map((Icon, i) => (
-            // The ring around it is 100 units wide (process.tsx).
-            <Icon key={i} x={22} y={22} width={56} height={56} />
+            <Fragment key={i}>
+              <Icon x={22} y={22} width={56} height={56} />
+              {/* The process ticket alone has a diamond, inside its wider half. */}
+              {Icon === IconTicketArt && <path d="M45 50l5 5-5 5-5-5Z" />}
+            </Fragment>
           ))}
           label={t.processLabel}
         />

@@ -371,6 +371,7 @@
 }
 .processIcon path:not([stroke]) {
   fill: var(--vermilion-300);
+  stroke: none;
 }
 .processNumber {
   margin: 0.2em 0 0;

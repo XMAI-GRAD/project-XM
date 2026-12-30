@@ -1,6 +1,8 @@
 # Giới thiệu (SPEC Part 1, Screens → Giới thiệu). Source: the brief, page 3.
 
-heading: Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO
+heading:
+  - Hà Nội gia nhập hệ thống
+  - Thành phố Sáng tạo của UNESCO
 
 # The brief asks for the article at hanoicreativecity.com/gioi-thieu-2. Until its final
 # text is supplied, these are v1's paragraphs condensed from that same article.
@@ -46,24 +48,58 @@ roofs:
       name: Bảo tàng Hà Nội
 
 governance:
-  title: Cơ cấu Vận hành & Cổng Tải Ấn phẩm
+  title:
+    - Cơ cấu Vận hành
+    - "& Cổng Tải Ấn phẩm"
   lead: Giới thiệu Ban Điều phối và Hội đồng Tư vấn chuyên môn.
   # Members are pending; each body shows its name until they arrive.
   bodies:
     - Ban Điều phối
     - Hội đồng Tư vấn chuyên môn
 
-# A download without `file` shows as "Sắp có" until its PDF is in public/downloads/.
+# Add a public driveUrl or a local file under /downloads/ when each PDF is ready.
 downloads:
   - label: Tải Brand Profile
+    description: Tổng quan về Hà Nội trong Mạng lưới Thành phố Sáng tạo UNESCO.
     pages: 28
   - label: Tải Brand Guideline
+    description: Hướng dẫn sử dụng biểu trưng, màu sắc và kiểu chữ của Hanoi Creative City.
     pages: 36
 
 operators:
   title: Đơn vị vận hành
   items:
-    - UBND Thành phố Hà Nội
-    - Sở Văn hóa và Thể thao
-    - Bảo tàng Hà Nội
-    - Tạp chí Kiến trúc
+    # The three façade illustrations are monochrome adaptations of these photos.
+    - name: UBND Thành phố Hà Nội
+      image:
+        src: /media/operators/ubnd-ha-noi.webp
+        width: 1536
+        height: 1024
+        alt: Trụ sở UBND Thành phố Hà Nội trên phố Đinh Tiên Hoàng
+      credit: David Stanley
+      source: https://commons.wikimedia.org/wiki/File:Hanoi_City_People%27s_Committee.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+    - name: Sở Văn hóa và Thể thao
+      image:
+        src: /media/operators/so-van-hoa.webp
+        width: 1536
+        height: 1024
+        alt: Trụ sở Sở Văn hóa và Thể thao Hà Nội trên phố Hàng Dầu
+      credit: Báo Lao Động
+      source: https://media-cdn-v2.laodong.vn/storage/newsportal/2025/3/24/1481373/47Hangdau.jpg
+    - name: Bảo tàng Hà Nội
+      image:
+        src: /media/halftone/hanoi-museum.webp
+        width: 3702
+        height: 1616
+        alt: Mặt tiền Bảo tàng Hà Nội trên đường Phạm Hùng
+      credit: Hanoi Creative City
+      source: /media/halftone/hanoi-museum.webp
+    - name: Tạp chí Kiến trúc
+      image:
+        src: /media/operators/tap-chi-kien-truc.webp
+        width: 1536
+        height: 1024
+        alt: Trụ sở Hội Kiến trúc sư Việt Nam trên phố Tăng Bạt Hổ
+      credit: Anh Dũng · Tạp chí Kiến trúc
+      source: https://www.tapchikientruc.com.vn/tin-tuc/tru-moi-hoi-kien-truc-su-viet-nam.html

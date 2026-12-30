@@ -86,10 +86,10 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 
-- **Opening:** the heading "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO", the introduction (the hanoicreativecity.com/gioi-thieu-2 article; the final text is pending), and the founding paragraph (Decision 5067/QĐ-UBND).
-- **Timeline:** 2019–2025. The 2022 entry adds "Nghị quyết 09-NQ/TU".
-- **Operating structure:** the Coordination Board and the Advisory Council, and two download buttons (Brand Profile, 28 pages, PDF; Brand Guideline, 36 pages, PDF). A button whose file isn't in `public/downloads/` yet is shown disabled with "Sắp có".
-- **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc.
+- **Opening:** the two lines "Hà Nội gia nhập hệ thống / Thành phố Sáng tạo của UNESCO", the founding paragraph (Decision 5067/QĐ-UBND) and the full introduction sit on the left, with the vivid mandala on the right. Keep the current text from hanoicreativecity.com/gioi-thieu-2 until the final copy arrives.
+- **Timeline:** each of the six years from 2019 to 2025 sits in a roof badge. A line draws between them in sequence as in v1. The 2022 entry includes "Nghị quyết 09-NQ/TU". Reduced motion and static pages show the complete line.
+- **Operating structure:** the Coordination Board and the Advisory Council, then Brand Profile (28 pages) and Brand Guideline (36 pages). Each publication has a description, PDF format, page count and a download link when available. Until then show "Sắp có".
+- **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc. Pair each name with a single-color cutout of its headquarters. Keep the image sources in `data/about.yaml`.
 
 **Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
 
@@ -145,7 +145,7 @@ Supporting routes: a Vietnamese 404 for unknown paths and slugs.
   - moving between steps keeps the answers;
   - after submitting, a confirmation explains the four steps.
   - Decided 2026-12-29, not yet built: nothing is sent. The last step shows the matching address ("Gửi đề xuất tới:") instead of a confirmation. It is a change of its own: the page's move to the final brand (issue #166) kept its behavior and texts.
-- **Downloads:** a plain link to the PDF in `public/downloads/`.
+- **Downloads:** use a public HTTPS Google Drive file link or a local PDF in `public/downloads/`. Only local PDFs use the download attribute.
 
 ### Open (not yet specified)
 
@@ -293,8 +293,9 @@ network.figures: … // exactly three
 - a map point isn't in or around Hà Nội (this also catches a swapped latitude and longitude), or the map's source has no `https://` link;
 - any text is empty (an optional field is left out, not left blank);
 - Home doesn't have exactly two title lines, three functions, six groups and three figures, because each has its own place in the layout;
+- Giới thiệu lacks two lines for each of its opening and governance titles, six milestones or four operators with credited images;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
-- an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
+- a referenced local image, video or download file is missing, or a publication link is outside Google Drive. A publication with neither `file` nor `driveUrl` shows "Sắp có".
 
 The build logs how many spaces are `sample`.
 

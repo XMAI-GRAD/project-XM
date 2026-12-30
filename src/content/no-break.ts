@@ -9,6 +9,7 @@ const words = `
   Phú Xuyên, Gia Lâm, Bắc Bộ Phủ, Phạm Hùng, Từ Liêm, Ba Đình, Văn Miếu, Hoàn Kiếm, Hòa bình,
   Một Cột, Mông Phụ, Khuê Văn Các, Hiện linh, Sắc Mưa, Kinh Kỳ, Âm Vang, Ca trù, Art Hanoi,
   Brand Profile, Brand Guideline, công – tư, Việt – Nhật, Tuồng – Chèo, Thứ Ba, Thứ Hai, Chủ Nhật,
+  tổng quan, biểu trưng, màu sắc, kiểu chữ, minh họa, đơn sắc, Hàng Dầu, Tăng Bạt Hổ,
 
   sáng tạo, sáng kiến, không gian, điều phối, kết nối, cung cấp, dịch vụ, hoạt động, trung tâm,
   mạng lưới, chủ thể, chỉ số, điểm hẹn, đồng hành, cộng đồng, hạ tầng, nguồn lực, thành phố,
