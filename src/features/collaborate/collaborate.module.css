@@ -369,6 +369,13 @@
   stroke: var(--ivory);
   stroke-width: 3.1;
 }
+/* Six square dashes on the ticket's diagonal. Leave both ivory edges clear. */
+.processIcon path[stroke-dasharray] {
+  stroke: var(--vermilion-300);
+  stroke-width: 3;
+  stroke-dasharray: 3 2 3 2 3 2 3 2 3 2 3 4;
+  stroke-dashoffset: -2;
+}
 .processIcon path:not([stroke]) {
   fill: var(--vermilion-300);
   stroke: none;

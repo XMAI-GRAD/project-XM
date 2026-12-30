@@ -498,7 +498,7 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 
 ### E. Icons
 
-`icons/*.svg`, 16 icons with real strokes (`2.465` on a `72` canvas, square ends), so the draw-in effect works. Eight have the vermilion `◆`: `centre`, `map-pin`, `gallery`, `talk`, `wifi`, `accessible`, `restroom`, `parking`. The other eight are plain in the source artwork. In the four-step process on Hợp tác & Liên hệ, add a vermilion diamond inside the wide half of the ticket. All four diamonds are solid, with no outline. Keep the ticket unchanged elsewhere.
+`icons/*.svg`, 16 icons with real strokes (`2.465` on a `72` canvas, square ends), so the draw-in effect works. Eight have the vermilion `◆`: `centre`, `map-pin`, `gallery`, `talk`, `wifi`, `accessible`, `restroom`, `parking`. The other eight are plain in the source artwork. In the four-step process on Hợp tác & Liên hệ, six small vermilion diamonds form the ticket perforation. Leave the wide half empty. All the process icons use solid diamonds without outlines. Keep the ticket unchanged elsewhere.
 
 | Need                             | Icon                                                                                                |
 | :------------------------------- | :-------------------------------------------------------------------------------------------------- |
