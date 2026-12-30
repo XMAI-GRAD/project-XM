@@ -7,6 +7,7 @@ import { fieldArt } from "@/features/home/v2/field-art";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Registration } from "./registration";
+import { shownDate } from "./shared";
 import s from "./projects.module.css";
 
 /** A project's mark and accent: its first field's, or the star for one with none. */
@@ -46,7 +47,8 @@ function Credit({
  * announcement layout: the field's mark on its accent, the kind and status, the
  * title and subtitle, then the facts (dates, venue, fields, partners). Events add
  * their schedule and the registration. Then the body and the gallery. What the brief
- * doesn't give yet shows as "sắp có", never invented.
+ * doesn't give yet shows as "sắp có" on an event and is left out on a project, never
+ * invented.
  */
 export function ProjectDetail({
   lang,
@@ -59,10 +61,15 @@ export function ProjectDetail({
   const { projects: t, home } = getDictionary(lang);
   const { Art, tone } = projectArt(project);
   const fields = project.fields.map((slug) => getField(slug)?.name ?? slug);
+  // Only an event still waits for its date and venue; a project leaves the row out.
+  const isEvent = project.kind === "event";
   const dates =
     project.date && project.endDate
-      ? `${project.date} – ${project.endDate}`
-      : (project.date ?? t.dateTbd);
+      ? `${shownDate(project.date)} – ${shownDate(project.endDate)}`
+      : project.date
+        ? shownDate(project.date)
+        : isEvent && t.dateTbd;
+  const venue = project.venue ?? (isEvent && t.venueTbd);
   const body = [
     ...(project.summary ? [project.summary] : []),
     ...(project.body ?? []),
@@ -80,7 +87,7 @@ export function ProjectDetail({
         </div>
         <div className={s.announceText}>
           <p className={s.kicker}>
-            {project.kind === "event" ? t.event : t.project} ·{" "}
+            {isEvent ? t.event : t.project} ·{" "}
             {project.proposed ? `${home.proposed} · ` : ""}
             {page.statuses[project.status]}
           </p>
@@ -90,14 +97,18 @@ export function ProjectDetail({
           )}
         </div>
         <dl className={s.facts}>
-          <div>
-            <dt>{t.date}</dt>
-            <dd>{dates}</dd>
-          </div>
-          <div>
-            <dt>{t.venue}</dt>
-            <dd>{project.venue ?? t.venueTbd}</dd>
-          </div>
+          {dates && (
+            <div>
+              <dt>{t.date}</dt>
+              <dd>{dates}</dd>
+            </div>
+          )}
+          {venue && (
+            <div>
+              <dt>{t.venue}</dt>
+              <dd>{venue}</dd>
+            </div>
+          )}
           {fields.length > 0 && (
             <div>
               <dt>{t.fields}</dt>
@@ -113,7 +124,7 @@ export function ProjectDetail({
         </dl>
       </header>
 
-      {project.kind === "event" && (
+      {isEvent && (
         <section className={s.detailBlock} aria-labelledby="detail-schedule">
           <h2 id="detail-schedule" className={s.blockTitle}>
             {t.schedule}
@@ -169,7 +180,7 @@ export function ProjectDetail({
                   height={photo.height}
                   alt={photo.alt}
                   sizes="(max-width: 900px) 100vw, 33vw"
-                  unoptimized={project.kind === "event"} // halftones: never resized
+                  unoptimized // halftones: never resized
                 />
                 {photo.source && <Credit source={photo.source} t={t} />}
               </li>

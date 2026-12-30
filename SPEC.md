@@ -113,9 +113,10 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Project or event detail (`/vi/du-an-su-kien/[slug]`)**
 
-- A header with the title, subtitle, field mark, dates, venue and partners.
+- A header with the title, subtitle, field mark, dates, venue and partners. An event without a date or venue says "sắp có"; a project leaves the row out.
 - For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form. Decided 2026-12-29, not yet built: the button opens a panel with the contact address instead ("Đăng ký qua email:").
 - The body, then its titled sections (Bối cảnh & Mục tiêu, Vai trò điều phối của Trung tâm, Tác động & Kết quả in the brand profile), and an image gallery. A picture with a `source` shows a line under it: what the photo shows; for a photo from the web also its author, its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
+- Each archive project has its text and at least one picture. A picture is a diamond halftone in the color of the project's first field, except the four from the brand profile (the festival, the exhibition series, the digital initiatives and the map).
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
 

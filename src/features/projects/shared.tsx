@@ -35,6 +35,9 @@ export interface ProjectsViewProps extends Filter {
   still?: boolean;
 }
 
+/** 2026-05-12 as a Vietnamese reader writes it: 12/05/2026. */
+export const shownDate = (date: string) => date.split("-").reverse().join("/");
+
 export const pad = (n: number) => String(n).padStart(2, "0");
 
 export const projectHref = (lang: Locale, slug: string) =>
