@@ -38,7 +38,9 @@ const words = `
   mặt bằng, bao gồm, đáp ứng, quy mô, làm việc, khu vực, bàn giao, lịch trình, nội dung, tóm tắt,
   loại hình, phân khu, trang chủ, chân trang, điều hướng, tìm kiếm, kết quả, trạng thái, bộ lọc,
   tất cả, hình ảnh, chi tiết, biểu mẫu, họ và tên, điện thoại, bắt buộc, ghi chú, chương trình,
-  quan tâm, bản ghi, sắp có, sắp tới, diễn ra, thực hiện, nổi bật, tiếp theo, quay lại
+  quan tâm, bản ghi, sắp có, sắp tới, diễn ra, thực hiện, nổi bật, tiếp theo, quay lại,
+  làm nghề, treo lắp, đồng sáng tạo, ven sông, Art Hanoi 2026,
+  công nghệ số, giao lưu
 `
   .split(",")
   .map((word) => word.trim())

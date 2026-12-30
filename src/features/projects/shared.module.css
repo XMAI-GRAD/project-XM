@@ -19,13 +19,8 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-/* The other two pages have a line height of 0.9. This one stays 1.15, because the unfold
-   clips each line to its box and would cut the accents. The margins take the extra
-   0.125em back above and below. */
 .title {
-  margin: 0.075em 0 -0.125em;
-  font-size: clamp(56px, 8vw, 168px);
-  letter-spacing: normal;
+  margin: 0.2em 0 0;
 }
 
 /* ---------- A group's heading ---------- */

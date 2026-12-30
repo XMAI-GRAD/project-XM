@@ -65,8 +65,9 @@
   margin: 0.2em 0 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(56px, 8vw, 168px);
-  line-height: 0.9;
+  font-size: var(--size-title);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--cobalt-500);
 }
@@ -108,7 +109,7 @@
   color: var(--cobalt-700);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(18px, 1.45vw, 28px);
+  font-size: var(--size-subheading);
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
@@ -175,23 +176,24 @@
   background: var(--accent);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(24px, 2vw, 40px);
+  font-size: var(--size-subheading);
   line-height: 1;
 }
 .fieldName {
-  max-width: 16ch;
+  max-width: 28ch;
   margin: 0.45em 0 0.6em;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(36px, 4vw, 80px);
-  line-height: 0.95;
+  font-size: var(--size-headline);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--ink);
 }
 .fieldBody p {
   max-width: 62ch;
   margin: 0 0 1em;
-  font-size: clamp(17px, 1.15vw, 22px);
+  font-size: 1rem;
   line-height: 1.55;
 }
 .examplesTitle {
@@ -234,8 +236,9 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(32px, 4vw, 80px);
-  line-height: 0.95;
+  font-size: var(--size-headline);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 .location {
@@ -279,7 +282,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(40px, 3.6vw, 72px);
+  font-size: var(--size-number);
   line-height: 1;
   color: var(--cobalt-500);
 }
@@ -287,8 +290,8 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(22px, 1.7vw, 34px);
-  line-height: 1;
+  font-size: var(--size-subheading);
+  line-height: 1.2;
   text-transform: uppercase;
 }
 .serviceSubtitle {
@@ -301,7 +304,7 @@
 }
 .serviceBody {
   margin: 0.4em 0 0;
-  font-size: clamp(15px, 0.95vw, 18px);
+  font-size: 1rem;
   line-height: 1.55;
 }
 
