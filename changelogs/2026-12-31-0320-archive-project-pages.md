@@ -11,3 +11,5 @@
 - Dates read day/month/year.
 - The archive list starts with the newest projects. Projects without a date come last.
 - The four 2027 event pages open with a short introduction.
+- Each project page opens with its picture, in a frame in the pale color of the project's field. The picture replaces the small icon and the "Hình ảnh" section.
+- The map on the 128-space page is green, its field's color.

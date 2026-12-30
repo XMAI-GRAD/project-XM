@@ -206,7 +206,7 @@ items:
       - title: Tác động & Kết quả
         body: Kết nối chính thức 128 không gian thành viên (82 không gian đợt đầu và 46 không gian mở rộng tháng 11/2026) trên 04 nhóm không gian, hình thành hạ tầng mạng lưới thống nhất cho toàn Thủ đô.
     images:
-      - src: /projects/ban-do-128-khong-gian-sang-tao/map-128.webp
+      - src: /projects/ban-do-128-khong-gian-sang-tao/map-128-jade.webp
         width: 1484
         height: 1337
         alt: "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm"

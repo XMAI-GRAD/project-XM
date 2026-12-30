@@ -11,8 +11,6 @@ const dirs = [
   "src/components/site-footer/",
 ];
 
-const skipped = new Set(["src/features/home/v2/field-art.ts"]);
-
 const scanned: string[] = [
   ...dirs.flatMap((dir) =>
     existsSync(dir)
@@ -21,7 +19,6 @@ const scanned: string[] = [
           .map((entry) => `${dir}${entry.name}`)
           .filter((file) => /\.(ts|tsx|css)$/.test(file))
           .filter((file) => !file.endsWith(".test.ts"))
-          .filter((file) => !skipped.has(file))
       : [],
   ),
   "src/app/[lang]/page.tsx",

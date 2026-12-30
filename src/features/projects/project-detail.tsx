@@ -1,23 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
+import { fieldDrawings } from "@/components/brand/fields";
 import { getField, getPage, type PhotoSource, type Project } from "@/content";
-import { FieldStar, type ArtComponent } from "@/features/home/art";
-import { fieldArt } from "@/features/home/v2/field-art";
+import { fieldTone } from "@/features/home/v2/field-tone";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Registration } from "./registration";
 import { shownDate } from "./shared";
 import s from "./projects.module.css";
-
-/** A project's mark and accent: its first field's, or the star for one with none. */
-function projectArt(project: Pick<Project, "fields">): {
-  Art: ArtComponent;
-  tone: string;
-} {
-  const art = fieldArt[project.fields[0] ?? ""];
-  return art ?? { Art: FieldStar, tone: "frosted" };
-}
 
 /** Who made the photo behind a halftone. A licensed one, from the web, is on theme only,
     and its license asks us to say that we changed it. */
@@ -43,10 +35,10 @@ function Credit({
 }
 
 /**
- * A project or event (SPEC Part 1, Screens → detail). Its header is the Fyrtel
- * announcement layout: the field's mark on its accent, the kind and status, the
- * title and subtitle, then the facts (dates, venue, fields, partners). Events add
- * their schedule and the registration. Then the body and the gallery. What the brief
+ * A project or event (SPEC Part 1, Screens → detail). Its header is a frame in the color
+ * of its first field, cobalt without one: the main picture (`images[0]`), the kind and
+ * status, the title and subtitle, then the facts (dates, venue, fields, partners). Events
+ * add their schedule and the registration. Then the body. What the brief
  * doesn't give yet shows as "sắp có" on an event and is left out on a project, never
  * invented.
  */
@@ -59,7 +51,9 @@ export function ProjectDetail({
 }) {
   const page = getPage("projects");
   const { projects: t, home } = getDictionary(lang);
-  const { Art, tone } = projectArt(project);
+  const [firstField = ""] = project.fields;
+  const [main] = project.images;
+  const Drawing = fieldDrawings[firstField] ?? MandalaVividArt;
   const fields = project.fields.map((slug) => getField(slug)?.name ?? slug);
   // Only an event still waits for its date and venue; a project leaves the row out.
   const isEvent = project.kind === "event";
@@ -81,9 +75,23 @@ export function ProjectDetail({
         <span aria-hidden="true">←</span> {t.back}
       </Link>
 
-      <header className={`${s.announce} ${s[tone]}`}>
-        <div className={s.announceMark} aria-hidden="true">
-          <Art />
+      <header className={`${s.announce} ${s[fieldTone(firstField)]}`}>
+        <div className={s.main}>
+          {main ? (
+            <>
+              <Image
+                src={main.src}
+                width={main.width}
+                height={main.height}
+                alt={main.alt}
+                preload
+                unoptimized // halftones: never resized
+              />
+              {main.source && <Credit source={main.source} t={t} />}
+            </>
+          ) : (
+            <Drawing />
+          )}
         </div>
         <div className={s.announceText}>
           <p className={s.kicker}>
@@ -163,31 +171,6 @@ export function ProjectDetail({
           </div>
         ) : (
           <p className={s.pending}>{t.bodyTbd}</p>
-        )}
-      </section>
-
-      <section className={s.detailBlock} aria-labelledby="detail-gallery">
-        <h2 id="detail-gallery" className={s.blockTitle}>
-          {t.gallery}
-        </h2>
-        {project.images.length ? (
-          <ul className={s.gallery}>
-            {project.images.map((photo) => (
-              <li key={photo.src}>
-                <Image
-                  src={photo.src}
-                  width={photo.width}
-                  height={photo.height}
-                  alt={photo.alt}
-                  sizes="(max-width: 900px) 100vw, 33vw"
-                  unoptimized // halftones: never resized
-                />
-                {photo.source && <Credit source={photo.source} t={t} />}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className={s.pending}>{t.galleryTbd}</p>
         )}
       </section>
     </article>

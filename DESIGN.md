@@ -483,7 +483,7 @@ The brand deck allows three treatments `[print]` (deck pp. 69–70):
 
 Use one treatment per section. New project photos default to cobalt monotone in lists and natural color on the detail page.
 
-**Three projects have a picture,** all from the brand profile: the festival (`photos/festival-pavilion.webp`, p. 25), the exhibition series at Bảo tàng Hà Nội (`exhibition-wall.webp`, p. 31) and the digital initiatives (`light-installation.webp`, p. 32). The 128-space map (`photos/map-128.webp`) stands in for the interactive map while it loads. The blue of the duotones is set to `--cobalt-500`, `exhibition-wall` included, which the profile prints in full color. The owner confirmed the festival and the map on 2026-12-29, and the team chose the other two in the meeting of 2026-12-30. The other ten archive projects have a halftone each in the `-700` color of their first field, `public/projects/<slug>/`: Art Hanoi 2026 from the festival photo above, the rest from openly licensed photos on theme. `scripts/halftone.mjs` makes them on the same dot grid as the events. The 128-space map project shows `map-128.webp`. The four events have a halftone each, `public/projects/<slug>/`, from the festival photo above and three openly licensed photos on theme (sources in `data/projects.yaml`); they have no date, venue or schedule. For an item without a photo, **the design without photos is the main design**, not a fallback:
+**Three projects have a picture,** all from the brand profile: the festival (`photos/festival-pavilion.webp`, p. 25), the exhibition series at Bảo tàng Hà Nội (`exhibition-wall.webp`, p. 31) and the digital initiatives (`light-installation.webp`, p. 32). The 128-space map (`photos/map-128.webp`) stands in for the interactive map while it loads. The blue of the duotones is set to `--cobalt-500`, `exhibition-wall` included, which the profile prints in full color. The owner confirmed the festival and the map on 2026-12-29, and the team chose the other two in the meeting of 2026-12-30. The other ten archive projects have a halftone each in the `-700` color of their first field, `public/projects/<slug>/`: Art Hanoi 2026 from the festival photo above, the rest from openly licensed photos on theme. `scripts/halftone.mjs` makes them on the same dot grid as the events. The 128-space map project shows `map-128-jade.webp`, the same map in its field's color. The four events have a halftone each, `public/projects/<slug>/`, from the festival photo above and three openly licensed photos on theme (sources in `data/projects.yaml`); they have no date, venue or schedule. For an item without a photo, **the design without photos is the main design**, not a fallback:
 
 | Situation                                 | Show                                                                                                                             |
 | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
@@ -1045,9 +1045,8 @@ Copy never goes in a component, so these keys must exist before the page that us
 
 The project detail pages (`/vi/du-an-su-kien/[slug]`) still use the first v2 look inside the new header and footer:
 
-- the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
+- the navy, seashell, brick red, lime and pale mauve tokens (SPEC Part 3, Legacy tokens). The header frame already uses its field's color: `-100` for the ground, `-700` for the rule;
 - Phudu at 800 and 900 in places, down to subheadings (the detail page's own headings use 600 and the sizes of Section 2.C);
-- the old field marks (`src/features/home/v2/field-art.ts` and the drawings it imports);
 - the shared motion helpers in `src/features/home/motion/`, including `OVERSHOOT_EASE`.
 
 Rules until each page is rebuilt:

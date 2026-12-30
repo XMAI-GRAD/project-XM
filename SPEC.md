@@ -113,10 +113,10 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Project or event detail (`/vi/du-an-su-kien/[slug]`)**
 
-- A header with the title, subtitle, field mark, dates, venue and partners. An event without a date or venue says "sắp có"; a project leaves the row out.
+- A header frame in the pale color of the item's first field (`fieldTone()`, cobalt without one), with the main picture (`images[0]`), title, subtitle, dates, venue and partners. An item without a picture shows its field's drawing instead. An event without a date or venue says "sắp có"; a project leaves the row out.
 - For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form. Decided 2026-12-29, not yet built: the button opens a panel with the contact address instead ("Đăng ký qua email:").
-- The body, then its titled sections (Bối cảnh & Mục tiêu, Vai trò điều phối của Trung tâm, Tác động & Kết quả in the brand profile), and an image gallery. A picture with a `source` shows a line under it: what the photo shows; for a photo from the web also its author, its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
-- Each archive project has its text and at least one picture. A picture is a diamond halftone in the color of the project's first field, except the four from the brand profile (the festival, the exhibition series, the digital initiatives and the map).
+- The body, then its titled sections (Bối cảnh & Mục tiêu, Vai trò điều phối của Trung tâm, Tác động & Kết quả in the brand profile). A picture with a `source` shows a line under it: what the photo shows; for a photo from the web also its author, its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
+- Each archive project has its text and a main picture. A picture is a diamond halftone in the color of the project's first field, except the four main pictures from the brand profile (the festival, the exhibition series, the digital initiatives and the map, which is jade here).
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
 
@@ -369,7 +369,7 @@ Plus `ivory` `#FEF0EA`, the ground of every page, card and menu (never pure whit
 
 The project detail pages still use the first v2 palette. Never use these tokens in new work. Delete each one when no page uses it.
 
-`navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `frosted-blue` `#9ceaff` · `brick-red` `#b7262a` · `sunflower-gold` `#fec35a` · `lime` `#cbdb2b` · `mauve` `#dbb8ff` · `mauve-100` `#e6cdff`.
+`navy-500` `#0d1855` · `navy-400` `#273991` · `navy-300` `#394fa0` · `navy-200` `#5c76ba` · `navy-100` `#cce0f4` · `seashell` `#fff6f1` · `brick-red` `#b7262a` · `lime` `#cbdb2b` · `mauve-100` `#e6cdff`.
 
 ### Theme
 
