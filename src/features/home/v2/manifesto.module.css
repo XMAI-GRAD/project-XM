@@ -4,17 +4,28 @@
   position: relative;
   z-index: 2;
   overflow: clip;
-  background: var(--cobalt-500);
+  --space: clamp(40px, 5vw, 88px);
+  /* Not a blend: a hard edge under the last rows of each diamond fade, which are solid. */
+  --fade: 192px;
+  --edge: calc(var(--fade) - 4px);
+  background: linear-gradient(
+    var(--ivory) var(--edge),
+    var(--cobalt-500) 0 calc(100% - var(--edge)),
+    var(--ivory) 0
+  );
   color: var(--ivory);
 }
 
-/* The page's ivory turns into the band. */
 .fade {
-  height: clamp(120px, 32svh, 360px);
-  background: linear-gradient(in oklab, var(--ivory), var(--cobalt-500));
+  display: block;
+  width: 100%;
 }
+.fade[data-end] {
+  transform: scaleY(-1);
+}
+
 .text {
-  padding-block: clamp(40px, 5vw, 88px);
+  padding-block: var(--space);
 }
 .title,
 .body {
@@ -23,20 +34,28 @@
 }
 .body {
   margin-top: 16px;
+  /* Lighter than its role, so the headline leads. */
+  font-weight: 400;
 }
 
 .photo {
   grid-column: 1 / -1;
+  margin-bottom: var(--space);
   /* To the right edge of the screen. */
   margin-right: calc(
     -1 * max(var(--grid-margin), (100vw - 1920px) / 2 + var(--grid-margin))
   );
-  background: var(--ivory);
 }
 .photo img {
   display: block;
   width: 100%;
   height: auto;
+  /* On a phone the photo is cropped to the three people on the right, so they stay readable. */
+  min-height: 260px;
+  object-fit: cover;
+  object-position: right;
+  /* On the picture, not its wrapper: the ground opens together with the dots. */
+  background: var(--ivory);
 }
 
 @media (min-width: 1024px) {

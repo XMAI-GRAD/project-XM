@@ -844,10 +844,10 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **4. Manifesto** (cobalt)
 
 - **Content:** `home.network.manifesto`.
-- **Ground:** the band starts with a fade from ivory to `--cobalt-500`, `32svh` tall, from `120px` to `360px`. The text starts under it. It is the only gradient on the page that is not in a printed drawing (owner, 2026-12-30).
-- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role. Both are solid ivory, without a full stop. Below, the photo on ivory from col 3 to the right and bottom edges.
-- **Phone:** the same, one below the other.
-- **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom.
+- **Ground:** `--cobalt-500`. The ivory above turns into it through a fine diamond halftone, `192px` tall at every width (owner, 2026-12-31; it replaces the smooth fade of 2026-12-30). The cobalt diamonds stand `8px` apart, every other row half a step to the side as in the photo, and grow row by row from nothing until they close into solid cobalt, as in the printed matrices (Section 3.B). The change is slow at both ends, so no edge shows. Sizes are whole pixels, blended by opacity from one to the next, because a 1x screen or projector shows finer steps as bands. No other gradient on the page outside a printed drawing. The band ends with the same fade upside down, as far below the photo as the text stands above it (owner, 2026-12-31). The header changes color at the middle of each fade.
+- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role at weight `400`, so the headline leads (owner, 2026-12-31). Both are solid ivory, without a full stop. Below, the photo on ivory from col 3 to the right edge.
+- **Phone:** the same, one below the other. The photo is at least `260px` tall, cropped to the three people on its right (owner, 2026-12-31).
+- **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom together with its ivory ground.
 
 **5. Five fields**
 
