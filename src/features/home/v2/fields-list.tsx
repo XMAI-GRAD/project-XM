@@ -24,7 +24,6 @@ export function FieldsList({ lang }: { lang: Locale }) {
     <section className={s.fields} data-header="ivory">
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <span className={s.rule} data-rule aria-hidden="true" />
           <SplitTitle text={fields.title}>
             <span className={s.divider} data-text>
               <Divider5DiamondsArt />

@@ -5,6 +5,7 @@
 #   status    dang-dien-ra | sap-toi | da-thuc-hien (labels below)
 #   fields    field slugs (data/fields.yaml)
 #   featured  1–3: its place among Home's three featured projects
+#   titleLines  the title with its line breaks, for Home's cards (optional)
 #   proposed  true while the brief lists it as "dự kiến" (shown as such)
 #   date, endDate  YYYY-MM-DD, once known
 # The brief names these items without dates, venues or descriptions. Their fields and
@@ -131,6 +132,9 @@ items:
   - slug: trien-lam-my-thuat-thu-cong-bao-tang-ha-noi
     kind: project
     title: Chuỗi triển lãm Mỹ thuật & Thủ công tại Bảo tàng Hà Nội
+    titleLines:
+      - Chuỗi triển lãm Mỹ thuật & Thủ công
+      - tại Bảo tàng Hà Nội
     fields: [my-thuat-thi-giac, thu-cong-my-nghe]
     status: da-thuc-hien
     venue: Bảo tàng Hà Nội
@@ -154,6 +158,9 @@ items:
   - slug: sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te
     kind: project
     title: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế
+    titleLines:
+      - Sáng kiến Công nghệ Số
+      - "& Giao lưu Văn hóa Quốc tế"
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
     featured: 1

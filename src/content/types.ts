@@ -66,6 +66,7 @@ export interface Project {
   slug: string;
   kind: ProjectKind;
   title: string;
+  titleLines?: string[]; // the title with its line breaks, for Home's cards
   subtitle?: string;
   fields: string[]; // field slugs
   status: Status;
