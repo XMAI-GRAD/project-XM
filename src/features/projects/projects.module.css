@@ -154,6 +154,16 @@
   font-size: 1rem;
   line-height: 1.55;
 }
+/* A section's title, close to its own paragraph. */
+.sectionTitle {
+  margin: 0 0 0.35em;
+  font-size: var(--size-subheading);
+  font-weight: 600;
+  line-height: 1.35;
+}
+p + .sectionTitle {
+  margin-top: 1.4em;
+}
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));

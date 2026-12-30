@@ -12,7 +12,7 @@ export interface Photo {
 
 export interface PhotoSource {
   title: string;
-  author: string; // or the document it comes from
+  author?: string;
   url?: string; // where it was published
   license?: { name: string; url: string };
 }
@@ -76,6 +76,7 @@ export interface Project {
   schedule?: { time: string; title: string }[]; // events
   summary?: string;
   body?: string[];
+  sections?: { title: string; body: string }[]; // titled paragraphs, after the body
   featured?: number; // 1–3: its place among Home's featured projects
   proposed?: boolean; // the brief lists it as "dự kiến"
   images: Photo[];

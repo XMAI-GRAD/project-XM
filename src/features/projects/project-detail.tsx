@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { getField, getPage, type PhotoSource, type Project } from "@/content";
 import { FieldStar, type ArtComponent } from "@/features/home/art";
 import { fieldArt } from "@/features/home/v2/field-art";
@@ -29,7 +30,8 @@ function Credit({
   return (
     <p className={s.credit}>
       {license ? t.photoOnTheme : t.photoCredit}{" "}
-      {url ? <a href={url}>{title}</a> : title}, {author}
+      {url ? <a href={url}>{title}</a> : title}
+      {author && `, ${author}`}
       {license && (
         <>
           , <a href={license.url}>{license.name}</a> {t.photoChanged}
@@ -136,10 +138,16 @@ export function ProjectDetail({
         <h2 id="detail-about" className={s.blockTitle}>
           {t.about}
         </h2>
-        {body.length ? (
+        {body.length || project.sections?.length ? (
           <div className={s.body}>
             {body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
+            ))}
+            {project.sections?.map(({ title, body: text }) => (
+              <Fragment key={title}>
+                <h3 className={s.sectionTitle}>{title}</h3>
+                <p>{text}</p>
+              </Fragment>
             ))}
           </div>
         ) : (
