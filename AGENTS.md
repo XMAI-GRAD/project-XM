@@ -36,9 +36,9 @@ Read `SPEC.md` first. It is the source of truth. If your change alters behavior 
   - Every animation respects `prefers-reduced-motion`.
 - **Theme.** There is no dark mode.
 - **Design rules.** They apply to every page and component (`DESIGN.md`, Section 2):
-  - Type is small and light, in the type roles of Section 2.C. No display sizes.
+  - Type is small and light, in the type roles of Section 2.C. No display sizes. In page CSS, use `--size-title`, `--size-headline`, `--size-subheading` and `--size-number`.
   - A headline has no full stop at the end. Its lines break only between complete phrases, placed by hand in `data/`.
-  - A Vietnamese compound word (`điểm hẹn`, `đồng hành`, `Hà Nội`) never splits over two lines, in any text.
+  - A Vietnamese compound word (`điểm hẹn`, `đồng hành`, `Hà Nội`) never splits over two lines, in any text. If one splits, add it to `src/content/no-break.ts`. Never fix it in a component.
   - Text is solid, never outlined.
   - The figures of one group stand in one row, never stacked.
   - Every component's left and right edges stand on the layout grid (`.columns`), with no one-off offsets.

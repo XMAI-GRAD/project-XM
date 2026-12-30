@@ -6,6 +6,10 @@ const shown = (text: string) => noBreak(text).replaceAll("\u00a0", "_");
 
 test("compound words, names and pairs stay whole", () => {
   assert.equal(
+    shown("Brand Guideline · biểu trưng, màu sắc và kiểu chữ"),
+    "Brand_Guideline · biểu_trưng, màu_sắc và kiểu_chữ",
+  );
+  assert.equal(
     shown("Hà Nội — điểm hẹn kết nối công – tư và Đồng hành"),
     "Hà_Nội_— điểm_hẹn kết_nối công_–_tư và Đồng_hành",
   );

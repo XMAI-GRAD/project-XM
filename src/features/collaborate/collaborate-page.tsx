@@ -56,7 +56,6 @@ export function CollaboratePage({
         <Process
           steps={page.process.steps}
           icons={stepIcons.map((Icon, i) => (
-            // The ring around it is 100 units wide (process.tsx).
             <Icon key={i} x={22} y={22} width={56} height={56} />
           ))}
           label={t.processLabel}

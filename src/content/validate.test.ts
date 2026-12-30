@@ -181,9 +181,46 @@ test("unknown status, kind and roof fail", () => {
   );
 });
 
+test("Brand Profile points directly to a PDF shipped with the site", () => {
+  const [profile] = load().about.downloads;
+  assert.equal(profile.file, "/downloads/brand-profile.pdf");
+  assert.equal(profile.driveUrl, undefined);
+  assert.ok(existsSync(join(process.cwd(), "public", profile.file)));
+});
+
+test("About accepts a Drive file link without checking it as a local PDF", () => {
+  const c = load();
+  delete c.about.downloads[0].file;
+  c.about.downloads[0].driveUrl =
+    "https://drive.google.com/file/d/file-123/view?usp=sharing";
+  assert.deepEqual(
+    validateContent(c, (src) => src.startsWith("/")),
+    [],
+  );
+  c.about.downloads[0].file = "/downloads/brand-profile.pdf";
+  caught(validateContent(c), /choose file or driveUrl/);
+});
+
+test("About rejects unsafe links, missing summaries and missing attribution", () => {
+  const c = load();
+  c.about.downloads[0].description = "";
+  c.about.downloads[0].driveUrl =
+    "https://drive.google.com.example.org/file/d/file-123/view";
+  c.about.downloads[1].file = "https://example.org/brand.pdf";
+  c.about.operators.items[0].credit = "";
+  c.about.heading.pop();
+  c.about.timeline.items.pop();
+  const errors = validateContent(c);
+  caught(errors, /about\.downloads\[0\]: missing description/);
+  caught(errors, /Google Drive file link/);
+  caught(errors, /file must be a PDF/);
+  caught(errors, /image source and credit/);
+  caught(errors, /about\.heading: needs exactly 2 lines/);
+  caught(errors, /about\.timeline\.items: needs exactly 6 milestones/);
+});
+
 test("missing files fail when files are checked", () => {
   const c = load();
-  c.about.downloads[0].file = "/downloads/brand-profile.pdf";
   c.projects.items[0].images.push({
     src: "/projects/x/cover.jpg",
     width: 2400,

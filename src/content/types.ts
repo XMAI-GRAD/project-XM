@@ -177,7 +177,7 @@ export interface Content {
     collaborate: { title: string; lead: string };
   };
   about: {
-    heading: string;
+    heading: string[];
     intro: string[];
     founding: string;
     timeline: { title: string; items: { year: string; body: string }[] };
@@ -186,9 +186,23 @@ export interface Content {
       lead: string;
       items: { slug: Roof; name: string }[];
     };
-    governance: { title: string; lead: string; bodies: string[] };
-    downloads: { label: string; pages: number; file?: string }[];
-    operators: { title: string; items: string[] };
+    governance: { title: string[]; lead: string; bodies: string[] };
+    downloads: {
+      label: string;
+      description: string;
+      file?: string;
+      driveUrl?: string;
+    }[];
+    operators: {
+      title: string;
+      items: {
+        name: string;
+        image: Photo;
+        credit: string;
+        source: string;
+        license?: string;
+      }[];
+    };
   };
   fields: { title: string; subtitle: string; partA: string; items: Field[] };
   services: { title: string; location: string; cta: string; items: Service[] };

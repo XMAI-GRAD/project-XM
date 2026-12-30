@@ -1,6 +1,8 @@
 # Giới thiệu (SPEC Part 1, Screens → Giới thiệu). Source: the brief, page 3.
 
-heading: Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO
+heading:
+  - Hà Nội gia nhập hệ thống
+  - Thành phố Sáng tạo của UNESCO
 
 # The brief asks for the article at hanoicreativecity.com/gioi-thieu-2. Until its final
 # text is supplied, these are v1's paragraphs condensed from that same article.
@@ -46,24 +48,57 @@ roofs:
       name: Bảo tàng Hà Nội
 
 governance:
-  title: Cơ cấu Vận hành & Cổng Tải Ấn phẩm
+  title:
+    - Cơ cấu Vận hành
+    - "& Cổng Tải Ấn phẩm"
   lead: Giới thiệu Ban Điều phối và Hội đồng Tư vấn chuyên môn.
   # Members are pending; each body shows its name until they arrive.
   bodies:
     - Ban Điều phối
     - Hội đồng Tư vấn chuyên môn
 
-# A download without `file` shows as "Sắp có" until its PDF is in public/downloads/.
+# Put publication copies in public/downloads/ and omit the file until ready.
 downloads:
-  - label: Tải Brand Profile
-    pages: 28
+  - label: Xem Brand Profile
+    description: Hồ sơ giới thiệu năm lĩnh vực hoạt động của Trung tâm, mạng lưới 128 không gian sáng tạo, các dự án tiêu biểu và quy trình hợp tác.
+    file: /downloads/brand-profile.pdf
   - label: Tải Brand Guideline
-    pages: 36
+    description: Hướng dẫn sử dụng biểu trưng, màu sắc và kiểu chữ của Hanoi Creative City.
 
 operators:
   title: Đơn vị vận hành
   items:
-    - UBND Thành phố Hà Nội
-    - Sở Văn hóa và Thể thao
-    - Bảo tàng Hà Nội
-    - Tạp chí Kiến trúc
+    # All four façades use the same 3:2 frame and diamond halftone grid.
+    - name: UBND Thành phố Hà Nội
+      image:
+        src: /media/operators/ubnd-ha-noi.svg
+        width: 3702
+        height: 2468
+        alt: Trụ sở UBND Thành phố Hà Nội trên phố Đinh Tiên Hoàng
+      credit: David Stanley
+      source: https://commons.wikimedia.org/wiki/File:Hanoi_City_People%27s_Committee.jpg
+      license: https://creativecommons.org/licenses/by/2.0/
+    - name: Sở Văn hóa và Thể thao
+      image:
+        src: /media/operators/so-van-hoa.svg
+        width: 3702
+        height: 2468
+        alt: Trụ sở Sở Văn hóa và Thể thao Hà Nội trên phố Hàng Dầu
+      credit: Báo Lao Động
+      source: https://media-cdn-v2.laodong.vn/storage/newsportal/2025/3/24/1481373/47Hangdau.jpg
+    - name: Bảo tàng Hà Nội
+      image:
+        src: /media/operators/bao-tang-ha-noi.svg
+        width: 3702
+        height: 2468
+        alt: Mặt tiền Bảo tàng Hà Nội hình kim tự tháp ngược
+      credit: Daaé · Wikimedia Commons
+      source: https://commons.wikimedia.org/wiki/File:Hanoi_Museum_02.JPG
+    - name: Tạp chí Kiến trúc
+      image:
+        src: /media/operators/tap-chi-kien-truc.svg
+        width: 3702
+        height: 2468
+        alt: Trụ sở Hội Kiến trúc sư Việt Nam trên phố Tăng Bạt Hổ
+      credit: Anh Dũng · Tạp chí Kiến trúc
+      source: https://www.tapchikientruc.com.vn/tin-tuc/tru-moi-hoi-kien-truc-su-viet-nam.html
