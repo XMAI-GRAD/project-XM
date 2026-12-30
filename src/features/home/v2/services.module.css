@@ -10,7 +10,7 @@
   color: var(--cobalt-700);
 }
 .photo {
-  margin-top: clamp(24px, 3vw, 48px);
+  margin-top: var(--title-gap);
   background: var(--cobalt-100);
 }
 .photo img {
@@ -56,7 +56,7 @@
   align-items: center;
   min-height: 48px;
   padding-inline: 24px;
-  border: 1px solid var(--cobalt-500);
+  border: 2px solid var(--cobalt-500);
   border-radius: 999px;
   font:
     600 1rem/1.2 var(--font-body),
@@ -67,8 +67,7 @@
 }
 .cta:hover,
 .cta:focus-visible {
-  background: var(--cobalt-500);
-  color: var(--ivory);
+  background: var(--cobalt-100);
 }
 
 @media (min-width: 1024px) {

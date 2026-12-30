@@ -18,7 +18,7 @@
 .line {
   position: relative;
   /* The page grid's own margins (`.columns`), which stops growing at 1920px. */
-  margin: clamp(32px, 4vw, 64px)
+  margin: var(--title-gap)
     max(var(--grid-margin), calc((100% - 1920px) / 2 + var(--grid-margin))) 0;
 }
 .marker {
@@ -109,10 +109,10 @@
   .item[data-active] .tick {
     color: var(--vermilion-500);
   }
-  /* The active year is large. A scale, so the texts never move. */
+  /* The active year has the full size of its role, the others half. A scale, so the
+     texts never move. */
   .year {
     width: max-content;
-    font-size: clamp(3rem, 5vw, 6rem);
     transform: scale(0.5);
     transform-origin: 0 100%;
   }

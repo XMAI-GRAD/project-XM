@@ -11,7 +11,7 @@
   color: var(--cobalt-700);
 }
 .grid {
-  row-gap: clamp(16px, 2.4vw, 48px);
+  row-gap: var(--title-gap);
   align-items: center;
 }
 .head,
@@ -23,10 +23,12 @@
 
 /* ---------- Head ---------- */
 
-.head {
-  position: relative;
-  padding-top: 12px;
+.title {
+  margin: 0;
 }
+
+/* ---------- The rule between two rows ---------- */
+
 .rule {
   position: absolute;
   inset: 0 0 auto;
@@ -35,15 +37,6 @@
 }
 .item {
   position: relative;
-}
-.divider {
-  width: 80px;
-  flex: none;
-}
-.divider svg {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ---------- Stage: the posters, one shown at a time ---------- */
@@ -111,21 +104,30 @@
   text-wrap: balance;
 }
 
-/* Tone of each field (field-tone.ts): the colour of its active name. */
+/* Tone of each field (field-tone.ts): the colour of its name, and of the diamond that
+   marks the row on stage. */
 .cobalt {
   --tone: var(--cobalt-700);
+  --mark: var(--cobalt-500);
 }
 .jade {
   --tone: var(--jade-700);
+  --mark: var(--jade-500);
 }
 .vermilion {
   --tone: var(--vermilion-700);
+  --mark: var(--vermilion-500);
 }
 .amber {
   --tone: var(--amber-700);
+  --mark: var(--amber-500);
 }
 .cyan {
   --tone: var(--cyan-700);
+  --mark: var(--cyan-500);
+}
+.row .name {
+  color: var(--tone);
 }
 
 .seeAll {
@@ -155,11 +157,22 @@
   .glyph {
     display: none;
   }
-  .row .name {
-    color: color-mix(in srgb, var(--cobalt-500) 65%, transparent);
+  .code {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
-  .row[data-active] .name {
-    color: var(--tone);
+  .code::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: var(--mark);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    opacity: 0;
+  }
+  .row[data-active] .code::after {
+    opacity: 1;
   }
 }
 
@@ -182,12 +195,12 @@
 /* The drawing and the five rows fit in one screen below the header. */
 @media (min-width: 1024px) and (min-height: 640px) {
   .art {
-    max-height: calc(100svh - var(--header-h) - 164px);
+    max-height: calc(100svh - var(--header-h) - 176px);
   }
   .row {
     min-height: clamp(
       72px,
-      calc((100svh - var(--header-h) - 214px) / 5),
+      calc((100svh - var(--header-h) - 226px) / 5),
       120px
     );
     padding-block: 8px;
@@ -195,7 +208,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .name {
-    transition: color 0.2s;
+  .code::after {
+    transition: opacity 0.2s;
   }
 }

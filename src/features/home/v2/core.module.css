@@ -9,7 +9,7 @@
   color: var(--cobalt-700);
 }
 .grid {
-  row-gap: clamp(32px, 4vw, 64px);
+  row-gap: var(--title-gap);
 }
 .head,
 .photo,
@@ -40,13 +40,14 @@
   padding: 0;
   list-style: none;
 }
+.title,
 .name,
 .body {
   margin: 0;
 }
 .body {
   max-width: 38ch;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 /* ---------- Breakpoints ---------- */

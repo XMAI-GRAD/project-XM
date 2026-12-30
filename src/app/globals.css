@@ -45,6 +45,8 @@
   --grid-margin: clamp(20px, 3.4vw, 64px);
   --grid-gutter: clamp(12px, 1.35vw, 26px);
   --section-y: clamp(72px, 9vw, 160px);
+  /* From a Home section's title to its content. */
+  --title-gap: clamp(32px, 4vw, 64px);
   /* The fixed header's height (src/components/site-header); pages clear it. */
   --header-h: clamp(64px, 4.6vw, 88px);
   /* Type sizes (DESIGN.md 2.C). Use these in a page's own CSS; no headline is larger than

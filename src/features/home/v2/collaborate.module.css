@@ -23,10 +23,10 @@
   background: var(--cobalt-line);
 }
 .lead {
-  margin: 12px 0 0;
+  margin: 0;
 }
 .title {
-  margin: 16px 0 32px;
+  margin: 16px 0 var(--title-gap);
 }
 .flows {
   margin: 0;

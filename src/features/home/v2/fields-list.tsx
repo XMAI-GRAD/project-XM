@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Divider5DiamondsArt } from "@/components/brand/art/divider-5-diamonds";
 import { fieldDrawings, fieldGlyphs } from "@/components/brand/fields";
 import { getFields, getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
@@ -7,7 +6,6 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { SectionMotion } from "../motion/section-motion";
 import { fieldTone } from "./field-tone";
 import { FieldsListMotion } from "./fields-list-motion";
-import { SplitTitle } from "./split-title";
 import s from "./fields.module.css";
 
 /**
@@ -21,15 +19,20 @@ export function FieldsList({ lang }: { lang: Locale }) {
   const items = getFields();
   const First = fieldDrawings[items[0].slug];
   return (
-    <section className={s.fields} data-header="ivory">
+    <section
+      className={s.fields}
+      aria-labelledby="home-fields-title"
+      data-header="ivory"
+    >
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <span className={s.rule} data-rule aria-hidden="true" />
-          <SplitTitle text={fields.title}>
-            <span className={s.divider} data-text>
-              <Divider5DiamondsArt />
-            </span>
-          </SplitTitle>
+          <h2
+            id="home-fields-title"
+            className={`type-headline ${s.title}`}
+            data-unfold
+          >
+            {fields.title}
+          </h2>
         </SectionMotion>
         <FieldsListMotion
           initial={items[0].slug}
@@ -58,7 +61,7 @@ export function FieldsList({ lang }: { lang: Locale }) {
                       <span className={`type-kicker ${s.code}`} data-text>
                         {field.code}
                       </span>
-                      <span className={`type-headline ${s.name}`} data-unfold>
+                      <span className={`type-subheading ${s.name}`} data-unfold>
                         {field.name}
                       </span>
                     </Link>

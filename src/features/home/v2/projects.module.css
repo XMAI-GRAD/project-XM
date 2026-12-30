@@ -10,26 +10,16 @@
 }
 
 .grid {
-  row-gap: clamp(24px, 3vw, 48px);
+  row-gap: var(--title-gap);
 }
 
-/* ---------- Head: the hairline, kicker and title ---------- */
+/* ---------- Head: the kicker and title ---------- */
 
 .head,
 .list,
 .events {
   grid-column: 1 / -1;
   min-width: 0;
-}
-.head {
-  position: relative;
-  padding-top: 12px;
-}
-.rule {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--cobalt-line);
 }
 .kicker {
   margin: 0;

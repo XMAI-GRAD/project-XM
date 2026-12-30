@@ -27,7 +27,7 @@
 /* ---------- The groups and the figures ---------- */
 
 .groupsTitle {
-  margin: clamp(24px, 3vw, 48px) 0 0;
+  margin: var(--title-gap) 0 0;
 }
 .groups {
   margin: 12px 0 0;

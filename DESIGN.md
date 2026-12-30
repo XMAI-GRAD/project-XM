@@ -272,7 +272,8 @@ In a page's own CSS, use the roles' variables from `globals.css`: `--size-title`
 **Balance**
 
 - One `Phudu` size per section. Never put two `Phudu` sizes side by side.
-- **Exception 1, name lists.** The five field names and the five roof names are poster headlines, so each row uses the section headline style. The section's own title above them then drops to the kicker style (still an `<h2>`).
+- **Exception 1, name lists.** The five field names and the five roof names are poster headlines, so each row uses the section headline style. The section's own title above them then drops to the kicker style (still an `<h2>`). Not on Home: see the next line.
+- **Home** (owner, 2026-12-31). Every section title is in the section headline role, and every name under it (a function, a field, a project, a service, a talk, a way to collaborate) in the subheading role, so a name is never as large as its section's title. Only the hero uses the page title role. The content starts `--title-gap` (`clamp(32px, 4vw, 64px)`) under the title; on the desktop line of milestones, the mandala stands in that place.
 - **Exception 2, the footer name.** `HANOI CREATIVE CITY` runs the full width of the footer in `Phudu` 600 (Section 7.0).
 - **Exception 3, the menu.** The four links in the full-screen menu use the section headline style.
 - The page title stays at or below `3.5×` body size. The posters use `5.4×` on a whole printed page `[print]`; a screen is read closer.
@@ -375,7 +376,7 @@ The brand profile is built on 12 columns and 9 rows, with a side margin of `3.4%
 
 Breakpoints are Tailwind's own (`640`, `768`, `1024`, `1280`, `1536`); do not add custom ones. "Desktop" below means `1024px` and up, "phone" means below `768px`. Between them, use the desktop order on 8 columns with graphic and text stacked.
 
-**Running head.** Every spread of the brand profile opens with a small line: section name on the left, topic beside it, page number on the right `[print]`. On the web, each section opens the same way: a `1px` `--cobalt-line` rule, then the kicker in column 1 and an index or link in the last column.
+**Running head.** Every spread of the brand profile opens with a small line: section name on the left, topic beside it, page number on the right `[print]`. On the web, each section opens the same way: a `1px` `--cobalt-line` rule, then the kicker in column 1 and an index or link in the last column. **Home's sections open without a rule** (owner, 2026-12-31): the kicker, where the brief gives one, then the title, from column 1.
 
 ---
 
@@ -419,7 +420,7 @@ Values are % of roof width from the roof's center line (`−` left, `+` right). 
 | Pastel mandala                             | `mandala-pastel.svg`                                                | Behind photos and in band corners, bleeding off by half                                                                                                                       |
 | Gabled matrix (5 × 5)                      | `matrix-gable.svg`                                                  | Corners of a frame, as on the posters                                                                                                                                         |
 | Other matrices                             | `matrix-rect.svg`, `matrix-diagonal-a.svg`, `matrix-diagonal-b.svg` | Across a section rule or a card corner                                                                                                                                        |
-| Five-diamond divider                       | `divider-5-diamonds.svg`                                            | Beside the `05 Lĩnh vực` kicker                                                                                                                                               |
+| Five-diamond divider                       | `divider-5-diamonds.svg`                                            | In print only for now                                                                                                                                                         |
 | Diamond arrow                              | `arrow-diamonds.svg`                                                | Between process steps                                                                                                                                                         |
 | Chevron bar                                | `chevron-bar.svg`                                                   | Page number `01`–`04` on the opener of each inner page, mirrored to point right as in the brand profile. Number in `--cobalt-700` beside the bar, not on the fade             |
 | Number caps                                | `number-cap-{red,blue,green}.svg`                                   | Key figures                                                                                                                                                                   |
@@ -725,13 +726,13 @@ All sizes unless tagged. Minimum target size is `44 × 44px`. New interface text
 
 ### Buttons and links
 
-| Component              | Rest                                                                | Hover and focus                                                                       | Disabled                                                                 |
-| :--------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------ | :----------------------------------------------------------------------- |
-| **Primary, on ivory**  | `--vermilion-700` fill, ivory text                                  | `--cobalt-700` fill                                                                   | `--cobalt-100` fill, `--cobalt-700` text, reason in the label (`Sắp có`) |
-| **Outline, on ivory**  | `1px` `--cobalt-500` border, `--cobalt-700` text; `2px` in the hero | `--cobalt-500` fill, ivory text; `--cobalt-100` fill, `--cobalt-700` text in the hero | Dashed border                                                            |
-| **Primary, on cobalt** | Ivory fill, `--cobalt-700` text                                     | `--cobalt-100` fill                                                                   | No fill, dashed ivory border, ivory text, reason in the label            |
-| **Outline, on cobalt** | `1px` ivory border, ivory text                                      | Ivory fill, `--cobalt-700` text                                                       | Dashed border                                                            |
-| **Text link**          | `1px` underline, `0.2em` offset                                     | Underline `2px`                                                                       | —                                                                        |
+| Component              | Rest                                                            | Hover and focus                                                                   | Disabled                                                                 |
+| :--------------------- | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| **Primary, on ivory**  | `--vermilion-700` fill, ivory text                              | `--cobalt-700` fill                                                               | `--cobalt-100` fill, `--cobalt-700` text, reason in the label (`Sắp có`) |
+| **Outline, on ivory**  | `1px` `--cobalt-500` border, `--cobalt-700` text; `2px` on Home | `--cobalt-500` fill, ivory text; `--cobalt-100` fill, `--cobalt-700` text on Home | Dashed border                                                            |
+| **Primary, on cobalt** | Ivory fill, `--cobalt-700` text                                 | `--cobalt-100` fill                                                               | No fill, dashed ivory border, ivory text, reason in the label            |
+| **Outline, on cobalt** | `1px` ivory border, ivory text                                  | Ivory fill, `--cobalt-700` text                                                   | Dashed border                                                            |
+| **Text link**          | `1px` underline, `0.2em` offset                                 | Underline `2px`                                                                   | —                                                                        |
 
 Buttons: pill, `48px` tall, `24px` side padding, `Inter` 600 at `1rem`, normal case. **One primary button per screen height.** An arrow is an SVG after the label that moves `4px` right on hover.
 
@@ -828,7 +829,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **2. Core functions**
 
 - **Content:** `home.functions`.
-- **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
+- **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name in the subheading role, then the text. No numbers, no English labels.
 - **Phone:** heading, photo, functions.
 - **Motion:** the photo opens from the bottom, 2 on the names.
 
@@ -851,8 +852,8 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **5. Five fields**
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
-- **Heading:** the headline role, from col 1, with the five-diamond divider after it.
-- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. Every name takes its own field's `-700`, active or not. The active row has a `◆` in the field's `-500` before its code. The code stays `--cobalt-700` in every row. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
+- **Heading:** the headline role, from col 1.
+- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the subheading role with the code in the kicker role. Every name takes its own field's `-700`, active or not. The active row has a `◆` in the field's `-500` after its code, so the codes stay on the grid line. The code stays `--cobalt-700` in every row. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
 - **Phone:** each row has its glyph (`56px`) on the left, and every name takes its own field's `-700`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
@@ -864,7 +865,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 - Pictures: `photos/festival-pavilion.webp`, `photos/map-128.webp`, and `fields/thu-cong-my-nghe.svg` for the third, since no photo exists.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
 - **Phone:** one column.
-- **Motion:** 1 on the top rule, 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
+- **Motion:** 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
 
 **7. Network (`#mang-luoi`)**
 
@@ -896,7 +897,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **9. Collaborate**
 
 - **Content:** `home.collaborate`, `collaborate.flows` (titles and audiences).
-- **Desktop:** `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. The title in the page title role, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12. The row titles use the subheading role, without an arrow, with the audience under each.
+- **Desktop:** `scenes/collaborate.svg` in cols 1–5, `90svh` tall at most. The title in the headline role, then three rows linking to `?luong=1`, `2`, `3`, in cols 7–12. The row titles use the subheading role, without an arrow, with the audience under each.
 - **From `768px` to `1023px`:** the scene, then headline and rows.
 - **Phone:** headline, rows, scene.
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.

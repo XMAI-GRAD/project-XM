@@ -87,7 +87,6 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
     >
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <span className={s.rule} data-rule aria-hidden="true" />
           <p className={`type-kicker ${s.kicker}`} data-text>
             {copy.featuredLabel}
           </p>
