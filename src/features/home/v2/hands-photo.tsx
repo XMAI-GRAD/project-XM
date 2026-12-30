@@ -16,17 +16,28 @@ const ORIGIN = { x: 12.72, y: 15 };
 /** The largest printed dot, from its center to a corner. */
 const MAX_DOT = 15;
 
-/** The dots this near the pointer rise, the nearest to the full height. */
+/** The dots this near the pointer rise, the nearest the highest. */
 const REACH = 250;
+/** How high the largest dot stands. A smaller one stands lower, so pale skin stays pale. */
 const HEIGHT_UP = 60;
 /** A risen dot is this much smaller, so its neighbors' sides show between the tops. */
 const SHRINK = 0.2;
+/** The dots stand this high under a still mouse, and at the full height while it moves. */
+const STILL = 0.35;
+/** A move this long brings them to the full height. */
+const STROKE = 100;
 /** Seconds a dot takes for most of its way: up at once, down slowly behind the pointer. */
 const UP = 0.09;
-const DOWN = 0.35;
+const DOWN = 0.2;
+/** Seconds the height takes for most of its way down once the mouse stops. */
+const CALM = 0.4;
+/** Closer than this to its goal, a dot is there. */
+const NEAR_ENOUGH = 0.02;
+/** Over the empty ground the nearest dot of this size or larger answers. */
+const EDGE_DOT = 6;
 
-/** `lift` goes from 0, flat on the page, to 1. */
-type Dot = { x: number; y: number; r: number; lift: number };
+/** `reach` is the distance at which this dot starts to rise; `lift` goes from 0, flat, to 1. */
+type Dot = { x: number; y: number; r: number; reach: number; lift: number };
 
 /** Every printed dot: its center, and the distance from there to a corner. */
 function readDots(img: HTMLImageElement): Dot[] {
@@ -57,7 +68,16 @@ function readDots(img: HTMLImageElement): Dot[] {
         ink += data[(v * WIDTH + column) * 4 + 3] / 255;
       if (ink < 0.3) continue;
       const outside = Math.max(0, -x, x - WIDTH);
-      dots.push({ x, y, r: Math.min(MAX_DOT, ink / 2 + outside), lift: 0 });
+      // Uneven from dot to dot, or the raised ones make a perfect circle.
+      const uneven =
+        0.85 + 0.3 * (((row * 7 + Math.round(x / ROW) * 13) % 10) / 10);
+      dots.push({
+        x,
+        y,
+        r: Math.min(MAX_DOT, ink / 2 + outside),
+        reach: REACH * uneven,
+        lift: 0,
+      });
     }
   }
   return dots;
@@ -65,9 +85,10 @@ function readDots(img: HTMLImageElement): Dot[] {
 
 /**
  * The hands beside the core functions (DESIGN.md 7.1, section 2). Under a mouse the dots
- * near the pointer stand up from the page like pins, each on its own place, and sink again
- * behind it. A canvas draws this over the picture and is gone at rest, so the picture is
- * then the designer's file. It is decorative, so the keyboard and screen readers skip it.
+ * near the pointer stand up from the page like pins, each on its own place: high while it
+ * moves, lower when it stops, and flat again behind it. The picture is the designer's file
+ * until the first hover, then a canvas with the same dots. It is decorative, so the
+ * keyboard and screen readers skip it.
  */
 export function HandsPhoto() {
   const root = useRef<HTMLDivElement>(null);
@@ -79,10 +100,13 @@ export function HandsPhoto() {
 
     gsap.matchMedia().add(HOVER, () => {
       const context = canvas.getContext("2d")!;
-      const pointer = { x: 0, y: 0, on: false };
+      // `x` and `y` in the picture, `clientX` and `clientY` on the screen.
+      const pointer = { x: 0, y: 0, clientX: 0, clientY: 0, on: false };
+      let height = STILL;
       let dots: Dot[] = [];
       let left = false;
       let ink = "";
+      let side = "";
       let lit = "";
 
       const draw = () => {
@@ -103,9 +127,12 @@ export function HandsPhoto() {
         // Row by row from the top, so a pin stands before the ones behind it.
         for (const { x, y, r: printed, lift } of dots) {
           if (!lift) continue;
-          const r = printed * (1 - SHRINK * lift);
-          const top = y - HEIGHT_UP * lift;
-          context.fillStyle = ink;
+          // Lit and drawn in early, so a low pin already stands apart and is not dark.
+          const light = Math.min(1, lift * 2.5);
+          const r = printed * (1 - SHRINK * light);
+          const top = y - HEIGHT_UP * lift * (printed / MAX_DOT);
+          context.globalAlpha = 1;
+          context.fillStyle = side;
           context.beginPath();
           context.moveTo(x, top - r);
           context.lineTo(x + r, top);
@@ -114,67 +141,111 @@ export function HandsPhoto() {
           context.lineTo(x - r, y);
           context.lineTo(x - r, top);
           context.fill();
-          context.fillStyle = lit;
-          context.globalAlpha = Math.min(1, lift * 1.3);
-          context.beginPath();
-          context.moveTo(x, top - r);
-          context.lineTo(x + r, top);
-          context.lineTo(x, top + r);
-          context.lineTo(x - r, top);
-          context.fill();
-          context.globalAlpha = 1;
+          // From the printed color to the lit one.
+          for (const [color, alpha] of [
+            [ink, 1],
+            [lit, light],
+          ] as const) {
+            context.fillStyle = color;
+            context.globalAlpha = alpha;
+            context.beginPath();
+            context.moveTo(x, top - r);
+            context.lineTo(x + r, top);
+            context.lineTo(x, top + r);
+            context.lineTo(x - r, top);
+            context.fill();
+          }
         }
+        context.globalAlpha = 1;
       };
 
       // The canvas and the picture swap in one step, so no dot shows twice.
       const show = (on: boolean) => photo.toggleAttribute("data-live", on);
 
+      /** Where the dots rise: at the pointer, or over the empty ground lower and toward the nearest hand. */
+      const aim = () => {
+        let gap = Infinity;
+        let edge = dots[0];
+        for (const dot of dots) {
+          if (dot.r < EDGE_DOT) continue;
+          const distance = Math.hypot(dot.x - pointer.x, dot.y - pointer.y);
+          if (distance < gap) [gap, edge] = [distance, dot];
+        }
+        const pull = Math.min(1, gap / REACH);
+        return {
+          x: pointer.x + (edge.x - pointer.x) * pull,
+          y: pointer.y + (edge.y - pointer.y) * pull,
+          height: height * (1 - 0.5 * pull),
+        };
+      };
+
       const tick = (_time: number, delta: number) => {
-        const up = 1 - Math.exp(-delta / 1000 / UP);
-        const down = 1 - Math.exp(-delta / 1000 / DOWN);
-        let moving = false;
+        const part = (seconds: number) => 1 - Math.exp(-delta / 1000 / seconds);
+        const [up, down] = [part(UP), part(DOWN)];
+        height += (STILL - height) * part(CALM);
+        if (height - STILL < NEAR_ENOUGH) height = STILL;
+        let moving = height !== STILL;
+        const target = aim();
         for (const dot of dots) {
           const far = pointer.on
-            ? Math.hypot(dot.x - pointer.x, dot.y - pointer.y) / REACH
+            ? Math.hypot(dot.x - target.x, dot.y - target.y) / dot.reach
             : 1;
-          const goal = far < 1 ? (1 - far) ** 2 * (1 + 2 * far) : 0;
+          const goal =
+            far < 1 ? target.height * (1 - far) ** 2 * (1 + 2 * far) : 0;
           const way = goal - dot.lift;
-          if (Math.abs(way) < 0.004) dot.lift = goal;
+          if (Math.abs(way) < NEAR_ENOUGH) dot.lift = goal;
           else {
             dot.lift += way * (way > 0 ? up : down);
             moving = true;
           }
         }
         draw();
-        if (moving) return;
-        gsap.ticker.remove(tick);
-        if (!pointer.on) show(false);
+        if (!moving) gsap.ticker.remove(tick);
       };
 
-      const move = (e: PointerEvent) => {
-        if (e.pointerType !== "mouse" || !dots.length) return;
-        const box = photo.getBoundingClientRect();
-        pointer.x = ((e.clientX - box.left) / box.width) * WIDTH;
-        pointer.y = ((e.clientY - box.top) / box.height) * HEIGHT;
-        pointer.on = true;
-        if (!photo.hasAttribute("data-live")) {
-          const density = Math.min(2, window.devicePixelRatio);
-          canvas.width = Math.round(box.width * density);
-          canvas.height = Math.round(box.height * density);
-          const style = getComputedStyle(photo);
-          ink = style.getPropertyValue("--cobalt-700");
-          lit = style.getPropertyValue("--cobalt-300");
-          draw();
-          show(true);
-        }
-        // Adding it again while it runs changes nothing.
-        gsap.ticker.add(tick);
+      const start = (box: DOMRect) => {
+        const density = Math.min(2, window.devicePixelRatio);
+        canvas.width = Math.round(box.width * density);
+        canvas.height = Math.round(box.height * density);
+        const style = getComputedStyle(photo);
+        ink = style.getPropertyValue("--cobalt-700");
+        side = style.getPropertyValue("--cobalt-500");
+        lit = getComputedStyle(canvas).color;
+        draw();
+        show(true);
       };
+
       const rest = () => {
         if (!pointer.on) return;
         pointer.on = false;
         gsap.ticker.add(tick);
       };
+      /** Finds the pointer's place in the picture again, after a move or a scroll. */
+      const place = () => {
+        const box = photo.getBoundingClientRect();
+        const u = (pointer.clientX - box.left) / box.width;
+        const v = (pointer.clientY - box.top) / box.height;
+        if (u < 0 || u > 1 || v < 0 || v > 1) return rest();
+        const x = u * WIDTH;
+        const y = v * HEIGHT;
+        const stroke = pointer.on
+          ? Math.hypot(x - pointer.x, y - pointer.y)
+          : 0;
+        height = Math.min(1, height + stroke / STROKE);
+        Object.assign(pointer, { x, y, on: true });
+        if (!photo.hasAttribute("data-live")) start(box);
+        // Adding it again while it runs changes nothing.
+        gsap.ticker.add(tick);
+      };
+      const move = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse" || !dots.length) return;
+        pointer.clientX = e.clientX;
+        pointer.clientY = e.clientY;
+        place();
+      };
+      const scroll = () => pointer.on && place();
+      // At a new size the picture shows until the next move, which fits the canvas again.
+      const resize = new ResizeObserver(() => show(false));
 
       // The picture is lazy, so it loads, and is read, only when it comes near the screen.
       const read = async () => {
@@ -186,11 +257,15 @@ export function HandsPhoto() {
 
       photo.addEventListener("pointermove", move);
       photo.addEventListener("pointerleave", rest);
+      window.addEventListener("scroll", scroll, { passive: true });
+      resize.observe(photo);
       return () => {
         left = true;
         img.removeEventListener("load", read);
         photo.removeEventListener("pointermove", move);
         photo.removeEventListener("pointerleave", rest);
+        window.removeEventListener("scroll", scroll);
+        resize.disconnect();
         gsap.ticker.remove(tick);
         show(false);
       };
