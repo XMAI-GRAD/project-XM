@@ -1,6 +1,6 @@
 import { getPage } from "@/content";
 import { SectionMotion } from "../motion/section-motion";
-import { HandsPhoto } from "./hands-photo";
+import { DotsPhoto } from "./dots-photo";
 import { SplitTitle } from "./split-title";
 import s from "./core.module.css";
 
@@ -21,7 +21,7 @@ export function Core() {
         </SectionMotion>
 
         <SectionMotion as="div" className={s.photo}>
-          <HandsPhoto />
+          <DotsPhoto name="hands" />
         </SectionMotion>
 
         <ol className={s.functions}>

@@ -180,7 +180,7 @@ Plus `--cobalt-line`: `rgba(0, 88, 165, 0.22)`, the `1px` grid rule on ivory. It
 - **About a field: only that field's color.** Its name, rule, picture, link, tag, card accent and hover fill all use one color family, on every page. The model is the brand profile, pp. 14, 16, 18, 20 and 22 `[print]`: name, hairline, second line and halftone in one color.
 - **About several fields:** the color of the first one in `fields`, the same field whose composition it shows.
 - **Not about a field: cobalt and ivory.** Never choose an accent for variety or decoration, and never give a field's color to a step, a form or a group that has nothing to do with that field.
-- **Fixed meanings, the only exceptions:** the `--vermilion-700` primary button and form errors, the status labels (Section 6), the vermilion `◆` of the icons and of the active milestone, and printed drawings that have several colors of their own (logo, mandalas, network, year badges, tickets). Do not add to this list without the owner.
+- **Fixed meanings, the only exceptions:** the `--vermilion-700` primary button and form errors, the status labels (Section 6), the vermilion `◆` of the icons and of the active milestone, and printed drawings that have several colors of their own (logo, mandalas, network, year badges, tickets), and the pure white dots of the manifesto photo (owner, 2026-12-31). Do not add to this list without the owner.
 - The text pairs below still apply. A name in `--amber-700` or `--cyan-700` is `24px` or larger; smaller text for those two fields is `--cobalt-700`.
 - In code, take the color from `fieldTone()` (`src/features/home/v2/field-tone.ts`). Never set it by hand.
 
@@ -559,16 +559,17 @@ const FieldArt = fieldDrawings[field.slug]; // server components only
 
 **Halftones in `public/media/halftone/`.** Use a plain `<img>` with `alt=""`, `width` and `height`; `next/image` would resize them.
 
-| File                | Pixels        | Shows                                                                                 | For                              |
-| :------------------ | :------------ | :------------------------------------------------------------------------------------ | :------------------------------- |
-| `collaborate-hands` | `2000 × 3000` | Hands reaching for each other                                                         | Hợp tác opener (7.5)             |
-| `collaborate-table` | `2001 × 2840` | Three people at a table                                                               | Inside `collaborate`             |
-| `gallery-room`      | `3059 × 1339` | A museum room with framed pictures and two busts on plinths (brand profile pp. 39–40) | Exhibitions; no page uses it yet |
-| `hanoi-museum`      | `3702 × 1616` | Bảo tàng Hà Nội from the front                                                        | Founding story (7.2)             |
-| `network-people`    | `3058 × 1901` | People seen from above                                                                | Inside `network-wide`            |
-| `network-walkers`   | `1426 × 2142` | Five people walking                                                                   | Inside `network-tall`            |
-| `people-scenes`     | `2958 × 1140` | Small groups at work                                                                  | Fields page opener (7.3)         |
-| `process-team`      | `1835 × 811`  | A team in discussion                                                                  | Four-step process (7.5)          |
+| File                 | Pixels        | Shows                                                                                                                | For                              |
+| :------------------- | :------------ | :------------------------------------------------------------------------------------------------------------------- | :------------------------------- |
+| `collaborate-hands`  | `2000 × 3000` | Hands reaching for each other                                                                                        | Hợp tác opener (7.5)             |
+| `collaborate-table`  | `2001 × 2840` | Three people at a table                                                                                              | Inside `collaborate`             |
+| `gallery-room`       | `3059 × 1339` | A museum room with framed pictures and two busts on plinths (brand profile pp. 39–40)                                | Exhibitions; no page uses it yet |
+| `hanoi-museum`       | `3702 × 1616` | Bảo tàng Hà Nội from the front                                                                                       | Founding story (7.2)             |
+| `network-people`     | `3058 × 1901` | People seen from above                                                                                               | Inside `network-wide`            |
+| `network-walkers`    | `1426 × 2142` | Five people walking                                                                                                  | Inside `network-tall`            |
+| `people-scenes`      | `2958 × 1140` | Small groups at work                                                                                                 | Fields page opener (7.3)         |
+| `process-team`       | `1835 × 811`  | A team in discussion                                                                                                 | Four-step process (7.5)          |
+| `process-team-light` | `2193 × 1091` | The same in white with the tones swapped and room to fade, for a cobalt ground. Made by `scripts/light-halftone.mjs` | Manifesto (7.1)                  |
 
 **Adding or updating a drawing**
 
@@ -677,7 +678,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 ### B. Rules
 
 - **No bounce.** No `back.out`, no elastic. Movement stops dead.
-- **Animate only `transform`, `opacity` and `clip-path`.** Never `width`, `height`, `top` or `left`. The exceptions are `strokeDashoffset` in primitive 4 and the dots of the hands on Home, which a canvas redraws under the mouse (Section 7.1, 2). Colors may change on hover, focus and active states, in `0.2s`. **No path morphing.**
+- **Animate only `transform`, `opacity` and `clip-path`.** Never `width`, `height`, `top` or `left`. The exceptions are `strokeDashoffset` in primitive 4 and the dots of the hands and of the manifesto photo on Home, which a canvas redraws under the mouse (Section 7.1, 2 and 4). Colors may change on hover, focus and active states, in `0.2s`. **No path morphing.**
 - **Opening and closing content** (accordion, form, registration panel): change the layout at once, reveal the content with primitive 2's clip, then call `ScrollTrigger.refresh()`.
 - **Split headlines by line, never by letter**, so accents stay attached. If you use GSAP `SplitText`, do not use its `mask` option: it clips accents. Split after fonts load and again on resize.
 - **Roof shutter in detail:** each half travels half of the gap between the roof's lower edge and the base's upper edge (about 295 of the canvas's 948 units, slightly different per field; read it with `getBBox()`). Load the next photo before shutting. A second click during the move goes to the latest target without queuing.
@@ -804,7 +805,7 @@ The layout follows the page the owner chose as reference (2026-12-29, issue #156
 | 1   | Hero                   | Ivory  | L9                                       | `scenes/network-wide.svg` (QC p. 3)                                                  |
 | 2   | Core functions         | Ivory  | L6, turned                               | `halftone/collaborate-hands`                                                         |
 | 3   | Milestones             | Ivory  | L10                                      | `vector/mandala-pastel.svg`                                                          |
-| 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team`                                                              |
+| 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team-light`                                                        |
 | 5   | Five fields            | Ivory  | L5                                       | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                         |
 | 6   | Projects and events    | Ivory  | L11                                      | `light-installation.webp`, `photos/festival-pavilion.webp`, `exhibition-wall.webp`   |
 | 7   | Network (`#mang-luoi`) | Ivory  | Text left, map right, figures in one row | The interactive map (`SPEC.md` Part 1)                                               |
@@ -853,9 +854,10 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 - **Content:** `home.network.manifesto`.
 - **Ground:** `--cobalt-500`. The ivory above turns into it through a fine diamond halftone, `192px` tall at every width (owner, 2026-12-31; it replaces the smooth fade of 2026-12-30). The cobalt diamonds stand `8px` apart, every other row half a step to the side as in the photo, and grow row by row from nothing until they close into solid cobalt, as in the printed matrices (Section 3.B). The change is slow at both ends, so no edge shows. Sizes are whole pixels, blended by opacity from one to the next, because a 1x screen or projector shows finer steps as bands. No other gradient on the page outside a printed drawing. The band ends with the same fade upside down, as far below the photo as the text stands above it (owner, 2026-12-31). The header changes color at the middle of each fade.
-- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role at weight `400`, so the headline leads (owner, 2026-12-31). Both are solid ivory, without a full stop. Below, the photo on ivory from col 3 to the right edge.
-- **Phone:** the same, one below the other. The photo is at least `260px` tall, cropped to the three people on its right (owner, 2026-12-31).
-- **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom together with its ivory ground.
+- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role at weight `400`, so the headline leads (owner, 2026-12-31). Both are solid ivory, without a full stop. Below, the photo to the right edge, its people from col 3, without a ground of its own: its dots are pure white on the band (owner, 2026-12-31). On cobalt white ink shows the supplied file as a negative, so the page uses `process-team-light`: the light parts of the photo are the large dots, people and furniture stay cobalt, the dots are exactly as large on the page as those of the hands, and they thin out to nothing away from the people, along no straight edge, so no frame shows (owner, 2026-12-31). On the left they reach col 1.
+- **Phone:** the same, one below the other. The photo is at least `340px` tall, faded dots included, cropped to the people on its right (owner, 2026-12-31). Below `640px` it runs to both screen edges, because the crop cuts off its fade on the left.
+- **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom.
+- **Pointer:** exactly the motion of the hands (2 above): the same reach, height and timing on the page (owner, 2026-12-31). The colors follow the same idea, a soft patch between the dots and the ground: the tops are `--cobalt-100` with `35%` of `--cobalt-300`, the sides halfway between `--cobalt-300` and `--cobalt-500`. No dot grows, so the people keep their shape.
 
 **5. Five fields**
 

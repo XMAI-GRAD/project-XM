@@ -39,28 +39,28 @@
 }
 
 .photo {
+  /* The people stand from col 3; the dots before them thin out up to col 1. */
   grid-column: 1 / -1;
-  margin-bottom: var(--space);
+  /* The dots thin out above and below too, so the photo needs little space of its own. */
+  margin-top: calc(var(--space) * -0.8);
   /* To the right edge of the screen. */
   margin-right: calc(
     -1 * max(var(--grid-margin), (100vw - 1920px) / 2 + var(--grid-margin))
   );
 }
 .photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* On a phone the photo is cropped to the three people on the right, so they stay readable. */
-  min-height: 260px;
-  object-fit: cover;
-  object-position: right;
-  /* On the picture, not its wrapper: the ground opens together with the dots. */
-  background: var(--ivory);
+  /* On a phone the photo is cropped to the people on the right, so they stay readable. */
+  min-height: 340px;
 }
 
-@media (min-width: 1024px) {
-  .body,
+/* The crop cuts off the fade on the left, so there the photo runs to both screen edges. */
+@media (max-width: 639px) {
   .photo {
+    margin-left: calc(-1 * var(--grid-margin));
+  }
+}
+@media (min-width: 1024px) {
+  .body {
     grid-column: 3 / -1;
   }
 }
