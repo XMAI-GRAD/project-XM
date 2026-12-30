@@ -15,14 +15,15 @@ export function SplitTitle({
   /** Stands after the words, on their line. */
   children?: ReactNode;
 }) {
-  const [count, ...words] = text.split(" ");
+  // The space after the count is a no-break space (src/content/no-break.ts); \s matches both.
+  const [, count, words] = /^(\S+)\s(.*)$/.exec(text) ?? [, "", text];
   return (
     <h2 id={id} className={`type-headline ${s.title}`}>
       <span className={s.count} data-unfold>
         {count}
       </span>{" "}
       <span className={s.words}>
-        <span data-unfold>{words.join(" ")}</span>
+        <span data-unfold>{words}</span>
         {children}
       </span>
     </h2>

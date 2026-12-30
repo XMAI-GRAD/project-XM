@@ -98,7 +98,7 @@ components:
 
 **Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
-**Not applied yet.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file, but the site does not follow them yet: it still has the older type sizes, line breaks, outlined quote, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
+**Partly applied.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file. The site has the small type roles (2.C) and the shared list of compound words (2.D). It does not follow the rest yet: the inner pages still set their own larger sizes, and there are older headline breaks, an outlined quote, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
 
 **Which document wins**
 
@@ -267,6 +267,8 @@ Both load with `next/font/google`, `subsets: ["latin", "vietnamese"]`. Use only 
 
 **Size** (owner's rule, 2026-12-30). The brand profile has two sizes of type. Its chapter openers (pp. 2, 6, 11) set a headline almost as large as a poster; its inside pages (pp. 9, 14, 16) set a heading at about `1.8%` of the page width. **The site follows the inside pages.** On a `1700px` screen that gives a page title of about `54px`, a section headline of about `30px` and a big number of `52px`. No headline on any page is larger than the page title role, except the footer name.
 
+In a page's own CSS, use the roles' variables from `globals.css`: `--size-title`, `--size-headline`, `--size-subheading` and `--size-number`.
+
 **Balance**
 
 - One `Phudu` size per section. Never put two `Phudu` sizes side by side.
@@ -313,7 +315,7 @@ Designer's note: there is too much text and it is too big. The posters are the m
 - **If a phrase does not fit, make the type smaller or the column wider.** Never break the phrase.
 - **Place the breaks by hand** in `data/*.yaml`, one list item per line. `text-wrap: balance` evens out the length of lines and knows nothing about meaning, so it is not enough for a headline.
 - **Never split a compound word (từ ghép), in any text**, body text and buttons included: `điểm hẹn`, `đồng hành`, `sáng tạo`, `không gian`, `cộng đồng`. The same goes for names (`Hà Nội`, `Thủ đô`), for a number and its noun (`128 Không gian`), and for pairs such as `công – tư`.
-- **How:** browsers break Vietnamese at every space and do not know which syllables belong together. One shared word list in `src/content/` joins them with a no-break space (`U+00A0`) when the content loads. The YAML files keep normal spaces. When a split word turns up on a page, add it to the list; never patch it in a component.
+- **How:** browsers break Vietnamese at every space and do not know which syllables belong together. One shared word list, `src/content/no-break.ts`, joins them with a no-break space (`U+00A0`) when the content and the UI strings load. It does the same after `&`, before a dash and between a number and its noun. The YAML files keep normal spaces. When a split word turns up on a page, add it to the list; never patch it in a component.
 
 **Other limits**
 
