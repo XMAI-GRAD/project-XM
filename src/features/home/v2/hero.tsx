@@ -77,11 +77,9 @@ export function Hero({ lang }: { lang: Locale }) {
           </SectionMotion>
         </Drift>
         <Drift exit by={-0.14} className={s.picture}>
-          <SectionMotion as="div">
-            <HeroScene className={s.scene}>
-              <NetworkWideArt className={s.art} data-shutter eager />
-            </HeroScene>
-          </SectionMotion>
+          <HeroScene className={s.scene}>
+            <NetworkWideArt className={s.art} eager />
+          </HeroScene>
         </Drift>
       </div>
     </section>

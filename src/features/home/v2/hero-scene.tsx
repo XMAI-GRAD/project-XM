@@ -9,15 +9,19 @@ import {
   ScrollTrigger,
   useGSAP,
 } from "../motion/gsap";
+import { shutterTravel } from "../motion/shutter";
 
 /** How far the pointer pulls each plane, in the drawing's units: near, middle, far. */
 const PLANES = [
-  // The roof and base open along y (SectionMotion), so they move along x only.
+  // The roof and base open along y, so they move along x only.
   { layers: ["roof", "base"], x: -8, y: 0 },
   // One plane, so the links stay on their diamonds and the people over them.
   { layers: ["links", "nodes", "people"], x: -4, y: -3 },
   { layers: ["matrix-1", "matrix-2"], x: 4, y: 3 },
 ];
+/** The roof and base stay shut for this long, so the closed shape is seen, then open. */
+const HOLD = 0.45;
+const OPEN = 0.5;
 /** The pointer picks the nearest diamond within this distance, in the drawing's units. */
 const REACH = 48;
 
@@ -54,9 +58,10 @@ function readNetwork(scene: HTMLElement) {
 }
 
 /**
- * The hero's network drawing (DESIGN.md 7.1, section 1). On entrance the matrices ripple
- * open, the diamonds grow, the links draw between them and the people fade in. After that
- * it moves only with the pointer: the planes shift by a few pixels, and the diamond nearest
+ * The hero's network drawing (DESIGN.md 7.1, section 1). On entrance the roof and base stand
+ * shut for a moment and open, the matrices ripple out, the diamonds grow, the links draw
+ * between them and the people fade in. It closes again on the way back to the opening, so
+ * the entrance plays on every arrival from there. After that it moves only with the pointer: the planes shift by a few pixels, and the diamond nearest
  * to the pointer (or tapped) grows and shows its links. It is decorative, so the keyboard
  * and screen readers skip it.
  */
@@ -81,6 +86,10 @@ export function HeroScene({
       const links = paths(scene, "links");
       const matrices = ["matrix-1", "matrix-2"].map((m) => paths(scene, m));
       const people = layer("people");
+      const roof = layer("roof");
+      const base = layer("base");
+      const top = roof.getBBox();
+      const travel = shutterTravel(top.y + top.height, base.getBBox().y);
       const moved = [...nodes, ...links, ...matrices.flat()];
       // GSAP leaves a transform and its origin behind, which would shift the growth on hover.
       // The generated art gives its paths neither attribute.
@@ -90,6 +99,8 @@ export function HeroScene({
           el.removeAttribute("style");
         });
 
+      gsap.set(roof, { y: travel.roof });
+      gsap.set(base, { y: travel.base });
       gsap.set([...nodes, ...matrices.flat()], {
         scale: 0,
         transformOrigin: "50% 50%",
@@ -104,15 +115,21 @@ export function HeroScene({
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: scene,
-          // The same moment as the roof and base (section-motion.tsx, also on `once`).
+          // The same moment as the text beside it (section-motion.tsx, also on `once`).
           start: () =>
             Math.min(
               homeEnter(scene, 0.78)(),
               ScrollTrigger.maxScroll(window) - 1,
             ),
+          toggleActions: "play none none reverse",
         },
         onComplete: print,
       });
+      timeline.to(
+        [roof, base],
+        { y: 0, duration: OPEN, ease: "expo.out" },
+        HOLD,
+      );
       matrices.forEach((dots) =>
         timeline.to(
           dots,
@@ -122,7 +139,7 @@ export function HeroScene({
             ease: "sine.inOut",
             stagger: { grid: [5, 5], from: "center", amount: 0.45 },
           },
-          0.2,
+          HOLD + 0.05,
         ),
       );
       timeline
@@ -134,7 +151,7 @@ export function HeroScene({
             ease: "expo.out",
             stagger: { amount: 0.25 },
           },
-          0.3,
+          HOLD + 0.15,
         )
         .to(
           links,
@@ -144,9 +161,9 @@ export function HeroScene({
             ease: "expo.out",
             stagger: { amount: 0.2 },
           },
-          0.6,
+          HOLD + 0.45,
         )
-        .to(people, { opacity: 1, duration: 0.3, clearProps: "opacity" }, 0.85);
+        .to(people, { opacity: 1, duration: 0.3 }, HOLD + 0.7);
       return print;
     });
 
