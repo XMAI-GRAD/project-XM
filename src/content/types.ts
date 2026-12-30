@@ -181,7 +181,6 @@ export interface Content {
     downloads: {
       label: string;
       description: string;
-      pages: number;
       file?: string;
       driveUrl?: string;
     }[];

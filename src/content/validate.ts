@@ -237,8 +237,6 @@ export function validateContent(
     )
       fail(`${where}: expected a Google Drive file link`);
     file(where, d.file);
-    if (!(Number.isInteger(d.pages) && d.pages > 0))
-      fail(`about.downloads[${i}]: pages must be a positive whole number`);
   });
 
   // Collaboration flows

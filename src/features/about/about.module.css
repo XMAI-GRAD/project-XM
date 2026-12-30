@@ -199,6 +199,7 @@
 .download {
   display: grid;
   gap: 8px;
+  text-wrap: balance;
 }
 .meta {
   display: inline-block;

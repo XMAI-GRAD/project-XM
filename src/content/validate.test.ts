@@ -179,8 +179,9 @@ test("About accepts a Drive file link without checking it as a local PDF", () =>
   caught(validateContent(c), /choose file or driveUrl/);
 });
 
-test("About rejects unsafe publication destinations and missing attribution", () => {
+test("About rejects unsafe links, missing summaries and missing attribution", () => {
   const c = load();
+  c.about.downloads[0].description = "";
   c.about.downloads[0].driveUrl =
     "https://drive.google.com.example.org/file/d/file-123/view";
   c.about.downloads[1].file = "https://example.org/brand.pdf";
@@ -188,6 +189,7 @@ test("About rejects unsafe publication destinations and missing attribution", ()
   c.about.heading.pop();
   c.about.timeline.items.pop();
   const errors = validateContent(c);
+  caught(errors, /about\.downloads\[0\]: missing description/);
   caught(errors, /Google Drive file link/);
   caught(errors, /file must be a PDF/);
   caught(errors, /image source and credit/);

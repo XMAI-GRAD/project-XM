@@ -60,11 +60,9 @@ governance:
 # Add a public driveUrl or a local file under /downloads/ when each PDF is ready.
 downloads:
   - label: Tải Brand Profile
-    description: Tổng quan về Hà Nội trong Mạng lưới Thành phố Sáng tạo UNESCO.
-    pages: 28
+    description: Hồ sơ giới thiệu năm lĩnh vực hoạt động của Trung tâm, mạng lưới 128 không gian sáng tạo, các dự án tiêu biểu và quy trình hợp tác.
   - label: Tải Brand Guideline
     description: Hướng dẫn sử dụng biểu trưng, màu sắc và kiểu chữ của Hanoi Creative City.
-    pages: 36
 
 operators:
   title: Đơn vị vận hành

@@ -87,7 +87,7 @@ function Publication({
       <span className="type-subheading">{item.label}</span>
       <span className="type-body">{item.description}</span>
       <span className={`type-kicker ${s.meta}`}>
-        {item.pages} {t.pages}
+        {t.pdf}
         {!href && ` · ${t.comingSoon}`}
       </span>
     </>
