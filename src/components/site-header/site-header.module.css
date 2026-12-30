@@ -142,17 +142,19 @@
     display: contents;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .nav ol {
     column-gap: 32px;
-  }
-  .navLink {
-    font-size: 0.9375rem;
   }
 }
 @media (min-width: 1440px) {
   .nav ol {
     column-gap: 36px;
+  }
+}
+@media (min-width: 1600px) {
+  .navLink {
+    font-size: 0.9375rem;
   }
 }
 

@@ -55,8 +55,6 @@
 .lead {
   max-width: 48ch;
   margin: 24px 0 0;
-  font-size: clamp(1rem, 1.05vw, 1.125rem);
-  line-height: 1.6;
 }
 .actions {
   display: flex;
