@@ -98,7 +98,7 @@ components:
 
 **Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
-**Partly applied.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file. The site has the small type roles (2.C) and the shared list of compound words (2.D). It does not follow the rest yet: the inner pages still set their own larger sizes, and there are older headline breaks, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
+**Partly applied.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file. The site has the small type roles (2.C) and the shared list of compound words (2.D). It does not follow the rest yet: Giới thiệu and Hợp tác & Liên hệ still set their own larger sizes, and there are older headline breaks and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
 
 **Which document wins**
 
@@ -407,7 +407,7 @@ Pick the wide version for anything wider than it is tall. Never stretch the stan
 Values are % of roof width from the roof's center line (`−` left, `+` right). The photo always sits halfway between roof and base. Field `05` is the only centered one; its broken ring is wider than the roof by design. The wide frame is also centered in print, so the network stays centered.
 
 - All five files share one canvas (`viewBox="60 115 722 948"`), so swapping fields never makes the picture jump. Scale the whole canvas at every breakpoint; never reflow its layers.
-- Layers are groups: `data-layer="roof | photo | base | accent-n | backing"`. Keep the file's drawing order: the roof covers the photo and accents in `03` and `05`, and the photo covers the accents in every field.
+- Layers are groups: `data-layer="roof | photo | base | accent-n | backing"`. Keep the file's drawing order: the roof covers the photo and accents in `03` and `05`, and the photo covers the accents in every field. Field `05` is drawn without the ivory disc behind its ring (owner's decision, 2026-12-30); `scripts/brand-art/manifest.mjs` drops that layer.
 - **Inline the SVG.** An SVG loaded through `<img>` cannot load the photo inside it. Point its `<image>` at the served photo path (Section 3.F).
 
 ### B. Supporting shapes
@@ -483,7 +483,7 @@ The brand deck allows three treatments `[print]` (deck pp. 69–70):
 
 Use one treatment per section. New project photos default to cobalt monotone in lists and natural color on the detail page.
 
-**Only two projects have a picture:** the festival (`photos/festival-pavilion.webp`) and the 128-space map (`photos/map-128.webp`), both from the brand profile with their blue set to `--cobalt-500`. The owner confirmed on 2026-12-29 that both may be published. All others have none, and events have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
+**Only one project has a picture:** the festival (`photos/festival-pavilion.webp`). The 128-space map (`photos/map-128.webp`) stands in for the interactive map while it loads. Both are from the brand profile with their blue set to `--cobalt-500`. The owner confirmed on 2026-12-29 that both may be published. All others have none, and events have no date, venue or schedule. For those, **the design without photos is the main design**, not a fallback:
 
 | Situation                                   | Show                                                                                                                             |
 | :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------- |
@@ -530,7 +530,7 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 | Icons (16)                            | `art/icon-<name>.tsx`                          | Names in Section 3.E                                                                                                                                                                                                                                                                                    |
 | Field halftones (5)                   | `public/fields/<slug>.webp`                    | Already inside the field compositions                                                                                                                                                                                                                                                                   |
 | Other halftones (8)                   | `public/media/halftone/<name>.webp`            | Table below                                                                                                                                                                                                                                                                                             |
-| Project photos (2)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`; size and `alt` in `data/projects.yaml`                                                                                                                                                                                                                                  |
+| Project photos (2)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`; size and `alt` in `data/projects.yaml` and `data/map.yaml`                                                                                                                                                                                                              |
 
 **File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`, `icons/…`) are the names in the designer's set. The component has the same name in PascalCase plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`. Fields and icons get a prefix: `fields/<slug>.svg` is in `art/field-<slug>.tsx`, and `icons/map-pin.svg` is `IconMapPinArt` in `art/icon-map-pin.tsx`.
 
@@ -633,7 +633,7 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 | **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                             |
 | **L9**  | Title and drawing   | Owner      | Title over two lines in 1–7, a drawing in 8–12; lead and buttons low in 1–6                                                |
 | **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one |
-| **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                   |
+| **L11** | Even cards          | Owner      | One row of three equal framed cards in 1–4, 5–8 and 9–12, pictures and labels on shared lines; ruled rows under them       |
 | **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                          |
 
 - L9–L11 and L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
@@ -783,31 +783,31 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 **Footer** — cobalt
 
 - **Content:** `site.headquarters`, `contacts`, `channels`, `legal`, `credits`, `madeBy`, `wordmark`.
-- **Desktop:** logo and `site.designation`, then four cells of 3 columns divided by `1px` `--cobalt-300` rules (`moodboard/07`). Email addresses may break after the `@`. Credits row. Then `HANOI CREATIVE CITY` on **one line** across the full content width in `Phudu` 600 ivory (`letter-spacing: 0.03em`; `font-size: min(10.3vw, 11.1cqw, 198px)`, since the line is `9em` wide and `11.1cqw` keeps it clear of a visible scrollbar), `aria-hidden`. This follows the profile cover, which also sets the name in `Phudu` `[print]`. The three-line logo wordmark would be over `1200px` tall at this width.
+- **Desktop:** logo and `site.designation`, then four cells of 3 columns. No lines anywhere (owner's decision, 2026-12-30). Email addresses may break after the `@`. Credits row. Then `HANOI CREATIVE CITY` on **one line** across the full content width in `Phudu` 600 ivory (`letter-spacing: 0.03em`; `font-size: min(10.3vw, 11.1cqw, 198px)`, since the line is `9em` wide and `11.1cqw` keeps it clear of a visible scrollbar), `aria-hidden`. This follows the profile cover, which also sets the name in `Phudu` `[print]`. The three-line logo wordmark would be over `1200px` tall at this width.
 - **Tablet, `768`–`1023px`:** two cells in a row.
 - **Phone:** cells stack; the name runs on three lines at `22.5vw`.
 - **Graphic:** `half-logo.svg` in `--cobalt-300` at the right edge behind the cells, as on the envelope and folder `[print]` (office set pp. 28 and 30). Shown at `40%` opacity because ivory text crosses it: `4.6:1`, against `2.9:1` when solid.
-- **Motion:** 1 on the cell rules, 2 on the large name. The name has its own trigger, so it unfolds when it comes into view.
+- **Motion:** 2 on the large name. The name has its own trigger, so it unfolds when it comes into view.
 
 ### 7.1 Trang chủ (`/vi`)
 
 The layout follows the page the owner chose as reference (2026-12-29, issue #156). **Every graphic still comes from a designer's page.** Open that page next to your work: the graphic, its colors and the way its parts sit together must match. Do not add a shape, pattern or picture that is not in the source.
 
-| #   | Section                | Ground | Layout                             | Graphic and source                                                                    |
-| :-- | :--------------------- | :----- | :--------------------------------- | :------------------------------------------------------------------------------------ |
-| —   | Header                 | —      | —                                  | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)        |
-| —   | Opening                | Ivory  | —                                  | `logo/logo-wordmark.svg` (logo sheet)                                                 |
-| 1   | Hero                   | Ivory  | L9                                 | `scenes/network-wide.svg` (QC p. 3)                                                   |
-| 2   | Core functions         | Ivory  | L6, turned                         | `halftone/collaborate-hands`                                                          |
-| 3   | Milestones             | Ivory  | L10                                | `vector/mandala-pastel.svg`                                                           |
-| 4   | Manifesto              | Cobalt | L1                                 | `halftone/process-team`                                                               |
-| 5   | Five fields            | Ivory  | L5                                 | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                          |
-| 6   | Projects and events    | Ivory  | L11                                | `photos/festival-pavilion.webp`, `photos/map-128.webp`, `fields/thu-cong-my-nghe.svg` |
-| 7   | Network (`#mang-luoi`) | Ivory  | Text left, scene right, as printed | `scenes/network-wide.svg`, `scenes/network-tall.svg` (QC p. 3, phones p. 1)           |
-| 8   | Services               | Ivory  | L13                                | `halftone/gallery-room`                                                               |
-| 9   | Collaborate            | Ivory  | L5                                 | `scenes/collaborate.svg` (QC p. 4)                                                    |
-| —   | Talks (hidden for now) | Cobalt | Two tickets                        | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg` (office set pp. 12 and 14)  |
-| —   | Footer                 | Cobalt | —                                  | `logo/logo-compact.svg`, `vector/half-logo.svg` (office set pp. 28 and 30)            |
+| #   | Section                | Ground | Layout                                   | Graphic and source                                                                             |
+| :-- | :--------------------- | :----- | :--------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| —   | Header                 | —      | —                                        | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)                 |
+| —   | Opening                | Ivory  | —                                        | `logo/logo-wordmark.svg` (logo sheet)                                                          |
+| 1   | Hero                   | Ivory  | L9                                       | `scenes/network-wide.svg` (QC p. 3)                                                            |
+| 2   | Core functions         | Ivory  | L6, turned                               | `halftone/collaborate-hands`                                                                   |
+| 3   | Milestones             | Ivory  | L10                                      | `vector/mandala-pastel.svg`                                                                    |
+| 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team`                                                                        |
+| 5   | Five fields            | Ivory  | L5                                       | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                                   |
+| 6   | Projects and events    | Ivory  | L11                                      | `photos/festival-pavilion.webp`, `fields/kien-truc-do-thi.svg`, `fields/thiet-ke-ung-dung.svg` |
+| 7   | Network (`#mang-luoi`) | Ivory  | Text left, map right, figures in one row | The interactive map (`SPEC.md` Part 1)                                                         |
+| 8   | Services               | Ivory  | L13                                      | `halftone/gallery-room`                                                                        |
+| 9   | Collaborate            | Ivory  | L5                                       | `scenes/collaborate.svg` (QC p. 4)                                                             |
+| —   | Talks (hidden for now) | Cobalt | Two tickets                              | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg` (office set pp. 12 and 14)           |
+| —   | Footer                 | Cobalt | —                                        | `logo/logo-compact.svg`, `vector/half-logo.svg` (office set pp. 28 and 30)                     |
 
 The printed scenes for the functions, groups, figures and milestones are not on Home any more. Their drawings stay in the repo.
 
@@ -817,7 +817,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 - **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks.
 - **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title in cols 1–7 in the page title role. The network drawing in cols 8–12, both its edges on the grid, its base on the line of the buttons; the title does not touch it. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
-- **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
+- **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map in section 7 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
 - **Phone:** label, title, the drawing under its last line, lead, buttons.
 - **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it, not when they reach `78%` of the screen.
 - **Opening:** keep the scroll-driven logo opening with new artwork. Start: `logo-wordmark.svg`, `min(34vw, 28svh)` wide, on ivory; on a phone it may be wider, up to `56vw`. End: `logo-compact.svg` in the header. Both have the same 17 letters in the same order. Each letter of the wordmark moves and scales (`x`, `y`, `scale`) to the place of its partner; the "UNESCO City of Design" line fades out on the way. The outlines differ slightly, so do not morph them: over the last stretch of the scroll, cross-fade from the moved letters to the real `logo-compact.svg`. The three tiers of the mark arrive last: roof from above, base from below, middle tier by scale. Below `640px` the header has only the mark: the letters fade out with the UNESCO line and the three tiers land on `logo-symbol.svg`, starting as soon as the letters are gone. The opening is `70svh` of scroll; its timings are in `opening-snap.ts`. The rule under the header stays hidden until the header's controls appear. With reduced motion or an anchor in the URL, skip it.
@@ -857,21 +857,19 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **6. Projects and events**
 
 - **Content:** `getFeaturedProjects()`, `home.projects`; the events of `data/projects.yaml` with `projects.groups.events`.
-- **Desktop:** the featured cards in one row, in cols 4–7 (top), 8–12 (lower) and 1–3 (lowest), so top to bottom is the reading order. **Each picture keeps its printed proportions.** Under each: title in the subheading role, field name and status label. The field name and the hover fill use the field's own color. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–3 and ruled rows in cols 4–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
-- Pictures: `photos/festival-pavilion.webp`, `photos/map-128.webp`, and `fields/thu-cong-my-nghe.svg` for the third, since no photo exists.
+- **Desktop:** three equal cards in one row, in cols 1–4, 5–8 and 9–12 (owner's decision, 2026-12-30). Each is a `1px` `--cobalt-line` frame: the picture at `4:3` on top, then the title in the subheading role, and the field name and status label on the card's foot, level across the row. A photo fills its frame and may be cut; a drawing is shown whole. The field name and the hover fill use the field's own `-700`. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–4 and ruled rows in cols 5–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
+- Pictures: `photos/festival-pavilion.webp`; `fields/kien-truc-do-thi.svg` and `fields/thiet-ke-ung-dung.svg` for the other two until their photos arrive from the brand profile.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
-- **Phone:** one column.
+- **Phone:** one column. From `768px` the three cards share the row.
 - **Motion:** 1 on the top rule, 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
 
 **7. Network (`#mang-luoi`)**
 
-- **Content:** `home.teaser.title`, `home.network.title`, `groups` and `figures`. No button, no list of spaces.
-- **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, under it the six groups as ruled rows, `scenes/network-wide.svg` in cols 5–12. Under both, the three figures in one row in the big number role, in cols 1–4, 5–8 and 9–12. On a short screen the drawing narrows to fit under the header, never below `360px`. From `768px` to `1023px` the text sits above the drawing.
-- **Phone:** headline, groups, the three figures in one row, then `scenes/network-tall.svg` at full width. It has 5 diamonds and 4 links, and both matrices. The lower matrix sits behind the base `[print]`; the set's file has it in front, so `scripts/brand-art/manifest.mjs` moves it back.
-- **Motion:** the TVC shows the mandala opening into the network, and this keeps that movement with the printed shapes only. Start with `vector/mandala-vivid.svg` in the middle of the frame. When that middle reaches 78% of the screen, 12 of its 110 diamonds fly to the node positions (5 on phones), 50 form the two corner matrices, and the rest shrink to nothing. Match colors: the desktop nodes are 3 cobalt, 3 cyan, 2 jade, 2 amber, 2 vermilion; each matrix has 5 of every color. A mandala diamond takes the shape of its printed diamond as its flight starts. Then the links draw (1) and the people fade in. `1.2s` in total, once. It ends exactly on the printed picture.
-- **After that:** nodes and links drift together, up to `6px` on `6–9s` sine loops, with a pause button. The drift also stops on hover, on keyboard focus, off screen and in a hidden tab.
-- **Hover:** a node grows to `1.25×`. It does not turn into a circle.
-- **A11y:** the scene is `aria-hidden`; the text carries the meaning.
+- **Content:** `home.teaser.title`, `home.network.title`, `groups` and `figures`; the points and the credit of `data/map.yaml`. No button, no list of spaces.
+- **Desktop:** headline in the upper left in cols 1–4, under it the six groups as ruled rows, the map in cols 5–12 (owner's decision, 2026-12-30; the printed network scene moved to the hero). Under both, the three figures in one row in the big number role, in cols 1–4, 5–8 and 9–12. The map and its credit fit on the screen under the header: `360`–`620px` tall. From `768px` to `1023px` the text and the figures sit above the map.
+- **Phone:** headline, groups, the three figures in one row, then the map as a square.
+- **Map:** cobalt and ivory only, with `--cobalt-500` dots and a `--vermilion-500` dot under the pointer. Until it is ready, and if it can't load, the frame shows `photos/map-128.webp`. The credit stands under it, on its left edge.
+- **Motion:** 2 on the headline, 4 on the figures. The map has no entrance.
 - Search results for spaces land here with nothing selected.
 
 **8. Services**
@@ -1037,7 +1035,7 @@ Copy never goes in a component, so these keys must exist before the page that us
 The project detail pages (`/vi/du-an-su-kien/[slug]`) still use the first v2 look inside the new header and footer:
 
 - the navy, seashell, frosted blue, gold, lime and mauve tokens (SPEC Part 3, Legacy tokens);
-- Phudu at 800 and 900, down to subheadings;
+- Phudu at 800 and 900 in places, down to subheadings (the detail page's own headings use 600 and the sizes of Section 2.C);
 - the old field marks (`src/features/home/v2/field-art.ts` and the drawings it imports);
 - the shared motion helpers in `src/features/home/motion/`, including `OVERSHOOT_EASE`.
 

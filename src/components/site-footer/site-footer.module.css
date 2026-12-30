@@ -1,4 +1,4 @@
-/* The v2 footer: a cobalt band, four cells divided by hairlines, the half logo at the
+/* The v2 footer: a cobalt band, four cells, the half logo at the
    right edge and the full-width name (DESIGN.md 7.0). Tokens only. */
 
 /* The name's lines start below the footer (SectionMotion); without this the page grows while they rise. */
@@ -62,7 +62,7 @@
 .cells {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0;
+  gap: clamp(32px, 4vw, 64px) var(--grid-gutter);
 }
 @media (min-width: 768px) {
   .cells {
@@ -76,60 +76,11 @@
 }
 
 .cell {
-  position: relative;
   min-width: 0;
-  padding: 24px var(--grid-gutter) 24px 0;
 }
 .cell > h2 {
   margin: 0 0 1em;
 }
-/* Hairlines: the top one on every cell; the side ones where a column divides. */
-.ruleTop {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--cobalt-300);
-}
-.ruleSide {
-  display: none;
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--cobalt-300);
-}
-@media (min-width: 768px) {
-  .cell {
-    padding: 24px var(--grid-gutter);
-  }
-  .cell:nth-child(2n + 1) {
-    padding-left: 0;
-  }
-  .cell:nth-child(2n) .ruleSide {
-    display: block;
-  }
-}
-@media (min-width: 1024px) {
-  .cell:nth-child(2n + 1) {
-    padding-left: var(--grid-gutter);
-  }
-  .cell:first-child {
-    padding-left: 0;
-  }
-  .cell:nth-child(n + 2) .ruleSide {
-    display: block;
-  }
-}
-
-.rule {
-  display: block;
-  height: 1px;
-  background: var(--cobalt-300);
-}
-
 .lines {
   display: grid;
   gap: 0.25em;
@@ -173,6 +124,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
+  margin-top: clamp(32px, 4vw, 64px);
   padding-block: 16px;
 }
 

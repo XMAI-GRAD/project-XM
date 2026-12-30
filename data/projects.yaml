@@ -62,7 +62,7 @@ items:
     title: Lễ hội Thiết kế Sáng tạo Hà Nội
     fields: [thiet-ke-ung-dung]
     status: da-thuc-hien
-    featured: 1
+    featured: 2
     images:
       - src: /projects/le-hoi-thiet-ke-sang-tao-ha-noi/festival-pavilion.webp
         width: 735
@@ -74,22 +74,27 @@ items:
     title: Công bố Bản đồ 128 Không gian Sáng tạo
     fields: [kien-truc-do-thi]
     status: dang-dien-ra
-    featured: 2
-    images:
-      - src: /projects/ban-do-128-khong-gian-sang-tao/map-128.webp
-        width: 1484
-        height: 1337
-        alt: "Bản đồ trung tâm Hà Nội với các chấm tròn đánh dấu không gian sáng tạo quanh Ba Đình, Văn Miếu và Hoàn Kiếm"
+    featured: 3
+    # Placeholder: a photo from the brand profile comes here. The map is on Home (data/map.yaml).
+    images: []
 
+  # Placeholder: the text and the photo come from the brand profile. The field is provisional.
+  - slug: sang-kien-cong-nghe-so-giao-luu-van-hoa-quoc-te
+    kind: project
+    title: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế
+    fields: [thiet-ke-ung-dung]
+    status: da-thuc-hien
+    featured: 1
+    images: []
+
+  # The archive: projects the brief names under the five fields.
   - slug: sang-tao-tre-lang-nghe-phu-xuyen
     kind: project
     title: Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên
     fields: [thu-cong-my-nghe]
     status: da-thuc-hien
-    featured: 3
     images: []
 
-  # The archive: projects the brief names under the five fields.
   - slug: cuoc-thi-thiet-ke-mau
     kind: project
     title: Cuộc thi thiết kế mẫu

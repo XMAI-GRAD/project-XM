@@ -1,25 +1,20 @@
-import { getPage } from "@/content";
-import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
-import { NetworkTallArt } from "@/components/brand/art/network-tall";
-import { NetworkWideArt } from "@/components/brand/art/network-wide";
+import Image from "next/image";
+import { getMap, getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { Odometer } from "@/components/brand/odometer";
-import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
-import { TeaserMotion } from "./teaser-motion";
+import { NetworkMap } from "./network-map";
 import s from "./teaser.module.css";
 
 /**
- * Home section 7, "Network". The headline, the six groups and the three figures beside the
- * network drawing; on entrance a mandala of diamonds flies out and each diamond settles
- * into its place in the drawing.
- * Only the drawing shown at the current width is animated: a wide one from 768px up, a
- * tall one below. This is the `#mang-luoi` anchor: the header search results
- * land here. The drawing is decorative (SPEC Part 1, Network).
+ * Home section 7, "Network". The headline and the six groups beside the map of the
+ * spaces, and the three figures in one row. This is the `#mang-luoi` anchor, where the
+ * header search results land; the hero's main button lands on the map (`#ban-do`).
  */
 export function Teaser({ lang }: { lang: Locale }) {
   const { network, teaser } = getPage("home");
+  const { items: points, source, picture } = getMap();
   const { home } = getDictionary(lang);
   return (
     <section
@@ -47,33 +42,33 @@ export function Teaser({ lang }: { lang: Locale }) {
               ))}
             </ul>
           </SectionMotion>
-          <SectionMotion as="div">
-            <dl className={s.figures}>
-              {network.figures.map((figure) => (
-                <div key={figure.label}>
-                  <dt className="type-body" data-text>
-                    {figure.label}
-                  </dt>
-                  <dd className={`type-number ${s.figure}`} data-roll>
-                    <Odometer value={figure.value} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </SectionMotion>
         </div>
-        <TeaserMotion className={s.stage} pauseLabel={home.pauseMotion}>
-          <Drift layers={{ roof: 0.08, base: -0.08 }}>
-            <div className={s.wide} data-scene="wide">
-              <NetworkWideArt className={s.art} data-drawing />
-              <MandalaVividArt className={s.mandala} data-mandala />
-            </div>
-            <div className={s.tall} data-scene="tall">
-              <NetworkTallArt className={s.art} data-drawing />
-              <MandalaVividArt className={s.mandala} data-mandala />
-            </div>
-          </Drift>
-        </TeaserMotion>
+        <SectionMotion as="div" className={s.numbers}>
+          <dl className={s.figures}>
+            {network.figures.map((figure) => (
+              <div key={figure.label}>
+                <dt className="type-body" data-text>
+                  {figure.label}
+                </dt>
+                <dd className={`type-number ${s.figure}`} data-roll>
+                  <Odometer value={figure.value} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </SectionMotion>
+        <div id="ban-do" className={s.stage}>
+          <NetworkMap points={points} source={source} t={home.map}>
+            <Image
+              src={picture.src}
+              width={picture.width}
+              height={picture.height}
+              alt={picture.alt}
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className={s.picture}
+            />
+          </NetworkMap>
+        </div>
       </div>
     </section>
   );

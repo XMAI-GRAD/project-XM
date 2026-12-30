@@ -81,14 +81,14 @@
 .announceTitle {
   margin: 0.3em 0 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(40px, 5vw, 104px);
-  line-height: 0.92;
+  font-weight: 600;
+  font-size: var(--size-title);
+  line-height: 1.15;
   text-transform: uppercase;
 }
 .announceSubtitle {
   margin: 0.4em 0 0;
-  font-size: clamp(18px, 1.4vw, 28px);
+  font-size: var(--size-subheading);
   font-weight: 600;
 }
 .facts {
@@ -109,7 +109,7 @@
 }
 .facts dd {
   margin: 4px 0 0;
-  font-size: clamp(16px, 1.05vw, 20px);
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -126,9 +126,9 @@
 .blockTitle {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(24px, 2vw, 40px);
-  line-height: 1;
+  font-weight: 600;
+  font-size: var(--size-headline);
+  line-height: 1.15;
   text-transform: uppercase;
 }
 .schedule {
@@ -151,7 +151,7 @@
 .body p {
   max-width: 62ch;
   margin: 0 0 1em;
-  font-size: clamp(17px, 1.15vw, 22px);
+  font-size: 1rem;
   line-height: 1.55;
 }
 .gallery {
@@ -207,8 +207,8 @@
   grid-column: 1 / -1;
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(22px, 1.8vw, 34px);
+  font-weight: 600;
+  font-size: var(--size-headline);
   text-transform: uppercase;
 }
 .formField {
@@ -239,7 +239,7 @@
   padding: clamp(20px, 2vw, 36px);
   border-radius: clamp(12px, 1.2vw, 24px);
   background: var(--lime);
-  font-size: clamp(16px, 1.05vw, 20px);
+  font-size: 1rem;
 }
 .confirmation p {
   margin: 0;
@@ -247,8 +247,8 @@
 .confirmationTitle {
   margin-bottom: 0.4em !important;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(22px, 1.8vw, 34px);
+  font-weight: 600;
+  font-size: var(--size-headline);
   text-transform: uppercase;
 }
 
