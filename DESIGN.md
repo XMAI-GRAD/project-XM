@@ -903,7 +903,9 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 
 ### 7.2 Giới thiệu (`/vi/gioi-thieu`)
 
-**Current page.** Keep four sections. Set the two title phrases and full opening text to the left of the vivid mandala. Each year sits in its own roof badge. The line winds through the years, slowing at each stop as in v1. Each publication has a short summary under its title and a PDF label with no page count. The cobalt band retains the compact logo and rotating names, with one monochrome headquarters image for each operator. The client removed the five roofs section (issue #163). The layout below remains a proposal.
+**Current page.** Keep four sections. Set the two title phrases and full opening text to the left of the vivid mandala. Each year sits in its own roof badge. The line winds through the years, slowing at each stop as in v1. Each publication has a short summary under its title and a PDF label with no page count. The cobalt band retains the compact logo and rotating names, with a diamond halftone of each operator's headquarters. The client removed the five roofs section (issue #163). The layout below remains a proposal.
+
+**Operator artwork.** Keep the designer's `hanoi-museum.webp`. The three façades in `public/media/operators/` use the same grid as the museum and Home's hands. At 3702 units wide, the centers are about 26 units apart, with rows 22.5 units apart and alternate rows offset by half a step. Vary the size of the diamonds to shade the building. Use one flat cobalt ink on transparency and reverse it on the cobalt band.
 
 | #   | Section                 | Ground | Layout     |
 | :-- | :---------------------- | :----- | :--------- |

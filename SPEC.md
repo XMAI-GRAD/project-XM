@@ -89,7 +89,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Opening:** the two lines "Hà Nội gia nhập hệ thống / Thành phố Sáng tạo của UNESCO", the founding paragraph (Decision 5067/QĐ-UBND) and the full introduction sit on the left, with the vivid mandala on the right. Keep the current text from hanoicreativecity.com/gioi-thieu-2 until the final copy arrives.
 - **Timeline:** each of the six years from 2019 to 2025 sits in a roof badge. A line draws between them in sequence as in v1. The 2022 entry includes "Nghị quyết 09-NQ/TU". Reduced motion and static pages show the complete line.
 - **Operating structure:** the Coordination Board and the Advisory Council, then Brand Profile and Brand Guideline. Each publication shows a short summary under its title and a PDF label, without a page count. Show "Sắp có" until a download link is available.
-- **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc. Pair each name with a single-color cutout of its headquarters. Keep the image sources in `data/about.yaml`.
+- **Operators:** UBND Thành phố Hà Nội · Sở Văn hóa và Thể thao · Bảo tàng Hà Nội · Tạp chí Kiến trúc. Pair each name with a diamond halftone of its headquarters. Match the spacing of the Hanoi Museum artwork across all four buildings. Keep the image sources in `data/about.yaml`.
 
 **Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)**
 

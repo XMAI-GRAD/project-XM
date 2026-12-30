@@ -68,21 +68,21 @@ downloads:
 operators:
   title: Đơn vị vận hành
   items:
-    # The three façade illustrations are monochrome adaptations of these photos.
+    # The three vector façades use the museum's diamond halftone grid.
     - name: UBND Thành phố Hà Nội
       image:
-        src: /media/operators/ubnd-ha-noi.webp
-        width: 1536
-        height: 1024
+        src: /media/operators/ubnd-ha-noi.svg
+        width: 3702
+        height: 2468
         alt: Trụ sở UBND Thành phố Hà Nội trên phố Đinh Tiên Hoàng
       credit: David Stanley
       source: https://commons.wikimedia.org/wiki/File:Hanoi_City_People%27s_Committee.jpg
       license: https://creativecommons.org/licenses/by/2.0/
     - name: Sở Văn hóa và Thể thao
       image:
-        src: /media/operators/so-van-hoa.webp
-        width: 1536
-        height: 1024
+        src: /media/operators/so-van-hoa.svg
+        width: 3702
+        height: 2468
         alt: Trụ sở Sở Văn hóa và Thể thao Hà Nội trên phố Hàng Dầu
       credit: Báo Lao Động
       source: https://media-cdn-v2.laodong.vn/storage/newsportal/2025/3/24/1481373/47Hangdau.jpg
@@ -96,9 +96,9 @@ operators:
       source: /media/halftone/hanoi-museum.webp
     - name: Tạp chí Kiến trúc
       image:
-        src: /media/operators/tap-chi-kien-truc.webp
-        width: 1536
-        height: 1024
+        src: /media/operators/tap-chi-kien-truc.svg
+        width: 3702
+        height: 2468
         alt: Trụ sở Hội Kiến trúc sư Việt Nam trên phố Tăng Bạt Hổ
       credit: Anh Dũng · Tạp chí Kiến trúc
       source: https://www.tapchikientruc.com.vn/tin-tuc/tru-moi-hoi-kien-truc-su-viet-nam.html
