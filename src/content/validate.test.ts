@@ -199,6 +199,7 @@ test("About rejects unsafe links, missing summaries and missing attribution", ()
 
 test("missing files fail when files are checked", () => {
   const c = load();
+  delete c.about.downloads[0].driveUrl;
   c.about.downloads[0].file = "/downloads/brand-profile.pdf";
   c.projects.items[0].images.push({
     src: "/projects/x/cover.jpg",
