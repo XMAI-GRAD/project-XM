@@ -1,11 +1,19 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION } from "./motion/gsap";
+import {
+  gsap,
+  restingTop,
+  ScrollTrigger,
+  useGSAP,
+  MOTION,
+} from "./motion/gsap";
+import { shutterTravel } from "./motion/shutter";
 import { scrollToImmediate } from "@/components/smooth-scroll";
 import { takeHomeEntry } from "./section-link";
 import { letterMove, unionBox } from "./letter-move";
 import {
+  OPENING_ENTRANCE,
   OPENING_REVEAL_TIMING as T,
   OPENING_SCROLL_VH,
   openingTransitionEnd,
@@ -13,9 +21,13 @@ import {
 } from "./opening-snap";
 import s from "./opening-motion.module.css";
 
+const FRAME_SHUT_EASE = "power2.inOut";
+
 /**
  * Moves the opening's wordmark into the header logo as the page scrolls. The static
  * artwork stays in the DOM; a copy of it is moved in a fixed layer above the header.
+ * The roof and base around it shrink onto the hero drawing and shut where that drawing
+ * stands shut, so the hero opens the same shape.
  */
 export function HomeOpeningMotion({
   className,
@@ -53,12 +65,22 @@ export function HomeOpeningMotion({
         const board = host.querySelector<HTMLElement>(
           '[data-home-design="web-02"]',
         );
+        const frame = opening.querySelector<HTMLElement>(
+          "[data-opening-frame]",
+        );
+        const halves = [
+          ...opening.querySelectorAll<HTMLElement>("[data-opening-half]"),
+        ];
+        const scene = board?.querySelector<SVGSVGElement>(
+          "[data-hero-scene] svg",
+        );
         const logo = header.querySelector<HTMLElement>("[data-header-logo]");
         const marks = logo
           ? [...logo.querySelectorAll<SVGSVGElement>(":scope > svg")]
           : [];
         if (!backdrop || !entry || !art || !board || !logo || !marks.length)
           return;
+        if (!frame || halves.length !== 2 || !scene) return;
 
         const wordmark = art.cloneNode(true) as SVGSVGElement;
         overlay.replaceChildren(wordmark);
@@ -81,6 +103,11 @@ export function HomeOpeningMotion({
 
         let layout: gsap.Context | undefined;
         let current: gsap.core.Timeline | undefined;
+        // The hero's own roof and base, and where they stand shut, for the ticker below.
+        const heroHalves = ["roof", "base"].map((name) =>
+          scene.querySelector<SVGGElement>(`[data-layer="${name}"]`)!,
+        );
+        const landing = { scale: 0, shut: [0, 0] };
         let scheduled = 0;
         let previous = "";
         const rebuild = () => {
@@ -98,7 +125,14 @@ export function HomeOpeningMotion({
             width: artRect.width,
             height: artRect.height,
           };
+          // Where the hero drawing stands on screen while the board is held.
+          const drawing = scene.getBoundingClientRect();
+          const drawingTop = restingTop(scene) - restingTop(board);
           const key = [
+            drawing.left,
+            drawingTop,
+            drawing.width,
+            ...halves.flatMap((half) => [half.offsetTop, half.offsetWidth]),
             origin.width,
             edge,
             box.left,
@@ -178,12 +212,21 @@ export function HomeOpeningMotion({
                 start: "top top",
                 end: "bottom top",
                 scrub: true,
+                // A refresh wipes the start states of the tweens that come later, which
+                // left the header visible on the opening. Going to the end and back
+                // renders them all again.
+                onRefresh: (self) => {
+                  const animation = self.animation;
+                  if (!animation?.duration()) return;
+                  const progress = animation.progress();
+                  animation.progress(1, true).progress(progress, true);
+                },
               },
             });
             current = timeline;
             // The board holds in view while the wordmark arrives.
             timeline.fromTo(board, { y: -edge }, { y: 0 }, 0);
-            timeline.fromTo(backdrop, { y: 0 }, { y: edge }, 0);
+            timeline.fromTo([backdrop, frame], { y: 0 }, { y: edge }, 0);
             // Solid until the board comes in; the page behind it still has the old ground.
             timeline.fromTo(
               backdrop,
@@ -204,6 +247,56 @@ export function HomeOpeningMotion({
                 ease: "power1.inOut",
               },
               T.boardFadeStart,
+            );
+            // The roof and base go to the hero drawing, which holds the same two shapes
+            // in the same units, and shut where it stands shut.
+            const print = scene.viewBox.baseVal;
+            const scale = drawing.width / print.width;
+            const [heroRoof, heroBase] = heroHalves.map((el) => el.getBBox());
+            const travel = shutterTravel(
+              heroRoof.y + heroRoof.height,
+              heroBase.y,
+            );
+            landing.scale = scale;
+            landing.shut = [travel.roof, travel.base];
+            halves.forEach((half, i) => {
+              const shape = half.querySelector("svg")!;
+              const view = shape.viewBox.baseVal;
+              const shut = i === 0 ? travel.roof : travel.base;
+              timeline.fromTo(
+                shape,
+                { x: 0, scale: 1, transformOrigin: "0 0" },
+                {
+                  x:
+                    drawing.left +
+                    (view.x - print.x) * scale -
+                    origin.left -
+                    half.offsetLeft,
+                  scale: (view.width * scale) / half.offsetWidth,
+                  duration: T.frameMoveEnd,
+                  ease: "power1.inOut",
+                },
+                0,
+              );
+              timeline.fromTo(
+                shape,
+                { y: 0 },
+                {
+                  y:
+                    drawingTop +
+                    (view.y - print.y + shut) * scale -
+                    half.offsetTop,
+                  duration: T.frameShutEnd - T.frameShutStart,
+                  ease: FRAME_SHUT_EASE,
+                },
+                T.frameShutStart,
+              );
+            });
+            timeline.fromTo(
+              frame,
+              { opacity: 1 },
+              { opacity: 0, duration: T.boardFadeEnd - T.frameFadeStart },
+              T.frameFadeStart,
             );
             const fading = [
               ...taglines,
@@ -324,9 +417,78 @@ export function HomeOpeningMotion({
         };
         rebuild();
         const observer = new ResizeObserver(schedule);
-        [host, opening, art, header].forEach((element) =>
-          observer.observe(element),
+        [host, opening, art, header, scene, scene.closest("section")!].forEach(
+          (element) => observer.observe(element),
         );
+
+        // Entrance: the roof and base shut over the wordmark once, then open. It starts from
+        // the open state, which the page shows before this script runs.
+        // The boxes around the drawings carry what the scroll does not: the entrance, and
+        // how far the hero's own roof and base stand from shut. The closer the frame is to
+        // the hero, the more it copies them, so the two never show in different places while
+        // the hero is still closing on the way back.
+        const entrance = { shift: 0 };
+        const shutEase = gsap.parseEase(FRAME_SHUT_EASE);
+        const setters = halves.map((half) => ({
+          x: gsap.quickSetter(half, "x", "px"),
+          y: gsap.quickSetter(half, "y", "px"),
+        }));
+        const follow = () => {
+          const progress = current?.progress() ?? 0;
+          if (progress === 1) return;
+          const near = shutEase(
+            gsap.utils.clamp(
+              0,
+              1,
+              (progress - T.frameShutStart) /
+                (T.frameShutEnd - T.frameShutStart),
+            ),
+          );
+          const pull = near * landing.scale;
+          setters.forEach((set, i) => {
+            const x = Number(gsap.getProperty(heroHalves[i], "x"));
+            const y = Number(gsap.getProperty(heroHalves[i], "y"));
+            const inward = i === 0 ? entrance.shift : -entrance.shift;
+            set.x(x * pull);
+            set.y(inward + (y - landing.shut[i]) * pull);
+          });
+        };
+        gsap.ticker.add(follow);
+
+        const origin = opening.querySelector("[data-opening-origin]")!;
+        const endEntrance = () =>
+          gsap.set([...halves, origin], {
+            clearProps: "transform,translate,rotate,scale,clipPath",
+          });
+        if (window.scrollY < 1 && !window.location.hash) {
+          const [roof, base] = halves;
+          const half =
+            (base.offsetTop - roof.offsetTop - roof.offsetHeight) / 2;
+          const covered = art.getBoundingClientRect().height / 2;
+          const gate = { open: 1 };
+          gsap
+            .timeline({
+              onUpdate: () => {
+                const gap = half * gate.open;
+                entrance.shift = half - gap;
+                // The wordmark shows only between them.
+                gsap.set(origin, {
+                  clipPath: `inset(${covered - gap}px -10%)`,
+                });
+              },
+              onComplete: () => gsap.set(origin, { clearProps: "clipPath" }),
+            })
+            .to(gate, {
+              open: 0,
+              duration: OPENING_ENTRANCE.shut,
+              ease: "power3.in",
+            })
+            .to(
+              gate,
+              { open: 1, duration: OPENING_ENTRANCE.open, ease: "expo.out" },
+              `+=${OPENING_ENTRANCE.hold}`,
+            );
+        }
 
         // Keyboard users must never focus controls behind the fading backdrop.
         const revealFocusedContent = () => {
@@ -345,7 +507,9 @@ export function HomeOpeningMotion({
           board.removeEventListener("focusin", revealFocusedContent);
           header.removeEventListener("focusin", revealFocusedContent);
           window.removeEventListener("pageshow", schedule);
+          gsap.ticker.remove(follow);
           layout?.revert();
+          endEntrance();
           overlay.replaceChildren();
           for (const section of board.querySelectorAll<HTMLElement>(
             "main[id], section[id]",
