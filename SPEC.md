@@ -36,6 +36,8 @@ v2 is the Centre's public front door. A visitor should be able to:
 - **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. The four numbered pages use the new artwork, colors and type in their original layout. The client had the five roofs section removed from Giới thiệu and Home. The project detail pages keep their first v2 look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
+- **Design rules** (owner, 2026-12-30): the seven rules in Part 3 apply to every page. They are decided, but the site does not follow them yet. This spec already describes the result.
+
 ### Sitemap
 
 ```
@@ -61,18 +63,18 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 
 1. **Hero:**
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
-   - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the map in the projects section on Home (`/vi#ban-do`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
-   - the title is set as large as the page allows, with a printed drawing at the right edge.
+   - the headline in two placed lines, "ĐIỀU PHỐI NGUỒN LỰC / KẾT NỐI SÁNG TẠO HÀ NỘI", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the map in the projects section on Home (`/vi#ban-do`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
+   - the title is small and stands clear of the printed drawing at its right.
 2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo. Nothing advances by itself. No English labels.
 3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it, and the year it reaches is larger than the others.
-4. **Manifesto:** "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as a very large quote on a cobalt band.
+4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
    - the "Công bố Bản đồ 128 Không gian Sáng tạo" card shows an **interactive map** in place of its picture: 81 points copied from the public map of Cửa Ô Sáng Tạo, credited with a link below the map. It zooms (buttons, Ctrl/⌘ + wheel, two fingers) and pans; a plain wheel still scrolls the page. Hovering or tapping a dot shows its name. Closer in, names show by themselves, and a dot whose name is written has no hover. The picture stays until the map is ready, and if it fails to load. The text below the map links to the detail page; the map doesn't;
    - the four key events planned for 2027; the list's heading says "Dự kiến", so the rows don't;
    - a link to `/vi/du-an-su-kien`, which has the archive of projects.
-7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**, beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list of spaces. The header search results for spaces land on this anchor.
+7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo** in one row, with the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list of spaces. The header search results for spaces land on this anchor.
 8. **Services:** the three service groups at Hanoi Museum, one line each (`summary` in `data/services.yaml`; the full texts are on `/vi/linh-vuc-dich-vu`), with a photo as wide as the screen between them and the heading. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
 9. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he` and who each one is for. The four steps of the process are on that page.
 
@@ -274,7 +276,7 @@ Text marks (`RichText`): `{b:…}` renders `<strong>`. The drawn letters (`{glyp
 Home copy that is tied to a drawing:
 
 ```ts
-hero.title: string[]; // exactly three lines, placed by hand
+hero.title: string[]; // exactly two lines, placed by hand (three until the design rules are applied)
 functions.title, projects.title, network.title: string[]; // read as one line
 functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
@@ -290,7 +292,7 @@ network.figures: … // exactly three
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - a map point isn't in or around Hà Nội (this also catches a swapped latitude and longitude), or the map's source has no `https://` link;
 - any text is empty (an optional field is left out, not left blank);
-- Home doesn't have exactly three title lines, three functions, six groups and three figures, because each has its own place in the layout;
+- Home doesn't have exactly two title lines (three until the design rules are applied), three functions, six groups and three figures, because each has its own place in the layout;
 - a `kind`, `status`, `roof` or form-field `type` isn't one of its allowed values, or a select has no options;
 - an image, video or download file is missing. A download without `file` shows "Sắp có" instead.
 
@@ -315,6 +317,18 @@ Content comes from `src/content/` at build time. Server Actions and queries for 
 3. **The TVC** sets the direction of movement only. No frame, clip, color or shape comes from it.
 
 "The Dots" and "Fyrtel Główna", the references of the first v2 build, still explain the pages that are not rebuilt yet (v2 plan, References).
+
+### Design rules
+
+Decided by the project owner on 2026-12-30, for every page and component. The details are in `DESIGN.md`, Section 2. The code does not follow them yet.
+
+1. **Small, light type**, as on the inside pages of the brand profile, not its chapter openers.
+2. **Headlines have no full stop at the end and break only between complete phrases** (critical). "Kết nối sáng tạo Hà Nội" is one line.
+3. **Solid text only.** No outlined text.
+4. **A compound word (từ ghép) never splits over two lines**, in any text: `điểm hẹn`, `đồng hành`, `Hà Nội`. A shared word list in `src/content/` joins the syllables with a no-break space when the content loads; the YAML files keep normal spaces, and search ignores the difference.
+5. **The figures of one group stand in one row** at every width, never stacked.
+6. **Every component stands on the layout grid:** its left and right edges are on a column line, the page margin or the edge of the screen.
+7. **Color matches meaning.** Everything about a field uses that field's color (table below), and nothing else does. What is not about a field is cobalt and ivory. `DESIGN.md`, Section 2.A, lists the few exceptions.
 
 ### Color (source of truth)
 

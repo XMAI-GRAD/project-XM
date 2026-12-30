@@ -26,14 +26,14 @@ colors:
 typography:
   page-title:
     fontFamily: "Phudu, system-ui, sans-serif"
-    fontSize: "clamp(2.25rem, 4.5vw, 4.5rem)"
+    fontSize: "clamp(1.625rem, 3.2vw, 3.5rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "0.03em"
     textTransform: uppercase
   headline:
     fontFamily: "Phudu, system-ui, sans-serif"
-    fontSize: "clamp(1.625rem, 2.6vw, 2.5rem)"
+    fontSize: "clamp(1.5rem, 1.8vw, 2.125rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "0.03em"
@@ -98,6 +98,8 @@ components:
 
 **Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
+**Not applied yet.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file, but the site does not follow them yet: it still has the older type sizes, line breaks, outlined quote, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
+
 **Which document wins**
 
 | Question                                               | Source of truth |
@@ -115,6 +117,16 @@ components:
 3. **The TVC gives direction only.** Never take a frame, clip, color, shape or text from it.
 4. **Silent.** No audio. Rhythm comes from hairlines first, fast snaps, staggered beats and still holds.
 5. **Stack.** GSAP, ScrollTrigger and Lenis through `useGSAP` and `gsap.matchMedia`. No WebGL (except the map on Home's featured card, `SPEC.md` Part 1), no other animation library, no dark mode.
+
+**The owner's seven design rules** (2026-12-30). They apply to every page and component, and they win over any older line in this file.
+
+1. **Small, light type.** Type follows the inside pages of the brand profile, not its chapter openers: small headings and a lot of empty space. The lightness comes from size and space, not from a thinner weight (Section 2.C).
+2. **Headlines end without a full stop and break by meaning.** Critical. A line ends only where a complete phrase ends (Section 2.D).
+3. **Solid text only.** No outlined text (Section 2.C).
+4. **Never split a compound word (từ ghép) over two lines**, in any text (Section 2.D).
+5. **Figures stand in one row**, never stacked (Section 2.C).
+6. **Everything stands on the layout grid** (Section 2.E).
+7. **Color matches meaning.** Each field has its own color, and everything about that field uses it (Section 2.A).
 
 ---
 
@@ -154,6 +166,23 @@ Plus `--cobalt-line`: `rgba(0, 88, 165, 0.22)`, the `1px` grid rule on ivory. It
 - `-700`: halftone photos, colored text, small-label buttons.
 - `-300`: vivid mandala, diamond matrices, five-diamond divider, lower half of number caps and year badges.
 - `-100`: pastel mandala, card and label surfaces.
+
+**Color matches meaning** (owner's rule, 2026-12-30). The color tells the visitor which field this is, always together with the field's name:
+
+| Field                                 | Color         |
+| :------------------------------------ | :------------ |
+| `01` · Thiết kế Ứng dụng              | `--cobalt`    |
+| `02` · Kiến trúc & Không gian Đô thị  | `--jade`      |
+| `03` · Thủ công Mỹ nghệ               | `--vermilion` |
+| `04` · Nghệ thuật Biểu diễn           | `--amber`     |
+| `05` · Mỹ thuật & Nghệ thuật Thị giác | `--cyan`      |
+
+- **About a field: only that field's color.** Its name, rule, picture, link, tag, card accent and hover fill all use one color family, on every page. The model is the brand profile, pp. 14, 16, 18, 20 and 22 `[print]`: name, hairline, second line and halftone in one color.
+- **About several fields:** the color of the first one in `fields`, the same field whose composition it shows.
+- **Not about a field: cobalt and ivory.** Never choose an accent for variety or decoration, and never give a field's color to a step, a form or a group that has nothing to do with that field.
+- **Fixed meanings, the only exceptions:** the `--vermilion-700` primary button and form errors, the status labels (Section 6), the vermilion `◆` of the icons and of the active milestone, and printed drawings that have several colors of their own (logo, mandalas, network, year badges, tickets). Do not add to this list without the owner.
+- The text pairs below still apply. A name in `--amber-700` or `--cyan-700` is `24px` or larger; smaller text for those two fields is `--cobalt-700`.
+- In code, take the color from `fieldTone()` (`src/features/home/v2/field-tone.ts`). Never set it by hand.
 
 **Overall balance:** about `50%` ivory, `30%` cobalt, `20%` accents over a whole page, headlines and photos included `[print]` (deck p. 67, the row for the whole system). The deck also has a row for digital media with more cobalt, `35 / 40 / 25`; the project owner chose `50 / 30 / 20`. This is a guide for judging a finished page. Do not add bands just to hit a number.
 
@@ -229,24 +258,26 @@ Both load with `next/font/google`, `subsets: ["latin", "vietnamese"]`. Use only 
 
 | Role                                     | Font                                  | Web size                            | Line height | Letter spacing | Color on ivory                        |
 | :--------------------------------------- | :------------------------------------ | :---------------------------------- | :---------- | :------------- | :------------------------------------ |
-| **Page title**                           | `Phudu` 600, capitals                 | `clamp(2.25rem, 4.5vw, 4.5rem)`     | `1.15`      | `0.03em`       | `--cobalt-500`                        |
-| **Section headline**                     | `Phudu` 600, capitals                 | `clamp(1.625rem, 2.6vw, 2.5rem)`    | `1.15`      | `0.03em`       | `--cobalt-500`, or the field's `-700` |
+| **Page title**                           | `Phudu` 600, capitals                 | `clamp(1.625rem, 3.2vw, 3.5rem)`    | `1.15`      | `0.03em`       | `--cobalt-500`                        |
+| **Section headline**                     | `Phudu` 600, capitals                 | `clamp(1.5rem, 1.8vw, 2.125rem)`    | `1.15`      | `0.03em`       | `--cobalt-500`, or the field's `-700` |
 | **Subheading** (card title, tagline)     | `Inter` 600                           | `clamp(1.0625rem, 1.4vw, 1.375rem)` | `1.33`      | `0.02em`       | `--cobalt-700`                        |
 | **Big number**                           | `Inter` 600, `tabular-nums`           | `clamp(2rem, 3.4vw, 3.25rem)`       | `1`         | `0.02em`       | `--cobalt-500`                        |
 | **Body**                                 | `Inter` 400                           | `1rem`                              | `1.5`       | `0.02em`       | `--cobalt-700`                        |
 | **Kicker** (labels, meta, table numbers) | `Inter` 600, capitals, `tabular-nums` | `0.75rem`                           | `1.33`      | `0.06em`       | `--cobalt-700`                        |
 
+**Size** (owner's rule, 2026-12-30). The brand profile has two sizes of type. Its chapter openers (pp. 2, 6, 11) set a headline almost as large as a poster; its inside pages (pp. 9, 14, 16) set a heading at about `1.8%` of the page width. **The site follows the inside pages.** On a `1700px` screen that gives a page title of about `54px`, a section headline of about `30px` and a big number of `52px`. No headline on any page is larger than the page title role, except the footer name.
+
 **Balance**
 
-- One `Phudu` size per section. Never put two `Phudu` sizes side by side. Home is the exception (below).
+- One `Phudu` size per section. Never put two `Phudu` sizes side by side.
 - **Exception 1, name lists.** The five field names and the five roof names are poster headlines, so each row uses the section headline style. The section's own title above them then drops to the kicker style (still an `<h2>`).
 - **Exception 2, the footer name.** `HANOI CREATIVE CITY` runs the full width of the footer in `Phudu` 600 (Section 7.0).
 - **Exception 3, the menu.** The four links in the full-screen menu use the section headline style.
-- **Exception 4, Home's display sizes** (owner's layout, 2026-12-29). Home sets some lines far larger than the roles: the hero title `clamp(1.95rem, min(7vw, 15svh), 8.5rem)`, and the quote `6.4vw` and `4.4vw`. The closing call uses the page title role. Everything else on Home keeps its role. Weight, line height, spacing and color do not change.
-- Outside Home the page title stays at or below `4.5×` body size. The posters use `5.4×` on a whole printed page `[print]`.
+- The page title stays at or below `3.5×` body size. The posters use `5.4×` on a whole printed page `[print]`; a screen is read closer.
 - Tagline block, as on the posters `[print]`: tagline in the subheading role, a `1px` `--cobalt-500` rule, then one short paragraph.
 - Two-tone headlines: first clause `--cobalt-500`, second clause the same color at `65%` opacity. On cobalt: ivory, then `--cobalt-100`.
-- An outlined line is the ground's own color inside an ivory line (`paint-order: stroke fill`, so the seams inside the letters stay hidden). Only the quote on Home uses it.
+- **Solid text only** (owner's rule, 2026-12-30). Every letter is filled. No outlined text: no `-webkit-text-stroke`, no transparent fill. To set a second line back, use a smaller role or the two-tone colors above.
+- **Figures stand in one row** (owner's rule, 2026-12-30), as on the brand profile, p. 9 `[print]`. The figures of one group share one row at every width, in equal columns, with the numbers on one baseline and the labels under them. Never stack them and never let one wrap. When space is short, give the row more columns first, then make the numbers smaller, down to `1.5rem`. A label may take two lines.
 - Align text left. Center it only inside a number cap or year badge.
 
 **`Phudu` limits**
@@ -273,18 +304,31 @@ Designer's note: there is too much text and it is too big. The posters are the m
 
 - The graphic takes **about half the width** of every feature section (columns 1–6 or 7–12). A tall banner scene may take 4 or 5 columns. Text sits in one narrow column (`28–38ch`) beside it.
 - **Home points to the inner pages** (owner's decision, 2026-12-30, issue #176): it never repeats their full texts.
+
+**Line breaks** (owner's rule, 2026-12-30, **critical: it applies to every design that has text**)
+
+- **No full stop at the end of a headline**, or of any line in it. The same goes for a quote or a sentence set as a headline. Commas and `&` may stay. Body text keeps its punctuation, and the poster taglines keep the stop between their two halves `[print]`.
+- **Break only between complete phrases.** Each line must mean something when read alone. "Kết nối sáng tạo Hà Nội" is one phrase, so it is one line; "Kết nối sáng tạo / Hà Nội" is wrong.
+- **`&` starts a line**, it never ends one: "Kiến trúc / & Không gian Đô thị" `[print]` (brand profile p. 16).
+- **If a phrase does not fit, make the type smaller or the column wider.** Never break the phrase.
+- **Place the breaks by hand** in `data/*.yaml`, one list item per line. `text-wrap: balance` evens out the length of lines and knows nothing about meaning, so it is not enough for a headline.
+- **Never split a compound word (từ ghép), in any text**, body text and buttons included: `điểm hẹn`, `đồng hành`, `sáng tạo`, `không gian`, `cộng đồng`. The same goes for names (`Hà Nội`, `Thủ đô`), for a number and its noun (`128 Không gian`), and for pairs such as `công – tư`.
+- **How:** browsers break Vietnamese at every space and do not know which syllables belong together. One shared word list in `src/content/` joins them with a no-break space (`U+00A0`) when the content loads. The YAML files keep normal spaces. When a split word turns up on a page, add it to the list; never patch it in a component.
+
+**Other limits**
+
 - Longer text goes behind `Xem thêm` (a native `<details>`), on a detail page or in a PDF.
 - Shorten by adding a short version to `data/*.yaml` next to the full text. Never delete the client's text. New short copy needs the client's approval.
 
-**Headlines, checked at 360, 390, 768, 1024, 1490 and 1920 px** in the real font at the sizes above:
+**Where the headlines break.** Check each one at 360, 390, 768, 1024, 1490 and 1920 px in the real font when the new sizes are built:
 
-| Headline                                                                           | Words | Lines                                                  |
-| :--------------------------------------------------------------------------------- | :---- | :----------------------------------------------------- |
-| Home hero: "Điều phối nguồn lực. / Kết nối sáng tạo / Hà Nội."                     | 10    | 3 placed lines from `768px`; 3 natural lines on phones |
-| Giới thiệu: "Hà Nội gia nhập hệ thống Thành phố Sáng tạo của UNESCO"               | 12    | 2–3; 4 on phones                                       |
-| Longest project title: "Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên" | 12    | 3; 4 on phones                                         |
-| Network: "Mạng lưới 128 Không gian Văn hóa Sáng tạo"                               | 9     | 1–2                                                    |
-| Manifesto: "Không chỉ là một danh hiệu."                                           | 6     | 1; 2 at `360px`                                        |
+| Headline                                                                               | Words | Lines                                        |
+| :------------------------------------------------------------------------------------- | :---- | :------------------------------------------- |
+| Home hero: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội"                             | 10    | 2, at every width                            |
+| Giới thiệu: "Hà Nội gia nhập hệ thống / Thành phố Sáng tạo của UNESCO"                 | 12    | 2                                            |
+| Longest project title: "Triển lãm Sáng tạo trẻ / trên chất liệu / làng nghề Phú Xuyên" | 12    | 2 (the last two parts together); 3 on phones |
+| Network: "Mạng lưới 128 Không gian / Văn hóa Sáng tạo"                                 | 9     | 1–2                                          |
+| Manifesto: "Không chỉ là một danh hiệu"                                                | 6     | 1                                            |
 
 The manifesto is 22 words. Split the client's own sentence pair without rewriting it: the first sentence is the headline, the second is the paragraph.
 
@@ -317,6 +361,15 @@ The brand profile is built on 12 columns and 9 rows, with a side margin of `3.4%
 | Rules           | `1px`, never thicker                                                         | `[print]`                       |
 | Corners         | `0` for images, cards, inputs and bands; `999px` for pills and round buttons | `[print]` square corners; pills |
 | Shadows         | None                                                                         |                                 |
+
+**Everything stands on the grid** (owner's rule, 2026-12-30). This is the invisible layout grid of the table above, not a suggestion:
+
+- **Left and right edges** of every component sit on a column line, on the page margin, or on the edge of the screen for a full-width picture or band. Nothing is placed by eye.
+- **No one-off offsets.** No negative margin, `translate` or `vw` value that moves a component off its column. If a drawing has empty room inside its own frame, crop the frame; do not shift the drawing.
+- **Every page uses the same grid**, the `.columns` class with `--grid-margin` and `--grid-gutter`. A page does not have side margins or column widths of its own.
+- **Text** starts on its column line. It may stop before the end of its columns to keep a readable line length.
+- **Inside a component**, parts follow its own padding or divide its width evenly, such as a row of three figures.
+- **Vertical steps are allowed.** The staggered project cards start at different heights, but each one stands on its columns. Motion may move a part while the page scrolls; at rest it is back on the grid.
 
 Breakpoints are Tailwind's own (`640`, `768`, `1024`, `1280`, `1536`); do not add custom ones. "Desktop" below means `1024px` and up, "phone" means below `768px`. Between them, use the desktop order on 8 columns with graphic and text stacked.
 
@@ -391,24 +444,24 @@ At most **two** supporting shapes in one screen height, not counting the shapes 
 
 Designer's note: interactive graphics must match the printed set. **At rest, each one looks like its print source.** Motion may move, reveal or recolor printed shapes, but never adds new ones.
 
-| Web graphic                | Print source                    | At rest                                                                                                              |
-| :------------------------- | :------------------------------ | :------------------------------------------------------------------------------------------------------------------- |
-| Three functions            | Brand profile p. 8              | `scenes/functions.svg`: three large diamonds, `-300` with a `-500` number inside                                     |
-| Five fields                | QC pp. 7–11                     | `fields/<slug>.svg`                                                                                                  |
-| Fields page opener         | Brand profile p. 13             | `scenes/fields-row.svg`: five roofs in a row, five bases below, linked diamonds between                              |
-| Six participant groups     | Brand profile p. 10             | `scenes/groups.svg`: six `-100` diamonds in two zigzag columns, thin diagonal links, titles overlapping the diamonds |
-| Key figures                | QC p. 2                         | `scenes/figures.svg`: three caps stacked, two vivid mandalas and one pastel                                          |
-| Milestones                 | Brand profile p. 9              | `scenes/milestones.svg` for the line; `vector/year-badge-*.svg` for each badge                                       |
-| Network                    | QC p. 3; phones QC p. 1         | `scenes/network-wide.svg`; phones `scenes/network-tall.svg`                                                          |
-| Four-step process          | Brand profile p. 34             | Numbers `01–04`, three `arrow-diamonds.svg` between them, `process-team` photo and two pastel mandalas below         |
-| Services at the museum     | Brand profile p. 36             | `museum-floor-plan.svg` with five numbered floors                                                                    |
-| Collaborate call to action | QC p. 4                         | `scenes/collaborate.svg`                                                                                             |
-| Talks                      | Office set pp. 12 and 14        | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg`                                                            |
-| Featured projects          | Brand profile pp. 25–26         | `photos/festival-pavilion.webp`, `photos/map-128.webp`                                                               |
-| Cobalt bands               | Office set pp. 17, 28 and 30    | `vector/mandala-cobalt.svg` in the lower left corner, or `vector/half-logo.svg` at the right edge                    |
-| Hợp tác page opener        | QC p. 5                         | `collaborate-hands` photo with a pastel mandala behind it                                                            |
-| Founding story             | Brand profile p. 7              | `hanoi-museum` photo                                                                                                 |
-| Chapter openers            | Brand profile pp. 6, 11, 24, 33 | The style for inner page openers: big headline on open ivory, `chevron-bar.svg` at the lower right                   |
+| Web graphic                | Print source                    | At rest                                                                                                                 |
+| :------------------------- | :------------------------------ | :---------------------------------------------------------------------------------------------------------------------- |
+| Three functions            | Brand profile p. 8              | `scenes/functions.svg`: three large diamonds, `-300` with a `-500` number inside                                        |
+| Five fields                | QC pp. 7–11                     | `fields/<slug>.svg`                                                                                                     |
+| Fields page opener         | Brand profile p. 13             | `scenes/fields-row.svg`: five roofs in a row, five bases below, linked diamonds between                                 |
+| Six participant groups     | Brand profile p. 10             | `scenes/groups.svg`: six `-100` diamonds in two zigzag columns, thin diagonal links, titles overlapping the diamonds    |
+| Key figures                | Brand profile p. 9              | Numbers in one row (Section 2.C). The stacked caps of `scenes/figures.svg` (QC p. 2) are not used on the site           |
+| Milestones                 | Brand profile p. 9              | `scenes/milestones.svg` for the line; `vector/year-badge-*.svg` for each badge                                          |
+| Network                    | QC p. 3; phones QC p. 1         | `scenes/network-wide.svg`; phones `scenes/network-tall.svg`                                                             |
+| Four-step process          | Brand profile p. 34             | Numbers `01–04`, three `arrow-diamonds.svg` between them, `process-team` photo and two pastel mandalas below            |
+| Services at the museum     | Brand profile p. 36             | `museum-floor-plan.svg` with five numbered floors                                                                       |
+| Collaborate call to action | QC p. 4                         | `scenes/collaborate.svg`                                                                                                |
+| Talks                      | Office set pp. 12 and 14        | `scenes/ticket-cobalt.svg`, `scenes/ticket-vermilion.svg`                                                               |
+| Featured projects          | Brand profile pp. 25–26         | `photos/festival-pavilion.webp`, `photos/map-128.webp`                                                                  |
+| Cobalt bands               | Office set pp. 17, 28 and 30    | `vector/mandala-cobalt.svg` in the lower left corner, or `vector/half-logo.svg` at the right edge                       |
+| Hợp tác page opener        | QC p. 5                         | `collaborate-hands` photo with a pastel mandala behind it                                                               |
+| Founding story             | Brand profile p. 7              | `hanoi-museum` photo                                                                                                    |
+| Chapter openers            | Brand profile pp. 6, 11, 24, 33 | The composition for inner page openers, not the type size: headline on open ivory, `chevron-bar.svg` at the lower right |
 
 - **How to use a scene file:** inline it, keep its `viewBox`, and place live text over it in HTML. The files hold no text. Parts are groups: `data-layer="diamond-1…3"` (functions), `links` and `group-1…6` (groups), `line`, `label-gaps`, `ends` and `badge-<year>` (milestones), `roofs`, `bases`, `links` and `nodes` (fields row), `cap-1…3` and `mandala-*` (figures), `card`, `panel`, `roof`, `base` and `matrix` or `mandala` (tickets), `roof`, `base`, `people` and `matrix-1…2` (collaborate).
 - **Two scenes keep the printed shapes but use the site's order of colors.** `scenes/functions.svg` is vermilion, jade, cobalt (print: vermilion, cobalt, jade). `scenes/fields-row.svg` runs `01`–`05`: cobalt, jade, vermilion, amber, cyan (print: jade, cyan, cobalt, amber, vermilion). The difference from print is intended.
@@ -566,22 +619,23 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 > [!CAUTION]
 > **Take proportion and pacing from the moodboard, never its colors.** Black and dark gray become `--cobalt-500`. White and gray grounds become `--ivory`. Stock photos become the treatments in Section 3.D.
 
-| #       | Layout              | Moodboard  | Structure at 12 columns                                                                                                      |
-| :------ | :------------------ | :--------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| **L1**  | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty                   |
-| **L2**  | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                              |
-| **L3**  | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above       |
-| **L4**  | Number stack        | 09, 10     | Short headline in 1–5, numbers in 7–12, each cut by its baseline while rolling                                               |
-| **L5**  | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active; the rest are muted                                  |
-| **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                                |
-| **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                   |
-| **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                               |
-| **L9**  | Title and drawing   | Owner      | Title over three lines at display size, its first line over a drawing at the right edge in 8–12; lead and buttons low in 1–6 |
-| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one   |
-| **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                     |
-| **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                            |
+| #       | Layout              | Moodboard  | Structure at 12 columns                                                                                                    |
+| :------ | :------------------ | :--------- | :------------------------------------------------------------------------------------------------------------------------- |
+| **L1**  | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty                 |
+| **L2**  | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                            |
+| **L3**  | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above     |
+| **L4**  | Number row          | 09, 10     | Short headline in 1–5, numbers in one row in 7–12, each cut by its baseline while rolling                                  |
+| **L5**  | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active and marked                                         |
+| **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                              |
+| **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                 |
+| **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                             |
+| **L9**  | Title and drawing   | Owner      | Title over two lines in 1–7, a drawing in 8–12; lead and buttons low in 1–6                                                |
+| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one |
+| **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                   |
+| **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                          |
 
 - L9–L11 and L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
+- Every column number here and in Section 7 is a line of the grid (Section 2.E). Graphics start and end on it too.
 - **Two alignment lines** (owner's decision, 2026-12-30): headings stand in col 1, and content can start on a second line, col 3. A heading that starts with its count is split over them, the count in col 1 and the words in col 3 (`SplitTitle`). Below `1024px` it is one line.
 - Mandalas, stepped columns and `01`–`0n` numbers stay only where they carry meaning: a mandala marks the year or becomes the network, a number is a field's or a form's own code.
 - Two neighboring sections never use the same layout.
@@ -759,12 +813,12 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 **1. Hero**
 
-- **Content:** `home.hero`. Store the title as three lines so the breaks are placed, not automatic.
-- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title from col 1 at its display size. The drawing stands at the right edge in cols 8–12, at most `40vw` tall. The first line runs over its roof; the two shorter lines stay clear of its photo. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
+- **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks.
+- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title in cols 1–7 in the page title role. The drawing in cols 8–12, at most `40vw` tall, both its edges on the grid; the title does not touch it. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
 - **Phone:** label, title, the drawing under its last line, lead, buttons.
 - **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it, not when they reach `78%` of the screen.
-- **Opening:** keep the scroll-driven logo opening with new artwork. Start: `logo-wordmark.svg`, `min(68vw, 56svh)` wide, on ivory. End: `logo-compact.svg` in the header. Both have the same 17 letters in the same order. Each letter of the wordmark moves and scales (`x`, `y`, `scale`) to the place of its partner; the "UNESCO City of Design" line fades out on the way. The outlines differ slightly, so do not morph them: over the last stretch of the scroll, cross-fade from the moved letters to the real `logo-compact.svg`. The three tiers of the mark arrive last: roof from above, base from below, middle tier by scale. Below `640px` the header has only the mark: the letters fade out with the UNESCO line and the three tiers land on `logo-symbol.svg`, starting as soon as the letters are gone. The opening is `70svh` of scroll; its timings are in `opening-snap.ts`. The rule under the header stays hidden until the header's controls appear. With reduced motion or an anchor in the URL, skip it.
+- **Opening:** keep the scroll-driven logo opening with new artwork. Start: `logo-wordmark.svg`, `min(34vw, 28svh)` wide, on ivory; on a phone it may be wider, up to `56vw`. End: `logo-compact.svg` in the header. Both have the same 17 letters in the same order. Each letter of the wordmark moves and scales (`x`, `y`, `scale`) to the place of its partner; the "UNESCO City of Design" line fades out on the way. The outlines differ slightly, so do not morph them: over the last stretch of the scroll, cross-fade from the moved letters to the real `logo-compact.svg`. The three tiers of the mark arrive last: roof from above, base from below, middle tier by scale. Below `640px` the header has only the mark: the letters fade out with the UNESCO line and the three tiers land on `logo-symbol.svg`, starting as soon as the letters are gone. The opening is `70svh` of scroll; its timings are in `opening-snap.ts`. The rule under the header stays hidden until the header's controls appear. With reduced motion or an anchor in the URL, skip it.
 
 **2. Core functions**
 
@@ -776,7 +830,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **3. Milestones**
 
 - **Content:** `about.timeline`.
-- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text. The pastel mandala stands on the line at the active year, behind the text, and that year's diamond is `--vermilion-500`. The active year is at full size, `5vw`; the others are at half of it. It is a scale, so the texts never move.
+- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text. The pastel mandala stands on the line at the active year, behind the text, and that year's diamond is `--vermilion-500`. The active year is at the full size of the big number role; the others are at half of it. It is a scale, so the texts never move.
 - **Below `1024px`:** the line runs down at the left with a diamond per year; no mandala.
 - **Motion:** while the line goes from `60%` to `10%` of the screen, the mandala moves from the first year to the last, 1:1 with the scroll, and turns `180°`.
 - **A11y:** one ordered list with every entry; the mandala is `aria-hidden`. Under reduced motion and without JavaScript it rests on the first year.
@@ -784,7 +838,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **4. Manifesto** (cobalt)
 
 - **Content:** `home.network.manifesto`.
-- **Desktop:** the first sentence in solid ivory from col 1, the second outlined from col 3, both at display size. Below, the photo on ivory from col 3 to the right and bottom edges.
+- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role. Both are solid ivory, without a full stop. Below, the photo on ivory from col 3 to the right and bottom edges.
 - **Phone:** the same, one below the other.
 - **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom.
 
@@ -792,15 +846,15 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
 - **Heading:** the headline role, split over the two alignment lines, with the five-diamond divider after it.
-- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
-- **Phone:** each row has its glyph (`56px`) on the left, and every name is `--cobalt-500`. No composition and no preview.
+- **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. Every name takes its own field's `-700`, active or not. The active row has a `◆` in the field's `-500` before its code. The code stays `--cobalt-700` in every row. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
+- **Phone:** each row has its glyph (`56px`) on the left, and every name takes its own field's `-700`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
 
 **6. Projects and events**
 
 - **Content:** `getFeaturedProjects()`, `home.projects`; the events of `data/projects.yaml` with `projects.groups.events`.
-- **Desktop:** the featured cards in one row, in cols 4–7 (top), 8–12 (lower) and 1–3 (lowest), so top to bottom is the reading order. **Each picture keeps its printed proportions.** Under each: title in the subheading role, field name and status label. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–3 and ruled rows in cols 4–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
+- **Desktop:** the featured cards in one row, in cols 4–7 (top), 8–12 (lower) and 1–3 (lowest), so top to bottom is the reading order. **Each picture keeps its printed proportions.** Under each: title in the subheading role, field name and status label. The field name and the hover fill use the field's own color. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–3 and ruled rows in cols 4–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
 - Pictures: `photos/festival-pavilion.webp`, `photos/map-128.webp`, and `fields/thu-cong-my-nghe.svg` for the third, since no photo exists.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
 - **Phone:** one column.
@@ -809,8 +863,8 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **7. Network (`#mang-luoi`)**
 
 - **Content:** `home.teaser.title`, `home.network.title`, `groups` and `figures`. No button, no list of spaces.
-- **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, under it the six groups as ruled rows and the three figures in the big number role, `128` on a line of its own, `scenes/network-wide.svg` in cols 5–12. On a short screen the drawing narrows to fit under the header, never below `360px`. From `768px` to `1023px` the text sits above the drawing.
-- **Phone:** headline, groups, figures, then `scenes/network-tall.svg` at full width. It has 5 diamonds and 4 links, and both matrices. The lower matrix sits behind the base `[print]`; the set's file has it in front, so `scripts/brand-art/manifest.mjs` moves it back.
+- **Desktop:** as on the QC p. 3 banner: headline in the upper left in cols 1–4, under it the six groups as ruled rows, `scenes/network-wide.svg` in cols 5–12. Under both, the three figures in one row in the big number role, in cols 1–4, 5–8 and 9–12. On a short screen the drawing narrows to fit under the header, never below `360px`. From `768px` to `1023px` the text sits above the drawing.
+- **Phone:** headline, groups, the three figures in one row, then `scenes/network-tall.svg` at full width. It has 5 diamonds and 4 links, and both matrices. The lower matrix sits behind the base `[print]`; the set's file has it in front, so `scripts/brand-art/manifest.mjs` moves it back.
 - **Motion:** the TVC shows the mandala opening into the network, and this keeps that movement with the printed shapes only. Start with `vector/mandala-vivid.svg` in the middle of the frame. When that middle reaches 78% of the screen, 12 of its 110 diamonds fly to the node positions (5 on phones), 50 form the two corner matrices, and the rest shrink to nothing. Match colors: the desktop nodes are 3 cobalt, 3 cyan, 2 jade, 2 amber, 2 vermilion; each matrix has 5 of every color. A mandala diamond takes the shape of its printed diamond as its flight starts. Then the links draw (1) and the people fade in. `1.2s` in total, once. It ends exactly on the printed picture.
 - **After that:** nodes and links drift together, up to `6px` on `6–9s` sine loops, with a pause button. The drift also stops on hover, on keyboard focus, off screen and in a hidden tab.
 - **Hover:** a node grows to `1.25×`. It does not turn into a circle.
@@ -842,7 +896,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 - **Photo:** print masks the second chair leg at the lower right `[print]`. The web photo still shows it, so the section's CSS clips that corner.
 - **Motion:** the frame opens with the scroll, 1:1: shut when the drawing's top is at `85%` of the screen, open as printed when the drawing is centered. The people open with the halves. Both matrices open in the last quarter, so they never lie on the roof or base. 1 and 2 on the rows; 8 on hover.
 
-**Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. Check each one against the "designer material only" rule before building it.
+**Sections 7.2–7.6 are not built yet.** They are the layouts for the remaining pages. Until a page is rebuilt, Section 9 applies to it. The owner's seven design rules apply to the current pages as well. Check each one against the "designer material only" rule before building it.
 
 Their drawings, icons and halftones are already in the repo (Section 3.F).
 
@@ -894,7 +948,7 @@ The page now has the brand artwork, colors and type weights in its original layo
 Built in the page's original layout, with the brand artwork, colors and type (owner's choice, 2026-12-29, issue #160).
 
 - **Content:** `projects.yaml`: `title`, `subtitle`, `statuses`, `groups`, `items`; `media.yaml` for group 3. Missing dates, venues, video and recordings show their `sắp có` text; this page is the exception to the empty rows in Section 3.D.
-- **Opener:** the layout and type of 7.3 and 7.5, not the roles of Section 2.C: `subtitle` in capitals at `clamp(12px, 0.8vw, 15px)`, the title at `clamp(56px, 8vw, 168px)`, and a rule. No `chevron-bar`. Only the title moves. The whole page has the side margins of the other inner pages (`--inset-x`) and no maximum width.
+- **Opener:** the layout of 7.3 and 7.5: `subtitle` in the kicker role, the title in the page title role, and a rule. No `chevron-bar`. Only the title moves. The page stands on the shared grid.
 - **Filters:** two rows of filter pills (fields; statuses), in the page's flow. Filters live in `?linh-vuc=&trang-thai=`.
 - **Group 1, four events of 2027:** four equal cards in a row, two from `640px`, one on phones. The drawing on top (first field's composition, or `mandala-vivid`), then labels, title, subtitle, date and venue, round arrow. Every drawing box is `722 / 948`, the compositions' own proportions, so the texts of all four start on one line.
 - **Group 2, archive 2024–2026:** ruled rows: number, field glyph, title, field name, status, round arrow. The whole row is a link and wipes to cobalt.
@@ -914,12 +968,12 @@ Built in the page's original layout, with the brand artwork, colors and type (ow
 
 ### 7.5 Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)
 
-Built in the page's original layout and motion, with the brand colors, type weights and icons (owner's choice, 2026-12-30, issue #166). Sizes and spacing are the page's own, not the type roles of Section 2.C.
+Built in the page's original layout and motion, with the brand colors, type weights and icons (owner's choice, 2026-12-30, issue #166). Sizes follow the type roles of Section 2.C, and the page stands on the shared grid.
 
-- **Opener:** `subtitle`, the title across the page, and the `lead` in a pill on `--amber-100`. A rule closes it.
-- **Three flows** — ivory. One row per flow: number, title, audience, and a pill that opens the form. The row wipes to its own `-100` surface (cobalt, amber, vermilion) and keeps a light tint of it while open. The form opens inside the row, one at a time. `?luong=1`, `2` or `3` opens one directly.
+- **Opener:** `subtitle`, the title across the page, and the `lead` in a pill on `--cobalt-100`. A rule closes it.
+- **Three flows** — ivory. One row per flow: number, title, audience, and a pill that opens the form. The row wipes to `--cobalt-100` and keeps a light tint of it while open. The three flows are not fields, so they have no colors of their own. The form opens inside the row, one at a time. `?luong=1`, `2` or `3` opens one directly.
 - **Form:** the steps as pills, "Bước 1/3", fields in two columns, `Quay lại` and `Tiếp theo`. Native validation with the browser's own message.
-- **Four steps** — a cobalt panel inside the page's margins, with ivory between it and the footer. Four across: an icon (`ticket`, `talk`, `centre`, `gallery`) in a ring, the number in `--amber-300`, the text. The ring and lines draw in `0.9s`, one step `0.35s` after the other.
+- **Four steps** — a cobalt panel inside the page's margins, with ivory between it and the footer. Four across: an icon (`ticket`, `talk`, `centre`, `gallery`) in a ring, the number and the text in ivory. The ring and lines draw in `0.9s`, one step `0.35s` after the other.
 - **Phone:** the pill goes under the audience; fields and steps in one column.
 
 The layout below is an alternative that is not built. Its rule that nothing is sent, with the contact address in place of the confirmation, is decided and still to do.
