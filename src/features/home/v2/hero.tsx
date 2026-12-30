@@ -34,7 +34,8 @@ function Seal({ text }: { text: string }) {
 /**
  * Home section 1: the hero (DESIGN.md 7.1, section 1). The title is set as large as the
  * page allows and lies over a printed drawing; the lead stands low at the right and the
- * two buttons low at the left. The headline unfolds by line, so its markup is static.
+ * two buttons low at the left. Both enter with the title, so the first full view has an
+ * action. The headline unfolds by line, so its markup is static.
  */
 export function Hero({ lang }: { lang: Locale }) {
   const { hero } = getPage("home");
@@ -70,12 +71,12 @@ export function Hero({ lang }: { lang: Locale }) {
             <Seal text={hero.designation} />
           </SectionMotion>
         </Drift>
-        <SectionMotion as="div" className={s.lead}>
+        <SectionMotion as="div" className={s.lead} withSection>
           <p className="type-body" data-text>
             {hero.lead}
           </p>
         </SectionMotion>
-        <SectionMotion as="div" className={s.actions}>
+        <SectionMotion as="div" className={s.actions} withSection>
           <Link href={`/${lang}#mang-luoi`} className={s.primary} data-text>
             {hero.ctas.network}
             <svg

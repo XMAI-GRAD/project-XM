@@ -15,6 +15,8 @@ const GRAPHIC = 0.2;
 
 type Props = ComponentPropsWithoutRef<"section"> & {
   as?: "section" | "footer" | "div";
+  /** Enter with the whole `<section>` around it, not when its own top arrives. */
+  withSection?: boolean;
 };
 
 function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
@@ -143,17 +145,22 @@ function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
  *
  * Without script, and under reduced motion, everything is simply there.
  */
-export function SectionMotion({ as = "section", ...props }: Props) {
+export function SectionMotion({
+  as = "section",
+  withSection = false,
+  ...props
+}: Props) {
   const root = useRef<HTMLElement>(null);
   const Tag = as as "section";
 
   useGSAP(() => {
     const section = root.current!;
     gsap.matchMedia().add(MOTION, () => {
-      const enter = homeEnter(section, 0.78);
+      const trigger = withSection ? section.closest("section")! : section;
+      const enter = homeEnter(trigger, 0.78);
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: section,
+          trigger,
           // A short last section may never reach 78%; start at the page's end instead.
           start: () => Math.min(enter(), ScrollTrigger.maxScroll(window) - 1),
           // No `once` here: it removes the trigger as soon as it is passed. When a page

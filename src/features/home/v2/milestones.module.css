@@ -1,5 +1,4 @@
-/* Home section 3: the milestones, a line across the screen and a ruled table (DESIGN.md
-   7.1). Colours are tokens only. */
+/* Home section 3: the milestones on one line (DESIGN.md 7.1). Colours are tokens only. */
 
 .milestones {
   position: relative;
@@ -14,108 +13,101 @@
   margin: 0;
 }
 
-/* ---------- The line ---------- */
+/* ---------- The line: down beside the years ---------- */
 
 .line {
-  --size: clamp(220px, 27vw, 480px);
-  --big: clamp(3.5rem, 9vw, 10.75rem);
   position: relative;
-  height: var(--size);
-  margin-block: clamp(32px, 4vw, 64px);
+  /* The page grid's own margins (`.columns`), which stops growing at 1920px. */
+  margin: clamp(32px, 4vw, 64px)
+    max(var(--grid-margin), calc((100% - 1920px) / 2 + var(--grid-margin))) 0;
 }
-.line::before {
-  content: "";
-  position: absolute;
-  inset: 50% 0 auto;
-  height: 1px;
-  background: var(--cobalt-300);
-}
-/* From the first year to the last. The large year is centered on them, so half of it has
-   to fit beside each end. */
-.track {
-  position: absolute;
-  inset: 50% max(14vw, 84px) auto;
-}
-/* As wide as the track: moving it by its own width takes it from one end to the other. */
 .marker {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 0;
+  display: none;
 }
-.mandala,
-.big {
-  position: absolute;
-  left: 0;
-  top: 0;
+.list {
+  display: grid;
+  gap: 32px;
+  margin: 0 0 0 5px;
+  padding: 0;
+  border-left: 1px solid var(--cobalt-300);
+  list-style: none;
 }
-.mandala {
-  width: var(--size);
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-}
-.mandala svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.big {
-  translate: -50% -50%;
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: var(--big);
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--cobalt-500);
+.item {
+  position: relative;
+  padding-left: 24px;
 }
 .tick {
   position: absolute;
-  left: var(--at);
-  top: 0;
-  font-size: 24px;
-  line-height: 0;
-  color: var(--cobalt-300);
+  left: -0.5px;
+  top: 1rem;
+  width: 10px;
+  height: 10px;
+  color: var(--cobalt-500);
   translate: -50% -50%;
 }
-.tick[data-active] {
-  color: var(--vermilion-500);
-}
-/* Below the large year, so the two never touch. */
-.tickYear {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--big) * 0.5 + 8px);
-  translate: -50% 0;
-}
-
-/* ---------- The table ---------- */
-
-.list {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  column-gap: var(--grid-gutter);
-  align-items: baseline;
-  padding-block: clamp(16px, 1.6vw, 28px);
-}
-.rule {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--cobalt-line);
+.year {
+  display: block;
 }
 .text {
   max-width: 38ch;
-  margin: 0;
+  margin: 12px 0 0;
 }
 
+/* ---------- Across the screen, the years side by side ---------- */
+
 @media (min-width: 1024px) {
+  .line {
+    --size: clamp(220px, 22vw, 400px);
+    /* From one year to the next. */
+    --step: calc((100% + var(--grid-gutter)) / var(--count));
+    margin-top: 0;
+    /* Half of the mandala stands above the line. */
+    padding-top: calc(var(--size) / 2 + 16px);
+  }
+  .line::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--size) / 2 + 16px);
+    inset-inline: -50vw;
+    height: 1px;
+    background: var(--cobalt-300);
+  }
+  /* As wide as the way from the first year to the last: moving it by its own width takes
+     it from one end to the other. */
+  .marker {
+    display: block;
+    position: absolute;
+    left: 5px;
+    top: calc(var(--size) / 2 + 16px);
+    width: calc(var(--step) * (var(--count) - 1));
+    height: 0;
+  }
+  .mandala {
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  }
+  .mandala svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
   .list {
-    grid-column: 4 / -1;
+    position: relative;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin: 0;
+    border: 0;
+  }
+  .item {
+    padding: 32px 0 0;
+  }
+  .tick {
+    left: 5px;
+    top: 0;
+  }
+  .item[data-active] .tick {
+    color: var(--vermilion-500);
   }
 }
 

@@ -156,6 +156,13 @@
 
 /* ---------- Breakpoints ---------- */
 
+/* Phones: inside the drawing's edge, or the screen cuts it. */
+@media (max-width: 767.98px) {
+  .seal {
+    right: 0;
+  }
+}
+
 @media (min-width: 1024px) {
   .grid {
     grid-template-rows: auto auto 1fr;

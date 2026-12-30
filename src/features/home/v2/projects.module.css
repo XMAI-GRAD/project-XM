@@ -17,8 +17,7 @@
 
 .head,
 .list,
-.events,
-.archive {
+.events {
   grid-column: 1 / -1;
   min-width: 0;
 }
@@ -72,12 +71,8 @@
   position: relative;
   padding: 16px;
 }
-.number,
 .name {
   margin: 0;
-}
-.name {
-  margin-top: 8px;
 }
 
 .meta {
@@ -117,10 +112,9 @@
   color: var(--cobalt-700);
 }
 
-/* ---------- The events and the archive: ruled rows ---------- */
+/* ---------- The events: ruled rows ---------- */
 
-.groupTitle,
-.field {
+.groupTitle {
   margin: 0;
 }
 .rows {
@@ -156,21 +150,21 @@
   border-color: transparent;
   color: var(--cobalt-700);
 }
-.steps {
-  display: grid;
-  gap: 40px var(--grid-gutter);
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
+.seeAll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.seeAll:hover,
+.seeAll:focus-visible {
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- Breakpoints ---------- */
-
-@media (min-width: 768px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 /* The cards and the events share the page's own grid: a tall one at the left, a wide one
    lower at the right, a small one under them beside the events. */
@@ -194,17 +188,5 @@
   .events {
     grid-column: 7 / -1;
     align-self: end;
-  }
-  .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .steps > li:nth-child(4n + 2) {
-    margin-top: 48px;
-  }
-  .steps > li:nth-child(4n + 3) {
-    margin-top: 96px;
-  }
-  .steps > li:nth-child(4n + 4) {
-    margin-top: 144px;
   }
 }

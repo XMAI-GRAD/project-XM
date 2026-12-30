@@ -20,26 +20,13 @@
   min-width: 0;
 }
 
-/* ---------- The figure over its mandala ---------- */
+.title {
+  margin: 0;
+}
 
-.figure {
-  position: relative;
-}
-/* Its middle is the middle of the number. It reaches behind the photo. */
-.mandala {
-  position: absolute;
-  left: -12%;
-  top: clamp(48px, 4.5vw, 86px);
-  width: min(124%, 520px);
-  margin-top: max(-62%, -260px);
-}
-.mandala svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+/* ---------- The figure ---------- */
+
 .count {
-  position: relative;
   margin: 0;
 }
 .value,
@@ -61,8 +48,6 @@
 /* ---------- The photo ---------- */
 
 .photo {
-  position: relative;
-  z-index: 1;
   align-self: start;
   background: var(--cobalt-100);
 }
@@ -82,13 +67,9 @@
   padding: 0;
   list-style: none;
 }
-.code,
 .name,
 .body {
   margin: 0;
-}
-.name {
-  margin-top: 12px;
 }
 .body {
   max-width: 38ch;
@@ -97,18 +78,6 @@
 
 /* ---------- Breakpoints ---------- */
 
-/* Phones: the mandala stands behind the number only. */
-@media (max-width: 767px) {
-  .figure {
-    padding-block: 72px 40px;
-  }
-  .mandala {
-    top: 120px;
-    left: -48px;
-    width: 280px;
-    margin-top: -140px;
-  }
-}
 @media (min-width: 768px) {
   .figure {
     grid-column: 1 / 4;

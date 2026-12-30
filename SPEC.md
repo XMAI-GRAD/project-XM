@@ -63,20 +63,22 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
    - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
    - the title is set as large as the page allows and lies over a printed drawing.
-2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo and the figure **128 Không gian Thành viên**. Nothing advances by itself.
-3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). A line across the screen marks every year, and the scroll moves a mandala and a large year along it. All entries stand below in one ordered list.
+2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo and the figure **128 Không gian Thành viên**. Nothing advances by itself. No English labels.
+3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it.
 4. **Manifesto:** "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as a very large quote on a cobalt band.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. On a desktop the section is pinned and the scroll steps through the five fields; pointing or focus still wins until the next step. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
    - the "Công bố Bản đồ 128 Không gian Sáng tạo" card shows an **interactive map** in place of its picture: 81 points copied from the public map of Cửa Ô Sáng Tạo, credited with a link below the map. It zooms (buttons, Ctrl/⌘ + wheel, two fingers) and pans; a plain wheel still scrolls the page. Hovering or tapping a dot shows its name. Closer in, names show by themselves, and a dot whose name is written has no hover. The picture stays until the map is ready, and if it fails to load. The text below the map links to the detail page; the map doesn't;
    - the four key events planned for 2027, marked "Dự kiến";
-   - the archive of projects, one column per field. A field with no archived project has no column.
-7. **Profile:** the Giới thiệu page's heading and introduction, then four numbered blocks from `data/about.yaml` and `data/home.yaml`: the founding decision and its date; the operators; the **six participant groups** with **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**; the governance bodies and the publications ("Sắp có" until the file exists). It ends with a link to the Giới thiệu page.
-8. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo" beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list. The hero CTA and the header search results for spaces land on this anchor.
-9. **Services:** the three service groups at Hanoi Museum with their full texts, under a photo as wide as the screen. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
-10. **Talks:** the talks "Giúp nhau làm nghề" and "Di sản tự sinh" as two printed tickets. A talk without a recording is not a link and shows "Sắp có".
-11. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he`, who each one is for, and the four steps of the process.
+   - a link to `/vi/du-an-su-kien`, which has the archive of projects.
+7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**, beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list of spaces. The hero CTA and the header search results for spaces land on this anchor.
+8. **Services:** the three service groups at Hanoi Museum, one line each (`summary` in `data/services.yaml`; the full texts are on `/vi/linh-vuc-dich-vu`), under a photo as wide as the screen. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
+9. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he` and who each one is for. The four steps of the process are on that page.
+
+**Talks** ("Giúp nhau làm nghề", "Di sản tự sinh") are hidden on Home until one has a `recording` in `data/media.yaml`. Then the talks that have one stand between the services and the call to collaborate, as printed tickets that link to it.
+
+Home has no copy of the Giới thiệu page (introduction, founding decision, operators, governance, publications): owner decision, 2026-12-30, issue #176.
 
 There is no media reel: no video for the website exists yet. When the designer supplies one, the section returns between the hero and the core functions.
 
@@ -95,7 +97,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Part A, the five fields** (each an anchor, e.g. `#thiet-ke-ung-dung`): the long name, its roof, the body text and examples. Clicking the index scrolls to a field; scrolling updates the index.
 - **Part B, the three service groups at Hanoi Museum:** spatial infrastructure; coordination, co-organisation and advisory; communications. The CTA **[Đăng ký Sử dụng Dịch vụ →]** goes to `/vi/hop-tac-lien-he?luong=2`.
 
-**Mạng lưới Không gian** has no page or nav tab of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 8 (`#mang-luoi`). There is no list of the member spaces. The map in Home's featured projects (section 6) shows another site's points, not this network's roster, and is not linked to search. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
+**Mạng lưới Không gian** has no page or nav tab of its own (owner decision, 2026-12-12). The network is shown on Home as the printed scene in section 7 (`#mang-luoi`). There is no list of the member spaces. The map in Home's featured projects (section 6) shows another site's points, not this network's roster, and is not linked to search. A space found by the header search links to that section (`/vi#mang-luoi`, with no space selected); a result for a space marked `sample` (a placeholder until the real roster arrives) still carries the "Dữ liệu mẫu" label.
 
 **Dự án & Sự kiện (`/vi/du-an-su-kien`)**
 
@@ -232,8 +234,9 @@ interface Service {
   code: string;
   name: string;
   subtitle?: string;
+  summary: string;
   body: string;
-} // subtitle: the brief's own label, e.g. "Spatial Infrastructure"
+} // subtitle: the brief's own label, e.g. "Spatial Infrastructure"; summary: one line for Home
 
 interface Space {
   slug: string;
@@ -272,7 +275,7 @@ Home copy that is tied to a drawing:
 
 ```ts
 hero.title: string[]; // exactly three lines, placed by hand
-functions.title, projects.title, network.title: string[]; // parts that stand apart on one line
+functions.title, projects.title, network.title: string[]; // read as one line
 functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
 network.groups: string[]; // exactly six

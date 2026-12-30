@@ -18,8 +18,6 @@ interface Props {
    * other side, so a larger number looks nearer. A negative one runs the other way.
    */
   by?: number;
-  /** The same sideways, as a share of the screen's width. */
-  across?: number;
   /** Turns by this many degrees on the way in, and again on the way out. */
   turn?: number;
   /** The same, for layers of the drawing inside: `data-layer` to share. */
@@ -37,13 +35,12 @@ interface Props {
  * Depth (DESIGN.md 5.E): moves its content with the scroll, at another rate than the page.
  * Everything is in its printed place while the section is centered.
  *
- * It writes `x`, `y`, `rotation` and `scale` on its own element and `y` on the named layers, so none of
+ * It writes `y`, `rotation` and `scale` on its own element and `y` on the named layers, so none of
  * them may have another tween on the same property.
  */
 export function Drift({
   as = "div",
   by = 0,
-  across = 0,
   turn = 0,
   layers,
   scale,
@@ -93,10 +90,6 @@ export function Drift({
       if (by) {
         const far = () => by * window.innerHeight;
         pass(el, { y: far }, { y: 0 }, { y: () => -far() });
-      }
-      if (across) {
-        const far = () => across * window.innerWidth;
-        pass(el, { x: far }, { x: 0 }, { x: () => -far() });
       }
       if (turn)
         pass(el, { rotation: -turn }, { rotation: 0 }, { rotation: turn });

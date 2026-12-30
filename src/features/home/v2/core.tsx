@@ -1,17 +1,11 @@
-import { MandalaPastelArt } from "@/components/brand/art/mandala-pastel";
 import { Odometer } from "@/components/brand/odometer";
 import { getPage } from "@/content";
-import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
-import { SpreadHeading } from "./editorial";
 import s from "./core.module.css";
-
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Home section 2 (DESIGN.md 7.1): the three core functions beside a tall photo. The first
- * figure stands very large over a pastel mandala that goes behind the photo; the two
- * others are in the profile.
+ * figure stands very large at the left; the two others are in the network section.
  */
 export function Core() {
   const { functions, network } = getPage("home");
@@ -24,13 +18,16 @@ export function Core() {
     >
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <SpreadHeading id="home-core-title" parts={functions.title} />
+          <h2
+            id="home-core-title"
+            className={`type-headline ${s.title}`}
+            data-unfold
+          >
+            {functions.title.join(" ")}
+          </h2>
         </SectionMotion>
 
         <SectionMotion as="div" className={s.figure}>
-          <Drift turn={70} className={s.mandala}>
-            <MandalaPastelArt />
-          </Drift>
           <p className={s.count}>
             <span className={s.value} data-roll>
               <Odometer value={first.value} />
@@ -56,14 +53,9 @@ export function Core() {
         </SectionMotion>
 
         <ol className={s.functions}>
-          {functions.items.map((item, i) => (
+          {functions.items.map((item) => (
             <li key={item.name}>
               <SectionMotion as="div">
-                <p className={`type-kicker ${s.code}`} data-text>
-                  {pad(i + 1)} / {pad(functions.items.length)}
-                  {" · "}
-                  <span lang="en">{item.subtitle}</span>
-                </p>
                 <h3 className={`type-headline ${s.name}`} data-unfold>
                   {item.name}
                 </h3>

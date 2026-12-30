@@ -3,23 +3,30 @@
 import { useRef, useState, type CSSProperties } from "react";
 import { MandalaPastelArt } from "@/components/brand/art/mandala-pastel";
 import { gsap, homeEnter, MOTION, useGSAP } from "../motion/gsap";
-import { Diamond } from "./editorial";
+import { SectionMotion } from "../motion/section-motion";
 import s from "./milestones.module.css";
 
+interface Props {
+  items: { year: string; body: string }[];
+  /** The list's name for readers. */
+  label: string;
+}
+
 /**
- * The year line. The mandala moves along it 1:1 with the scroll and turns as it goes; the
- * large year is the one it is nearest to. It repeats the years of the table below, so it
- * is hidden from readers. Without script, and under reduced motion, it rests on the first.
+ * The year line. From 1024px the years stand side by side under a line, and the mandala
+ * moves along it 1:1 with the scroll, turning as it goes; the year it is nearest to has
+ * the red diamond. Without script, and under reduced motion, it rests on the first.
+ * Below that the line runs down beside the years, with no mandala.
  */
-export function MilestonesLine({ years }: { years: string[] }) {
+export function MilestonesLine({ items, label }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const last = years.length - 1;
+  const last = items.length - 1;
 
   useGSAP(
     () => {
       const line = root.current!;
-      gsap.matchMedia().add(MOTION, () => {
+      gsap.matchMedia().add(`${MOTION} and (min-width: 1024px)`, () => {
         const start = homeEnter(line, 0.6);
         gsap
           .timeline({
@@ -34,7 +41,7 @@ export function MilestonesLine({ years }: { years: string[] }) {
               onUpdate: (self) => setActive(Math.round(self.progress * last)),
             },
           })
-          // As wide as the track, so 100% is from the first year to the last.
+          // As wide as the way from the first year to the last, so 100% is all of it.
           .fromTo("[data-marker]", { xPercent: 0 }, { xPercent: 100 }, 0)
           .fromTo("[data-turn]", { rotation: 0 }, { rotation: 180 }, 0);
         return () => setActive(0);
@@ -44,30 +51,46 @@ export function MilestonesLine({ years }: { years: string[] }) {
   );
 
   return (
-    <div ref={root} className={s.line} aria-hidden="true">
-      <div className={s.track}>
-        <div className={s.marker} data-marker>
-          <div className={s.mandala} data-turn>
-            <MandalaPastelArt />
-          </div>
-        </div>
-        {years.map((year, i) => (
-          <span
-            key={year}
-            className={s.tick}
-            data-active={i === active || undefined}
-            style={
-              { "--at": `${(i / Math.max(1, last)) * 100}%` } as CSSProperties
-            }
-          >
-            <Diamond />
-            <span className={`type-kicker ${s.tickYear}`}>{year}</span>
-          </span>
-        ))}
-        <div className={s.marker} data-marker>
-          <span className={s.big}>{years[active]}</span>
+    <div
+      ref={root}
+      className={s.line}
+      style={{ "--count": items.length } as CSSProperties}
+    >
+      <div className={s.marker} data-marker aria-hidden="true">
+        <div className={s.mandala} data-turn>
+          <MandalaPastelArt />
         </div>
       </div>
+      <ol className={s.list} aria-label={label}>
+        {items.map((item, i) => (
+          <li
+            key={item.year}
+            className={s.item}
+            data-active={i === active || undefined}
+          >
+            <svg
+              viewBox="0 0 10 10"
+              className={s.tick}
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M5 0 L10 5 L5 10 L0 5 Z" fill="currentColor" />
+            </svg>
+            <SectionMotion as="div">
+              <time
+                dateTime={item.year}
+                className={`type-number ${s.year}`}
+                data-text
+              >
+                {item.year}
+              </time>
+              <p className={`type-body ${s.text}`} data-text>
+                {item.body}
+              </p>
+            </SectionMotion>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

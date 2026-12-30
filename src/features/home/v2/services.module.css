@@ -1,4 +1,4 @@
-/* Home section 9: the services, a band across the screen and three columns (DESIGN.md
+/* Home section 8: the services, a photo across the screen and three columns (DESIGN.md
    7.1). Colours are tokens only. */
 
 .services {
@@ -8,10 +8,6 @@
   padding-block: var(--section-y);
   background: var(--ivory);
   color: var(--cobalt-700);
-}
-.ticker {
-  border-block: 1px solid var(--cobalt-line);
-  font-size: clamp(1.25rem, 2vw, 2rem);
 }
 .photo {
   background: var(--cobalt-100);
@@ -39,20 +35,20 @@
   padding: 0;
   list-style: none;
 }
+.title {
+  margin: 0;
+}
 .rule {
   display: block;
   height: 1px;
   background: var(--cobalt-line);
 }
-.code {
-  margin: 12px 0 0;
-}
 .name {
-  margin: 12px 0 0;
+  margin: 16px 0 0;
 }
 .body {
   max-width: 48ch;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
 }
 .cta {
   display: inline-flex;
@@ -77,12 +73,6 @@
 @media (min-width: 1024px) {
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .list > li:nth-child(2) {
-    margin-top: 64px;
-  }
-  .list > li:nth-child(3) {
-    margin-top: 128px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

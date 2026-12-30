@@ -1,4 +1,4 @@
-/* Home section 8: the network. A drawing of our network beside its headline; on entrance a
+/* Home section 7: the network. A drawing of our network beside its groups and figures; on entrance a
    mandala of diamonds flies into the drawing. Colours are tokens only. */
 
 .network {
@@ -14,7 +14,7 @@
   row-gap: clamp(16px, 2.4vw, 48px);
   align-items: start;
 }
-.head,
+.text,
 .stage {
   grid-column: 1 / -1;
   min-width: 0;
@@ -22,6 +22,36 @@
 .head h2 {
   margin: 0;
   text-wrap: balance;
+}
+
+/* ---------- The groups and the figures ---------- */
+
+.groupsTitle {
+  margin: clamp(24px, 3vw, 48px) 0 0;
+}
+.groups {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--cobalt-line);
+}
+.groups li {
+  padding-block: 10px;
+  border-top: 1px solid var(--cobalt-line);
+}
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  margin: clamp(24px, 3vw, 48px) 0 0;
+}
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+.figure {
+  margin: 0;
 }
 
 /* ---------- Stage: the drawing and its pause button ---------- */
@@ -51,7 +81,7 @@
   }
 }
 @media (min-width: 1024px) {
-  .head {
+  .text {
     grid-column: 1 / 5;
   }
   .stage {

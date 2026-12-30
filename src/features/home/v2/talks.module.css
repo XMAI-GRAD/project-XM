@@ -74,8 +74,7 @@
   background: var(--ivory);
 }
 .kind,
-.name,
-.soon {
+.name {
   margin: 0 10% 0 0;
   color: var(--cobalt-700);
 }

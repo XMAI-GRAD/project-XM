@@ -6,8 +6,8 @@ import { MilestonesLine } from "./milestones-motion";
 import s from "./milestones.module.css";
 
 /**
- * Home section 3 (DESIGN.md 7.1): the milestones. A line across the whole screen with a
- * mark for every year, then all the entries as ruled rows with their years set large.
+ * Home section 3 (DESIGN.md 7.1): the milestones, one line across the whole screen with
+ * every year and its text on it.
  */
 export function Milestones({ lang }: { lang: Locale }) {
   const { timeline } = getPage("about");
@@ -27,28 +27,7 @@ export function Milestones({ lang }: { lang: Locale }) {
           {timeline.title}
         </h2>
       </SectionMotion>
-      <MilestonesLine years={timeline.items.map((item) => item.year)} />
-      <div className="columns">
-        <ol className={s.list} aria-label={home.milestonesList}>
-          {timeline.items.map((item) => (
-            <li key={item.year}>
-              <SectionMotion as="div" className={s.row}>
-                <span className={s.rule} data-rule aria-hidden="true" />
-                <time
-                  dateTime={item.year}
-                  className={`type-number ${s.year}`}
-                  data-text
-                >
-                  {item.year}
-                </time>
-                <p className={`type-body ${s.text}`} data-text>
-                  {item.body}
-                </p>
-              </SectionMotion>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <MilestonesLine items={timeline.items} label={home.milestonesList} />
     </section>
   );
 }

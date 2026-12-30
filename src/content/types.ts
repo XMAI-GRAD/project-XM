@@ -34,6 +34,7 @@ export interface Service {
   code: string;
   name: string;
   subtitle?: string; // the brief's own label, e.g. "Spatial Infrastructure"
+  summary: string; // one line, for Home
   body: string;
 }
 
@@ -147,13 +148,13 @@ export interface Content {
       ctas: { network: string; collaborate: string };
     };
     functions: {
-      title: string[]; // spread across the page
-      items: { name: string; subtitle: string; body: string }[];
+      title: string[]; // read as one line
+      items: { name: string; subtitle: string; body: string }[]; // subtitle: not shown
     };
     fields: { title: string };
     projects: { title: string[]; featuredLabel: string };
     network: {
-      title: string[];
+      title: string[]; // read as one line
       manifesto: { headline: string; body: string };
       groups: string[];
       figures: { value: string; label: string }[];
@@ -166,7 +167,6 @@ export interface Content {
     heading: string;
     intro: string[];
     founding: string;
-    founded: { decision: string; date: string };
     timeline: { title: string; items: { year: string; body: string }[] };
     roofs: {
       title: string;
