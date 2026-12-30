@@ -528,11 +528,14 @@ When a photo arrives, it replaces the graphic in the same box, so the layout doe
 | Two-roof frames (12)                  | `art/frame-<color>-<part>.tsx`                 | `blue`, `red`, `green`, `amber`, `cyan`, `wide`; each `roof` and `base`                                                                                                                                                                                                                                 |
 | Supporting shapes (20)                | `art/<name>.tsx`                               | `mandala-vivid`, `mandala-cobalt`, `mandala-pastel`, `matrix-gable`, `matrix-rect`, `matrix-diagonal-a`, `matrix-diagonal-b`, `divider-5-diamonds`, `arrow-diamonds`, `chevron-bar`, `number-cap-{red,blue,green}`, `year-badge-{red,blue,green,amber}`, `half-logo`, `gable-card`, `museum-floor-plan` |
 | Icons (16)                            | `art/icon-<name>.tsx`                          | Names in Section 3.E                                                                                                                                                                                                                                                                                    |
+| Partner logos (7)                     | `art/partner-<name>.tsx`                       | `ha-noi`, `bao-tang-ha-noi`, `bureau-of-accreditation`, `ktsvn`, `british-council`, `un-habitat`, `unesco`                                                                                                                                                                                              |
 | Field halftones (5)                   | `public/fields/<slug>.webp`                    | Already inside the field compositions                                                                                                                                                                                                                                                                   |
 | Other halftones (8)                   | `public/media/halftone/<name>.webp`            | Table below                                                                                                                                                                                                                                                                                             |
 | Project photos (4)                    | `public/projects/<slug>/`                      | `festival-pavilion`, `map-128`, `exhibition-wall`, `light-installation`; size and `alt` in `data/projects.yaml` and `data/map.yaml`                                                                                                                                                                     |
 
-**File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`, `icons/…`) are the names in the designer's set. The component has the same name in PascalCase plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`. Fields and icons get a prefix: `fields/<slug>.svg` is in `art/field-<slug>.tsx`, and `icons/map-pin.svg` is `IconMapPinArt` in `art/icon-map-pin.tsx`.
+**File names in this document** (`scenes/…`, `fields/…`, `vector/…`, `logo/…`, `icons/…`) are the names in the designer's set. The component has the same name in PascalCase plus `Art`: `scenes/network-wide.svg` is `NetworkWideArt` in `art/network-wide.tsx`. Fields, icons and partner logos get a prefix: `fields/<slug>.svg` is in `art/field-<slug>.tsx`, `icons/map-pin.svg` is `IconMapPinArt` in `art/icon-map-pin.tsx`, and `partners/unesco.svg` is `PartnerUnescoArt` in `art/partner-unesco.tsx`.
+
+**Partner logos** come from the brand profile, p. 35, in one flat `--cobalt-300` as printed; UNESCO also stands beside the main logo on p. 2 `[print]`. They belong to other organisations: never redraw, stretch or crop them, or use one as decoration. The owner allowed them on the site on 2026-12-31, because the profile prints them. Every drawing is `aria-hidden`, so write the organisation's name next to its logo or in an `aria-label` on the element around it.
 
 **Placing a drawing.** It is an inline SVG that is already `aria-hidden`. Give it a width in CSS; the height follows from its `viewBox`. Text goes over it in HTML.
 
@@ -585,7 +588,7 @@ Never edit a file in `art/` by hand. The script swaps hex values for tokens, kee
 
 - **The photos on brand profile pp. 28–29** (framed openings) are stand-ins, not confirmed pictures of real events. Don't use them for a project or event. Those on pp. 31 and 32 stand for the two projects above by the team's decision of 2026-12-30.
 - **The photo of two children** (brand profile p. 25) needs a parent's consent.
-- **Staff portraits, partner logos and product mockups**, and anything from the TVC.
+- **Staff portraits and product mockups**, and anything from the TVC.
 
 **Other files**
 
@@ -928,7 +931,7 @@ Their drawings, icons and halftones are already in the repo (Section 3.F).
 - **2. Founding.** `about.founding` in cols 7–11, `hanoi-museum` photo recolored `--cobalt-100` in cols 1–6. This is a legal statement, so it keeps its full text. Decision number and date in `Inter` 600.
 - **3. Timeline.** Same six entries as Home, drawn differently: ruled rows, year in cols 1–3 as a big number, text in cols 5–12. Primitive 5 on the years, 1 on the rules. An ordered list.
 - **4. Structure and downloads.** `about.governance`, `about.downloads`. Two rows for Ban Điều phối and Hội đồng Tư vấn chuyên môn. Then two publication cards (L7) with a short summary and `half-logo` at the right edge. `Xem Brand Profile` opens the PDF in a new tab. Brand Guideline shows `Sắp có` until its file is available.
-- **5. Operators.** `about.operators`. Four cells with names in the subheading role. No partner logos: none were supplied.
+- **5. Operators.** `about.operators`. Four cells with names in the subheading role. Partner logos are in the repo (Section 3.F); this section does not use them yet.
 
 ### 7.3 Lĩnh vực & Dịch vụ (`/vi/linh-vuc-dich-vu`)
 

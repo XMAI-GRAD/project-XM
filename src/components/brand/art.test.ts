@@ -13,7 +13,7 @@ const layers = (name: string) =>
   [...read(name).matchAll(/data-layer="([^"]+)"/g)].map((m) => m[1]);
 
 test("every drawing of the designer's set exists", () => {
-  assert.equal(files.length, 75);
+  assert.equal(files.length, 82);
 });
 
 test("drawings use token colors, no id except one gradient, and served photos", () => {
@@ -42,6 +42,13 @@ test("no shape or layer is lost", () => {
     collaborate: 94,
     groups: 10,
     functions: 3,
+    "partner-ha-noi": 4,
+    "partner-bao-tang-ha-noi": 37,
+    "partner-bureau-of-accreditation": 32,
+    "partner-ktsvn": 9,
+    "partner-british-council": 1,
+    "partner-un-habitat": 26,
+    "partner-unesco": 12,
   };
   for (const [name, n] of Object.entries(shapes))
     assert.equal(count(name, /<path/g), n, name);

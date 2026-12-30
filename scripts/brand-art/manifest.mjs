@@ -95,6 +95,17 @@ export const entries = [
   { src: "icons/talk.svg", name: "icon-talk" },
   { src: "icons/ticket.svg", name: "icon-ticket" },
   { src: "icons/wifi.svg", name: "icon-wifi" },
+  // Partner logos, from the brand profile, p. 35.
+  { src: "partners/ha-noi.svg", name: "partner-ha-noi" },
+  { src: "partners/bao-tang-ha-noi.svg", name: "partner-bao-tang-ha-noi" },
+  {
+    src: "partners/bureau-of-accreditation.svg",
+    name: "partner-bureau-of-accreditation",
+  },
+  { src: "partners/ktsvn.svg", name: "partner-ktsvn" },
+  { src: "partners/british-council.svg", name: "partner-british-council" },
+  { src: "partners/un-habitat.svg", name: "partner-un-habitat" },
+  { src: "partners/unesco.svg", name: "partner-unesco" },
   // Its fade is a gradient, so this drawing keeps one id.
   { src: "vector/chevron-bar.svg", name: "chevron-bar", gradient: true },
 ];
