@@ -173,6 +173,9 @@ export function validateContent(
       p.sections?.flatMap(({ title, body }) => [title, body]),
     );
     texts(`${where} partners`, p.partners);
+    texts(`${where} titleLines`, p.titleLines);
+    if (p.titleLines && p.titleLines.join(" ") !== p.title)
+      fail(`${where}: titleLines must join into the title`);
   }
   const featured = projects
     .filter((p) => p.featured !== undefined)

@@ -375,7 +375,7 @@ The brand profile is built on 12 columns and 9 rows, with a side margin of `3.4%
 
 Breakpoints are Tailwind's own (`640`, `768`, `1024`, `1280`, `1536`); do not add custom ones. "Desktop" below means `1024px` and up, "phone" means below `768px`. Between them, use the desktop order on 8 columns with graphic and text stacked.
 
-**Running head.** Every spread of the brand profile opens with a small line: section name on the left, topic beside it, page number on the right `[print]`. On the web, each section opens the same way: a `1px` `--cobalt-line` rule, then the kicker in column 1 and an index or link in the last column.
+**Running head.** Every spread of the brand profile opens with a small line: section name on the left, topic beside it, page number on the right `[print]`. On the web, each section opens with the kicker in column 1 and an index or link in the last column. On the inner pages a `1px` `--cobalt-line` rule stands above it; on Home no section has a line above its heading (owner's decision, 2026-12-31). Rules between rows stay.
 
 ---
 
@@ -866,11 +866,11 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **6. Projects and events**
 
 - **Content:** `getFeaturedProjects()`, `home.projects`; the events of `data/projects.yaml` with `projects.groups.events`.
-- **Desktop:** three equal cards in one row, in cols 1–4, 5–8 and 9–12 (owner's decision, 2026-12-30). Each is a `1px` `--cobalt-line` frame: the picture at `4:3` on top, then the title in the subheading role, and the field name and status label on the card's foot, level across the row. A photo fills its frame and may be cut; a drawing is shown whole. The field name and the hover fill use the field's own `-700`. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–4 and ruled rows in cols 5–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
+- **Desktop:** three equal cards in one row, in cols 1–4, 5–8 and 9–12 (owner's decision, 2026-12-30). Each is a `1px` `--cobalt-line` frame: the picture at `4:3` on top, then the title in the subheading role, and on the card's foot the field names with the status label under them, the same on every card and level across the row (owner, 2026-12-31). The title breaks by hand: `titleLines` in `data/projects.yaml`. A photo fills its frame and may be cut; a drawing is shown whole. The field name and the hover fill use the field's own `-700`. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–4 and ruled rows in cols 5–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
 - Pictures: the three of Section 3.D, in the order digital initiatives, festival, exhibition series.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
 - **Phone:** one column. From `768px` the three cards share the row.
-- **Motion:** 1 on the top rule, 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
+- **Motion:** 2 on the heading, pictures open by `clip-path` from the bottom. Hover: 8 on the text area and on every row.
 
 **7. Network (`#mang-luoi`)**
 

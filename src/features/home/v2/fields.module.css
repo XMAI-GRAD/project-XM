@@ -21,12 +21,8 @@
   min-width: 0;
 }
 
-/* ---------- Head ---------- */
+/* ---------- Head, and the rule between two rows ---------- */
 
-.head {
-  position: relative;
-  padding-top: 12px;
-}
 .rule {
   position: absolute;
   inset: 0 0 auto;

@@ -22,7 +22,6 @@ export function Collaborate({ lang }: { lang: Locale }) {
     <section className={s.collaborate} data-header="ivory">
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.text}>
-          <span className={s.rule} data-rule aria-hidden="true" />
           <p className={`type-kicker ${s.lead}`} data-text>
             {copy.lead}
           </p>

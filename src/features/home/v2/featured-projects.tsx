@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getFeaturedProjects, getField, getPage, getProjects } from "@/content";
@@ -74,7 +75,6 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
     >
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <span className={s.rule} data-rule aria-hidden="true" />
           <p className={`type-kicker ${s.kicker}`} data-text>
             {copy.featuredLabel}
           </p>
@@ -112,7 +112,14 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
                     <div className={s.text} data-text>
                       <span className={w.fill} />
                       <h3 id={titleId} className={`type-subheading ${s.name}`}>
-                        {project.title}
+                        {(project.titleLines ?? [project.title]).map(
+                          (line, k) => (
+                            <Fragment key={line}>
+                              {k > 0 && " "}
+                              <span className={s.line}>{line}</span>
+                            </Fragment>
+                          ),
+                        )}
                       </h3>
                       <p id={metaId} className={s.meta}>
                         {project.fields.length > 0 && (

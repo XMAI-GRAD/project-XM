@@ -263,6 +263,7 @@ interface Project {
   slug: string;
   kind: "event" | "project";
   title: string;
+  titleLines?: string[]; // the title with its line breaks, for Home's cards
   subtitle?: string;
   fields: string[]; // field slugs
   status: Status;
@@ -298,6 +299,7 @@ network.figures: … // exactly three
 - a slug is duplicated within its file, or a field `code` isn't unique;
 - a `fields` entry isn't a field slug;
 - `featured` positions aren't exactly 1, 2 and 3;
+- a project's `titleLines` don't join into its `title`;
 - a `date` or `endDate` isn't a real `YYYY-MM-DD` day, or `endDate` is before `date`;
 - a map point isn't in or around Hà Nội (this also catches a swapped latitude and longitude), or the map's source has no `https://` link;
 - any text is empty (an optional field is left out, not left blank);

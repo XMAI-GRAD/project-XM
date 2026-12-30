@@ -78,6 +78,13 @@ test("empty text fails", () => {
   );
 });
 
+test("title lines must join into the title", () => {
+  caught(
+    errorsAfter((c) => (c.projects.items[0].titleLines = ["Tên", "khác"])),
+    /titleLines must join into the title/,
+  );
+});
+
 test("Home copy must fit the drawings it sits on", () => {
   caught(
     errorsAfter((c) => c.home.hero.title.pop()),
