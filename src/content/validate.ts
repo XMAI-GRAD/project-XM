@@ -63,6 +63,13 @@ export function validateContent(
     file(where, p.src);
     if (!(p.width > 0 && p.height > 0))
       fail(`${where}: width and height must be positive`);
+    const { source } = p;
+    if (!source) return;
+    for (const url of [source.url, source.license?.url])
+      if (url !== undefined && !url.startsWith("https://"))
+        fail(`${where}: source links must be https URLs`);
+    if (source.url && !source.license)
+      fail(`${where}: a photo from the web needs its license`);
   };
   const unique = (where: string, values: string[], what: string) => {
     const seen = new Set<string>();

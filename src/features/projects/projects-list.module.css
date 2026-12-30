@@ -50,7 +50,7 @@
   flex: none;
   aspect-ratio: 722 / 948;
 }
-.poster svg {
+.poster :is(svg, img) {
   position: absolute;
   inset: 24px;
   width: calc(100% - 48px);

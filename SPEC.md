@@ -70,7 +70,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band that the page fades into from ivory.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
-   - the **three featured projects**, as equal framed cards in one row, each linking to its detail page: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế; Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo. The first and the last wait for their photos and text from the brand profile. A project without a photo shows its first field's composition;
+   - the **three featured projects**, as equal framed cards in one row, each linking to its detail page: Sáng kiến Công nghệ Số & Giao lưu Văn hóa Quốc tế; Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo. A project without a photo shows its first field's composition;
    - the four key events planned for 2027; the list's heading says "Dự kiến", so the rows don't;
    - a link to `/vi/du-an-su-kien`, which has the archive of projects.
 7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo** in one row, beside an **interactive map**. The header search results for spaces land on this anchor. The section has no CTA and no list of spaces.
@@ -107,13 +107,14 @@ There is no media reel: no video for the website exists yet. When the designer s
 - **Group 1, the four proposed key events of 2027:** Lễ hội Thiết kế Sáng tạo 2027 – Nhịp Đô Thị Mới · Nhạc hội Âm Vang Kinh Kỳ · Tết Sáng Tạo Hà Nội · Tuần lễ Sân Khấu Mở Hà Nội.
 - **Group 2, the project archive 2024–2026:** projects across the five fields.
 - **Group 3, the media & dialogue library:** the motion-identity video and the recordings of the talks, as three printed tickets. One without a file says so ("Video sắp có", "Bản ghi sắp có"). Press photos join when there are any.
+- Each event's card shows its own picture (`images[0]`): a photo turned into a diamond halftone in its field's color, cobalt without a field. Three of the four photos are on theme, not of the event, so the detail page calls them "Ảnh minh họa".
 - An event without a date or a venue shows "Thời gian sắp có" and "Địa điểm sắp có". A group with no match for the filters keeps its heading and says "Chưa có mục nào khớp bộ lọc này."
 
 **Project or event detail (`/vi/du-an-su-kien/[slug]`)**
 
 - A header with the title, subtitle, field mark, dates, venue and partners.
 - For events: the schedule and a **[Đăng ký tham gia]** button that opens the registration form. Decided 2026-12-29, not yet built: the button opens a panel with the contact address instead ("Đăng ký qua email:").
-- The body and an image gallery.
+- The body and an image gallery. A picture with a `source` shows its credit under it: title and author; for a photo from the web also its license and "(đã chỉnh sửa)", as the license asks. A photo from the web needs its license in the YAML; the build fails without it.
 
 **Hợp tác & Liên hệ (`/vi/hop-tac-lien-he`)**
 
@@ -213,6 +214,12 @@ interface Photo {
   width: number;
   height: number;
   alt: string;
+  source?: {
+    title: string;
+    author: string; // or the document it comes from
+    url?: string;
+    license?: { name: string; url: string }; // required with a url
+  };
 }
 
 interface Field {

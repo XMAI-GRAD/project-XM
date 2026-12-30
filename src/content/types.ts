@@ -7,6 +7,14 @@ export interface Photo {
   width: number;
   height: number;
   alt: string;
+  source?: PhotoSource; // who to credit; shown with the picture on the detail page
+}
+
+export interface PhotoSource {
+  title: string;
+  author: string; // or the document it comes from
+  url?: string; // where it was published
+  license?: { name: string; url: string };
 }
 
 /** The five roofs of "Triết lý 5 Nếp Mái Hà Nội", 1049 → 2010. */

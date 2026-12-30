@@ -155,3 +155,8 @@
       color 0.2s;
   }
 }
+
+/* An event with no field: the mandala in cobalt, not in the fields' colours. */
+.noField path {
+  fill: var(--cobalt-500);
+}
