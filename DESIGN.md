@@ -611,7 +611,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 
 - **Enter:** when the section's top reaches `78%` of the screen, once. Nothing replays when scrolling back. On Home use `homeEnter(target, 0.78)`, which allows for the opening.
 - **Scrub:** `scrub: true`, 1:1 with Lenis (`lerp: 0.1`).
-- One pinned stage on a page, besides the opening. Depth drift (Section 5.E) may run in every section.
+- No pinned stage on a page, besides the opening (owner's decision, 2026-12-30): a section never holds the scroll. Depth drift (Section 5.E) may run in every section.
 - Order inside a section: hairline → headline → graphic → text. The whole entrance ends within `1.2s`.
 
 ### B. Rules
@@ -642,7 +642,7 @@ Under `(prefers-reduced-motion: reduce)`:
 | 8             | Color change only                |
 | Network       | Does not start                   |
 | Lenis         | Off                              |
-| Depth, stage  | Off: the printed layout, no pin  |
+| Depth         | Off: the printed layout          |
 
 ### E. Depth
 
@@ -658,8 +658,6 @@ Every section is a gate: the roof and base are the near plane, photos and people
 | Network     | Roof and base part by `8%` each                                                                        |
 | Talks       | The two tickets, `4%` and `13%`                                                                        |
 | Collaborate | The two matrices, `5%`, away from the roof and base                                                    |
-
-**Pinned stage** (five fields, from `1024px` wide and `640px` tall). The section is `325svh` tall and its content sticks to the screen. Each field takes a fifth of the way. Around the middle of its step the poster stands as printed; toward the ends its photo stands off by up to `24` units and its accents by `55` and `90`, of the canvas's `948`. The roof and base belong to the shutter and do not drift. The height is set in CSS, so links to later sections land in the right place.
 
 ---
 
@@ -797,7 +795,6 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 - **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
 - **Phone:** each row has its glyph (`56px`) on the left, and every name is `--cobalt-500`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
-- **Pinned stage:** Section 5.E. The scroll shows the fields in order, `01` to `05`. A field shown by pointing or focus stays until the scroll reaches the next step.
 - **States:** every row is a link to `/vi/linh-vuc-dich-vu#<slug>`. The composition is `aria-hidden`; the row text says everything.
 
 **6. Projects and events**

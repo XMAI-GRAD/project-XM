@@ -15,24 +15,15 @@ export const HOVER =
   "(prefers-reduced-motion: no-preference) and (hover: hover)";
 /** Depth drift: only where a section's parts stand side by side. */
 export const DEPTH = `${MOTION} and (min-width: 80rem)`;
-/** A pinned stage. The same query as in fields.module.css, which gives it its height. */
-export const STAGE = `${MOTION} and (min-width: 1024px) and (min-height: 640px)`;
 
 /**
  * A Home element's document top at rest. The opening translates the board (by up to
  * 0.7 × the viewport at the top of the page) and the logo hold translates main; a
  * ScrollTrigger refresh can catch either mid-move, so a Home trigger computes its
  * start and end from this, never from a plain "top …" string. The same goes for a
- * `Drift` around the target, and for a pinned stage, which may already be stuck.
+ * `Drift` around the target.
  */
 export function restingTop(target: Element): number {
-  const pin = target.closest<HTMLElement>("[data-pin]");
-  if (pin && pin !== target && getComputedStyle(pin).position === "sticky")
-    return (
-      restingTop(pin.parentElement!) +
-      target.getBoundingClientRect().top -
-      pin.getBoundingClientRect().top
-    );
   let top = target.getBoundingClientRect().top + window.scrollY;
   for (
     let drift = target.closest("[data-drift]");
