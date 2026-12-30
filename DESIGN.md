@@ -834,12 +834,12 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 **2. Core functions**
 
-- **Content:** `home.functions`. The video is the TVC up to `18.0s`, before the blue text screen, in a loop, with its own sound (owner, 2026-12-31). The sound is subtle: `30%` of the original level, set in the file (owner, 2026-12-31).
-- **Desktop:** the heading from col 1. The video starts in a `2:3` frame in cols 3–6, cropped to its middle. The three functions stacked in cols 9–12, from the frame's top to its bottom: the name as a section headline, then the text. No numbers, no English labels. The video ends below them, `16:9` and as wide as the screen.
+- **Content:** `home.functions`. The video is the TVC up to `18.0s`, before the blue text screen, in a loop, with its own sound (owner, 2026-12-31). The sound is subtle: `30%` of the original level, set in the file (owner, 2026-12-31). The file's pale ground is matched to `--ivory`, so no edge shows on the page.
+- **Desktop:** the heading from col 1. The video starts in a `2:3` frame in cols 3–6, cropped to its middle. The three functions stacked in cols 9–12, from the frame's top to its bottom: the name as a section headline, then the text. No numbers, no English labels. The video ends below them, `16:9`, as wide as the grid, or as high as the screen below the header if that is less. So the whole picture always shows.
 - **Below `1024px`:** heading, functions, video. The video grows in its place, from `60%` to the full width.
-- **Motion:** 2 on the names. The video grows 1:1 with the scroll (owner, 2026-12-31), by `transform` and `clip-path`. From the middle of the screen on it keeps pace with the scroll while the texts go by. Until the last one has passed, its right edge stays left of the texts; then it takes the whole width over `50vh` of scroll. The page is never held.
+- **Motion:** 2 on the names. The video grows 1:1 with the scroll (owner, 2026-12-31), by `transform` and `clip-path`. Its middle stays halfway between the header and the lower edge of the screen while the texts go by. First the frame opens to the whole picture in cols 1–8, over `55%` of the scroll on which the texts pass, so its words are soon complete. Once the last text has passed, the whole picture grows to its full size and rests there for `40vh` of scroll. Both moves start and stop softly. The page is never held.
 - **Sound:** follows the distance between the middles of the video and the screen: full around the middle, silent once out of sight. The browser allows it only after the first click, tap or key.
-- **Buttons:** sound and pause, `44 × 44px` each, in the video's lower right corner, on ivory with a `1px` `--cobalt-500` frame.
+- **Buttons:** sound and pause, `44px` high, ivory on `--cobalt-700`, `--cobalt-500` on hover. From `1024px` in the video's lower right corner; below that under the video, on the page's margin, so they never cover the picture. While no sound plays, the sound button also carries the words "Bật âm thanh".
 - **Reduced motion and no script:** the functions in one row of three columns, the video still, at its full size below them.
 
 **3. Milestones**
