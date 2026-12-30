@@ -43,8 +43,8 @@ fields:
 # `featuredLabel` is the small label above the title ("03 Thẻ Dự án nổi bật" in the brief).
 projects:
   title:
-    - Dự án &
-    - Chuỗi Đối thoại
+    - Dự án
+    - "& Chuỗi Đối thoại"
   featuredLabel: Dự án nổi bật
 
 network:

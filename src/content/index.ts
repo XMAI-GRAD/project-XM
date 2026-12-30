@@ -10,6 +10,7 @@ import {
   type Space,
   type Status,
 } from "./types.ts";
+import { noBreakAll } from "./no-break.ts";
 import { validateContent } from "./validate.ts";
 
 export * from "./types.ts";
@@ -27,8 +28,9 @@ const read = (file: string): unknown => {
   return parse(text);
 };
 
-const content = Object.fromEntries(
-  contentFiles.map((name) => [name, read(`${name}.yaml`)]),
+// No-break spaces keep compound words whole on every page (DESIGN.md 2.D).
+const content = noBreakAll(
+  Object.fromEntries(contentFiles.map((name) => [name, read(`${name}.yaml`)])),
 ) as unknown as Content;
 
 // public/ isn't shipped with the deployed functions (next.config.ts), so file checks

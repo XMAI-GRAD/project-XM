@@ -36,7 +36,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 - **Rollout:** the shell (header, search, menu, footer) and Home are rebuilt first. The four numbered pages use the new artwork, colors and type in their original layout. The client had the five roofs section removed from Giới thiệu and Home. The project detail pages keep their first v2 look inside the new shell until their turn (Part 3, Legacy tokens).
 - **Desktop first** at a 1920 px reference, responsive down to 360 px. There are no separate mobile comps.
 
-- **Design rules** (owner, 2026-12-30): the seven rules in Part 3 apply to every page. They are decided, but the site does not follow them yet. This spec already describes the result.
+- **Design rules** (owner, 2026-12-30): the seven rules in Part 3 apply to every page. The small type roles and the shared list of compound words are in place; the pages follow the rest one by one. This spec already describes the result.
 
 ### Sitemap
 
@@ -320,7 +320,7 @@ Content comes from `src/content/` at build time. Server Actions and queries for 
 
 ### Design rules
 
-Decided by the project owner on 2026-12-30, for every page and component. The details are in `DESIGN.md`, Section 2. The code does not follow them yet.
+Decided by the project owner on 2026-12-30, for every page and component. The details are in `DESIGN.md`, Section 2. The code has rule 4 and the type roles of rule 1; the pages follow the rest one by one.
 
 1. **Small, light type**, as on the inside pages of the brand profile, not its chapter openers.
 2. **Headlines have no full stop at the end and break only between complete phrases** (critical). "Kết nối sáng tạo Hà Nội" is one line.

@@ -47,6 +47,12 @@
   --section-y: clamp(72px, 9vw, 160px);
   /* The fixed header's height (src/components/site-header); pages clear it. */
   --header-h: clamp(64px, 4.6vw, 88px);
+  /* Type sizes (DESIGN.md 2.C). Use these in a page's own CSS; no headline is larger than
+     --size-title. */
+  --size-title: clamp(1.625rem, 3.2vw, 3.5rem);
+  --size-headline: clamp(1.5rem, 1.8vw, 2.125rem);
+  --size-subheading: clamp(1.0625rem, 1.4vw, 1.375rem);
+  --size-number: clamp(2rem, 3.4vw, 3.25rem);
   color-scheme: light;
 }
 
@@ -166,10 +172,10 @@ html.lenis body {
     color: var(--cobalt-500);
   }
   .type-page-title {
-    font-size: clamp(2.25rem, 4.5vw, 4.5rem);
+    font-size: var(--size-title);
   }
   .type-headline {
-    font-size: clamp(1.625rem, 2.6vw, 2.5rem);
+    font-size: var(--size-headline);
   }
 
   .type-subheading,
@@ -180,13 +186,13 @@ html.lenis body {
     color: var(--cobalt-700);
   }
   .type-subheading {
-    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+    font-size: var(--size-subheading);
     font-weight: 600;
     line-height: 1.33;
     letter-spacing: 0.02em;
   }
   .type-number {
-    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    font-size: var(--size-number);
     font-weight: 600;
     line-height: 1;
     letter-spacing: 0.02em;
