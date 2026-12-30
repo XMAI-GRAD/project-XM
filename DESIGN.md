@@ -114,8 +114,8 @@ components:
 
 1. **Official palette only.** Colors are the tokens in Section 2.A. No raw hex in a component.
 2. **Designer material only. Invent nothing.** Every graphic, pattern, photo and printed composition comes from the brand set. If something has no source, leave it out and ask. Never redraw the logo, frames, symbols, mandalas or icons. Plain controls (buttons, inputs, focus outlines) have no print source: build them from the tokens, without decoration.
-3. **The TVC gives direction only.** Never take a frame, clip, color, shape or text from it.
-4. **Silent.** No audio. Rhythm comes from hairlines first, fast snaps, staggered beats and still holds.
+3. **The TVC gives direction only,** besides its first 18 seconds, which play in the core functions on Home (owner, 2026-12-31). Take no other frame, clip, color, shape or text from it.
+4. **Silent,** besides the sound of that video. Rhythm comes from hairlines first, fast snaps, staggered beats and still holds.
 5. **Stack.** GSAP, ScrollTrigger and Lenis through `useGSAP` and `gsap.matchMedia`. No WebGL (except the map on Home's featured card, `SPEC.md` Part 1), no other animation library, no dark mode.
 
 **The owner's seven design rules** (2026-12-30). They apply to every page and component, and they win over any older line in this file.
@@ -589,7 +589,7 @@ Never edit a file in `art/` by hand. The script swaps hex values for tokens, kee
 
 - **The photos on brand profile pp. 28–29** (framed openings) are stand-ins, not confirmed pictures of real events. Don't use them for a project or event. Those on pp. 31 and 32 stand for the two projects above by the team's decision of 2026-12-30.
 - **The photo of two children** (brand profile p. 25) needs a parent's consent.
-- **Staff portraits and product mockups**, and anything from the TVC.
+- **Staff portraits and product mockups**, and anything else from the TVC than the clip on Home (`public/media/tvc-core.mp4`).
 
 **Other files**
 
@@ -678,7 +678,7 @@ Two small moves have no number. A picture opens from the bottom by `clip-path` (
 ### B. Rules
 
 - **No bounce.** No `back.out`, no elastic. Movement stops dead.
-- **Animate only `transform`, `opacity` and `clip-path`.** Never `width`, `height`, `top` or `left`. The exceptions are `strokeDashoffset` in primitive 4 and the dots of the hands and of the manifesto photo on Home, which a canvas redraws under the mouse (Section 7.1, 2 and 4). Colors may change on hover, focus and active states, in `0.2s`. **No path morphing.**
+- **Animate only `transform`, `opacity` and `clip-path`.** Never `width`, `height`, `top` or `left`. The exceptions are `strokeDashoffset` in primitive 4 and the dots of the manifesto photo on Home, which a canvas redraws under the mouse (Section 7.1, 4). Colors may change on hover, focus and active states, in `0.2s`. **No path morphing.**
 - **Opening and closing content** (accordion, form, registration panel): change the layout at once, reveal the content with primitive 2's clip, then call `ScrollTrigger.refresh()`.
 - **Split headlines by line, never by letter**, so accents stay attached. If you use GSAP `SplitText`, do not use its `mask` option: it clips accents. Split after fonts load and again on resize.
 - **Roof shutter in detail:** each half travels half of the gap between the roof's lower edge and the base's upper edge (about 295 of the canvas's 948 units, slightly different per field; read it with `getBBox()`). Load the next photo before shutting. A second click during the move goes to the latest target without queuing.
@@ -692,18 +692,21 @@ The drifting network runs without input. Anything like it:
 - has a visible pause button (`44 × 44px`, `aria-pressed`), and pauses on hover and focus;
 - stops while off screen and while the tab is hidden.
 
+The video on Home follows this too, but does not pause on hover: it is there to be watched.
+
 ### D. Reduced motion
 
 Under `(prefers-reduced-motion: reduce)`:
 
-| Primitive     | Result                           |
-| :------------ | :------------------------------- |
-| 1, 2, 4, 5, 6 | Final state from the first paint |
-| 3             | Instant swap                     |
-| 8             | Color change only                |
-| Network       | Does not start                   |
-| Lenis         | Off                              |
-| Depth         | Off: the printed layout          |
+| Primitive     | Result                            |
+| :------------ | :-------------------------------- |
+| 1, 2, 4, 5, 6 | Final state from the first paint  |
+| 3             | Instant swap                      |
+| 8             | Color change only                 |
+| Network       | Does not start                    |
+| Lenis         | Off                               |
+| Depth         | Off: the printed layout           |
+| Video         | Still, until the visitor plays it |
 
 ### E. Depth
 
@@ -803,7 +806,7 @@ The layout follows the page the owner chose as reference (2026-12-29, issue #156
 | —   | Header                 | —      | —                                        | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)       |
 | —   | Opening                | Ivory  | —                                        | `logo/logo-wordmark.svg` (logo sheet)                                                |
 | 1   | Hero                   | Ivory  | L9                                       | `scenes/network-wide.svg` (QC p. 3)                                                  |
-| 2   | Core functions         | Ivory  | L6, turned                               | `halftone/collaborate-hands`                                                         |
+| 2   | Core functions         | Ivory  | L6, turned                               | The TVC, first 18 seconds                                                            |
 | 3   | Milestones             | Ivory  | L10                                      | `vector/mandala-pastel.svg`                                                          |
 | 4   | Manifesto              | Cobalt | L1                                       | `halftone/process-team-light`                                                        |
 | 5   | Five fields            | Ivory  | L5                                       | `fields/<slug>.svg`, `vector/glyph-<slug>.svg` (QC pp. 7–11)                         |
@@ -816,7 +819,7 @@ The layout follows the page the owner chose as reference (2026-12-29, issue #156
 
 The printed scenes for the functions, groups, figures and milestones are not on Home any more. Their drawings stay in the repo.
 
-**The media reel is left out.** Its only video is the TVC, which may not be used, and no other video exists. When the designer supplies a real video, the section returns between the hero and the core functions.
+**There is no separate media reel.** The TVC plays in the core functions (owner, 2026-12-31).
 
 **1. Hero**
 
@@ -831,16 +834,13 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 **2. Core functions**
 
-- **Content:** `home.functions`.
-- **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
-- **Phone:** heading, photo, functions.
-- **Motion:** the photo opens from the bottom, 2 on the names.
-- **Pointer:** under a mouse the dots within about `12.5%` of the photo's width stand up from the page like pins, each on its own place. No magnifying: the dots never move apart (owner, 2026-12-31).
-  - **Height:** at most `3%` of the photo's width (owner, 2026-12-31), in proportion to the printed dot, so pale skin stays pale. Full height while the mouse moves, about a third of it when it stops.
-  - **Color:** the sides are `--cobalt-500`, the top is `--cobalt-300` with `30%` of `--cobalt-100` (owner, 2026-12-31), flat, without a shadow. Under a still mouse the raised part is at most about `5%` darker than the picture at rest.
-  - **Time:** a dot is up in about `0.3s` and flat again within `1s`, so a short trail follows the pointer.
-  - Over the empty ground the nearest edge of a hand rises, at half the height. When the page scrolls, the raised dots stay under the pointer.
-  - The photo is the supplied file until the first hover; from then on a canvas shows the same dots. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
+- **Content:** `home.functions`. The video is the TVC up to `18.0s`, before the blue text screen, in a loop, with its own sound (owner, 2026-12-31). The sound is subtle: `30%` of the original level, set in the file (owner, 2026-12-31).
+- **Desktop:** the heading from col 1. The video starts in a `2:3` frame in cols 3–6, cropped to its middle. The three functions stacked in cols 9–12, from the frame's top to its bottom: the name as a section headline, then the text. No numbers, no English labels. The video ends below them, `16:9` and as wide as the screen.
+- **Below `1024px`:** heading, functions, video. The video grows in its place, from `60%` to the full width.
+- **Motion:** 2 on the names. The video grows 1:1 with the scroll (owner, 2026-12-31), by `transform` and `clip-path`. From the middle of the screen on it keeps pace with the scroll while the texts go by. Until the last one has passed, its right edge stays left of the texts; then it takes the whole width over `50vh` of scroll. The page is never held.
+- **Sound:** follows the distance between the middles of the video and the screen: full around the middle, silent once out of sight. The browser allows it only after the first click, tap or key.
+- **Buttons:** sound and pause, `44 × 44px` each, in the video's lower right corner, on ivory with a `1px` `--cobalt-500` frame.
+- **Reduced motion and no script:** the functions in one row of three columns, the video still, at its full size below them.
 
 **3. Milestones**
 
@@ -854,10 +854,14 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 - **Content:** `home.network.manifesto`.
 - **Ground:** `--cobalt-500`. The ivory above turns into it through a fine diamond halftone, `192px` tall at every width (owner, 2026-12-31; it replaces the smooth fade of 2026-12-30). The cobalt diamonds stand `8px` apart, every other row half a step to the side as in the photo, and grow row by row from nothing until they close into solid cobalt, as in the printed matrices (Section 3.B). The change is slow at both ends, so no edge shows. Sizes are whole pixels, blended by opacity from one to the next, because a 1x screen or projector shows finer steps as bands. No other gradient on the page outside a printed drawing. The band ends with the same fade upside down, as far below the photo as the text stands above it (owner, 2026-12-31). The header changes color at the middle of each fade.
-- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role at weight `400`, so the headline leads (owner, 2026-12-31). Both are solid ivory, without a full stop. Below, the photo to the right edge, its people from col 3, without a ground of its own: its dots are pure white on the band (owner, 2026-12-31). On cobalt white ink shows the supplied file as a negative, so the page uses `process-team-light`: the light parts of the photo are the large dots, people and furniture stay cobalt, the dots are exactly as large on the page as those of the hands, and they thin out to nothing away from the people, along no straight edge, so no frame shows (owner, 2026-12-31). On the left they reach col 1.
+- **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role at weight `400`, so the headline leads (owner, 2026-12-31). Both are solid ivory, without a full stop. Below, the photo to the right edge, its people from col 3, without a ground of its own: its dots are pure white on the band (owner, 2026-12-31). On cobalt white ink shows the supplied file as a negative, so the page uses `process-team-light`: the light parts of the photo are the large dots, people and furniture stay cobalt, the dots thin out to nothing away from the people, along no straight edge, so no frame shows (owner, 2026-12-31). On the left they reach col 1.
 - **Phone:** the same, one below the other. The photo is at least `340px` tall, faded dots included, cropped to the people on its right (owner, 2026-12-31). Below `640px` it runs to both screen edges, because the crop cuts off its fade on the left.
 - **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom.
-- **Pointer:** exactly the motion of the hands (2 above): the same reach, height and timing on the page (owner, 2026-12-31). The colors follow the same idea, a soft patch between the dots and the ground: the tops are `--cobalt-100` with `35%` of `--cobalt-300`, the sides halfway between `--cobalt-300` and `--cobalt-500`. No dot grows, so the people keep their shape.
+- **Pointer:** under a mouse the nearest dots stand up from the page like pins, each on its own place (owner, 2026-12-31). No magnifying: the dots never move apart or grow, so the people keep their shape. The reach and the height are in proportion to the photo's own grid (`dots-photo.tsx`).
+  - **Height:** in proportion to the printed dot. Full height while the mouse moves, about a third of it when it stops.
+  - **Color:** a soft patch between the dots and the ground: the tops are `--cobalt-100` with `35%` of `--cobalt-300`, the sides halfway between `--cobalt-300` and `--cobalt-500`.
+  - **Time:** a dot is up in about `0.3s` and flat again within `1s`, so a short trail follows the pointer. When the page scrolls, the raised dots stay under the pointer.
+  - The photo is the file until the first hover; from then on a canvas shows the same dots. On touch and under reduced motion it stays still. It is decorative, so the keyboard skips it.
 
 **5. Five fields**
 

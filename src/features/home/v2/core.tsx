@@ -1,29 +1,31 @@
 import { getPage } from "@/content";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import { SectionMotion } from "../motion/section-motion";
-import { DotsPhoto } from "./dots-photo";
+import { CoreVideo } from "./core-video";
 import { SplitTitle } from "./split-title";
 import s from "./core.module.css";
 
 /**
- * Home section 2 (DESIGN.md 7.1): the three core functions beside a tall photo.
+ * Home section 2 (DESIGN.md 7.1): the three core functions beside the TVC, which grows
+ * to the width of the screen below them.
  */
-export function Core() {
+export function Core({ lang }: { lang: Locale }) {
   const { functions } = getPage("home");
+  const { home } = getDictionary(lang);
   return (
     <section
       className={s.core}
       aria-labelledby="home-core-title"
       data-header="ivory"
     >
-      <div className={`columns ${s.grid}`}>
+      <div className="columns">
         <SectionMotion as="div" className={s.head}>
           <SplitTitle id="home-core-title" text={functions.title.join(" ")} />
         </SectionMotion>
+      </div>
 
-        <SectionMotion as="div" className={s.photo}>
-          <DotsPhoto name="hands" />
-        </SectionMotion>
-
+      <CoreVideo {...functions.video} labels={home.video}>
         <ol className={s.functions}>
           {functions.items.map((item) => (
             <li key={item.name}>
@@ -38,7 +40,7 @@ export function Core() {
             </li>
           ))}
         </ol>
-      </div>
+      </CoreVideo>
     </section>
   );
 }

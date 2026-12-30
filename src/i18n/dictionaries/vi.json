@@ -44,6 +44,10 @@
     "milestonesList": "Các mốc thời gian",
     "watchRecording": "Xem bản ghi",
     "collaborateFlows": "Ba luồng hợp tác",
+    "video": {
+      "pause": "Tạm dừng video",
+      "sound": "Âm thanh của video"
+    },
     "map": {
       "label": "Bản đồ các không gian sáng tạo",
       "zoomIn": "Phóng to",

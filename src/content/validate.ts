@@ -202,6 +202,8 @@ export function validateContent(
   exactly("home.network.groups", network.groups, 6, "groups");
   exactly("home.network.figures", network.figures, 3, "figures");
   exactly("home.functions.items", functions.items, 3, "functions");
+  file("home.functions.video", functions.video.src);
+  photo("home.functions.video poster", functions.video.poster);
 
   // Media
   file("media.video", c.media.video.src);

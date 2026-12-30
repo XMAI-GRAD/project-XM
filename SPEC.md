@@ -66,7 +66,10 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
    - the headline in two placed lines, "ĐIỀU PHỐI NGUỒN LỰC / KẾT NỐI SÁNG TẠO HÀ NỘI", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the map in the network section on Home (`/vi#ban-do`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
    - the title is small and stands clear of the printed drawing at its right.
    - the labels, headline, lead and CTAs are one block, beside the drawing and centered on the height with it; below 1024 px the drawing goes under the block. The drawing enters with motion and then reacts to the pointer: the nearest diamond grows and shows its links. It is decorative.
-2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo. Under a mouse the dots of the photo rise around the pointer; it is decorative, and on touch or under reduced motion the photo stays still. Nothing advances by itself. No English labels.
+2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside the first 18 seconds of the TVC, which loops with its own sound at 30% of the original level (owner, 2026-12-31, issue #212). No English labels.
+   - On a desktop the video starts in a tall frame beside the texts and grows with the scroll to the full width of the screen below them. It never covers the texts and never holds the scroll. On a smaller screen it stands below the texts and grows in its place.
+   - The sound is loudest while the video is in the middle of the screen, and fades to nothing as it leaves. A browser allows sound only after a click, a tap or a key, so until then the video plays muted. An iPhone doesn't let a page set the volume: there the sound doesn't fade.
+   - Two buttons on the video: sound and pause. It stops off screen and in a hidden tab. Under reduced motion it stands still at its full size until the visitor plays it.
 3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it, and the year it reaches is larger than the others.
 4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band. The page turns from ivory into the band, and back below it, through rows of diamonds, a halftone fade.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
@@ -83,7 +86,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 
 Home has no copy of the Giới thiệu page (introduction, founding decision, operators, governance, publications): owner decision, 2026-12-30, issue #176.
 
-There is no media reel: no video for the website exists yet. When the designer supplies one, the section returns between the hero and the core functions.
+There is no separate media reel. The TVC plays in the core functions.
 
 **Giới thiệu (`/vi/gioi-thieu`)**
 
@@ -289,6 +292,7 @@ Home copy that is tied to a drawing:
 ```ts
 hero.title: string[]; // exactly two lines, placed by hand
 functions.title, projects.title, network.title: string[]; // read as one line
+functions.video: { src: string; poster: Photo }; // the poster's alt names the video
 functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
 network.groups: string[]; // exactly six
@@ -327,7 +331,7 @@ Content comes from `src/content/` at build time. Server Actions and queries for 
 
 1. **The designer's brand set** is the source for every color, shape, picture and printed composition: the brand profile, the office set, the poster set, the palette sheet and the vision deck. The raw files stay outside the repo (it's public). The drawings the site uses are in `src/components/brand/art/`, and the photos are in `public/`.
 2. **The moodboard** sets layout proportion and pacing. It never sets color.
-3. **The TVC** sets the direction of movement only. No frame, clip, color or shape comes from it.
+3. **The TVC** sets the direction of movement. Its first 18 seconds also play in the core functions on Home (owner, 2026-12-31). No other frame, clip, color or shape comes from it.
 
 "The Dots" and "Fyrtel Główna", the references of the first v2 build, still explain the pages that are not rebuilt yet (v2 plan, References).
 

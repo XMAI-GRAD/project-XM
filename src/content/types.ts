@@ -163,6 +163,7 @@ export interface Content {
     };
     functions: {
       title: string[]; // read as one line
+      video: { src: string; poster: Photo }; // the poster's alt names the video
       items: { name: string; subtitle: string; body: string }[]; // subtitle: not shown
     };
     fields: { title: string };
