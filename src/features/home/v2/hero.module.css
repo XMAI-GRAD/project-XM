@@ -1,5 +1,5 @@
-/* Home section 1: the hero (DESIGN.md 7.1, section 1). A small title at the left, a printed
-   drawing at the right, the lead and the buttons low at the left. Colours are tokens only. */
+/* Home section 1: the hero (DESIGN.md 7.1, section 1). One block of text at the left and the
+   printed network drawing at the right, centered on the height. Colours are tokens only. */
 
 .hero {
   position: relative;
@@ -10,71 +10,59 @@
   color: var(--cobalt-700);
 }
 .grid {
-  grid-template-rows: auto auto auto;
-  align-content: start;
-  row-gap: 24px;
-  padding-block: 16px clamp(32px, 4vw, 72px);
+  align-content: center;
+  align-items: center;
+  row-gap: 48px;
+  padding-block: 40px;
 }
-.head,
-.heading,
-.foot {
+.text,
+.picture {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-/* ---------- Head: the hairline and the kickers ---------- */
+/* ---------- The text: labels, title, lead, buttons ---------- */
 
-.head {
-  position: relative;
+.labels {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px 24px;
-  padding-top: 12px;
+  gap: 6px 20px;
 }
-.rule {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: var(--cobalt-line);
-}
-.label {
+.labels p {
   margin: 0;
 }
-
-/* ---------- The title and the picture ---------- */
-
+.designation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.designation::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--cobalt-500);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
 .title {
-  margin: 0;
+  margin: 16px 0 0;
 }
 /* One phrase per line: a line never breaks (DESIGN.md 2.D). */
 .line {
   display: block;
   white-space: nowrap;
 }
-
-.picture {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-.art {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* ---------- Lead and actions ---------- */
-
 .lead {
-  margin: 0;
   max-width: 48ch;
+  margin: 24px 0 0;
+  font-size: clamp(1rem, 1.05vw, 1.125rem);
+  line-height: 1.6;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 32px;
 }
 .primary,
 .outline {
@@ -99,13 +87,12 @@
   background: var(--cobalt-700);
 }
 .outline {
-  border: 1px solid var(--cobalt-500);
+  border: 2px solid var(--cobalt-500);
   color: var(--cobalt-700);
 }
 .outline:hover,
 .outline:focus-visible {
-  background: var(--cobalt-500);
-  color: var(--ivory);
+  background: var(--cobalt-100);
 }
 .arrow {
   width: 16px;
@@ -117,28 +104,68 @@
   transform: translateX(4px);
 }
 
+/* ---------- The drawing ---------- */
+
+/* Never taller than the screen under the header. */
+.scene {
+  width: min(100%, calc((100svh - var(--header-h) - 80px) * 635 / 487));
+  margin-inline: auto;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+/* The print's links are half a unit thin and in the pale tones, which vanish on a screen:
+   thicker, and one tone deeper. */
+.art :global([data-layer="links"]) {
+  --cobalt-300: var(--cobalt-500);
+  --jade-300: var(--jade-500);
+  --vermilion-300: var(--vermilion-500);
+  --amber-300: var(--amber-500);
+  --cyan-300: var(--cyan-500);
+}
+.art :global([data-layer="links"]) path {
+  stroke-width: 1.25;
+}
+/* Darker than the print, so a person stands out from the diamond under it. */
+.art :global([data-layer="people"]) image {
+  filter: brightness(0.65);
+}
+/* The diamond nearest to the pointer grows about its own center, the ones it is linked to
+   follow, and the other links step back. While the entrance moves a diamond it carries a
+   transform attribute, and is left alone. */
+.art :global([data-layer="nodes"]) path:not([transform]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art :global([data-layer="nodes"]) path[data-active]:not([transform]) {
+  scale: 1.35;
+}
+.art :global([data-layer="nodes"]) path[data-near]:not([transform]) {
+  scale: 1.15;
+}
+.art :global([data-layer="links"]) path[data-active] {
+  stroke-width: 2.5;
+}
+.scene[data-active] :global([data-layer="links"]) path:not([data-active]) {
+  opacity: 0.3;
+}
+
 /* ---------- Breakpoints ---------- */
 
+@media (min-width: 768px) {
+  .picture {
+    grid-column: 2 / 8;
+  }
+}
 @media (min-width: 1024px) {
-  .grid {
-    grid-template-rows: auto auto 1fr;
-    align-content: stretch;
-    row-gap: 16px;
-  }
-  .heading {
+  .text {
     grid-column: 1 / 8;
-    grid-row: 2;
   }
-  /* Its base stands on the line of the buttons. */
   .picture {
     grid-column: 8 / -1;
-    grid-row: 2 / 4;
-    align-self: end;
-  }
-  .foot {
-    grid-column: 1 / 7;
-    grid-row: 3;
-    align-self: end;
   }
 }
 
@@ -151,5 +178,8 @@
   }
   .arrow {
     transition: transform 0.2s;
+  }
+  .art :global([data-layer="nodes"]) path:not([transform]) {
+    transition: scale 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }

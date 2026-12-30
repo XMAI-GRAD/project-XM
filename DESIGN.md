@@ -631,7 +631,7 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 | **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                              |
 | **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                 |
 | **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                             |
-| **L9**  | Title and drawing   | Owner      | Title over two lines in 1–7, a drawing in 8–12; lead and buttons low in 1–6                                                |
+| **L9**  | Title and drawing   | Owner      | Title over two lines, lead and buttons as one block in 1–7, a drawing in 8–12, both centered on the height                 |
 | **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one |
 | **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                   |
 | **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                          |
@@ -707,13 +707,13 @@ Every section is a gate: the roof and base are the near plane, photos and people
 
 **Drift** (`motion/drift.tsx`, from `1280px`). A part stands off its place by a share of the screen's height as its section arrives, passes its place when the section is centered, and leaves by as much on the other side. It slows down near its place, so the print holds for a moment. The heading of a section never drifts away from its text, and no part drifts over a heading that is still on screen.
 
-| Section     | What moves                                                          |
-| :---------- | :------------------------------------------------------------------ |
-| Hero        | Only as it leaves: the title `10%` faster, the drawing `14%` slower |
-| Projects    | The three cards, `5%`, `16%` and `10%`                              |
-| Network     | Roof and base part by `8%` each                                     |
-| Talks       | The two tickets, `4%` and `13%`                                     |
-| Collaborate | The two matrices, `5%`, away from the roof and base                 |
+| Section     | What moves                                                         |
+| :---------- | :----------------------------------------------------------------- |
+| Hero        | Only as it leaves: the text `10%` faster, the drawing `14%` slower |
+| Projects    | The three cards, `5%`, `16%` and `10%`                             |
+| Network     | Roof and base part by `8%` each                                    |
+| Talks       | The two tickets, `4%` and `13%`                                    |
+| Collaborate | The two matrices, `5%`, away from the roof and base                |
 
 ---
 
@@ -725,13 +725,13 @@ All sizes unless tagged. Minimum target size is `44 × 44px`. New interface text
 
 ### Buttons and links
 
-| Component              | Rest                                             | Hover and focus                 | Disabled                                                                 |
-| :--------------------- | :----------------------------------------------- | :------------------------------ | :----------------------------------------------------------------------- |
-| **Primary, on ivory**  | `--vermilion-700` fill, ivory text               | `--cobalt-700` fill             | `--cobalt-100` fill, `--cobalt-700` text, reason in the label (`Sắp có`) |
-| **Outline, on ivory**  | `1px` `--cobalt-500` border, `--cobalt-700` text | `--cobalt-500` fill, ivory text | Dashed border                                                            |
-| **Primary, on cobalt** | Ivory fill, `--cobalt-700` text                  | `--cobalt-100` fill             | No fill, dashed ivory border, ivory text, reason in the label            |
-| **Outline, on cobalt** | `1px` ivory border, ivory text                   | Ivory fill, `--cobalt-700` text | Dashed border                                                            |
-| **Text link**          | `1px` underline, `0.2em` offset                  | Underline `2px`                 | —                                                                        |
+| Component              | Rest                                                                | Hover and focus                                                                       | Disabled                                                                 |
+| :--------------------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------ | :----------------------------------------------------------------------- |
+| **Primary, on ivory**  | `--vermilion-700` fill, ivory text                                  | `--cobalt-700` fill                                                                   | `--cobalt-100` fill, `--cobalt-700` text, reason in the label (`Sắp có`) |
+| **Outline, on ivory**  | `1px` `--cobalt-500` border, `--cobalt-700` text; `2px` in the hero | `--cobalt-500` fill, ivory text; `--cobalt-100` fill, `--cobalt-700` text in the hero | Dashed border                                                            |
+| **Primary, on cobalt** | Ivory fill, `--cobalt-700` text                                     | `--cobalt-100` fill                                                                   | No fill, dashed ivory border, ivory text, reason in the label            |
+| **Outline, on cobalt** | `1px` ivory border, ivory text                                      | Ivory fill, `--cobalt-700` text                                                       | Dashed border                                                            |
+| **Text link**          | `1px` underline, `0.2em` offset                                     | Underline `2px`                                                                       | —                                                                        |
 
 Buttons: pill, `48px` tall, `24px` side padding, `Inter` 600 at `1rem`, normal case. **One primary button per screen height.** An arrow is an SVG after the label that moves `4px` right on hover.
 
@@ -758,20 +758,21 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 
 ### 7.0 Shell
 
-**Header** — from the letterhead, office set p. 26: logo first, then contact text beside it
+**Header** — from the letterhead, office set p. 26: logo first
 
-- **Content:** `site.brand`, `site.email`; labels from `vi.json`.
-- **Desktop:** `compact` logo in cols 1–2 · email as a text link in 3–4 · search pill from column 5, at most `448px` wide · links `01`–`04` and the `Menu` pill at the right. Filled with the current section's ground, so page text never shows through, with a `1px` rule below. Below `1536px` the pill follows the email instead of the grid, so its placeholder is never cut. Link text is `15px`, or `13px` below `1600px`. Hide the email below `1280px` and fold the four links into `Menu` below `1100px`.
+- **Content:** `site.brand`; labels from `vi.json`. The email is in the footer and the menu (owner, 2026-12-31).
+- **Desktop:** `compact` logo at the left · links `01`–`04` in the middle · search at the right, `256px` wide. No `Menu` beside the links (owner, 2026-12-31). Filled with the current section's ground, so page text never shows through, with a `1px` rule below; no section draws a second rule under it. Link text is `15px`, or `13px` below `1280px`. Below `1100px` the four links fold into `Menu`, which shows only there.
 - **Phone:** logo (`symbol` below `640px`), search button, `Menu` pill.
+- **Search field:** a field, never a button: square corners, a `7%` tint of the text color as its fill and a `16%` line around it.
 - **Without JavaScript:** the four links show at every width; search and `Menu` hide. Below `768px` the links wrap under the logo and the header scrolls away with the page.
 - **States:** each section sets `data-header="ivory"` or `"cobalt"`; fill, text, logo and rule switch in `0.2s` when the section passes under. The current page's link has a `◆` before its number and `aria-current="page"`.
 - Every anchor target sets `scroll-margin-top` to the header height.
 
-**Search panel** (opens from the pill)
+**Search panel** (opens from the field)
 
-- **Desktop:** panel under the header in cols 5–12, ivory, `1px` `--cobalt-500` border. **Phone:** full screen.
+- **Desktop:** panel under the header in cols 8–12, ivory, `1px` `--cobalt-500` border. **Phone:** full screen.
 - Results come from the existing search behavior: grouped as `Không gian`, `Lĩnh vực`, `Dự án & Sự kiện`, each group with a kicker and its total, five rows at most, then `Xem tất cả`, which shows the rest of that group in place. Sample spaces carry `Dữ liệu mẫu`.
-- **States:** before typing, show the five fields as shortcuts. No result: "Không tìm thấy kết quả" and the same five shortcuts. Arrow keys move, `Enter` opens, `Escape` closes and returns focus to the pill. Announce the count with `aria-live="polite"`.
+- **States:** before typing, show the five fields as shortcuts. No result: "Không tìm thấy kết quả" and the same five shortcuts. Arrow keys move, `Enter` opens, `Escape` closes and returns focus to the field. Announce the count with `aria-live="polite"`.
 
 **Menu** — from the contents page, brand profile p. 5: numbers and names on ivory
 
@@ -782,7 +783,7 @@ Each block lists **Content** (where the text comes from), **Desktop**, **Phone**
 
 **Footer** — cobalt
 
-- **Content:** `site.headquarters`, `contacts`, `channels`, `legal`, `credits`, `madeBy`, `wordmark`.
+- **Content:** `site.headquarters` with `site.email`, `contacts`, `channels`, `legal`, `credits`, `madeBy`, `wordmark`.
 - **Desktop:** logo and `site.designation`, then four cells of 3 columns divided by `1px` `--cobalt-300` rules (`moodboard/07`). Email addresses may break after the `@`. Credits row. Then `HANOI CREATIVE CITY` on **one line** across the full content width in `Phudu` 600 ivory (`letter-spacing: 0.03em`; `font-size: min(10.3vw, 11.1cqw, 198px)`, since the line is `9em` wide and `11.1cqw` keeps it clear of a visible scrollbar), `aria-hidden`. This follows the profile cover, which also sets the name in `Phudu` `[print]`. The three-line logo wordmark would be over `1200px` tall at this width.
 - **Tablet, `768`–`1023px`:** two cells in a row.
 - **Phone:** cells stack; the name runs on three lines at `22.5vw`.
@@ -815,11 +816,13 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 
 **1. Hero**
 
-- **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks.
-- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title in cols 1–7 in the page title role. The network drawing in cols 8–12, both its edges on the grid, its base on the line of the buttons; the title does not touch it. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
+- **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks. The lead never repeats the name of the center, which is in the label.
+- **Desktop:** at least one screen tall, header included. Two columns, both centered on the height (owner, 2026-12-31). **Text in cols 1–7, as one block:** `hero.label` and `hero.designation` in one row in the kicker role, a cobalt `◆` before the second; the title in the page title role, `16px` below; the lead, `24px` below, `16–18px` with a line height of `1.6` and at most `48ch`; the buttons, `32px` below. **The network drawing in cols 8–12**, both its edges on the grid, never taller than the screen under the header; the title does not touch it. No rule of its own: the header has one.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
-- **Phone:** label, title, the drawing under its last line, lead, buttons.
-- **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it, not when they reach `78%` of the screen.
+- **Below `1024px`:** one column: the text block, then the drawing, `48px` apart. From `768px` to `1023px` the drawing stands in cols 2–7 of 8.
+- **Drawing on screen:** the links are `1.25` units thick and in the `-500` tones, and the people are at `65%` brightness, so people, diamonds and links stay apart. The print's `0.5` line in `-300` vanishes on a screen.
+- **Motion:** opening first (below), then 2 on the title. In the drawing the roof and base open once with 3, both matrices ripple with 6, the diamonds grow, each link draws from its first diamond and the people fade in, all within `1.2s`. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it.
+- **Pointer:** nothing in the drawing moves by itself, so it needs no pause button. The planes follow the pointer by up to `8` units: roof and base most, then diamonds, links and people together, the matrices the other way. The diamond nearest to the pointer, or tapped, grows to `1.35×`, the ones it is linked to to `1.15×`; its links get thicker and the others fade to `30%`. Under reduced motion the planes stay still.
 - **Opening:** keep the scroll-driven logo opening with new artwork. Start: `logo-wordmark.svg`, `min(34vw, 28svh)` wide, on ivory; on a phone it may be wider, up to `56vw`. End: `logo-compact.svg` in the header. Both have the same 17 letters in the same order. Each letter of the wordmark moves and scales (`x`, `y`, `scale`) to the place of its partner; the "UNESCO City of Design" line fades out on the way. The outlines differ slightly, so do not morph them: over the last stretch of the scroll, cross-fade from the moved letters to the real `logo-compact.svg`. The three tiers of the mark arrive last: roof from above, base from below, middle tier by scale. Below `640px` the header has only the mark: the letters fade out with the UNESCO line and the three tiers land on `logo-symbol.svg`, starting as soon as the letters are gone. The opening is `70svh` of scroll; its timings are in `opening-snap.ts`. The rule under the header stays hidden until the header's controls appear. With reduced motion or an anchor in the URL, skip it.
 
 **2. Core functions**

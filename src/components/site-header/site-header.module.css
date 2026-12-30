@@ -1,6 +1,6 @@
-/* The fixed header, a letterhead (DESIGN 7.0): logo, email, search, the four links and
-   the Menu, filled with the ground of the section under it. --header-h is set in
-   globals.css so pages can clear the header. */
+/* The fixed header (DESIGN 7.0): logo, the four links and the search, filled with the
+   ground of the section under it. --header-h is set in globals.css so pages can clear the
+   header. */
 
 .header {
   position: fixed;
@@ -63,37 +63,16 @@
     display: block;
   }
 }
-/* Email: a text link beside the logo. */
-.email {
-  flex: none;
-  font-size: 0.8125rem;
-  color: inherit;
-  white-space: nowrap;
-  text-decoration: none;
-}
-.email:hover {
-  text-decoration: underline;
-}
 
-/* At 1536px and up the logo fills columns 1 and 2 and the email 3 and 4, so the search
-   starts at column 5, where its panel starts. */
-@media (min-width: 1536px) {
-  .logo,
-  .email {
-    width: calc((100% - 5 * var(--grid-gutter)) / 6);
-  }
-}
-
-/* Search: the pill's own field, in the middle of the bar. */
+/* Search: a compact field at the right edge. */
 .search {
-  flex: 1 1 auto;
+  flex: 0 1 16rem;
   min-width: 0;
-  max-width: 28rem;
 }
 
 /* The four numbered links: Inter 600, sentence case, 44px targets. */
 .nav {
-  margin-left: auto;
+  margin-inline: auto;
 }
 .nav ol {
   display: flex;
@@ -136,41 +115,34 @@
   color: var(--ivory);
 }
 
-/* The Menu pill's slot. It takes the right edge once the links are folded. */
+/* The Menu's slot. Beside the links it takes no room; its button hides itself there. */
 .menuSlot {
   flex: none;
 }
-
-/* Below 1600px the links stay small so the search keeps room for its placeholder. */
-@media (min-width: 1600px) {
+@media (min-width: 1100px) {
+  .menuSlot {
+    display: contents;
+  }
+}
+@media (min-width: 1280px) {
   .navLink {
     padding-inline: 0.6em;
     font-size: 0.9375rem;
   }
 }
 
-/* Fold, widest first: the email, then the links, then the search becomes a button.
-   The links stay until they would cut the search placeholder (about 1050px). */
-@media (max-width: 1279px) {
-  .email {
-    display: none;
-  }
-}
-@media (max-width: 1099px) {
+/* Fold, widest first: the links into the Menu, then the search into a button. */
+@media (max-width: 1099.98px) {
   .nav {
     display: none;
   }
-  .menuSlot {
+  .search {
     margin-left: auto;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
   .search {
     flex: 0 0 auto;
-    margin-left: auto;
-  }
-  .menuSlot {
-    margin-left: 0;
   }
 }
 

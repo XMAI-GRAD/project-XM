@@ -20,6 +20,13 @@
   text-transform: none;
   cursor: pointer;
 }
+/* Beside the header's four links it has nothing to add. Only the button hides: a menu that
+   is open while the window grows must keep its dialog. */
+@media (min-width: 1100px) {
+  .trigger {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .trigger {
     transition:

@@ -1,4 +1,4 @@
-/* Header search: the pill and its panel from 768px, the button and full-screen dialog below (DESIGN.md 7.0). */
+/* Header search: the field and its panel from 768px, the button and full-screen dialog below (DESIGN.md 7.0). */
 
 .root {
   min-width: 0;
@@ -23,6 +23,7 @@
   gap: 8px;
 }
 
+/* A field, not a button: square corners and a light tint of the text color. */
 .pill {
   display: flex;
   align-items: center;
@@ -30,13 +31,15 @@
   box-sizing: border-box;
   width: 100%;
   height: 44px;
-  padding: 0 14px;
-  border: 1px solid var(--cobalt-500);
-  border-radius: 999px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: color-mix(in srgb, currentColor 7%, transparent);
   color: inherit;
 }
-:global([data-theme="cobalt"]) .pill {
-  border-color: var(--ivory);
+@media (hover: hover) {
+  .pill:hover {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
 }
 .pill:has(input:focus-visible) {
   outline: 3px solid currentColor;
@@ -87,13 +90,13 @@
 .panel[hidden] {
   display: none;
 }
-/* Columns 5–12 of the 12-column grid (DESIGN.md 2.E). */
+/* Columns 8–12 of the 12-column grid (DESIGN.md 2.E). */
 @media (min-width: 1024px) {
   .panel {
     left: auto;
     width: calc(
       (min(100%, 1920px) - 2 * var(--grid-margin) - 11 * var(--grid-gutter)) *
-        8 / 12 + 7 * var(--grid-gutter)
+        5 / 12 + 4 * var(--grid-gutter)
     );
   }
 }
@@ -186,9 +189,6 @@
 .dialog[open] {
   display: flex;
   flex-direction: column;
-}
-.dialog .pill {
-  border-color: var(--cobalt-500);
 }
 
 .sheet {

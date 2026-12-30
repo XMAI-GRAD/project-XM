@@ -52,6 +52,10 @@ export function SiteFooter({ lang }: { lang: Locale }) {
                     {headquarters.hotline}
                   </a>
                 </span>
+                <span>
+                  {nav.contactEmail}:{" "}
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </span>
               </address>
             </section>
 

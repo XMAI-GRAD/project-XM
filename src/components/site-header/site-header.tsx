@@ -13,10 +13,10 @@ import { SiteMenu } from "./site-menu";
 import s from "./site-header.module.css";
 
 /**
- * The fixed v2 header (DESIGN 7.0): the logo first, then the email beside it, the search,
- * the four numbered links, and the Menu. The logo is the compact mark, or the symbol
- * below 640px. The email folds away below 1280px, the links below 1100px, and below 768px
- * the search is a button. The Home opening measures the logo (opening-motion.tsx).
+ * The fixed v2 header (DESIGN 7.0): the logo, the four numbered links and the search. The
+ * logo is the compact mark, or the symbol below 640px. Below 1100px the links fold into
+ * the Menu, which shows only there, and below 768px the search is a button. The Home
+ * opening measures the logo (opening-motion.tsx).
  */
 export function SiteHeader({ lang, id }: { lang: Locale; id?: string }) {
   const { nav, search } = getDictionary(lang);
@@ -34,13 +34,7 @@ export function SiteHeader({ lang, id }: { lang: Locale; id?: string }) {
         <LogoCompactArt className={s.logoCompact} />
         <LogoSymbolArt className={s.logoSymbol} />
       </BrandLink>
-      <a
-        href={`mailto:${site.email}`}
-        className={s.email}
-        aria-label={`${nav.contactEmail}: ${site.email}`}
-      >
-        {site.email}
-      </a>
+      <HeaderNav items={items} label={nav.label} />
       <SearchPill
         labels={{
           label: search.label,
@@ -61,7 +55,6 @@ export function SiteHeader({ lang, id }: { lang: Locale; id?: string }) {
         entries={searchIndex(lang)}
         className={s.search}
       />
-      <HeaderNav items={items} label={nav.label} />
       <div className={s.menuSlot}>
         <SiteMenu
           items={items}

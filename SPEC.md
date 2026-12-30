@@ -49,7 +49,7 @@ v2 is the Centre's public front door. A visitor should be able to:
 └── hop-tac-lien-he         04 Hợp tác & Liên hệ (three forms)
 ```
 
-- **Header (desktop):** logo + the quick-contact email `lienhe@hanoicreativecity.com` · a search pill in the centre ("Tìm không gian, lĩnh vực...") · the four numbered links 01–04 · a **Menu** pill. It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1280 px the email hides, and below 1100 px the links fold into Menu. On a phone: logo, search button, Menu. With JavaScript off the four links show at every width and search and Menu hide; below 768 px the links wrap under the logo and the header scrolls with the page.
+- **Header (desktop):** logo · the four numbered links 01–04 · a compact search field at the right ("Tìm không gian, lĩnh vực..."). It is fixed, filled with the ground of the section under it (ivory or cobalt), and switches as that section changes. Below 1100 px the links fold into a **Menu** pill, which shows only there. On a phone: logo, search button, Menu. With JavaScript off the four links show at every width and search and Menu hide; below 768 px the links wrap under the logo and the header scrolls with the page.
 - **Menu:** the Menu pill opens a full-screen menu with the four numbered links, the contact emails, the social channels and the UNESCO designation. It has no search; the header has it. Escape and the close button close it; focus returns to the pill.
 - **Footer:** four columns, the credits, and **HANOI CREATIVE CITY** across the full width (Part 1, Screens).
 - **`sitemap.xml`:** every public page, including each project/event detail page.
@@ -65,6 +65,7 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
    - the headline in two placed lines, "ĐIỀU PHỐI NGUỒN LỰC / KẾT NỐI SÁNG TẠO HÀ NỘI", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the map in the projects section on Home (`/vi#ban-do`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
    - the title is small and stands clear of the printed drawing at its right.
+   - the labels, headline, lead and CTAs are one block, beside the drawing and centered on the height with it; below 1024 px the drawing goes under the block. The drawing enters with motion and then reacts to the pointer: the nearest diamond grows and shows its links. It is decorative.
 2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo. Nothing advances by itself. No English labels.
 3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it, and the year it reaches is larger than the others.
 4. **Manifesto:** "Không chỉ là một danh hiệu" and "Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở", two lines of solid text on a cobalt band that the page fades into from ivory.
@@ -125,7 +126,7 @@ There is no media reel: no video for the website exists yet. When the designer s
 
 **Footer (every page)**
 
-- **Column 1, headquarters:** the Hanoi Museum grounds, Phạm Hùng, Hà Nội · 09:00–17:00 (Tuesday–Sunday) · hotline 0984 997 579.
+- **Column 1, headquarters:** the Hanoi Museum grounds, Phạm Hùng, Hà Nội · 09:00–17:00 (Tuesday–Sunday) · hotline 0984 997 579 · the contact email `lienhe@hanoicreativecity.com`.
 - **Column 2, specialist contacts:** Ban Điều phối Mạng lưới (`mangluoi@`), Ban Dịch vụ Không gian (`khonggian@`), Hợp tác Quốc tế (`hoptac@`), all at `hanoicreativecity.com`.
 - **Column 3, official channels:** Facebook · Instagram · YouTube · LinkedIn. A channel without a URL yet shows as plain text.
 - **Column 4, legal:** the supervisory body, Sở Văn hóa và Thể thao TP. Hà Nội · Member of the UNESCO Creative Cities Network, Design (since 2019).
@@ -173,7 +174,7 @@ All text is Vietnamese: plain strings, not `{ vi, en }` objects. Where the brief
 
 | File                    | Holds                                                                                                             |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `data/site.yaml`        | Brand, full name, designation, quick-contact email, footer columns, social channels, credits, signature           |
+| `data/site.yaml`        | Brand, full name, designation, contact email, footer columns, social channels, credits, signature                 |
 | `data/home.yaml`        | Home: hero, the three functions, section titles, manifesto, figures, the six groups, CTAs                         |
 | `data/about.yaml`       | Giới thiệu: heading, introduction, founding paragraph, timeline, governance, downloads, operators; the five roofs |
 | `data/fields.yaml`      | The five fields (shared by Home, Lĩnh vực & Dịch vụ, filters and search)                                          |
