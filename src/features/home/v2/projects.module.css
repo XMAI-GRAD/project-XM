@@ -51,6 +51,9 @@
   list-style: none;
 }
 
+.list > li {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
 .card {
   display: block;
   text-decoration: none;
@@ -142,14 +145,6 @@
   display: block;
   font-weight: 400;
 }
-.row .label {
-  flex: none;
-}
-.row .label.proposed {
-  background: var(--amber-100);
-  border-color: transparent;
-  color: var(--cobalt-700);
-}
 .seeAll {
   display: inline-flex;
   align-items: center;
@@ -183,7 +178,7 @@
     margin-top: clamp(96px, 13vw, 240px);
   }
   .list > li:nth-child(3) {
-    grid-column: 2 / 6;
+    grid-column: 1 / 5;
   }
   .events {
     grid-column: 7 / -1;

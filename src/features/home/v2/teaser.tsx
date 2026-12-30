@@ -11,11 +11,12 @@ import { TeaserMotion } from "./teaser-motion";
 import s from "./teaser.module.css";
 
 /**
- * Home section 7, "Network". The headline, the six groups and two figures (the first, 128,
- * is in the core functions) beside the network drawing; on entrance a mandala of diamonds flies out and each diamond settles into its place in the drawing.
+ * Home section 7, "Network". The headline, the six groups and the three figures beside the
+ * network drawing; on entrance a mandala of diamonds flies out and each diamond settles
+ * into its place in the drawing.
  * Only the drawing shown at the current width is animated: a wide one from 768px up, a
- * tall one below. This is the `#mang-luoi` anchor: the hero CTA and the header search
- * results land here. The drawing is decorative (SPEC Part 1, Network).
+ * tall one below. This is the `#mang-luoi` anchor: the header search results
+ * land here. The drawing is decorative (SPEC Part 1, Network).
  */
 export function Teaser({ lang }: { lang: Locale }) {
   const { network, teaser } = getPage("home");
@@ -48,7 +49,7 @@ export function Teaser({ lang }: { lang: Locale }) {
           </SectionMotion>
           <SectionMotion as="div">
             <dl className={s.figures}>
-              {network.figures.slice(1).map((figure) => (
+              {network.figures.map((figure) => (
                 <div key={figure.label}>
                   <dt className="type-body" data-text>
                     {figure.label}

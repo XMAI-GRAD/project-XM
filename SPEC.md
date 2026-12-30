@@ -61,19 +61,19 @@ Each screen lists its sections in order. Home's layout is in `DESIGN.md`, Sectio
 
 1. **Hero:**
    - the label "TRUNG TÂM ĐIỀU PHỐI CÁC HOẠT ĐỘNG SÁNG TẠO HÀ NỘI" and "UNESCO City of Design";
-   - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the network section on Home (`/vi#mang-luoi`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
-   - the title is set as large as the page allows and lies over a printed drawing.
-2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo and the figure **128 Không gian Thành viên**. Nothing advances by itself. No English labels.
-3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list; on a desktop the scroll moves a mandala along it.
+   - the headline in three placed lines, "ĐIỀU PHỐI NGUỒN LỰC. / KẾT NỐI SÁNG TẠO / HÀ NỘI.", the lead, and two CTAs: **[Khám phá 128 Không gian →]** goes to the map in the projects section on Home (`/vi#ban-do`), **[Đề xuất Hợp tác]** to `/vi/hop-tac-lien-he`;
+   - the title is set as large as the page allows, with a printed drawing at the right edge.
+2. **Core functions ("03 Tính chất Cốt lõi"):** Điều phối, Kết nối and Cung cấp Dịch vụ with their texts, beside a tall photo. Nothing advances by itself. No English labels.
+3. **Milestones ("Mốc thời gian"):** the six milestones 2019 · 2021 · 2022 · 2023 · 2024 · 2025, read from the same `timeline` in `data/about.yaml` as the Giới thiệu page (which keeps its own timeline). One line across the screen carries every year with its text, once each, in one ordered list.
 4. **Manifesto:** "Không chỉ là một danh hiệu. Chúng tôi kết nối con người, không gian và sáng kiến trong một mạng lưới mở." as a very large quote on a cobalt band.
 5. **Five fields:** a list of the five fields beside the active field's poster composition. Pointing at or focusing a row changes the composition. The section scrolls like any other: the scroll never holds the page or changes the field. Each row links to its section on `/vi/linh-vuc-dich-vu`, and there is a "Xem tất cả" link. On a phone each row shows the field's symbol, with no composition.
 6. **Projects and events:**
    - the **three featured projects**, staggered, each linking to its detail page: Lễ hội Thiết kế Sáng tạo Hà Nội; Công bố Bản đồ 128 Không gian Sáng tạo; Triển lãm Sáng tạo trẻ trên chất liệu làng nghề Phú Xuyên. A project without a photo shows its first field's composition;
    - the "Công bố Bản đồ 128 Không gian Sáng tạo" card shows an **interactive map** in place of its picture: 81 points copied from the public map of Cửa Ô Sáng Tạo, credited with a link below the map. It zooms (buttons, Ctrl/⌘ + wheel, two fingers) and pans; a plain wheel still scrolls the page. Hovering or tapping a dot shows its name. Closer in, names show by themselves, and a dot whose name is written has no hover. The picture stays until the map is ready, and if it fails to load. The text below the map links to the detail page; the map doesn't;
-   - the four key events planned for 2027, marked "Dự kiến";
+   - the four key events planned for 2027; the list's heading says "Dự kiến", so the rows don't;
    - a link to `/vi/du-an-su-kien`, which has the archive of projects.
-7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**, beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list of spaces. The hero CTA and the header search results for spaces land on this anchor.
-8. **Services:** the three service groups at Hanoi Museum, one line each (`summary` in `data/services.yaml`; the full texts are on `/vi/linh-vuc-dich-vu`), under a photo as wide as the screen. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
+7. **Network (`#mang-luoi`):** the statement "Mạng lưới 128 Không gian Văn hóa Sáng tạo", the **six participant groups** and the figures **128 Không gian Thành viên · 500+ Đơn vị Đồng hành · 1.000+ Nhà Sáng tạo**, beside the printed network scene. A mandala opens into the network once, then the nodes drift slowly, with a pause button. A node grows slightly on hover. The scene is decorative (hidden from assistive technology): it shows no real spaces, and the section has no CTA and no list of spaces. The header search results for spaces land on this anchor.
+8. **Services:** the three service groups at Hanoi Museum, one line each (`summary` in `data/services.yaml`; the full texts are on `/vi/linh-vuc-dich-vu`), with a photo as wide as the screen between them and the heading. **[Đăng ký Sử dụng Dịch vụ]** goes to `/vi/hop-tac-lien-he?luong=2`.
 9. **Collaborate CTA:** a call to propose a collaboration, with links to the three flows on `/vi/hop-tac-lien-he` and who each one is for. The four steps of the process are on that page.
 
 **Talks** ("Giúp nhau làm nghề", "Di sản tự sinh") are hidden on Home until one has a `recording` in `data/media.yaml`. Then the talks that have one stand between the services and the call to collaborate, as printed tickets that link to it.
@@ -279,7 +279,7 @@ functions.title, projects.title, network.title: string[]; // read as one line
 functions.items: … // exactly three
 network.manifesto: { headline: string; body: string };
 network.groups: string[]; // exactly six
-network.figures: … // exactly three; the first stands beside the core functions
+network.figures: … // exactly three
 ```
 
 **Build check.** `src/content/` validates all YAML when it loads, so **a bad edit fails the build on the Vercel preview, not on prod.** The build fails when any of these happens:

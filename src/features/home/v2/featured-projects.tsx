@@ -45,9 +45,8 @@ function Picture({ project }: { project: Project }) {
   return <MandalaVividArt className={s.art} />;
 }
 
-/** A project as one ruled line that links to its page. */
+/** An event as one ruled line that links to its page. The heading says it is proposed. */
 function Row({ project, lang }: { project: Project; lang: Locale }) {
-  const { home } = getDictionary(lang);
   return (
     <li>
       <Link
@@ -61,11 +60,6 @@ function Row({ project, lang }: { project: Project; lang: Locale }) {
             <span className={s.sub}>{project.subtitle}</span>
           )}
         </span>
-        {project.proposed && (
-          <span className={`type-kicker ${s.label} ${s.proposed}`}>
-            {home.proposed}
-          </span>
-        )}
       </Link>
     </li>
   );
@@ -113,7 +107,8 @@ export function FeaturedProjects({ lang }: { lang: Locale }) {
             const isMap = project.slug === MAP_PROJECT;
             const { items: points, source } = getMap();
             return (
-              <li key={project.slug}>
+              // The hero's main button lands on the map (`#ban-do`).
+              <li key={project.slug} id={isMap ? "ban-do" : undefined}>
                 <Drift by={DEPTHS[i % DEPTHS.length]}>
                   <SectionMotion as="div">
                     {/* The map takes the pointer, so it stands outside the link. */}

@@ -1,5 +1,5 @@
-/* Home section 7: the network. A drawing of our network beside its groups and figures; on entrance a
-   mandala of diamonds flies into the drawing. Colours are tokens only. */
+/* Home section 7: the network. A drawing of our network beside its groups and
+   figures; on entrance a mandala of diamonds flies into the drawing. Colours are tokens only. */
 
 .network {
   scroll-margin-top: var(--header-h);
@@ -44,6 +44,10 @@
   flex-wrap: wrap;
   gap: 24px 40px;
   margin: clamp(24px, 3vw, 48px) 0 0;
+}
+/* The spaces first, on a line of their own. */
+.figures div:first-child {
+  flex-basis: 100%;
 }
 .figures div {
   display: flex;

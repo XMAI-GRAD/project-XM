@@ -86,19 +86,6 @@ function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
     GRAPHIC,
   );
 
-  for (const wave of all<Element>("[data-wave]"))
-    reveal(
-      all<Element>("path", wave),
-      { scale: 0, transformOrigin: "50% 50%" },
-      {
-        scale: 1,
-        duration: 0.5,
-        ease: "sine.inOut",
-        stagger: { grid: [5, 5], from: "center", amount: 0.45 },
-      },
-      GRAPHIC,
-    );
-
   for (const figure of all("[data-roll] [data-odometer]")) {
     reveal(
       all("[data-strip]", figure),
@@ -139,7 +126,6 @@ function entrance(section: HTMLElement, timeline: gsap.core.Timeline) {
  * - `data-unfold`: the headline unfolds by line (static markup only, see `unfold`)
  * - `data-shutter`: the drawing's `roof` and `base` layers start shut and open once
  * - `data-open`: the picture opens from the bottom
- * - `data-wave`: its `path`s scale in from the center
  * - `data-roll`: the `Odometer`s inside it roll
  * - `data-text`: fades in last
  *

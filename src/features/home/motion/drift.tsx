@@ -18,14 +18,8 @@ interface Props {
    * other side, so a larger number looks nearer. A negative one runs the other way.
    */
   by?: number;
-  /** Turns by this many degrees on the way in, and again on the way out. */
-  turn?: number;
   /** The same, for layers of the drawing inside: `data-layer` to share. */
   layers?: Record<string, number>;
-  /** Its size as the section arrives and as it leaves; 1 when centered. */
-  scale?: [arriving: number, leaving: number];
-  /** What `scale` grows from. */
-  origin?: string;
   /** For the first section: stands in its place at first and moves only as it leaves. */
   exit?: boolean;
   children: ReactNode;
@@ -35,16 +29,13 @@ interface Props {
  * Depth (DESIGN.md 5.E): moves its content with the scroll, at another rate than the page.
  * Everything is in its printed place while the section is centered.
  *
- * It writes `y`, `rotation` and `scale` on its own element and `y` on the named layers, so none of
- * them may have another tween on the same property.
+ * It writes `y` on its own element and on the named layers, so none of them may have
+ * another tween on it.
  */
 export function Drift({
   as = "div",
   by = 0,
-  turn = 0,
   layers,
-  scale,
-  origin = "50% 50%",
   exit = false,
   children,
   ...props
@@ -91,15 +82,6 @@ export function Drift({
         const far = () => by * window.innerHeight;
         pass(el, { y: far }, { y: 0 }, { y: () => -far() });
       }
-      if (turn)
-        pass(el, { rotation: -turn }, { rotation: 0 }, { rotation: turn });
-      if (scale)
-        pass(
-          el,
-          { scale: scale[0], transformOrigin: origin },
-          { scale: 1, transformOrigin: origin },
-          { scale: scale[1], transformOrigin: origin },
-        );
       for (const [name, share] of Object.entries(layers ?? {}))
         for (const layer of el.querySelectorAll<SVGGElement>(
           `[data-layer="${name}"]`,

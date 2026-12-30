@@ -24,9 +24,11 @@ export function FieldsList({ lang }: { lang: Locale }) {
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
           <span className={s.rule} data-rule aria-hidden="true" />
-          <h2 className={`type-kicker ${s.title}`} data-text>
-            {fields.title}
-            <Divider5DiamondsArt className={s.divider} />
+          <h2 className={`type-headline ${s.title}`}>
+            <span data-unfold>{fields.title}</span>
+            <span className={s.divider} data-text>
+              <Divider5DiamondsArt />
+            </span>
           </h2>
         </SectionMotion>
         <FieldsListMotion

@@ -1,15 +1,12 @@
-import { Odometer } from "@/components/brand/odometer";
 import { getPage } from "@/content";
 import { SectionMotion } from "../motion/section-motion";
 import s from "./core.module.css";
 
 /**
- * Home section 2 (DESIGN.md 7.1): the three core functions beside a tall photo. The first
- * figure stands very large at the left; the two others are in the network section.
+ * Home section 2 (DESIGN.md 7.1): the three core functions beside a tall photo.
  */
 export function Core() {
-  const { functions, network } = getPage("home");
-  const [first] = network.figures;
+  const { functions } = getPage("home");
   return (
     <section
       className={s.core}
@@ -25,17 +22,6 @@ export function Core() {
           >
             {functions.title.join(" ")}
           </h2>
-        </SectionMotion>
-
-        <SectionMotion as="div" className={s.figure}>
-          <p className={s.count}>
-            <span className={s.value} data-roll>
-              <Odometer value={first.value} />
-            </span>{" "}
-            <span className={`type-headline ${s.label}`} data-text>
-              {first.label}
-            </span>
-          </p>
         </SectionMotion>
 
         <SectionMotion as="div" className={s.photo}>

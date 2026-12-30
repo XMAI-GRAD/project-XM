@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { FieldNgheThuatBieuDienArt } from "@/components/brand/art/field-nghe-thuat-bieu-dien";
-import { MandalaVividArt } from "@/components/brand/art/mandala-vivid";
 import { getPage } from "@/content";
 import type { Locale } from "@/i18n/config";
 import { RichText } from "../rich-text";
@@ -9,33 +8,11 @@ import { Drift } from "../motion/drift";
 import { SectionMotion } from "../motion/section-motion";
 import s from "./hero.module.css";
 
-/** The mandala with the designation set in a ring around it. The text is in the head too. */
-function Seal({ text }: { text: string }) {
-  return (
-    <div className={s.seal} aria-hidden="true">
-      <Drift exit turn={120}>
-        <svg viewBox="0 0 120 120" className={s.ring}>
-          <defs>
-            <path id="hero-seal" d="M60 12a48 48 0 1 1 0 96a48 48 0 1 1 0-96" />
-          </defs>
-          <text>
-            {/* A little short of the ring's 301.6, so the ends do not touch. */}
-            <textPath href="#hero-seal" textLength="296">
-              {`${text} · ${text} · `}
-            </textPath>
-          </text>
-        </svg>
-      </Drift>
-      <MandalaVividArt className={s.mandala} />
-    </div>
-  );
-}
-
 /**
  * Home section 1: the hero (DESIGN.md 7.1, section 1). The title is set as large as the
- * page allows and lies over a printed drawing; the lead stands low at the right and the
- * two buttons low at the left. Both enter with the title, so the first full view has an
- * action. The headline unfolds by line, so its markup is static.
+ * page allows, with a printed drawing at the right edge under its first line. The lead and
+ * the two buttons stand low at the left and enter with the title, so the first full view
+ * has an action. The headline unfolds by line, so its markup is static.
  */
 export function Hero({ lang }: { lang: Locale }) {
   const { hero } = getPage("home");
@@ -66,42 +43,41 @@ export function Hero({ lang }: { lang: Locale }) {
           </SectionMotion>
         </Drift>
         <Drift exit by={-0.14} className={s.picture}>
-          <SectionMotion as="div" className={s.frame}>
+          <SectionMotion as="div">
             <FieldNgheThuatBieuDienArt className={s.art} data-shutter eager />
-            <Seal text={hero.designation} />
           </SectionMotion>
         </Drift>
-        <SectionMotion as="div" className={s.lead} withSection>
-          <p className="type-body" data-text>
+        <SectionMotion as="div" className={s.foot} withSection>
+          <p className={`type-body ${s.lead}`} data-text>
             {hero.lead}
           </p>
-        </SectionMotion>
-        <SectionMotion as="div" className={s.actions} withSection>
-          <Link href={`/${lang}#mang-luoi`} className={s.primary} data-text>
-            {hero.ctas.network}
-            <svg
-              className={s.arrow}
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-              focusable="false"
+          <div className={s.actions}>
+            <Link href={`/${lang}#ban-do`} className={s.primary} data-text>
+              {hero.ctas.network}
+              <svg
+                className={s.arrow}
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M2 8h11M9 4l4 4-4 4"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+            <Link
+              href={`/${lang}/hop-tac-lien-he`}
+              className={s.outline}
+              data-text
             >
-              <path
-                d="M2 8h11M9 4l4 4-4 4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
-          <Link
-            href={`/${lang}/hop-tac-lien-he`}
-            className={s.outline}
-            data-text
-          >
-            {hero.ctas.collaborate}
-          </Link>
+              {hero.ctas.collaborate}
+            </Link>
+          </div>
         </SectionMotion>
       </div>
     </section>

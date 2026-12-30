@@ -1,5 +1,5 @@
-/* Home section 8: the services, a photo across the screen and three columns (DESIGN.md
-   7.1). Colours are tokens only. */
+/* Home section 8: the services: a heading, a photo across the screen and three
+   columns (DESIGN.md 7.1). Colours are tokens only. */
 
 .services {
   position: relative;
@@ -10,6 +10,7 @@
   color: var(--cobalt-700);
 }
 .photo {
+  margin-top: clamp(24px, 3vw, 48px);
   background: var(--cobalt-100);
 }
 .photo img {
@@ -70,6 +71,14 @@
   color: var(--ivory);
 }
 
+/* Whole on phones, a band on wider screens. */
+@media (min-width: 768px) {
+  .photo img {
+    aspect-ratio: 4.6;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+}
 @media (min-width: 1024px) {
   .list {
     grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,5 +1,4 @@
-/* Home section 2: the three functions beside a tall photo, and the first figure
-   (DESIGN.md 7.1). Colours are tokens only. */
+/* Home section 2: the three functions beside a tall photo (DESIGN.md 7.1). Colours are tokens only. */
 
 .core {
   position: relative;
@@ -13,7 +12,6 @@
   row-gap: clamp(32px, 4vw, 64px);
 }
 .head,
-.figure,
 .photo,
 .functions {
   grid-column: 1 / -1;
@@ -22,27 +20,6 @@
 
 .title {
   margin: 0;
-}
-
-/* ---------- The figure ---------- */
-
-.count {
-  margin: 0;
-}
-.value,
-.label {
-  display: block;
-}
-.value {
-  font-family: var(--font-body), system-ui, sans-serif;
-  font-size: clamp(6rem, 9vw, 10.75rem);
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--cobalt-500);
-}
-.label {
-  margin-top: 8px;
 }
 
 /* ---------- The photo ---------- */
@@ -55,6 +32,8 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 /* ---------- The functions ---------- */
@@ -78,20 +57,11 @@
 
 /* ---------- Breakpoints ---------- */
 
-@media (min-width: 768px) {
-  .figure {
-    grid-column: 1 / 4;
-    align-self: center;
-  }
-  .photo {
-    grid-column: 4 / -1;
-  }
-}
 @media (min-width: 1024px) {
   .photo {
-    grid-column: 4 / 8;
+    grid-column: 1 / 6;
   }
   .functions {
-    grid-column: 9 / -1;
+    grid-column: 7 / -1;
   }
 }

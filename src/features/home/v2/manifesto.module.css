@@ -30,24 +30,12 @@
   paint-order: stroke fill;
 }
 
-/* The mandala's width is a share of the band, and it sits on the band's left edge. */
-.foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--grid-gutter);
-}
-.art {
-  flex: none;
-  width: 31%;
-}
-.art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
 .photo {
-  width: 58%;
+  grid-column: 1 / -1;
+  /* To the right edge of the screen. */
+  margin-right: calc(
+    -1 * max(var(--grid-margin), (100vw - 1920px) / 2 + var(--grid-margin))
+  );
   background: var(--ivory);
 }
 .photo img {
@@ -57,7 +45,8 @@
 }
 
 @media (min-width: 1024px) {
-  .body {
+  .body,
+  .photo {
     grid-column: 3 / -1;
   }
 }

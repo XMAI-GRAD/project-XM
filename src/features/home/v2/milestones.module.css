@@ -15,19 +15,16 @@
 
 /* ---------- The line: down beside the years ---------- */
 
-.line {
-  position: relative;
-  /* The page grid's own margins (`.columns`), which stops growing at 1920px. */
-  margin: clamp(32px, 4vw, 64px)
-    max(var(--grid-margin), calc((100% - 1920px) / 2 + var(--grid-margin))) 0;
-}
-.marker {
-  display: none;
-}
 .list {
+  /* The page grid's own margins (`.columns`), which stops growing at 1920px. */
+  --side: max(
+    var(--grid-margin),
+    calc((100% - 1920px) / 2 + var(--grid-margin))
+  );
+  position: relative;
   display: grid;
   gap: 32px;
-  margin: 0 0 0 5px;
+  margin: clamp(32px, 4vw, 64px) var(--side) 0 calc(var(--side) + 5px);
   padding: 0;
   border-left: 1px solid var(--cobalt-300);
   list-style: none;
@@ -56,48 +53,19 @@
 /* ---------- Across the screen, the years side by side ---------- */
 
 @media (min-width: 1024px) {
-  .line {
-    --size: clamp(220px, 22vw, 400px);
-    /* From one year to the next. */
-    --step: calc((100% + var(--grid-gutter)) / var(--count));
-    margin-top: 0;
-    /* Half of the mandala stands above the line. */
-    padding-top: calc(var(--size) / 2 + 16px);
+  .list {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: var(--grid-gutter);
+    margin-inline: var(--side);
+    border: 0;
   }
-  .line::before {
+  .list::before {
     content: "";
     position: absolute;
-    top: calc(var(--size) / 2 + 16px);
+    top: 0;
     inset-inline: -50vw;
     height: 1px;
     background: var(--cobalt-300);
-  }
-  /* As wide as the way from the first year to the last: moving it by its own width takes
-     it from one end to the other. */
-  .marker {
-    display: block;
-    position: absolute;
-    left: 5px;
-    top: calc(var(--size) / 2 + 16px);
-    width: calc(var(--step) * (var(--count) - 1));
-    height: 0;
-  }
-  .mandala {
-    width: var(--size);
-    height: var(--size);
-    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
-  }
-  .mandala svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .list {
-    position: relative;
-    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-    gap: var(--grid-gutter);
-    margin: 0;
-    border: 0;
   }
   .item {
     padding: 32px 0 0;
@@ -105,14 +73,5 @@
   .tick {
     left: 5px;
     top: 0;
-  }
-  .item[data-active] .tick {
-    color: var(--vermilion-500);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tick {
-    transition: color 0.2s;
   }
 }

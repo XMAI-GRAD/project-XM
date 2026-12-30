@@ -45,8 +45,12 @@
 }
 .divider {
   width: 80px;
-  height: auto;
   flex: none;
+}
+.divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ---------- Stage: the posters, one shown at a time ---------- */
@@ -185,12 +189,12 @@
 /* The drawing and the five rows fit in one screen below the header. */
 @media (min-width: 1024px) and (min-height: 640px) {
   .art {
-    max-height: calc(100svh - var(--header-h) - 140px);
+    max-height: calc(100svh - var(--header-h) - 164px);
   }
   .row {
     min-height: clamp(
       72px,
-      calc((100svh - var(--header-h) - 190px) / 5),
+      calc((100svh - var(--header-h) - 214px) / 5),
       120px
     );
     padding-block: 8px;

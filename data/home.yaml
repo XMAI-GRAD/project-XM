@@ -13,13 +13,13 @@ hero:
     - Kết nối sáng tạo
     - Hà Nội.
   lead: Trung tâm Điều phối các Hoạt động Sáng tạo Hà Nội — điểm hẹn kết nối công – tư, cung cấp hạ tầng không gian và đồng hành cùng cộng đồng sáng tạo Thủ đô.
-  # [Khám phá 128 Không gian →] links to the network section on Home (#mang-luoi); [Đề xuất Hợp tác] the collaboration page.
+  # [Khám phá 128 Không gian →] links to the map in the projects section on Home (#ban-do); [Đề xuất Hợp tác] the collaboration page.
   ctas:
     network: Khám phá 128 Không gian
     collaborate: Đề xuất Hợp tác
 
 # `subtitle` is the brief's own label; Home does not show it.
-# The three core functions, beside the photo and the first figure.
+# The three core functions, beside the photo.
 functions:
   title:
     - 03 Tính chất
@@ -63,8 +63,7 @@ network:
     - Doanh nghiệp
     - Đại học & Viện NC
     - Đối tác Quốc tế
-  # The first figure stands very large beside the photo, so keep it to three digits. The
-  # two others are in the network section, under the six groups.
+  # Under the six groups; the first has a line of its own.
   figures:
     - value: "128"
       label: Không gian Thành viên
