@@ -14,8 +14,8 @@ interface Props {
 
 /**
  * The year line. From 1024px the years stand side by side under a line, and the mandala
- * moves along it 1:1 with the scroll, turning as it goes; the year it is nearest to has
- * the red diamond. Without script, and under reduced motion, it rests on the first.
+ * moves along it 1:1 with the scroll, turning as it goes; the year it is nearest to is
+ * large and has the red diamond. Without script, and under reduced motion, it rests on the first.
  * Below that the line runs down beside the years, with no mandala.
  */
 export function MilestonesLine({ items, label }: Props) {

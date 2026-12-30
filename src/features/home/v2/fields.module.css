@@ -36,13 +36,6 @@
 .item {
   position: relative;
 }
-.title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-}
 .divider {
   width: 80px;
   flex: none;

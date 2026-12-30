@@ -161,27 +161,51 @@
 
 /* ---------- Breakpoints ---------- */
 
-/* The cards and the events share the page's own grid: a tall one at the left, a wide one
-   lower at the right, a small one under them beside the events. */
+/* One staggered row on the page's own grid: the first card at the top, the map lower at the
+   right, the small one lowest at the left, so top to bottom is still the reading order.
+   The events run under them, their heading at the left. */
 @media (min-width: 1024px) {
   .list {
     display: contents;
   }
   .list > li {
+    grid-row: 2;
     min-width: 0;
   }
   .list > li:nth-child(1) {
-    grid-column: 1 / 6;
+    grid-column: 4 / 8;
   }
   .list > li:nth-child(2) {
-    grid-column: 7 / -1;
-    margin-top: clamp(96px, 13vw, 240px);
+    grid-column: 8 / -1;
+    margin-top: clamp(64px, 7vw, 136px);
   }
   .list > li:nth-child(3) {
-    grid-column: 1 / 5;
+    grid-column: 1 / 4;
+    align-self: end;
   }
   .events {
-    grid-column: 7 / -1;
-    align-self: end;
+    display: grid;
+    grid-template-columns: subgrid;
+    margin-top: clamp(24px, 3vw, 56px);
+  }
+  .groupTitle {
+    grid-column: 1 / 4;
+  }
+  .rows,
+  .seeAll {
+    grid-column: 4 / -1;
+  }
+  .rows {
+    margin-top: 0;
+  }
+  .seeAll {
+    justify-self: start;
+  }
+}
+
+/* The small card is as narrow as its status label here: no inset, so it stays on one line. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .list > li:nth-child(3) .text {
+    padding-inline: 0;
   }
 }

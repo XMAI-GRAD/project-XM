@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { SectionMotion } from "../motion/section-motion";
 import { fieldTone } from "./field-tone";
 import { FieldsListMotion } from "./fields-list-motion";
+import { SplitTitle } from "./split-title";
 import s from "./fields.module.css";
 
 /**
@@ -24,12 +25,11 @@ export function FieldsList({ lang }: { lang: Locale }) {
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
           <span className={s.rule} data-rule aria-hidden="true" />
-          <h2 className={`type-headline ${s.title}`}>
-            <span data-unfold>{fields.title}</span>
+          <SplitTitle text={fields.title}>
             <span className={s.divider} data-text>
               <Divider5DiamondsArt />
             </span>
-          </h2>
+          </SplitTitle>
         </SectionMotion>
         <FieldsListMotion
           initial={items[0].slug}

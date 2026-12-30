@@ -10,7 +10,7 @@ import s from "./hero.module.css";
 
 /**
  * Home section 1: the hero (DESIGN.md 7.1, section 1). The title is set as large as the
- * page allows, with a printed drawing at the right edge under its first line. The lead and
+ * page allows; its first line runs over a printed drawing at the right edge. The lead and
  * the two buttons stand low at the left and enter with the title, so the first full view
  * has an action. The headline unfolds by line, so its markup is static.
  */

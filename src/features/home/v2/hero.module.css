@@ -1,9 +1,9 @@
 /* Home section 1: the hero (DESIGN.md 7.1, section 1). A very large title, a printed
-   drawing at the right, the lead and the buttons low at the left. Colours are tokens only. */
+   drawing under its first line at the right, the lead and the buttons low at the left. Colours are tokens only. */
 
 .hero {
   /* The longest line is 9.7em wide: it fits every width, and three lines fit the height. */
-  --title: clamp(1.95rem, min(7vw, 15svh), 8.5rem);
+  --title: clamp(1.95rem, min(9vw, 16.5svh), 10.5rem);
   position: relative;
   display: grid;
   min-height: 100svh;
@@ -135,18 +135,20 @@
   .heading {
     grid-row: 2;
   }
-  /* At the right edge, from under the first line (the two others are shorter) to the
-     bottom of the screen. */
+  /* At the right edge, down to the bottom of the screen. The first line runs over the
+     roof; the two others are shorter. */
   .picture {
     grid-column: 8 / -1;
     grid-row: 2 / 4;
     justify-self: end;
-    margin-top: calc(var(--title) * 1.25);
+    margin-top: calc(var(--title) * 0.3);
+    /* The drawing has room inside its own frame: this puts its ink near the margin. */
+    margin-right: calc(var(--grid-margin) * -1);
   }
   .art {
     height: clamp(
       260px,
-      calc(100svh - var(--header-h) - var(--title) * 1.25 - 112px),
+      min(40vw, 100svh - var(--header-h) - var(--title) * 0.3 - 112px),
       720px
     );
   }

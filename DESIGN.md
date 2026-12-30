@@ -566,22 +566,23 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 > [!CAUTION]
 > **Take proportion and pacing from the moodboard, never its colors.** Black and dark gray become `--cobalt-500`. White and gray grounds become `--ivory`. Stock photos become the treatments in Section 3.D.
 
-| #       | Layout              | Moodboard  | Structure at 12 columns                                                                                                             |
-| :------ | :------------------ | :--------- | :---------------------------------------------------------------------------------------------------------------------------------- |
-| **L1**  | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty                          |
-| **L2**  | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                                     |
-| **L3**  | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above              |
-| **L4**  | Number stack        | 09, 10     | Short headline in 1–5, numbers in 7–12, each cut by its baseline while rolling                                                      |
-| **L5**  | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active; the rest are muted                                         |
-| **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                                       |
-| **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                          |
-| **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                                      |
-| **L9**  | Title and drawing   | Owner      | Title over three lines at display size; a drawing at the right edge in 8–12, from under the first line; lead and buttons low in 1–6 |
-| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one          |
-| **L11** | Staggered pictures  | Owner      | Pictures at three sizes in 1–5, 7–12 and 1–4, each lower than the last; ruled rows fill the free side                               |
-| **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                                   |
+| #       | Layout              | Moodboard  | Structure at 12 columns                                                                                                      |
+| :------ | :------------------ | :--------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| **L1**  | Hairline band       | 01, 02, 08 | Rule across the top. Kicker in 1–3, headline and one narrow text column in 5–12. At least half stays empty                   |
+| **L2**  | Stepped opener      | 02         | Headline in 1–6 with lines stepping right; graphic in 7–12; lead and buttons under the headline                              |
+| **L3**  | Card skyline        | 03, 04     | Cards of equal width and different heights, aligned at the **top**, so the lower edge steps. `1px` progress rail above       |
+| **L4**  | Number stack        | 09, 10     | Short headline in 1–5, numbers in 7–12, each cut by its baseline while rolling                                               |
+| **L5**  | List with preview   | 01         | Graphic in 1–6, name rows in 7–12 separated by rules. One row is active; the rest are muted                                  |
+| **L6**  | Seal and year table | 06         | Ruled rows with the year in 1–3 and text in 5–12; a mandala half off the edge                                                |
+| **L7**  | Module card         | 10         | Pill kicker top left, number top right, title bottom left, round arrow button bottom right                                   |
+| **L8**  | Edge labels         | 05         | Small meta text at the four edges of a full-height screen. Opening screen only                                               |
+| **L9**  | Title and drawing   | Owner      | Title over three lines at display size, its first line over a drawing at the right edge in 8–12; lead and buttons low in 1–6 |
+| **L10** | Year line           | Owner      | A hairline across the screen with a mark per year; each year and its text hang under its mark; a mandala on the active one   |
+| **L11** | Staggered pictures  | Owner      | One row of pictures at three sizes in 4–7, 8–12 and 1–3, each lower than the last; ruled rows under them                     |
+| **L13** | Band                | Owner      | A heading, a photo as wide as the screen, then three even columns                                                            |
 
 - L9–L11 and L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
+- **Two alignment lines** (owner's decision, 2026-12-30): headings stand in col 1, and content can start on a second line, col 3. A heading that starts with its count is split over them, the count in col 1 and the words in col 3 (`SplitTitle`). Below `1024px` it is one line.
 - Mandalas, stepped columns and `01`–`0n` numbers stay only where they carry meaning: a mandala marks the year or becomes the network, a number is a field's or a form's own code.
 - Two neighboring sections never use the same layout.
 - `moodboard/07` is the source for the footer cells.
@@ -759,7 +760,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **1. Hero**
 
 - **Content:** `home.hero`. Store the title as three lines so the breaks are placed, not automatic.
-- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title from col 1 at its display size. The drawing stands at the right edge in cols 8–12, from under the first line to the bottom of the screen. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
+- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title from col 1 at its display size. The drawing stands at the right edge in cols 8–12, at most `40vw` tall. The first line runs over its roof; the two shorter lines stay clear of its photo. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
 - **Phone:** label, title, the drawing under its last line, lead, buttons.
 - **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it, not when they reach `78%` of the screen.
@@ -768,14 +769,14 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **2. Core functions**
 
 - **Content:** `home.functions`.
-- **Desktop:** the heading on one line. The photo in cols 1–5, cut to `4 / 5`. The three functions stacked in cols 7–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
+- **Desktop:** the heading split over the two alignment lines. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
 - **Phone:** heading, photo, functions.
 - **Motion:** the photo opens from the bottom, 2 on the names.
 
 **3. Milestones**
 
 - **Content:** `about.timeline`.
-- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text. The pastel mandala stands on the line at the active year, behind the text, and that year's diamond is `--vermilion-500`.
+- **Line, from `1024px`:** a hairline across the whole screen. Under it one column per year: a diamond on the line, the year in the big number role, its text. The pastel mandala stands on the line at the active year, behind the text, and that year's diamond is `--vermilion-500`. The active year is at full size, `5vw`; the others are at half of it. It is a scale, so the texts never move.
 - **Below `1024px`:** the line runs down at the left with a diamond per year; no mandala.
 - **Motion:** while the line goes from `60%` to `10%` of the screen, the mandala moves from the first year to the last, 1:1 with the scroll, and turns `180°`.
 - **A11y:** one ordered list with every entry; the mandala is `aria-hidden`. Under reduced motion and without JavaScript it rests on the first year.
@@ -790,7 +791,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **5. Five fields**
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
-- **Heading:** the headline role, with the five-diamond divider after it.
+- **Heading:** the headline role, split over the two alignment lines, with the five-diamond divider after it.
 - **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. The active name takes the field's `-700`; the others are `--cobalt-500` at `65%`. The code stays `--cobalt-700` in every row, because small text cannot be muted. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
 - **Phone:** each row has its glyph (`56px`) on the left, and every name is `--cobalt-500`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.
@@ -799,7 +800,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **6. Projects and events**
 
 - **Content:** `getFeaturedProjects()`, `home.projects`; the events of `data/projects.yaml` with `projects.groups.events`.
-- **Desktop:** the featured cards in cols 1–5, 7–12 (lower) and 1–4 (next row). **Each picture keeps its printed proportions.** Under each: title in the subheading role, field name and status label. The rows carry no `Dự kiến`; their heading says it. The key events as ruled rows in cols 7–12 beside the third card, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
+- **Desktop:** the featured cards in one row, in cols 4–7 (top), 8–12 (lower) and 1–3 (lowest), so top to bottom is the reading order. **Each picture keeps its printed proportions.** Under each: title in the subheading role, field name and status label. The rows carry no `Dự kiến`; their heading says it. The key events under the cards, their heading in cols 1–3 and ruled rows in cols 4–12, with the link `Xem tất cả dự án & sự kiện` under them. The archive is only on that page.
 - Pictures: `photos/festival-pavilion.webp`, `photos/map-128.webp`, and `fields/thu-cong-my-nghe.svg` for the third, since no photo exists.
 - The festival page also prints a photo of two children. Do not use it on the site without a parent's consent.
 - **Phone:** one column.

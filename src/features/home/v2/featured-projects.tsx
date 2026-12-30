@@ -66,9 +66,9 @@ function Row({ project, lang }: { project: Project; lang: Locale }) {
 }
 
 /**
- * Home section 6 (DESIGN.md 7.1): the three featured projects at three sizes, staggered
- * down the page, with the key events of the coming year beside the last one and a link to
- * Dự án & Sự kiện, which has the archive.
+ * Home section 6 (DESIGN.md 7.1): the three featured projects at three sizes in one
+ * staggered row, then the key events of the coming year and a link to Dự án & Sự kiện,
+ * which has the archive.
  */
 export function FeaturedProjects({ lang }: { lang: Locale }) {
   const { projects: copy } = getPage("home");

@@ -109,10 +109,23 @@
   .item[data-active] .tick {
     color: var(--vermilion-500);
   }
+  /* The active year is large. A scale, so the texts never move. */
+  .year {
+    width: max-content;
+    font-size: clamp(3rem, 5vw, 6rem);
+    transform: scale(0.5);
+    transform-origin: 0 100%;
+  }
+  .item[data-active] .year {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tick {
     transition: color 0.2s;
+  }
+  .year {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }

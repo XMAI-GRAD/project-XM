@@ -1,5 +1,6 @@
 import { getPage } from "@/content";
 import { SectionMotion } from "../motion/section-motion";
+import { SplitTitle } from "./split-title";
 import s from "./core.module.css";
 
 /**
@@ -15,13 +16,7 @@ export function Core() {
     >
       <div className={`columns ${s.grid}`}>
         <SectionMotion as="div" className={s.head}>
-          <h2
-            id="home-core-title"
-            className={`type-headline ${s.title}`}
-            data-unfold
-          >
-            {functions.title.join(" ")}
-          </h2>
+          <SplitTitle id="home-core-title" text={functions.title.join(" ")} />
         </SectionMotion>
 
         <SectionMotion as="div" className={s.photo}>
