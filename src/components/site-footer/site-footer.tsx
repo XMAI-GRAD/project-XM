@@ -19,6 +19,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
   const { footer, nav } = getDictionary(lang);
   const site = getPage("site");
   const { headquarters, contacts, channels, legal } = site;
+  const [mailbox, host] = site.email.split("@");
 
   return (
     <footer className={s.footer} data-header="cobalt">
@@ -54,7 +55,13 @@ export function SiteFooter({ lang }: { lang: Locale }) {
                 </span>
                 <span>
                   {nav.contactEmail}:{" "}
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                  <a href={`mailto:${site.email}`}>
+                    {/* Breaks after the @ only, like the addresses beside it. */}
+                    <span>
+                      {mailbox}@<wbr />
+                      {host}
+                    </span>
+                  </a>
                 </span>
               </address>
             </section>

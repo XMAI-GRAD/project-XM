@@ -18,6 +18,13 @@ export function Hero({ lang }: { lang: Locale }) {
   const { hero } = getPage("home");
   return (
     <section className={s.hero} data-header="ivory">
+      {/* Darkens the people of the drawing (hero.module.css). An SVG filter, because Safari
+          may skip CSS filter functions on an element inside an SVG. */}
+      <svg className={s.filters} aria-hidden="true" focusable="false">
+        <filter id="hero-people" colorInterpolationFilters="sRGB">
+          <feColorMatrix values="0.65 0 0 0 0  0 0.65 0 0 0  0 0 0.65 0 0  0 0 0 1 0" />
+        </filter>
+      </svg>
       <div className={`columns ${s.grid}`}>
         <Drift exit by={0.1} className={s.text}>
           <SectionMotion as="div">

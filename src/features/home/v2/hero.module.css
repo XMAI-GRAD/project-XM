@@ -106,6 +106,12 @@
 
 /* ---------- The drawing ---------- */
 
+/* Only holds the filter. Not display: none, which would switch the filter off. */
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
 /* Never taller than the screen under the header. */
 .scene {
   width: min(100%, calc((100svh - var(--header-h) - 80px) * 635 / 487));
@@ -131,7 +137,7 @@
 }
 /* Darker than the print, so a person stands out from the diamond under it. */
 .art :global([data-layer="people"]) image {
-  filter: brightness(0.65);
+  filter: url(#hero-people);
 }
 /* The diamond nearest to the pointer grows about its own center, the ones it is linked to
    follow, and the other links step back. While the entrance moves a diamond it carries a
