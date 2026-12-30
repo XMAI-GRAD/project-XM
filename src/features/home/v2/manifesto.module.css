@@ -1,5 +1,4 @@
-/* Home section 4: the manifesto, a large quote on cobalt-500 (DESIGN.md 7.1). Colours are
-   tokens only. */
+/* Home section 4: the manifesto on cobalt-500 (DESIGN.md 7.1). Colours are tokens only. */
 
 .manifesto {
   position: relative;
@@ -9,25 +8,21 @@
   color: var(--ivory);
 }
 
+/* The page's ivory turns into the band. */
+.fade {
+  height: clamp(120px, 32svh, 360px);
+  background: linear-gradient(in oklab, var(--ivory), var(--cobalt-500));
+}
 .text {
-  padding-block: var(--section-y) clamp(40px, 5vw, 88px);
+  padding-block: clamp(40px, 5vw, 88px);
 }
 .title,
 .body {
   grid-column: 1 / -1;
   margin: 0;
 }
-.title {
-  font-size: clamp(2rem, 6.4vw, 7.5rem);
-}
-/* Outlined: the band's own color inside an ivory line. The line is painted first, so the
-   seams inside the letters stay hidden. */
-.manifesto .body {
-  margin-top: 0.4em;
-  font-size: clamp(1.5rem, 4.4vw, 5.25rem);
-  color: var(--cobalt-500);
-  -webkit-text-stroke: clamp(1.75px, 0.2vw, 3px) var(--ivory);
-  paint-order: stroke fill;
+.body {
+  margin-top: 16px;
 }
 
 .photo {
@@ -48,10 +43,5 @@
   .body,
   .photo {
     grid-column: 3 / -1;
-  }
-}
-@media (forced-colors: active) {
-  .manifesto .body {
-    -webkit-text-stroke: 0;
   }
 }

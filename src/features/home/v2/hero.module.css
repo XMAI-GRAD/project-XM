@@ -1,9 +1,7 @@
-/* Home section 1: the hero (DESIGN.md 7.1, section 1). A very large title, a printed
-   drawing under its first line at the right, the lead and the buttons low at the left. Colours are tokens only. */
+/* Home section 1: the hero (DESIGN.md 7.1, section 1). A small title at the left, a printed
+   drawing at the right, the lead and the buttons low at the left. Colours are tokens only. */
 
 .hero {
-  /* The longest line is 9.7em wide: it fits every width, and three lines fit the height. */
-  --title: clamp(1.95rem, min(9vw, 16.5svh), 10.5rem);
   position: relative;
   display: grid;
   min-height: 100svh;
@@ -45,30 +43,25 @@
   margin: 0;
 }
 
-/* ---------- The title, over the picture ---------- */
+/* ---------- The title and the picture ---------- */
 
-.heading {
-  position: relative;
-  z-index: 1;
-}
 .title {
   margin: 0;
-  font-size: var(--title);
 }
+/* One phrase per line: a line never breaks (DESIGN.md 2.D). */
 .line {
   display: block;
+  white-space: nowrap;
 }
 
 .picture {
-  grid-column: 2 / -1;
-  justify-self: center;
-  margin-top: calc(var(--title) * -0.9);
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 .art {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: clamp(280px, 46svh, 460px);
+  width: 100%;
+  height: auto;
 }
 
 /* ---------- Lead and actions ---------- */
@@ -133,24 +126,14 @@
     row-gap: 16px;
   }
   .heading {
+    grid-column: 1 / 8;
     grid-row: 2;
   }
-  /* At the right edge, down to the bottom of the screen. The first line runs over the
-     roof; the two others are shorter. */
+  /* Its base stands on the line of the buttons. */
   .picture {
     grid-column: 8 / -1;
     grid-row: 2 / 4;
-    justify-self: end;
-    margin-top: calc(var(--title) * 0.3);
-    /* The drawing has room inside its own frame: this puts its ink near the margin. */
-    margin-right: calc(var(--grid-margin) * -1);
-  }
-  .art {
-    height: clamp(
-      260px,
-      min(40vw, 100svh - var(--header-h) - var(--title) * 0.3 - 112px),
-      720px
-    );
+    align-self: end;
   }
   .foot {
     grid-column: 1 / 7;

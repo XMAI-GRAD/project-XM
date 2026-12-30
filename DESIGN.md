@@ -98,7 +98,7 @@ components:
 
 **Status.** The shell and Home are built with this system ([plan](docs/plans/2026-12-29-landing-page-redesign.md)). The other pages have their layouts in Sections 7.2–7.6. Until they are rebuilt, they keep the first v2 look: see Section 9.
 
-**Partly applied.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file. The site has the small type roles (2.C) and the shared list of compound words (2.D). It does not follow the rest yet: the inner pages still set their own larger sizes, and there are older headline breaks, an outlined quote, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
+**Partly applied.** The project owner's seven design rules of 30 December 2026 (below) are decided and written into this file. The site has the small type roles (2.C) and the shared list of compound words (2.D). It does not follow the rest yet: the inner pages still set their own larger sizes, and there are older headline breaks, stacked figures and some offsets and colors. Where this file and the code differ on those points, this file is right. New work follows it from the start.
 
 **Which document wins**
 
@@ -638,7 +638,7 @@ Only when a shape is missing from the designer's `picked/` folder and has to com
 
 - L9–L11 and L13 come from the page the owner chose as Home's reference (2026-12-29, issue #156). Only its proportions are used, as with the moodboard.
 - Every column number here and in Section 7 is a line of the grid (Section 2.E). Graphics start and end on it too.
-- **Two alignment lines** (owner's decision, 2026-12-30): headings stand in col 1, and content can start on a second line, col 3. A heading that starts with its count is split over them, the count in col 1 and the words in col 3 (`SplitTitle`). Below `1024px` it is one line.
+- **Two alignment lines** (owner's decision, 2026-12-30): headings stand in col 1, and content can start on a second line, col 3. A heading that starts with its count is one line from col 1, the words right after the count (`SplitTitle`; owner, 2026-12-30).
 - Mandalas, stepped columns and `01`–`0n` numbers stay only where they carry meaning: a mandala marks the year or becomes the network, a number is a field's or a form's own code.
 - Two neighboring sections never use the same layout.
 - `moodboard/07` is the source for the footer cells.
@@ -797,7 +797,7 @@ The layout follows the page the owner chose as reference (2026-12-29, issue #156
 | :-- | :--------------------- | :----- | :--------------------------------- | :------------------------------------------------------------------------------------ |
 | —   | Header                 | —      | —                                  | `logo/logo-compact.svg`, `logo/logo-symbol.svg` (letterhead, office set p. 26)        |
 | —   | Opening                | Ivory  | —                                  | `logo/logo-wordmark.svg` (logo sheet)                                                 |
-| 1   | Hero                   | Ivory  | L9                                 | `fields/nghe-thuat-bieu-dien.svg` (QC p. 10)                                          |
+| 1   | Hero                   | Ivory  | L9                                 | `scenes/network-wide.svg` (QC p. 3)                                                   |
 | 2   | Core functions         | Ivory  | L6, turned                         | `halftone/collaborate-hands`                                                          |
 | 3   | Milestones             | Ivory  | L10                                | `vector/mandala-pastel.svg`                                                           |
 | 4   | Manifesto              | Cobalt | L1                                 | `halftone/process-team`                                                               |
@@ -816,7 +816,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **1. Hero**
 
 - **Content:** `home.hero`. The title is two placed lines, one phrase each: "Điều phối nguồn lực / Kết nối sáng tạo Hà Nội". No full stops, and neither line ever breaks.
-- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title in cols 1–7 in the page title role. The drawing in cols 8–12, at most `40vw` tall, both its edges on the grid; the title does not touch it. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
+- **Desktop:** at least one screen tall, minus the header. `hero.label` top left and `hero.designation` top right in the kicker role. The title in cols 1–7 in the page title role. The network drawing in cols 8–12, both its edges on the grid, its base on the line of the buttons; the title does not touch it. Lead and buttons in cols 1–6 at the bottom, the lead above the buttons.
 - **Buttons:** `Khám phá 128 Không gian` is primary and goes to the map card in section 6 (`/vi#ban-do`), which shows 81 points from Cửa Ô Sáng Tạo, not the member roster. `Đề xuất Hợp tác` is outline and goes to `/vi/hop-tac-lien-he`.
 - **Phone:** label, title, the drawing under its last line, lead, buttons.
 - **Motion:** opening first (below), then 1 → 2 → the drawing's roof and base open once with 3. The entrance starts once the page has fully faded in, at `0.86` of the opening; the lead and the buttons start with it, not when they reach `78%` of the screen.
@@ -825,7 +825,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **2. Core functions**
 
 - **Content:** `home.functions`.
-- **Desktop:** the heading split over the two alignment lines. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
+- **Desktop:** the heading from col 1. The whole photo in cols 3–6. The three functions stacked in cols 9–12, from the photo's top to its bottom: the name as a section headline, then the text. No numbers, no English labels.
 - **Phone:** heading, photo, functions.
 - **Motion:** the photo opens from the bottom, 2 on the names.
 
@@ -840,6 +840,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **4. Manifesto** (cobalt)
 
 - **Content:** `home.network.manifesto`.
+- **Ground:** the band starts with a fade from ivory to `--cobalt-500`, `32svh` tall, from `120px` to `360px`. The text starts under it. It is the only gradient on the page that is not in a printed drawing (owner, 2026-12-30).
 - **Desktop:** the first sentence from col 1 in the section headline role, the second from col 3 in the subheading role. Both are solid ivory, without a full stop. Below, the photo on ivory from col 3 to the right and bottom edges.
 - **Phone:** the same, one below the other.
 - **Motion:** 2 on the first sentence, the second fades in, the photo opens from the bottom.
@@ -847,7 +848,7 @@ The printed scenes for the functions, groups, figures and milestones are not on 
 **5. Five fields**
 
 - **Content:** `home.fields.title`, `fields.items` (`code`, `name`), in the order of the client's brief (Section 3.B).
-- **Heading:** the headline role, split over the two alignment lines, with the five-diamond divider after it.
+- **Heading:** the headline role, from col 1, with the five-diamond divider after it.
 - **Desktop:** the active field's composition in cols 1–6. Five rows in cols 7–12, `96px` or taller, in the section headline style with the code in the kicker role. Every name takes its own field's `-700`, active or not. The active row has a `◆` in the field's `-500` before its code. The code stays `--cobalt-700` in every row. A rule between rows. `Xem tất cả lĩnh vực` at the end. The composition is never taller than the screen below the header; from `768px` to `1023px`, where it stands above the rows, at most `48svh`.
 - **Phone:** each row has its glyph (`56px`) on the left, and every name takes its own field's `-700`. No composition and no preview.
 - **Motion:** 1 on the rules, 2 on the names, 3 on every change. Change on hover after `80ms`, so a fast pass does not flicker; focus changes it at once. The photo leaves as the halves start to close and returns as they finish opening, because it is drawn over them. The composition opens from the bottom once, on entrance. No auto-advance.

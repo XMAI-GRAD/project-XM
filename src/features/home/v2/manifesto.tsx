@@ -3,9 +3,8 @@ import { SectionMotion } from "../motion/section-motion";
 import s from "./manifesto.module.css";
 
 /**
- * Home section 4 (DESIGN.md 7.1): the manifesto as a very large quote on a cobalt band.
- * Its first sentence is solid and its second outlined. Below stands a photo, flush with
- * the right and bottom edges. All the copy is content, so it needs no `lang`.
+ * Home section 4 (DESIGN.md 7.1): the manifesto on a cobalt band that the page fades into
+ * from ivory. Below stands a photo, flush with the right and bottom edges. All the copy is content, so it needs no `lang`.
  */
 export function Manifesto() {
   const { network } = getPage("home");
@@ -16,6 +15,7 @@ export function Manifesto() {
       aria-labelledby="home-manifesto-title"
       data-header="cobalt"
     >
+      <div className={s.fade} data-header="ivory" aria-hidden="true" />
       <SectionMotion as="div" className={`columns ${s.text}`}>
         <h2
           id="home-manifesto-title"
@@ -24,7 +24,7 @@ export function Manifesto() {
         >
           {headline}
         </h2>
-        <p className={`type-headline ${s.body}`} data-text>
+        <p className={`type-subheading ${s.body}`} data-text>
           {body}
         </p>
       </SectionMotion>

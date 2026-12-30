@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import s from "./split-title.module.css";
 
 /**
- * A section heading that starts with its count ("03 Tính chất Cốt lõi"). From 1024px the
- * count stands in col 1 and the words on the page's second line, col 3 (DESIGN.md 4).
+ * A section heading that starts with its count ("03 Tính chất Cốt lõi"). Both
+ * stand together at the left, so a divider can follow the words (DESIGN.md 4).
  */
 export function SplitTitle({
   id,
@@ -19,9 +19,7 @@ export function SplitTitle({
   const [, count, words] = /^(\S+)\s(.*)$/.exec(text) ?? [, "", text];
   return (
     <h2 id={id} className={`type-headline ${s.title}`}>
-      <span className={s.count} data-unfold>
-        {count}
-      </span>{" "}
+      <span data-unfold>{count}</span>{" "}
       <span className={s.words}>
         <span data-unfold>{words}</span>
         {children}
