@@ -17,7 +17,7 @@ interface Props {
 /** On a small screen the video starts at this part of the screen's width. */
 const SMALL = 0.6;
 /** At its full size the video rests for this part of the screen's height (`.end`). */
-const REST = 0.4;
+const REST = 0.2;
 /** From here on the buttons are on the video; below it they stand under it. */
 const WIDE = "(min-width: 1024px)";
 /** The buttons stay this far inside the frame. */

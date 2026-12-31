@@ -25,7 +25,7 @@
   --bar: 68px;
   position: relative;
   padding-bottom: var(--bar);
-  margin-top: var(--gap);
+  margin-top: clamp(24px, 3vw, 44px);
 }
 .slot {
   display: none;
@@ -36,12 +36,24 @@
 }
 .functions {
   display: grid;
-  align-content: space-between;
-  gap: clamp(40px, 5vw, 88px) var(--grid-gutter);
+  align-content: start;
+  gap: 0 var(--grid-gutter);
   height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+.functions > li {
+  padding-block: clamp(18px, 2vw, 28px);
+}
+.functions > li:first-child {
+  padding-top: 0;
+}
+.functions > li:last-child {
+  padding-bottom: 0;
+}
+.functions > li + li {
+  border-top: 1px solid var(--cobalt-line);
 }
 .name,
 .body {
@@ -49,7 +61,7 @@
 }
 .body {
   max-width: 38ch;
-  margin-top: 16px;
+  margin-top: 10px;
 }
 
 /* ---------- The video ---------- */
@@ -82,7 +94,8 @@
   aspect-ratio: 16 / 9;
   /* Half of its height, so its middle is on the point. */
   margin-top: calc(var(--last) * -9 / 32);
-  background: var(--cobalt-100);
+  border: 1px solid var(--cobalt-line);
+  background: var(--ivory);
   object-fit: cover;
 }
 /* Under the video, on the page's margin; from 1024px the script keeps them on it. */
@@ -91,6 +104,8 @@
   top: calc(28.125vw + 12px);
   right: var(--grid-margin);
   display: flex;
+  overflow: hidden;
+  border-radius: 999px;
   background: var(--cobalt-700);
   color: var(--ivory);
   pointer-events: auto;
@@ -102,18 +117,21 @@
   gap: 8px;
   min-width: 44px;
   height: 44px;
-  padding-inline: 12px;
+  padding-inline: 14px;
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
 }
+.buttons button + button {
+  border-left: 1px solid var(--cobalt-500);
+}
 .buttons button:hover {
   background: var(--cobalt-500);
 }
 .buttons button:focus-visible {
-  outline-color: var(--ivory);
-  outline-offset: -6px;
+  outline: 2px solid var(--ivory);
+  outline-offset: -4px;
 }
 .buttons svg {
   flex: none;
@@ -132,12 +150,19 @@
   .functions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  /* The whole picture fits below the header: as wide as the grid, or less on a low screen. */
+  .functions > li {
+    padding-block: 16px 0;
+    border-top: 1px solid var(--cobalt-line);
+  }
+  .functions > li:first-child {
+    padding-top: 16px;
+  }
+  /* The whole picture fits below the header with breathing room on top and bottom. */
   .track {
     --last: min(
       100% - 2 * var(--grid-margin),
       1920px - 2 * var(--grid-margin),
-      (100vh - var(--header-h)) * 16 / 9
+      (100vh - var(--header-h) - 48px) * 16 / 9
     );
     --bar: 0px;
   }
@@ -146,7 +171,7 @@
       min(
           100vw - 2 * var(--grid-margin),
           1920px - 2 * var(--grid-margin),
-          (100vh - var(--header-h)) * 16 / 9
+          (100vh - var(--header-h) - 48px) * 16 / 9
         ) *
         9 / 32
     );
@@ -173,9 +198,28 @@
   }
   .functions {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+  .functions > li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(16px, 2vw, 24px);
+    border-top: 0;
+  }
+  .functions > li:first-child {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .functions > li:last-child {
+    justify-content: flex-end;
+    padding-bottom: 0;
+  }
+  .functions > li + li {
+    border-top: 1px solid var(--cobalt-line);
   }
   /* The scroll on which the video grows to its last size, and rests there (`REST`). */
   .end {
-    margin-top: 75vh;
+    margin-top: 40vh;
   }
 }
