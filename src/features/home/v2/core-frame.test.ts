@@ -10,28 +10,25 @@ const box = (left: number, right: number, height: number) => ({
   top: middle - height / 2,
   bottom: middle + height / 2,
 });
-const slot = box(319, 820, 751);
-const beside = box(57, 1092, (1035 * 9) / 16);
-const text = box(1115, 1605, 751);
+const slotHeight = (1035 * 9) / 16;
+const slot = box(57, 1092, slotHeight);
+const text = box(1115, 1605, slotHeight);
 const full = box(100, 1563, 823);
-const way = 375 + 675 + 411 - 360;
+const way = slotHeight / 2 + 675 + 411.5 - 360;
 
-test("the video opens beside the text, then grows, and never covers the text", () => {
-  const at = (scrolled: number) =>
-    growFrame(scrolled, way, slot, beside, text, full);
-  assert.deepEqual(at(0), { left: 319, right: 820, height: 751 });
+test("the video starts at full 16:9 beside the text, then grows, and never covers the text", () => {
+  const at = (scrolled: number) => growFrame(scrolled, way, slot, text, full);
+  assert.deepEqual(at(0), { left: 57, right: 1092, height: slotHeight });
   assert.deepEqual(at(way), { left: 100, right: 1563, height: 823 });
   let last = 0;
   for (let scrolled = 0; scrolled <= way; scrolled += 5) {
     const frame = at(scrolled);
     const width = frame.right - frame.left;
     assert.ok(width >= last - 1e-9, `narrower at ${scrolled}`);
-    // No wider than the picture itself, or the frame would show an empty edge.
-    assert.ok(width / frame.height <= 16 / 9 + 1e-3);
+    // The whole 16:9 picture shows from the start to the end.
+    assert.ok(Math.abs(width / frame.height - 16 / 9) < 1e-3);
     if (text.bottom - scrolled > middle - frame.height / 2)
       assert.ok(frame.right < text.left, `over the text at ${scrolled}`);
-    // The whole picture shows well before the text has gone by.
-    if (scrolled > 400) assert.ok(width / frame.height > 1.77);
     last = width;
   }
 });

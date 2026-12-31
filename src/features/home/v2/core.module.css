@@ -27,8 +27,7 @@
   padding-bottom: var(--bar);
   margin-top: var(--gap);
 }
-.slot,
-.beside {
+.slot {
   display: none;
 }
 .text {
@@ -158,22 +157,14 @@
     bottom: 0;
   }
 }
-/* The video starts on the page's second line, with two free columns before the text, and
-   opens to the eight columns beside it. The script reads both places: where the slot is not
-   displayed, the video stays in its last place. */
+/* The video starts at full 16:9 across the eight columns beside the text. The script
+   reads its slot: where the slot is not displayed, the video stays in its last place. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .slot,
-  .beside {
+  .slot {
     display: block;
     grid-row: 1;
-    align-self: start;
-  }
-  .slot {
-    grid-column: 3 / 7;
-    aspect-ratio: 2 / 3;
-  }
-  .beside {
     grid-column: 1 / 9;
+    align-self: start;
     aspect-ratio: 16 / 9;
   }
   .text {

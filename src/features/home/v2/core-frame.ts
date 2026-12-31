@@ -9,9 +9,6 @@ export type Edges = {
 /** The part of the video that shows: where it stands across the screen, and how high it is. */
 export type Frame = { left: number; right: number; height: number };
 
-/** The first move takes this much of the scroll on which the text goes by. */
-const OPEN = 0.55;
-
 export const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 /** Starts and stops softly, so the frame never changes speed at once. */
@@ -26,25 +23,26 @@ const between = (from: Edges, to: Edges, t: number): Frame => ({
 
 /**
  * The frame after `scrolled` of the `way` pixels on which it grows. Its middle stands
- * still on the screen while the `text` at its right scrolls past. Two moves:
- *
- * 1. From the tall `slot` it opens to `beside`, the whole picture left of the text. It
- *    rests there until the last line has gone by.
- * 2. Then the whole picture grows to `full`, its last place.
+ * still on the screen while the `text` at its right scrolls past: it rests in `slot`
+ * (the whole picture left of the text) until the last line has gone by, then grows to
+ * `full`, its last place.
  */
 export function growFrame(
   scrolled: number,
   way: number,
   slot: Edges,
-  beside: Edges,
   text: Edges,
   full: Edges,
 ): Frame {
   const middle = (slot.top + slot.bottom) / 2;
-  const passed = text.bottom - middle + height(beside) / 2;
-  if (scrolled < passed)
-    return between(slot, beside, clamp01(scrolled / (passed * OPEN)));
-  return between(beside, full, clamp01((scrolled - passed) / (way - passed)));
+  const passed = Math.max(0, text.bottom - middle + height(slot) / 2);
+  if (scrolled <= passed) return between(slot, full, 0);
+  const span = way - passed;
+  return between(
+    slot,
+    full,
+    span > 0 ? clamp01((scrolled - passed) / span) : 1,
+  );
 }
 
 /**

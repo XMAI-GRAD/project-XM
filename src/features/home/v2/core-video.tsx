@@ -25,10 +25,10 @@ const INSET = 16;
 const BUTTON = 44;
 
 /**
- * The TVC beside the functions (DESIGN.md 7.1, 2). It starts in the tall slot beside the
- * text, opens to the whole picture, and grows to the width of the page once the text has
- * gone by; its sound follows how near it is to the middle of the screen. The page itself
- * is never held: a sticky point travels down the rail, and the video hangs on it.
+ * The TVC beside the functions (DESIGN.md 7.1, 2). It starts at the full 16:9 picture in
+ * the slot beside the text and grows to the width of the page once the text has gone by;
+ * its sound follows how near it is to the middle of the screen. The page itself is never
+ * held: a sticky point travels down the rail, and the video hangs on it.
  *
  * A browser plays sound only after a click, a tap or a key, so until then it is muted.
  * Under reduced motion it stands still at its full size and waits for the play button.
@@ -45,7 +45,6 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
       const find = (part: string) =>
         track.querySelector<HTMLElement>(`[data-part="${part}"]`)!;
       const slot = find("slot");
-      const beside = find("beside");
       const text = find("text");
       const end = find("end");
       const rail = find("rail");
@@ -147,7 +146,6 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
               gone,
               line.height - REST * viewport,
               slot.getBoundingClientRect(),
-              beside.getBoundingClientRect(),
               text.getBoundingClientRect(),
               full,
             );
@@ -166,14 +164,9 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
         }
 
         const scale = frame.height / height;
-        const cut = Math.max(
-          0,
-          (width - (frame.right - frame.left) / scale) / 2,
-        );
         gsap.set(video, {
           x: (frame.left + frame.right - full.left - full.right) / 2,
           scale,
-          clipPath: `inset(0px ${cut}px)`,
         });
         // At the frame's lower right corner, or above the screen's edge if that is higher.
         const lower = Math.min(frame.height / 2, viewport - middle);
@@ -245,7 +238,6 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
     <div ref={root} className={s.track}>
       <div className="columns">
         <div className={s.slot} data-part="slot" />
-        <div className={s.beside} data-part="beside" />
         <div className={s.text} data-part="text">
           {children}
         </div>
