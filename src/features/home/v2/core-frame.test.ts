@@ -13,13 +13,13 @@ const box = (left: number, right: number, height: number) => ({
 const slotHeight = (1035 * 9) / 16;
 const slot = box(57, 1092, slotHeight);
 const text = box(1115, 1605, slotHeight);
-const full = box(100, 1563, 823);
-const way = slotHeight / 2 + 675 + 411.5 - 360;
+const full = box(149, 1527, 775);
+const way = slotHeight / 2 + 360 + 387.5 - 180;
 
 test("the video starts at full 16:9 beside the text, then grows, and never covers the text", () => {
   const at = (scrolled: number) => growFrame(scrolled, way, slot, text, full);
   assert.deepEqual(at(0), { left: 57, right: 1092, height: slotHeight });
-  assert.deepEqual(at(way), { left: 100, right: 1563, height: 823 });
+  assert.deepEqual(at(way), { left: 149, right: 1527, height: 775 });
   let last = 0;
   for (let scrolled = 0; scrolled <= way; scrolled += 5) {
     const frame = at(scrolled);
