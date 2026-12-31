@@ -9,21 +9,25 @@ import s from "./core.module.css";
 interface Props {
   src: string;
   poster: Photo;
-  labels: { pause: string; sound: string };
+  labels: { pause: string; soundOn: string; soundOff: string };
   /** The three functions, beside the video's first place. */
   children: ReactNode;
 }
 
 /** On a small screen the video starts at this part of the screen's width. */
 const SMALL = 0.6;
+/** At its full size the video rests for this part of the screen's height (`.end`). */
+const REST = 0.4;
+/** From here on the buttons are on the video; below it they stand under it. */
+const WIDE = "(min-width: 1024px)";
 /** The buttons stay this far inside the frame. */
 const INSET = 16;
 const BUTTON = 44;
 
 /**
- * The TVC beside the functions (DESIGN.md 7.1, 2). It starts in the slot between the
- * heading and the text, and grows to the whole width of the screen with the scroll; its
- * sound follows how near it is to the middle of the screen. The page itself is never
+ * The TVC beside the functions (DESIGN.md 7.1, 2). It starts at the full 16:9 picture in
+ * the slot beside the text and grows to the width of the page once the text has gone by;
+ * its sound follows how near it is to the middle of the screen. The page itself is never
  * held: a sticky point travels down the rail, and the video hangs on it.
  *
  * A browser plays sound only after a click, a tap or a key, so until then it is muted.
@@ -44,19 +48,25 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
       const text = find("text");
       const end = find("end");
       const rail = find("rail");
+      const point = find("point");
       const buttons = find("buttons");
       const video = track.querySelector("video")!;
       const motion = window.matchMedia(MOTION);
+      const wide = window.matchMedia(WIDE);
 
       let visible = false;
       let stopped = !motion.matches;
       let sound = true;
       /** The browser refused to play with sound; the next click or key lifts it. */
       let blocked = false;
+      /** It has really played with sound. */
+      let heard = false;
+      /** Where the video's middle stands on the screen: halfway below the header. */
+      let center = 0;
 
       const show = () => {
         setPaused(stopped);
-        setAudible(sound && !blocked);
+        setAudible(sound && heard && !blocked);
       };
       const refused = (error: unknown) =>
         error instanceof DOMException && error.name === "NotAllowedError";
@@ -67,7 +77,11 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
           return;
         }
         video.muted = !sound || blocked;
-        video.play().catch((error: unknown) => {
+        const started = () => {
+          heard = !video.muted;
+          show();
+        };
+        video.play().then(started, (error: unknown) => {
           // Any other error is a pause that came before the video had started.
           if (!refused(error)) return;
           if (!video.muted) {
@@ -111,58 +125,68 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
         rail.style.top = grows
           ? `${slot.offsetTop + slot.offsetHeight / 2}px`
           : "";
-        rail.style.bottom = `${end.offsetHeight / 2}px`;
+        const middle = end.offsetTop + end.offsetHeight / 2;
+        rail.style.bottom = `${track.offsetHeight - middle}px`;
+        center = parseFloat(getComputedStyle(point).top);
       };
 
       const tick = () => {
         const viewport = window.innerHeight;
-        const width = end.offsetWidth;
-        const height = end.offsetHeight;
+        const full = end.getBoundingClientRect();
+        const { width, height } = full;
         const line = rail.getBoundingClientRect();
-        const progress = line.height
-          ? clamp01((viewport / 2 - line.top) / line.height)
-          : 0;
-        const middle = line.top + progress * line.height;
+        // How far the point has gone down the rail; the last part of it is the rest.
+        const gone = Math.min(line.height, Math.max(0, center - line.top));
+        const middle = line.top + gone;
 
-        let frame: Frame = { left: 0, right: width, height };
+        let frame: Frame = { left: full.left, right: full.right, height };
         if (motion.matches) {
           if (line.height) {
             frame = growFrame(
-              progress,
-              line.height,
+              gone,
+              line.height - REST * viewport,
               slot.getBoundingClientRect(),
               text.getBoundingClientRect(),
-              { width, height },
+              full,
             );
           } else {
             // In its place, from when its top comes in until it stands in the middle.
-            const near = clamp01(
-              (viewport + height / 2 - middle) / ((viewport + height) / 2),
-            );
+            const lowest = viewport + height / 2;
+            const near = clamp01((lowest - middle) / (lowest - center));
             const size = SMALL + (1 - SMALL) * near;
             const side = (width * (1 - size)) / 2;
-            frame = { left: side, right: width - side, height: height * size };
+            frame = {
+              left: full.left + side,
+              right: full.right - side,
+              height: height * size,
+            };
           }
         }
 
         const scale = frame.height / height;
-        const cut = Math.max(
-          0,
-          (width - (frame.right - frame.left) / scale) / 2,
-        );
         gsap.set(video, {
-          x: (frame.left + frame.right - width) / 2,
+          x: (frame.left + frame.right - full.left - full.right) / 2,
           scale,
-          clipPath: `inset(0px ${cut}px)`,
         });
         // At the frame's lower right corner, or above the screen's edge if that is higher.
         const lower = Math.min(frame.height / 2, viewport - middle);
-        gsap.set(buttons, {
-          x: frame.right - width,
-          y: Math.max(lower, BUTTON + 2 * INSET - frame.height / 2),
-        });
+        gsap.set(
+          buttons,
+          wide.matches
+            ? {
+                x: frame.right - line.right - INSET,
+                y:
+                  Math.max(lower, BUTTON + 2 * INSET - frame.height / 2) -
+                  INSET,
+              }
+            : { x: 0, y: 0 },
+        );
 
-        const level = loudness(middle - viewport / 2, frame.height, viewport);
+        const level = loudness(
+          middle - center,
+          frame.height,
+          2 * (viewport - center),
+        );
         // ponytail: an iPhone ignores `volume`, so there the sound is on or off with the
         // video; a Web Audio gain node would fade it too.
         video.volume = level;
@@ -220,7 +244,7 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
       </div>
       <div className={s.end} data-part="end" />
       <div className={s.rail} data-part="rail">
-        <div className={s.point}>
+        <div className={s.point} data-part="point">
           <video
             className={s.video}
             src={src}
@@ -236,8 +260,7 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
           <div className={s.buttons} data-part="buttons">
             <button
               type="button"
-              aria-label={labels.sound}
-              aria-pressed={audible}
+              aria-label={audible ? labels.soundOff : undefined}
               onClick={() => controls.current.sound()}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -253,6 +276,7 @@ export function CoreVideo({ src, poster, labels, children }: Props) {
                   strokeWidth="1.75"
                 />
               </svg>
+              {audible ? null : labels.soundOn}
             </button>
             <button
               type="button"

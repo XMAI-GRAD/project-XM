@@ -1,5 +1,5 @@
 /* Home section 2: the three functions beside the video, which grows to the width of the
-   screen below them (DESIGN.md 7.1). Colours are tokens only. */
+   page below them (DESIGN.md 7.1). Colours are tokens only. */
 
 .core {
   --gap: clamp(32px, 4vw, 64px);
@@ -7,7 +7,7 @@
   z-index: 2;
   /* `clip`, not `hidden`: the video hangs on a sticky point. */
   overflow: clip;
-  padding-block: var(--section-y);
+  padding-block: var(--section-y) var(--gap);
   background: var(--ivory);
   color: var(--cobalt-700);
 }
@@ -19,7 +19,12 @@
 /* ---------- The functions ---------- */
 
 .track {
+  /* The video's last width: the whole screen here, the page's grid from 1024px. */
+  --last: 100%;
+  /* The room for the buttons under it. */
+  --bar: 68px;
   position: relative;
+  padding-bottom: var(--bar);
   margin-top: var(--gap);
 }
 .slot {
@@ -51,51 +56,67 @@
 
 /* The video's last place, which keeps its room on the page. */
 .end {
+  width: var(--last);
   aspect-ratio: 16 / 9;
-  margin-top: var(--gap);
+  margin: var(--gap) auto 0;
 }
 /* The way of the video's middle. Without the script it is only the last place's middle. */
 .rail {
   position: absolute;
   inset-inline: 0;
-  bottom: 28.125vw;
+  bottom: calc(28.125vw + var(--bar));
   pointer-events: none;
 }
+/* Halfway between the header and the screen's lower edge. */
 .point {
   position: sticky;
-  top: 50vh;
+  top: calc((100vh + var(--header-h)) / 2);
   height: 0;
 }
 .video {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
+  left: calc(50% - var(--last) / 2);
+  width: var(--last);
   height: auto;
   aspect-ratio: 16 / 9;
   /* Half of its height, so its middle is on the point. */
-  margin-top: -28.125%;
+  margin-top: calc(var(--last) * -9 / 32);
   background: var(--cobalt-100);
   object-fit: cover;
 }
+/* Under the video, on the page's margin; from 1024px the script keeps them on it. */
 .buttons {
   position: absolute;
-  right: 16px;
-  bottom: 16px;
+  top: calc(28.125vw + 12px);
+  right: var(--grid-margin);
   display: flex;
-  border: 1px solid var(--cobalt-500);
-  background: var(--ivory);
+  background: var(--cobalt-700);
+  color: var(--ivory);
   pointer-events: auto;
 }
 .buttons button {
-  display: grid;
-  place-items: center;
-  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
   height: 44px;
-  color: var(--cobalt-700);
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
+.buttons button:hover {
+  background: var(--cobalt-500);
+}
+.buttons button:focus-visible {
+  outline-color: var(--ivory);
+  outline-offset: -6px;
+}
 .buttons svg {
+  flex: none;
   width: 20px;
   height: 20px;
 }
@@ -111,24 +132,50 @@
   .functions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* The whole picture fits below the header: as wide as the grid, or less on a low screen. */
+  .track {
+    --last: min(
+      100% - 2 * var(--grid-margin),
+      1920px - 2 * var(--grid-margin),
+      (100vh - var(--header-h)) * 16 / 9
+    );
+    --bar: 0px;
+  }
+  .rail {
+    bottom: calc(
+      min(
+          100vw - 2 * var(--grid-margin),
+          1920px - 2 * var(--grid-margin),
+          (100vh - var(--header-h)) * 16 / 9
+        ) *
+        9 / 32
+    );
+  }
+  .buttons {
+    top: auto;
+    right: 0;
+    bottom: 0;
+  }
 }
-/* The video starts on the page's second line, with two free columns before the text. The
-   script reads the slot: where it is not displayed, the video stays in its last place. */
+/* The video starts at full 16:9 across the eight columns beside the text. The script
+   reads its slot: where the slot is not displayed, the video stays in its last place. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .slot {
     display: block;
-    grid-column: 3 / 7;
+    grid-row: 1;
+    grid-column: 1 / 9;
     align-self: start;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 16 / 9;
   }
   .text {
+    grid-row: 1;
     grid-column: 9 / -1;
   }
   .functions {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The scroll on which the video goes from beside the text to the whole width. */
+  /* The scroll on which the video grows to its last size, and rests there (`REST`). */
   .end {
-    margin-top: 50vh;
+    margin-top: 75vh;
   }
 }

@@ -46,7 +46,8 @@
     "collaborateFlows": "Ba luồng hợp tác",
     "video": {
       "pause": "Tạm dừng video",
-      "sound": "Âm thanh của video"
+      "soundOn": "Bật âm thanh",
+      "soundOff": "Tắt âm thanh"
     },
     "map": {
       "label": "Bản đồ các không gian sáng tạo",
